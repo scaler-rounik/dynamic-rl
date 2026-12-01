@@ -1,6 +1,7 @@
 # Health pack (Zocdoc-like): clinic hours, slots get booked steadily, occasional reschedules.
 name: health
 extends: generic
+timezone_offset_hours: -4        # US Eastern (summer): local hour = UTC hour - 4
 description: Healthcare booking. Other patients book open slots; clinics sometimes cancel or reschedule; reviews trickle in.
 activity: [0.02, 0.01, 0.01, 0.01, 0.02, 0.05, 0.2, 0.5, 0.75, 0.85, 0.85, 0.8,
            0.7, 0.8, 0.85, 0.8, 0.7, 0.5, 0.3, 0.2, 0.12, 0.08, 0.05, 0.03]
@@ -11,7 +12,10 @@ delays:
 text:
   source: seed_reuse
   templates:
+    notification_cancel:
+      - "Your appointment with {provider} on {when} was cancelled by the office."
+      - "{provider}'s office cancelled your appointment on {when}. Please book a new time."
+    notification_advance:
+      - "How was your visit with {provider}? Leave a review."
     notification:
-      - "Your appointment with {provider} was cancelled by the office."
-      - "Your appointment with {provider} has been rescheduled to {when}."
       - "Reminder: your appointment with {provider} is coming up on {when}."

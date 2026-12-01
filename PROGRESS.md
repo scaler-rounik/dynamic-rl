@@ -16,8 +16,11 @@
 - [ ] M2 discovery, `world.yaml`, fingerprint
   - Zocdoc: done (`clones/rl_zocdoc/`)
   - Slack: blocked on its DB (see below)
-- [ ] M3 write templates, change labelling (done in `undo.Writer`), protected set
-- [ ] M4 engine: live, episode, recording, reset, replay, fire
+- [x] M3 write templates, change labelling (`undo.Writer`), protected set
+  - Zocdoc: 14 templates learned and 11 skipped with reasons; 24 tasks → 19 protected rows
+- [x] M4 engine: live, episode, recording, reset, replay, fire
+  - Zocdoc episode seed 42 ×2 gives identical per-table checksums; replay gives 0 mismatches
+  - live mode at speed 60 works; reset brings the change log back to 0
 - [ ] M5 live-update proxy + human demo on both clones
 - [ ] M6 readiness check + `readiness.md` (+ `--ui`)
 - [ ] M7 LLM layer + talk
@@ -37,6 +40,11 @@
   Also check whether that DB contains the `dbchangelog` triggers; Slack never installs them itself.
 
 ## Decisions
+- Events fire at their *scheduled* virtual time. Values written never depend on wall time or tick jitter.
+- The activity curve thins each process's Poisson stream. Picking an awake person only decides *who* acts.
+- Running-clock clones (Slack): an episode's virtual start defaults to the clone's now. For byte-identical
+  reruns pass `--start <ISO>` (the start is recorded in meta.json, and replay does not depend on it).
+- A new child row bumps its parent's matching `<child>_count` (generic rule: review → providers.review_count).
 - "Owned by the agent" is decided per row: a table is the agent's own only if every row's owner column is the agent.
   Other people act on the agent's rows only through a linked counterparty (e.g. a provider cancels the agent's appointment).
 - Status values come from the DB plus string literals the backend writes near that table's model (±5 lines).

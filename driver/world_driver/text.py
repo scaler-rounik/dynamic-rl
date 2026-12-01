@@ -1,0 +1,59 @@
+"""Text sources for what simulated people write: seed_reuse, template, llm (pre-generated, stored)."""
+
+from __future__ import annotations
+
+import random
+import re
+from typing import Any, Callable
+
+from .client import CloneClient
+from .sqlutil import ident
+
+_PLACEHOLDER = re.compile(r"\{(\w+)\}")
+
+
+class TextSource:
+    def __init__(self, client: CloneClient, pack: dict[str, Any], llm: Callable[..., str | None] | None = None):
+        self.c = client
+        self.pack = pack
+        self.llm = llm
+        self._counts: dict[tuple[str, str], int] = {}
+
+    def seed_reuse(self, table: str, column: str, rng: random.Random, avoid: Any = None) -> Any:
+        """An existing value of this column, picked deterministically (by rowid order) with the given RNG."""
+        key = (table, column)
+        if key not in self._counts:
+            self._counts[key] = int(self.c.scalar(
+                f"SELECT count(*) FROM {ident(table)} WHERE {ident(column)} IS NOT NULL AND {ident(column)} != ''") or 0)
+        n = self._counts[key]
+        if n == 0:
+            return avoid
+        for _ in range(3):
+            k = rng.randrange(n)
+            value = self.c.scalar(f"SELECT {ident(column)} FROM {ident(table)} WHERE {ident(column)} IS NOT NULL "
+                                  f"AND {ident(column)} != '' ORDER BY rowid LIMIT 1 OFFSET {k}")
+            if value != avoid:
+                return value
+        return value
+
+    def template(self, name: str, ctx: dict[str, Any], rng: random.Random) -> str | None:
+        options = ((self.pack.get("text") or {}).get("templates") or {}).get(name) or []
+        if not options:
+            return None
+        chosen = rng.choice(sorted(options))
+        return _PLACEHOLDER.sub(lambda m: str(ctx.get(m.group(1), m.group(0))), chosen)
+
+    def write(self, spec: dict[str, Any], table: str, column: str, ctx: dict[str, Any], rng: random.Random,
+              avoid: Any = None) -> tuple[Any, str]:
+        """(value, how) for one text column, by the process's text source with fallbacks."""
+        source = spec.get("source") or (self.pack.get("text") or {}).get("source") or "seed_reuse"
+        if source == "llm" and self.llm is not None:
+            out = self.llm(table=table, column=column, ctx=ctx, rng=rng)
+            if out:
+                return out, "llm"
+            source = "seed_reuse"
+        if source == "template":
+            out = self.template(spec.get("template") or column, ctx, rng)
+            if out:
+                return out, "template"
+        return self.seed_reuse(table, column, rng, avoid), "seed_reuse"

@@ -110,18 +110,23 @@ class Writer:
         self.marker = client.marker()
         self.keys: set[tuple[str, int]] = set()
         self.statements: list[str] = []
+        self.ops: list[dict[str, Any]] = []  # what replay needs: sql, table, rowids, inserted row
         self._inserts: list[tuple[str, Mapping[str, Any]]] = []
 
-    def run(self, statement: str, table: str, rowids: Iterable[int] = ()) -> int:
+    def run(self, statement: str, table: str, rowids: Iterable[int] = (), row: Mapping[str, Any] | None = None) -> int:
+        rowids = [int(r) for r in rowids]
         self.statements.append(statement)
+        self.ops.append({"sql": statement, "table": table, "rowids": rowids, "row": dict(row) if row else None})
         affected = self.client.execute(statement)
-        self.keys |= {(table, int(r)) for r in rowids}
+        self.keys |= {(table, r) for r in rowids}
+        if row is not None:
+            self._inserts.append((table, row))
         return affected
 
     def insert(self, table: str, row: Mapping[str, Any]) -> None:
         cols = ", ".join(ident(c) for c in row)
-        self.run(f"INSERT INTO {ident(table)} ({cols}) VALUES ({', '.join(lit(v) for v in row.values())})", table)
-        self._inserts.append((table, row))
+        self.run(f"INSERT INTO {ident(table)} ({cols}) VALUES ({', '.join(lit(v) for v in row.values())})", table,
+                 row=row)
 
     def update(self, table: str, rowids: list[int], values: Mapping[str, Any]) -> int:
         if not rowids:

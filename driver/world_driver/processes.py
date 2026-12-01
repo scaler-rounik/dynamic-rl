@@ -1,0 +1,398 @@
+"""The eight generic processes, written once and driven only by world.yaml data.
+
+Each executor picks a target from a deterministically ordered candidate list, picks an actor, and writes
+through `undo.Writer` (so every row it touches is labelled `world:<actor>` and can be undone). Values it
+writes come from the event's virtual time and per-(seed, name) RNG streams, never from wall time.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import random
+import re
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+from .client import CloneClient, SqlError
+from .sqlutil import ident, in_list, lit
+from .text import TextSource
+from .undo import Writer
+from .values import format_time, label_pattern, new_id_like, parse_time, render_label, time_format
+
+CREATED = re.compile(r"(created|posted|sent|submitted|published|added|updated|modified|review_date|^ts$|_ts$)", re.I)
+READ_FLAG = re.compile(r"^(is_)?(read|seen|viewed|opened)$", re.I)
+DISPLAY = ("display_name", "full_name", "real_name", "name", "title", "first_name", "username", "label")
+SYSTEM_ACTORS = {"clock", "market"}
+CANDIDATES = 200
+
+
+class NoOp(Exception):
+    """A valid "do nothing": no target, nobody awake, nothing due."""
+
+
+@dataclass
+class Outcome:
+    status: str = "ok"            # ok | noop | failed
+    actor: str | None = None
+    target: dict[str, Any] | None = None
+    statements: list[str] = field(default_factory=list)
+    changes: list[dict[str, Any]] = field(default_factory=list)
+    text: dict[str, Any] = field(default_factory=dict)
+    note: str = ""
+
+
+def singular(table: str) -> str:
+    parts = table.split("_")
+    base = parts[-2] if len(parts) > 1 and parts[-1] in ("users", "members", "profiles", "accounts") else parts[-1]
+    return base[:-3] + "y" if base.endswith("ies") else base[:-1] if base.endswith("s") else base
+
+
+class Protected:
+    """Rows grader tasks depend on. Never updated, deleted, or taken (nor resources whose parent is protected)."""
+
+    def __init__(self, data: dict[str, Any] | None, dynamic_tasks: list[str] | None = None):
+        self.rows: dict[str, set[Any]] = {}
+        dynamic = set(dynamic_tasks or [])
+        for task_id, t in ((data or {}).get("tasks") or {}).items():
+            if task_id in dynamic:
+                continue
+            for table, keys in t.get("rows", {}).items():
+                self.rows.setdefault(table, set()).update(keys)
+
+    def exclusion(self, client: CloneClient, table: str) -> str | None:
+        conds = []
+        pk = client.primary_key(table)
+        if len(pk) == 1 and self.rows.get(table):
+            conds.append(f"{ident(pk[0])} NOT IN {in_list(sorted(self.rows[table], key=str))}")
+        for fk in client.foreign_keys(table):
+            keys = self.rows.get(fk.ref_table)
+            if keys:
+                conds.append(f"({ident(fk.column)} IS NULL OR {ident(fk.column)} NOT IN {in_list(sorted(keys, key=str))})")
+        return " AND ".join(conds) or None
+
+
+class Context:
+    """Shared, per-run state: the clone, the world, RNG streams, text sources, cached formats."""
+
+    def __init__(self, client: CloneClient, world: Any, seed: int, protected: Protected,
+                 clone_now: Callable[[], dt.datetime], llm: Callable[..., str | None] | None = None):
+        self.c = client
+        self.world = world
+        self.seed = seed
+        self.protected = protected
+        self.clone_now = clone_now
+        self.text = TextSource(client, world.pack, llm)
+        self._rngs: dict[str, random.Random] = {}
+        self._fmts: dict[tuple[str, str], str] = {}
+        self._pools: dict[str, list[Any]] = {}
+        self._ranges: dict[tuple[str, str], tuple[Any, Any]] = {}
+
+    def rng(self, name: str) -> random.Random:
+        if name not in self._rngs:
+            self._rngs[name] = random.Random(f"{self.seed}:{name}")
+        return self._rngs[name]
+
+    def activity(self, when: dt.datetime) -> float:
+        curve = self.world.pack.get("activity") or [0.5] * 24
+        hour = (when.hour + int(self.world.pack.get("timezone_offset_hours", 0))) % 24
+        return float(curve[hour])
+
+    def time_fmt(self, table: str, column: str) -> str:
+        key = (table, column)
+        if key not in self._fmts:
+            sample = self.c.scalar(f"SELECT {ident(column)} FROM {ident(table)} WHERE {ident(column)} IS NOT NULL "
+                                   f"ORDER BY rowid DESC LIMIT 1")
+            fmt = time_format(sample)
+            if fmt is None:
+                ctype = next((c.type for c in self.c.columns(table) if c.name == column), "")
+                fmt = "%Y-%m-%d" if ctype == "DATE" else "%H:%M:%S" if ctype == "TIME" else "%Y-%m-%d %H:%M:%S.%f"
+            self._fmts[key] = fmt
+        return self._fmts[key]
+
+    def fmt(self, table: str, column: str, when: dt.datetime) -> Any:
+        return format_time(when, self.time_fmt(table, column))
+
+    def pool(self, table: str, key: str, where: str | None) -> list[Any]:
+        if table not in self._pools:
+            w = f" WHERE {where}" if where else ""
+            self._pools[table] = [r["k"] for r in self.c.query(
+                f"SELECT {ident(key)} AS k FROM {ident(table)}{w} ORDER BY {ident(key)} LIMIT 500")]
+        return self._pools[table]
+
+    def value_range(self, table: str, column: str) -> tuple[Any, Any]:
+        key = (table, column)
+        if key not in self._ranges:
+            row = self.c.query(f"SELECT min({ident(column)}) AS lo, max({ident(column)}) AS hi FROM {ident(table)}")[0]
+            self._ranges[key] = (row["lo"], row["hi"])
+        return self._ranges[key]
+
+    def new_key(self, table: str, column: str, rng: random.Random) -> Any:
+        ctype = next((c.type for c in self.c.columns(table) if c.name == column), "")
+        if "INT" in ctype:
+            return int(self.c.scalar(f"SELECT COALESCE(MAX({ident(column)}), 0) + 1 FROM {ident(table)}"))
+        examples = [r["v"] for r in self.c.query(f"SELECT {ident(column)} AS v FROM {ident(table)} "
+                                                 f"ORDER BY rowid DESC LIMIT 5")]
+        for attempt in range(25):
+            candidate = new_id_like(examples, rng, extra=attempt // 5)  # widen when the id space is crowded
+            if not self.c.query(f"SELECT 1 AS x FROM {ident(table)} WHERE {ident(column)} = {lit(candidate)} LIMIT 1"):
+                return candidate
+        raise SqlError(f"could not find a free {table}.{column}")
+
+    def new_unique(self, table: str, column: str, example: Any, rng: random.Random) -> Any:
+        if isinstance(example, int):
+            return self.new_key(table, column, rng)
+        if isinstance(example, str) and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", example):
+            return f"{example}-{rng.randrange(1000, 9999)}"
+        return new_id_like([example], rng)
+
+    def display_names(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
+        """{provider: "Dr. Ada Lane", ...} for the row's foreign-key parents (for text templates)."""
+        out: dict[str, Any] = {}
+        for fk in self.c.foreign_keys(table):
+            if row.get(fk.column) is None:
+                continue
+            cols = {c.name for c in self.c.columns(fk.ref_table)}
+            col = next((c for c in DISPLAY if c in cols), None)
+            if col:
+                ref_col = fk.ref_column or "id"
+                out[singular(fk.ref_table)] = self.c.scalar(
+                    f"SELECT {ident(col)} FROM {ident(fk.ref_table)} WHERE {ident(ref_col)} = {lit(row[fk.column])}")
+        return out
+
+
+# ── shared helpers ─────────────────────────────────────────────────────────
+
+def _when_label(value: Any) -> str | None:
+    when = parse_time(value)
+    if when is None:
+        return None
+    hour = when.strftime("%I:%M%p").lstrip("0").lower()
+    return f"{when.strftime('%a, %b')} {when.day} at {hour}"
+
+
+def candidates(proc: dict[str, Any], ctx: Context, now: dt.datetime, extra: str | None = None) -> list[dict[str, Any]]:
+    table = proc["table"]
+    target = proc.get("target") or {}
+    conds = [target.get("where"), ctx.protected.exclusion(ctx.c, table), extra]
+    if target.get("upcoming"):
+        conds.append(f"{ident(target['upcoming'])} >= {lit(ctx.fmt(table, target['upcoming'], now))}")
+    if target.get("due"):
+        conds.append(f"{ident(target['due'])} <= {lit(ctx.fmt(table, target['due'], now))}")
+    where = " AND ".join(f"({c})" for c in conds if c) or "1"
+    order = ", ".join(ident(c) for c in (target.get("order") or [])) or "rowid"
+    return ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {where} ORDER BY {order}, rowid "
+                       f"LIMIT {CANDIDATES}")
+
+
+def pick_actor(proc: dict[str, Any], target: dict[str, Any] | None, ctx: Context, now: dt.datetime) -> tuple[str, Any]:
+    """(label, key) of who acts. Actors wake by the pack's hourly activity; nobody awake -> NoOp."""
+    a = proc.get("actor") or {}
+    rng = ctx.rng(f"actor:{proc['name']}")
+    awake = ctx.activity(now)
+    if a.get("self") and target:
+        pk = ctx.c.primary_key(proc["table"])
+        return f"{singular(proc['table'])}-{target[pk[0]]}", target[pk[0]]
+    if a.get("column") and a.get("table") and not a.get("others") and target and target.get(a["column"]) is not None:
+        return f"{singular(a['table'])}-{target[a['column']]}", target[a["column"]]
+    if a.get("others"):
+        world_agent = ctx.world.agent or {}
+        pool = ctx.pool(a["table"], world_agent.get("key", "id"),
+                        f"{ident(world_agent.get('key', 'id'))} != {lit(world_agent.get('id'))}")
+        if not pool:
+            raise NoOp(f"no other {a['table']} rows to act")
+        key = rng.choice(pool)
+        for _ in range(5):  # prefer someone awake; the schedule already thinned events by the activity curve
+            if rng.random() < awake:
+                break
+            key = rng.choice(pool)
+        return f"{singular(a['table'])}-{key}", key
+    name = a.get("synthetic") or "person"
+    if name in SYSTEM_ACTORS:
+        return name, None
+    k = rng.randrange(1, 51)
+    for _ in range(5):
+        if rng.random() < awake:
+            break
+        k = rng.randrange(1, 51)
+    return f"{name}-{k}", None
+
+
+def choose(rows: list[dict[str, Any]], ctx: Context, name: str) -> dict[str, Any]:
+    if not rows:
+        raise NoOp("no candidate rows")
+    return ctx.rng(f"target:{name}").choice(rows)
+
+
+def target_ref(ctx: Context, table: str, row: dict[str, Any]) -> dict[str, Any]:
+    pk = ctx.c.primary_key(table) or ["rowid"]
+    return {"table": table, "key": {c: row.get(c, row.get("__rowid")) for c in pk}, "rowid": row.get("__rowid")}
+
+
+# ── the processes ──────────────────────────────────────────────────────────
+
+def take(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
+    row = choose(candidates(proc, ctx, now), ctx, proc["name"])
+    pick(row)
+    params = proc.get("params") or {}
+    if "decrement" in params:
+        col = ident(params["decrement"])
+        w.run(f"UPDATE {ident(proc['table'])} SET {col} = {col} - 1 WHERE rowid = {int(row['__rowid'])} AND {col} > 0",
+              proc["table"], [row["__rowid"]])
+    else:
+        w.update(proc["table"], [row["__rowid"]], params.get("set") or {})
+    return row
+
+
+def set_values(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
+    """cancel, and advance with fixed `set`, `cycle` (presence-like) or learned `transitions`."""
+    row = choose(candidates(proc, ctx, now), ctx, proc["name"])
+    pick(row)
+    params = proc.get("params") or {}
+    col = proc.get("column")
+    rng = ctx.rng(f"value:{proc['name']}")
+    if "set" in params:
+        values = params["set"]
+    elif "cycle" in params:
+        values = {col: rng.choice([v for v in params["cycle"] if v != row.get(col)])}
+    else:
+        options = [b for a, b in params.get("transitions", []) if a == row.get(col)]
+        if not options:
+            raise NoOp(f"no learned transition from {row.get(col)!r}")
+        values = {col: rng.choice(options)}
+    w.update(proc["table"], [row["__rowid"]], values)
+    return row
+
+
+def drift(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
+    row = choose(candidates(proc, ctx, now), ctx, proc["name"])
+    pick(row)
+    col = proc["column"]
+    cur = row.get(col)
+    if not isinstance(cur, (int, float)) or isinstance(cur, bool):
+        raise NoOp(f"{col} is not a number on this row")
+    pct = float((ctx.world.pack.get("noise") or {}).get("drift_pct", 0.05))
+    rng = ctx.rng(f"value:{proc['name']}")
+    lo, hi = ctx.value_range(proc["table"], col)
+    new: Any = cur * (1 + rng.uniform(-pct, pct))
+    if isinstance(cur, int) or (proc.get("params") or {}).get("integer"):
+        new = int(round(new)) if int(round(new)) != cur else cur + rng.choice([-1, 1])
+    else:
+        decimals = len(str(cur).split(".")[1]) if "." in str(cur) else 2
+        new = round(new, max(1, min(decimals, 4)))
+    if lo is not None and hi is not None:
+        new = min(max(new, lo), hi)
+    if new == cur:
+        raise NoOp("drift produced no change")
+    w.update(proc["table"], [row["__rowid"]], {col: new})
+    return row
+
+
+def expire(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
+    """Time by data: a stored end the world's clock has passed but the clone's clock has not is moved to the
+    clone's now minus one second, so the clone itself shows it as expired."""
+    col = proc["column"]
+    clone_now = ctx.clone_now()
+    if now <= clone_now:
+        raise NoOp("the clone's own clock already covers this time")
+    not_yet = f"{ident(col)} > {lit(ctx.fmt(proc['table'], col, clone_now))}"
+    row = choose(candidates(proc, ctx, now, extra=not_yet), ctx, proc["name"])
+    pick(row)
+    w.update(proc["table"], [row["__rowid"]], {col: ctx.fmt(proc["table"], col, clone_now - dt.timedelta(seconds=1))})
+    return row
+
+
+def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
+    """A new row from someone else: a sibling copy of a recent row with new keys, times, text and author."""
+    actor_key = pick(None)
+    table = proc["table"]
+    params = proc.get("params") or {}
+    created = params.get("created")
+    rng = ctx.rng(f"row:{proc['name']}")
+    order = f"{ident(created)} DESC, rowid DESC" if created else "rowid DESC"
+    recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} ORDER BY {order} LIMIT 100")
+    if not recent:
+        raise NoOp("no row to model a new one on")
+    sib = rng.choice(recent)
+    row = {k: v for k, v in sib.items() if k != "__rowid"}
+    sib_created = parse_time(sib.get(created)) if created else None
+    pk = ctx.c.primary_key(table)
+    for c in pk:
+        row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
+    for c in ctx.c.unique_columns(table) - set(pk):
+        row[c] = ctx.new_unique(table, c, sib.get(c), ctx.rng(f"id:{table}"))
+    for c in ctx.c.columns(table):
+        v = sib.get(c.name)
+        if c.name in pk or v is None:
+            continue
+        if CREATED.search(c.name) and parse_time(v) is not None:
+            row[c.name] = ctx.fmt(table, c.name, now)
+        elif isinstance(v, str) and sib_created is not None:
+            pattern = label_pattern(v, sib_created)
+            if pattern:
+                row[c.name] = render_label(pattern, now)
+    actor = proc.get("actor") or {}
+    if actor.get("others") and actor.get("column"):
+        row[actor["column"]] = actor_key
+    if actor.get("name_column"):
+        row[actor["name_column"]] = ctx.text.seed_reuse(table, actor["name_column"], ctx.rng(f"name:{proc['name']}"),
+                                                        avoid=sib.get(actor["name_column"]))
+    vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat())}
+    for c in (proc.get("text") or {}).get("columns", []):
+        row[c], how = ctx.text.write(proc.get("text") or {}, table, c, vars_, ctx.rng(f"text:{proc['name']}"),
+                                     avoid=sib.get(c))
+        out.text[c] = {"source": how, "value": row[c]}
+    w.insert(table, row)
+    _bump_counters(table, row, ctx, w)
+    return row
+
+
+def _bump_counters(table: str, row: dict[str, Any], ctx: Context, w: Writer) -> None:
+    """A new child row bumps its parent's matching counter (provider_reviews -> providers.review_count)."""
+    word = singular(table)
+    for fk in ctx.c.foreign_keys(table):
+        parent_cols = {c.name for c in ctx.c.columns(fk.ref_table)}
+        counter = next((c for c in (f"{word}_count", f"{word}s_count", f"{word}Count") if c in parent_cols), None)
+        if counter and row.get(fk.column) is not None:
+            ref = fk.ref_column or "id"
+            rowids = ctx.c.rowids(fk.ref_table, f"{ident(ref)} = {lit(row[fk.column])}")
+            if rowids and fk.ref_table in ctx.c.changelog_tables:
+                w.run(f"UPDATE {ident(fk.ref_table)} SET {ident(counter)} = COALESCE({ident(counter)}, 0) + 1 "
+                      f"WHERE rowid IN {in_list(rowids)}", fk.ref_table, rowids)
+
+
+def cascade(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, parent: dict[str, Any],
+            parent_proc: dict[str, Any]) -> None:
+    """Follow-up of another process on the same event. `notify`: drop a row in the owner's inbox table."""
+    params = proc.get("params") or {}
+    if params.get("action") != "notify":
+        raise NoOp(f"cascade action {params.get('action')!r} not supported")
+    table = proc["table"]
+    template = ctx.c.query(f"SELECT * FROM {ident(table)} ORDER BY rowid DESC LIMIT 1")
+    row: dict[str, Any] = dict(template[0]) if template else {}
+    for col, expr in (params.get("owner") or {}).items():
+        m = re.fullmatch(r"\{target\.(\w+)\}", str(expr))
+        row[col] = parent.get(m.group(1)) if m else expr
+    pk = ctx.c.primary_key(table)
+    for c in pk:
+        row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
+    for c in ctx.c.columns(table):
+        if CREATED.search(c.name):
+            row[c.name] = ctx.fmt(table, c.name, now)
+        elif READ_FLAG.match(c.name):
+            row[c.name] = 0
+    when_col = (parent_proc.get("target") or {}).get("upcoming") or (parent_proc.get("target") or {}).get("due")
+    vars_ = {**ctx.display_names(parent_proc["table"], parent), "entity": singular(parent_proc["table"]),
+             "when": _when_label(parent.get(when_col)) if when_col else None}
+    spec = dict(proc.get("text") or {})
+    event = params.get("event")
+    names = ((ctx.world.pack.get("text") or {}).get("templates") or {})
+    if event and f"{spec.get('template', 'notification')}_{event}" in names:
+        spec["template"] = f"{spec.get('template', 'notification')}_{event}"
+    for c in spec.get("columns", []):
+        row[c], how = ctx.text.write(spec, table, c, vars_, ctx.rng(f"text:{proc['name']}"))
+        out.text[c] = {"source": how, "value": row[c]}
+    w.insert(table, row)
+
+
+EXECUTORS = {"take": take, "cancel": set_values, "advance": set_values, "drift": drift, "expire": expire,
+             "arrival": arrival}

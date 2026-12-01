@@ -10,6 +10,14 @@ from . import baseline as baseline_mod
 from .registry import load_env, load_registry
 
 
+def _llm_writer(world):  # filled in by the LLM layer (M7); None means no LLM
+    try:
+        from .llm import writer_for
+    except ImportError:
+        return None
+    return writer_for(world)
+
+
 def _todo(what: str) -> None:
     raise click.ClickException(f"{what} is not built yet")
 
@@ -83,6 +91,15 @@ def check(clone: str, ui: bool) -> None:
     _todo("check")
 
 
+def _event_line(rec: dict) -> str:
+    tgt = rec.get("target") or {}
+    key = ",".join(f"{k}={v}" for k, v in (tgt.get("key") or {}).items())
+    where = f"{tgt.get('table')}[{key}]" if tgt else ""
+    text = "; ".join(f"{c}: {str(v['value'])[:50]!r}" for c, v in (rec.get("text") or {}).items())
+    return (f"{rec['at'][:19]} {rec['status']:6} {rec['process']:48} {rec.get('actor') or '':18} {where} "
+            f"{len(rec.get('changes') or [])} rows {text} {rec.get('note') or ''}").rstrip()
+
+
 @main.command()
 @click.argument("clone")
 @click.option("--mode", type=click.Choice(["live", "episode"]), default="live", show_default=True)
@@ -90,31 +107,106 @@ def check(clone: str, ui: bool) -> None:
 @click.option("--duration", default=None, help="How long to run, e.g. 10m, 90s, 2h (virtual time).")
 @click.option("--speed", type=float, default=1.0, show_default=True, help="Virtual seconds per real second.")
 @click.option("--port", type=int, default=None, help="Also serve the live-update proxy on this port.")
-def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None) -> None:
+@click.option("--start", default=None, help="Virtual start (ISO). Default: the clone's own now.")
+@click.option("--instant", is_flag=True, help="Episode only: fire the schedule back to back, no waiting.")
+@click.option("--quiet", is_flag=True, help="Do not print each event.")
+def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None,
+        start: str | None, instant: bool, quiet: bool) -> None:
     """Run the world: live (always on) or episode (seeded, recorded, replayable)."""
-    _todo("run")
+    import json
+    import threading
+
+    from .clock import parse_anchor
+    from .engine import Engine, parse_duration
+    from .registry import client_for, entry
+    from .world import load_world
+
+    if instant and mode != "episode":
+        raise click.ClickException("--instant is for episodes")
+    e = entry(clone)
+    world = load_world(e)
+    eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed,
+                 duration=parse_duration(duration), start=parse_anchor(start), instant=instant,
+                 llm=_llm_writer(world), log=click.echo)
+    stop = threading.Event()
+    if port:
+        from .proxy import serve_in_thread
+
+        serve_in_thread(e, world, port, stop)
+        click.echo(f"live-update proxy: http://localhost:{port}/  (clone at {e.url})")
+    try:
+        summary = eng.run(should_stop=stop.is_set, on_event=None if quiet else (lambda r: click.echo(_event_line(r))))
+    except KeyboardInterrupt:
+        stop.set()
+        summary = {"interrupted": True}
+    stop.set()
+    click.echo(json.dumps(summary, indent=2, default=str))
+    if eng.run_dir:
+        click.echo(f"run recorded in runs/{eng.run_id}/ (wd replay {eng.run_id}; wd reset {eng.run_id})")
 
 
 @main.command()
 @click.argument("run_id")
 def replay(run_id: str) -> None:
     """Revert to a recorded run's start and re-apply its recorded operations."""
-    _todo("replay")
+    import json
+
+    from .runs import replay as do_replay
+
+    click.echo(json.dumps(do_replay(run_id), indent=2))
 
 
 @main.command()
 @click.argument("clone")
 @click.argument("process")
-def fire(clone: str, process: str) -> None:
+@click.option("--where", "pin", default=None, help="Extra SQL condition on the target, e.g. \"provider_id = 2752\".")
+@click.option("--seed", type=int, default=None)
+def fire(clone: str, process: str, pin: str | None, seed: int | None) -> None:
     """Fire one event of a process now (for demos and tests)."""
-    _todo("fire")
+    import copy
+    import json
+    import time
+
+    from .clock import clone_now
+    from .engine import Engine
+    from .registry import RUNS_DIR, client_for, entry
+    from .world import load_world
+
+    e = entry(clone)
+    world = load_world(e)
+    proc = copy.deepcopy(world.process(process))
+    if pin:
+        tgt = proc.setdefault("target", {})
+        tgt["where"] = f"({tgt['where']}) AND ({pin})" if tgt.get("where") else pin
+    eng = Engine(e, world, client_for(clone), mode="fire", seed=seed if seed is not None else int(time.time()),
+                 record=False, llm=_llm_writer(world), log=lambda _m: None)
+    rec = eng.fire(proc, clone_now(world.clock, e), f"{process}#fire")
+    log_dir = RUNS_DIR / f"{clone}-fire"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    with (log_dir / "events.jsonl").open("a") as fh:
+        fh.write(json.dumps(rec, default=str) + "\n")
+    click.echo(_event_line(rec))
+    if rec["status"] == "failed":
+        raise SystemExit(1)
 
 
 @main.command()
 @click.argument("target")
 def reset(target: str) -> None:
     """Undo everything since a run started (TARGET = run id), or every driver change (TARGET = clone)."""
-    _todo("reset")
+    from .registry import RUNS_DIR, load_registry
+    from .runs import reset_clone, reset_run
+
+    if (RUNS_DIR / target / "meta.json").exists():
+        result, what = reset_run(target), f"back to the start of run {target}"
+    elif target in load_registry():
+        result, what = reset_clone(target), f"every world:* change undone in {target}"
+    else:
+        raise click.ClickException(f"{target} is neither a run id in runs/ nor a clone in clones.yaml")
+    click.echo(f"{what}: {result.reverted} reverted, {result.skipped} unchanged, {result.purged} change-log rows "
+               f"removed, {len(result.errors)} errors")
+    for err in result.errors[:10]:
+        click.echo(f"  error: {err}")
 
 
 @main.command()

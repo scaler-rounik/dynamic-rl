@@ -29,7 +29,7 @@ def common_prefix(examples: list[str]) -> str:
     return first[:n]
 
 
-def new_id_like(examples: list[Any], rng: random.Random) -> Any:
+def new_id_like(examples: list[Any], rng: random.Random, extra: int = 0) -> Any:
     """A fresh id shaped like the examples: int -> caller uses max+1; uuid -> seeded uuid; else same char classes."""
     sample = [e for e in examples if e is not None]
     if not sample or all(isinstance(e, int) for e in sample):
@@ -53,7 +53,9 @@ def new_id_like(examples: list[Any], rng: random.Random) -> Any:
             body.append(rng.choice(string.ascii_lowercase))
         else:
             body.append(ch)
-    return prefix + "".join(body)
+    tail = body[-1] if body else "0"
+    pool = string.digits if tail.isdigit() else string.ascii_uppercase if tail.isupper() else string.ascii_lowercase
+    return prefix + "".join(body) + "".join(rng.choice(pool) for _ in range(extra))
 
 
 # ── timestamps ─────────────────────────────────────────────────────────────
