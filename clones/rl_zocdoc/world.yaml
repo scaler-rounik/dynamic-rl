@@ -3,7 +3,7 @@
 clone: rl_zocdoc
 extends: packs/health.yaml
 generated:
-  generated_at: '2026-12-01T13:24:09Z'
+  generated_at: '2026-12-01T13:29:03Z'
   fingerprint: 9cd3b10fb4cead7c93f6d134e2fb533ea2600e1b17eff516df45b88ae11c145c
   category: health
   category_reason: set in clones.yaml

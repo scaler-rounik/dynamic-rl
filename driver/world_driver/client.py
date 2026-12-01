@@ -91,10 +91,18 @@ class LocalTransport:
         return {"success": True, "rows_affected": cur.rowcount}
 
     def request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
-        body = self.routes.get(f"{method} {path.split('?')[0]}")
-        if body is None:
-            return httpx.Response(404, json={"detail": "Not Found"})
-        return httpx.Response(200, json=body(self) if callable(body) else body)
+        """Routes: "METHOD /path/{param}" -> JSON body, or a callable(transport, params, json) -> body."""
+        import re as _re
+
+        path = path.split("?")[0]
+        for key, handler in self.routes.items():
+            m_method, m_path = key.split(" ", 1)
+            pattern = "^" + _re.sub(r"\{(\w+)\}", r"(?P<\1>[^/]+)", m_path) + "$"
+            m = _re.match(pattern, path)
+            if m_method == method.upper() and m:
+                body = handler(self, m.groupdict(), kwargs.get("json")) if callable(handler) else handler
+                return httpx.Response(200, json=body)
+        return httpx.Response(404, json={"detail": "Not Found"})
 
     def close(self) -> None:
         self.conn.close()
@@ -199,6 +207,15 @@ class CloneClient:
             rows = self.query(f"SELECT * FROM pragma_foreign_key_list({lit(table)})")
             self._fks[table] = [ForeignKey(r["from"], r["table"], r["to"]) for r in rows]
         return self._fks[table]
+
+    def unique_columns(self, table: str) -> set[str]:
+        """Columns that carry a single-column UNIQUE index (besides the primary key)."""
+        out: set[str] = set()
+        for idx in self.query(f"SELECT name FROM pragma_index_list({lit(table)}) WHERE \"unique\" = 1"):
+            cols = self.query(f"SELECT name FROM pragma_index_info({lit(idx['name'])})")
+            if len(cols) == 1 and cols[0]["name"]:
+                out.add(cols[0]["name"])
+        return out
 
     def row_count(self, table: str) -> int:
         return int(self.scalar(f"SELECT count(*) FROM {ident(table)}") or 0)

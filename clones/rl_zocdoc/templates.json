@@ -1,0 +1,762 @@
+{
+  "templates": [
+    {
+      "endpoint": "POST /api/booking/drafts",
+      "inputs": {
+        "slot_id": {
+          "table": "appointment_slots",
+          "column": "id",
+          "example": 1
+        },
+        "provider_slug": {
+          "table": "providers",
+          "column": "slug",
+          "example": "steven-prince-facog-md-14074"
+        },
+        "scheduled_at": {
+          "table": "booking_drafts",
+          "column": "scheduled_at",
+          "example": "2026-08-09 09:30:00.000000"
+        },
+        "reason": {
+          "table": "booking_drafts",
+          "column": "reason",
+          "example": "Illness"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "booking_drafts",
+          "values": {
+            "id": "{new_id}",
+            "public_id": "{unique}",
+            "user_id": "{actor}",
+            "provider_id": "{input.slot_id}",
+            "scheduled_at": "{now}",
+            "reason": "{input.reason}",
+            "visit_type": "{input.scheduled_at.visit_type}",
+            "location_text": "{text}",
+            "affiliation": "{input.provider_slug.practice_name}",
+            "timezone_label": "",
+            "insurance_carrier": "UnitedHealthcare",
+            "insurance_plan": "UnitedHealthcare Choice Plus (POS)",
+            "insurance_self_pay": 0,
+            "member_id": null
+          },
+          "formats": {
+            "scheduled_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"booking_drafts\" (\"id\", \"public_id\", \"user_id\", \"provider_id\", \"scheduled_at\", \"reason\", \"visit_type\", \"location_text\", \"affiliation\", \"timezone_label\", \"insurance_carrier\", \"insurance_plan\", \"insurance_self_pay\", \"member_id\") VALUES ({new_id}, {unique}, {actor}, {input.slot_id}, {now}, {input.reason}, {input.scheduled_at.visit_type}, {text}, {input.provider_slug.practice_name}, '', 'UnitedHealthcare', 'UnitedHealthcare Choice Plus (POS)', 0, NULL)"
+      ],
+      "learned_from": {
+        "path": "/api/booking/drafts",
+        "body": {
+          "slot_id": 1,
+          "provider_slug": "steven-prince-facog-md-14074",
+          "scheduled_at": "2026-08-09 09:30:00.000000",
+          "reason": "Illness"
+        },
+        "status": 200
+      },
+      "tables": [
+        "booking_drafts"
+      ]
+    },
+    {
+      "endpoint": "POST /api/booking/reviewandbook/{public_id}/confirm",
+      "inputs": {
+        "public_id": {
+          "table": "booking_drafts",
+          "column": "public_id",
+          "example": "b15d9bfe-c4e8-40ec-b628-50104e6f82dd"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "appointments",
+          "values": {
+            "id": "{new_id}",
+            "public_id": "{unique}",
+            "user_id": "{actor}",
+            "provider_id": "{input.public_id.provider_id}",
+            "scheduled_at": "{input.public_id.scheduled_at}",
+            "reason": "{input.public_id.reason}",
+            "visit_type": "{input.public_id.visit_type}",
+            "status": "upcoming",
+            "location_text": "{input.public_id.location_text}",
+            "timezone_label": "{input.public_id.timezone_label}",
+            "insurance_sent": 0,
+            "out_of_pocket": 0,
+            "self_pay": 0,
+            "user_rating": null
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 5
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "appointment_tasks",
+          "values": {
+            "id": "{new_id}",
+            "appointment_id": "{step0.id}",
+            "label": "Upload your insurance card",
+            "duration_label": "Less than 1 minute",
+            "done": 1,
+            "sort_order": 0
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 1
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "appointment_tasks",
+          "values": {
+            "id": "{new_id}",
+            "appointment_id": "{step0.id}",
+            "label": "Upload your ID card",
+            "duration_label": "Less than 1 minute",
+            "done": 1,
+            "sort_order": 1
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 2
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "appointment_tasks",
+          "values": {
+            "id": "{new_id}",
+            "appointment_id": "{step0.id}",
+            "label": "Complete forms",
+            "duration_label": "5-10 minutes",
+            "done": 0,
+            "sort_order": 2
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 3
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "care_team_members",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "role_label": "Primary Care Doctor",
+            "suggestion_label": "",
+            "specialty_slug": "primary-care-physician",
+            "provider_id": "{input.public_id.provider_id}",
+            "avatar_seed": "care",
+            "sort_order": 3
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 4
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "notifications",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "text": "{text}",
+            "is_read": 0,
+            "created_at": "{now}",
+            "icon": "message",
+            "link": "/patient/medicalteam"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 4
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "booking_drafts",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.public_id.id}"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"appointments\" (\"id\", \"public_id\", \"user_id\", \"provider_id\", \"scheduled_at\", \"reason\", \"visit_type\", \"status\", \"location_text\", \"timezone_label\", \"insurance_sent\", \"out_of_pocket\", \"self_pay\", \"user_rating\") VALUES ({new_id}, {unique}, {actor}, {input.public_id.provider_id}, {input.public_id.scheduled_at}, {input.public_id.reason}, {input.public_id.visit_type}, 'upcoming', {input.public_id.location_text}, {input.public_id.timezone_label}, 0, 0, 0, NULL)",
+        "INSERT INTO \"appointment_tasks\" (\"id\", \"appointment_id\", \"label\", \"duration_label\", \"done\", \"sort_order\") VALUES ({new_id}, {step0.id}, 'Upload your insurance card', 'Less than 1 minute', 1, 0)",
+        "INSERT INTO \"appointment_tasks\" (\"id\", \"appointment_id\", \"label\", \"duration_label\", \"done\", \"sort_order\") VALUES ({new_id}, {step0.id}, 'Upload your ID card', 'Less than 1 minute', 1, 1)",
+        "INSERT INTO \"appointment_tasks\" (\"id\", \"appointment_id\", \"label\", \"duration_label\", \"done\", \"sort_order\") VALUES ({new_id}, {step0.id}, 'Complete forms', '5-10 minutes', 0, 2)",
+        "INSERT INTO \"care_team_members\" (\"id\", \"user_id\", \"role_label\", \"suggestion_label\", \"specialty_slug\", \"provider_id\", \"avatar_seed\", \"sort_order\") VALUES ({new_id}, {actor}, 'Primary Care Doctor', '', 'primary-care-physician', {input.public_id.provider_id}, 'care', 3)",
+        "INSERT INTO \"notifications\" (\"id\", \"user_id\", \"text\", \"is_read\", \"created_at\", \"icon\", \"link\") VALUES ({new_id}, {actor}, {text}, 0, {now}, 'message', '/patient/medicalteam')",
+        "DELETE FROM \"booking_drafts\" WHERE \"id\" = {input.public_id.id}"
+      ],
+      "learned_from": {
+        "path": "/api/booking/reviewandbook/b15d9bfe-c4e8-40ec-b628-50104e6f82dd/confirm",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "appointment_tasks",
+        "appointments",
+        "booking_drafts",
+        "care_team_members",
+        "notifications"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/appointments/{public_id}/cancel",
+      "inputs": {
+        "public_id": {
+          "table": "appointments",
+          "column": "public_id",
+          "example": "app_past_norating_3b81"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "appointments",
+          "values": {
+            "status": "canceled"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.public_id.id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"appointments\" SET \"status\" = 'canceled' WHERE \"id\" = {input.public_id.id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/appointments/app_past_norating_3b81/cancel",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "appointments"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/patient/appointments/{public_id}/rating",
+      "inputs": {
+        "public_id": {
+          "table": "appointments",
+          "column": "public_id",
+          "example": "app_past_norating_3b81"
+        },
+        "rating": {
+          "table": "provider_reviews",
+          "column": "rating",
+          "example": 5.0
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "appointments",
+          "values": {
+            "user_rating": 5
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.public_id.id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"appointments\" SET \"user_rating\" = 5 WHERE \"id\" = {input.public_id.id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/appointments/app_past_norating_3b81/rating",
+        "body": {
+          "rating": 5.0
+        },
+        "status": 200
+      },
+      "tables": [
+        "appointments"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/patient/care-team/{member_id}",
+      "inputs": {
+        "member_id": {
+          "table": "booking_drafts",
+          "column": "member_id",
+          "example": 1
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "care_team_members",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.member_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"care_team_members\" WHERE \"id\" = {input.member_id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/care-team/1",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "care_team_members"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/patient/insurance",
+      "inputs": {
+        "carrier_name": {
+          "table": "insurance_carriers",
+          "column": "name",
+          "example": "Zelis"
+        },
+        "plan_name": {
+          "table": "insurance_plans",
+          "column": "name",
+          "example": "The Empire Plan (NYSHIP UnitedHealthcare)"
+        },
+        "self_pay": {
+          "table": "user_insurance_plans",
+          "column": "self_pay",
+          "example": 0
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "user_insurance_plans",
+          "values": {
+            "carrier_name": "{input.carrier_name}",
+            "plan_name": "{input.plan_name}"
+          },
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"user_insurance_plans\" SET \"carrier_name\" = {input.carrier_name}, \"plan_name\" = {input.plan_name} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/patient/insurance",
+        "body": {
+          "carrier_name": "Zelis",
+          "plan_name": "The Empire Plan (NYSHIP UnitedHealthcare)",
+          "self_pay": 0
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_insurance_plans"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/notifications/read",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "notifications",
+          "values": {
+            "is_read": 1
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"notifications\" SET \"is_read\" = 1 WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/patient/notifications/read",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "notifications"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/patient/profile/address",
+      "inputs": {
+        "city": {
+          "table": "providers",
+          "column": "city",
+          "example": "Thanks, see you then"
+        },
+        "state": {
+          "table": "providers",
+          "column": "state",
+          "example": "OH"
+        },
+        "zip": {
+          "table": "practice_addresses",
+          "column": "zip",
+          "example": "95834"
+        }
+      },
+      "literal_inputs": {
+        "street": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "patient_users",
+          "values": {
+            "address": "Thanks, see you then, Thanks, see you then, OH 95834",
+            "address_street": "{input.street}",
+            "address_city": "{input.street}",
+            "address_state": "{input.state}",
+            "address_zip": "{input.zip}"
+          },
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"patient_users\" SET \"address\" = 'Thanks, see you then, Thanks, see you then, OH 95834', \"address_street\" = {input.street}, \"address_city\" = {input.street}, \"address_state\" = {input.state}, \"address_zip\" = {input.zip} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/patient/profile/address",
+        "body": {
+          "street": "Thanks, see you then",
+          "city": "Thanks, see you then",
+          "state": "OH",
+          "zip": "95834"
+        },
+        "status": 200
+      },
+      "tables": [
+        "patient_users"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/patient/profile/phone",
+      "inputs": {
+        "phone": {
+          "table": "patient_users",
+          "column": "phone",
+          "example": "Thanks, see you then"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "patient_users",
+          "values": {
+            "phone": "{input.phone}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.phone.id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"patient_users\" SET \"phone\" = {input.phone} WHERE \"id\" = {input.phone.id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/profile/phone",
+        "body": {
+          "phone": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "patient_users"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/saved",
+      "inputs": {
+        "provider_id": {
+          "table": "providers",
+          "column": "id",
+          "example": 3525
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "saved_providers",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "provider_id": "{input.provider_id}",
+            "saved_at": "{input.provider_id.created_at}"
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 7
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"saved_providers\" (\"id\", \"user_id\", \"provider_id\", \"saved_at\") VALUES ({new_id}, {actor}, {input.provider_id}, {input.provider_id.created_at})"
+      ],
+      "learned_from": {
+        "path": "/api/patient/saved",
+        "body": {
+          "provider_id": 3525
+        },
+        "status": 201
+      },
+      "tables": [
+        "saved_providers"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/saved-practices",
+      "inputs": {
+        "practice_id": {
+          "table": "practices",
+          "column": "id",
+          "example": 1803
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "saved_practices",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "practice_id": "{input.practice_id}",
+            "saved_at": "{now}"
+          },
+          "formats": {
+            "saved_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 3
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"saved_practices\" (\"id\", \"user_id\", \"practice_id\", \"saved_at\") VALUES ({new_id}, {actor}, {input.practice_id}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/patient/saved-practices",
+        "body": {
+          "practice_id": 1803
+        },
+        "status": 201
+      },
+      "tables": [
+        "saved_practices"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/patient/saved/{saved_id}",
+      "inputs": {
+        "saved_id": {
+          "table": "saved_practices",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "saved_providers",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.saved_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"saved_providers\" WHERE \"id\" = {input.saved_id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/saved/2",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "saved_providers"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/well-guide/{item_id}/complete",
+      "inputs": {
+        "item_id": {
+          "table": "well_guide_items",
+          "column": "id",
+          "example": 6
+        }
+      },
+      "literal_inputs": {
+        "month": 1,
+        "year": 1
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "well_guide_items",
+          "values": {
+            "status": "done",
+            "last_visit_month": 1,
+            "last_visit_year": 1
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.item_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"well_guide_items\" SET \"status\" = 'done', \"last_visit_month\" = 1, \"last_visit_year\" = 1 WHERE \"id\" = {input.item_id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/well-guide/6/complete",
+        "body": {
+          "month": 1,
+          "year": 1
+        },
+        "status": 200
+      },
+      "tables": [
+        "well_guide_items"
+      ]
+    },
+    {
+      "endpoint": "POST /api/patient/well-guide/{item_id}/toggle",
+      "inputs": {
+        "item_id": {
+          "table": "well_guide_items",
+          "column": "id",
+          "example": 6
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "well_guide_items",
+          "values": {
+            "status": "done"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.item_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"well_guide_items\" SET \"status\" = 'done' WHERE \"id\" = {input.item_id}"
+      ],
+      "learned_from": {
+        "path": "/api/patient/well-guide/6/toggle",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "well_guide_items"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "PATCH /api/booking/drafts/{public_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/patient/appointments/{public_id}/forms/complete",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/patient/appointments/{public_id}/tasks/{task_id}/toggle",
+      "reason": "answered 404: {\"detail\":\"Task not found\"}",
+      "request": {
+        "path": "/api/patient/appointments/app_past_norating_3b81/tasks/1/toggle",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/patient/insurance-cards",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/patient/profile/date-of-birth",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/patient/profile/name",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/patient/profile/sex",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/patient/saved-practices/by-practice/{practice_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/patient/saved/by-provider/{provider_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/patient/settings",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/patient/support/reports",
+      "reason": "answered 400: {\"detail\":\"Invalid issue type\"}",
+      "request": {
+        "path": "/api/patient/support/reports",
+        "body": {
+          "appointment_public_id": "app_past_norating_3b81",
+          "issue_id": 6,
+          "issue_type": "Thanks, see you then",
+          "details": "Checked in on time but waited about 45 minutes past my scheduled slot before being seen. The visit itself was fine."
+        }
+      }
+    }
+  ]
+}

@@ -22,7 +22,11 @@ def main() -> None:
 
 @main.command()
 @click.argument("clone")
-def init(clone: str) -> None:
+@click.option("--learn/--no-learn", default=True, show_default=True,
+              help="Learn write templates by calling each write endpoint once as the agent (always undone).")
+@click.option("--protect/--no-protect", default=True, show_default=True,
+              help="Read grader tasks (read-only git) and write protected.json.")
+def init(clone: str, learn: bool, protect: bool) -> None:
     """Discover building blocks and processes; write clones/<clone>/world.yaml (keeps overrides)."""
     import json
 
@@ -48,6 +52,27 @@ def init(clone: str) -> None:
     for n in generated["notes"]:
         click.echo(f"  note: {n}")
     click.echo(f"wrote {path.relative_to(path.parents[2])} and fingerprint.json")
+    if learn:
+        from .clock import clone_now
+        from .templates import Learner
+
+        before = client.marker()
+        result = Learner(client, agent, clone_now(generated["clock"], e)).learn()
+        assert client.marker() == before, "learning left change-log rows behind"
+        (e.dir / "templates.json").write_text(json.dumps(result, indent=2, default=str) + "\n")
+        click.echo(f"learned {len(result['templates'])} write templates, skipped {len(result['skipped'])} "
+                   f"(clones/{clone}/templates.json); every call was undone")
+        for t in result["templates"]:
+            click.echo(f"  learned {t['endpoint']:60} -> {', '.join(t['tables'])}")
+        for s in result["skipped"]:
+            click.echo(f"  skipped {s['endpoint']:60} {s['reason'][:90]}")
+    if protect:
+        from .protected import build_protected
+
+        prot = build_protected(e, client)
+        (e.dir / "protected.json").write_text(json.dumps(prot, indent=2, default=str) + "\n")
+        click.echo(f"protected set: {len(prot['tasks'])} tasks, {sum(len(v) for v in prot['rows'].values())} rows "
+                   f"in {len(prot['rows'])} tables (clones/{clone}/protected.json)")
 
 
 @main.command()
