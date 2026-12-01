@@ -261,6 +261,14 @@ class Engine:
     # ── the run loop ───────────────────────────────────────────────────────
     def run(self, should_stop: Callable[[], bool] = lambda: False, on_event: Callable[[dict], None] | None = None,
             tick: float = 1.0) -> dict[str, Any]:
+        if on_event is not None:  # a failing observer (printing, UI) must never stop the world
+            raw_on_event = on_event
+
+            def on_event(rec: dict) -> None:
+                try:
+                    raw_on_event(rec)
+                except Exception as exc:
+                    self.log(f"(event display failed: {type(exc).__name__}: {exc})")
         horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
         schedule = build_schedule(self.world, self.seed, self.start, 0.0, horizon, window=0)
         window = 0

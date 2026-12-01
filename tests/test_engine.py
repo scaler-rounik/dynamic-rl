@@ -99,3 +99,16 @@ def test_no_key_mode_has_no_talk_and_uses_seed_text(setup):
     assert rec["status"] == "ok"
     assert rec["text"]["body"]["source"] == "seed_reuse"
     assert rec["actor"].startswith("user-")
+
+
+def test_a_failing_observer_never_stops_the_run(setup):
+    entry, client, _ = setup
+    world = load_world(entry)
+    eng = Engine(entry, world, client, mode="episode", seed=5, duration=2 * 3600, start=START, instant=True,
+                 record=False, log=lambda _m: None)
+
+    def broken(_rec: dict) -> None:
+        raise KeyError("value")
+
+    summary = eng.run(on_event=broken)
+    assert sum(summary["events"].values()) > 0

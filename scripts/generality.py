@@ -56,8 +56,8 @@ def one(name: str) -> dict:
             if proc.poll() is not None:
                 result["error"] = f"sandbox exited early ({proc.returncode}); see {log.name}"
                 return result
-            try:
-                if httpx.get(url + "/api/health", timeout=3).status_code == 200:
+            try:  # openapi.json, not /api/health: some clones report 503 health without their frontend
+                if httpx.get(url + "/api/openapi.json", timeout=5).status_code == 200:
                     break
             except httpx.HTTPError:
                 pass
@@ -99,6 +99,8 @@ def one(name: str) -> dict:
             proc.wait(timeout=20)
         except subprocess.TimeoutExpired:
             os.killpg(proc.pid, signal.SIGKILL)
+        # uvicorn can outlive its process group; make sure nothing still listens on this clone's port
+        subprocess.run(["pkill", "-f", f"uvicorn app.main:app --host 127.0.0.1 --port {api}"], check=False)
 
 
 def main() -> int:

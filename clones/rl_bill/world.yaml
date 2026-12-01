@@ -3,7 +3,7 @@
 clone: rl_bill
 extends: packs/payables.yaml
 generated:
-  generated_at: '2026-12-01T14:04:02Z'
+  generated_at: '2026-12-01T14:38:05Z'
   fingerprint: f7cf3fd1d8673229a60ebfb1624c238e653f4d5cf085d575879d887bec43cd0d
   category: payables
   category_reason: 'vocabulary scores {''health'': 0, ''chat'': 0, ''ticketing'': 0, ''mobility'': 0, ''travel'': 0, ''finance'':
@@ -13,6 +13,7 @@ generated:
     key: id
     id: 1
     source: login user 1 matched users.id
+    aliases: []
   clock:
     mode: real
     anchor: null
@@ -49,7 +50,7 @@ generated:
     key: id
     name: first_name
     count: 8
-    where: '"id" != 1'
+    where: '"id" NOT IN (1)'
     synthetic: false
   - table: vendor_contacts
     key: id
@@ -1576,71 +1577,36 @@ generated:
     - table: vendor_recipient_infos
       rows: 10
   processes:
-  - name: advance:bill_approvals.status
-    kind: advance
-    table: bill_approvals
-    column: status
-    actor: &id001
-      table: users
-      others: true
-    confidence: 0.6
-    reason: pending -> approved once updated_at has passed
-    target:
-      where: '"status" IN (''pending'')'
-      due: updated_at
-      order:
-      - updated_at
-      - id
-    params:
-      set:
-        status: approved
-    enabled: true
   - name: cancel:estimates.status
     kind: cancel
     table: estimates
     column: status
-    actor: *id001
+    actor: &id001
+      table: users
+      others: true
     confidence: 0.5
     reason: pending -> rejected
     target:
       where: '"status" IN (''pending'')'
-      upcoming: estimate_date
+      upcoming: null
       order:
-      - estimate_date
       - id
     params:
       set:
         status: rejected
     enabled: false
-  - name: advance:estimates.status
-    kind: advance
-    table: estimates
-    column: status
-    actor: *id001
-    confidence: 0.6
-    reason: pending -> approved once estimate_date has passed
-    target:
-      where: '"status" IN (''pending'')'
-      due: estimate_date
-      order:
-      - estimate_date
-      - id
-    params:
-      set:
-        status: approved
-    enabled: true
   - name: advance:invoices.status
     kind: advance
     table: invoices
     column: status
     actor: *id001
     confidence: 0.6
-    reason: draft, open -> paid once invoice_date has passed
+    reason: draft, open -> paid once due_date has passed
     target:
       where: '"status" IN (''draft'', ''open'')'
-      due: invoice_date
+      due: due_date
       order:
-      - invoice_date
+      - due_date
       - id
     params:
       set:
@@ -1689,9 +1655,8 @@ generated:
     reason: open -> closed
     target:
       where: '"closure_status" IN (''open'')'
-      upcoming: service_start_date
+      upcoming: null
       order:
-      - service_start_date
       - id
     params:
       set:
@@ -1706,9 +1671,8 @@ generated:
     reason: ACCEPTED, PENDING, REQUESTED -> REJECTED
     target:
       where: '"filing_status" IN (''ACCEPTED'', ''PENDING'', ''REQUESTED'')'
-      upcoming: updated_at
+      upcoming: null
       order:
-      - updated_at
       - id
     params:
       set:
@@ -1738,7 +1702,7 @@ generated:
     actor:
       synthetic: market
     target:
-      where: '"user_id" IS NOT 1'
+      where: ("user_id" IS NULL OR "user_id" NOT IN (1))
       order:
       - id
     params:
@@ -1754,7 +1718,7 @@ generated:
       synthetic: clock
     target:
       due: end_date
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - end_date
       - id
@@ -1786,7 +1750,7 @@ generated:
       synthetic: clock
     target:
       due: scheduled_send_at
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - scheduled_send_at
       - id
@@ -1802,7 +1766,7 @@ generated:
       synthetic: clock
     target:
       due: expires_on
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - expires_on
       - id
@@ -1818,7 +1782,7 @@ generated:
       synthetic: clock
     target:
       due: expires_on
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - expires_on
       - id
@@ -1834,7 +1798,7 @@ generated:
       synthetic: clock
     target:
       due: service_end_date
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - service_end_date
       - id
@@ -1850,7 +1814,7 @@ generated:
       synthetic: clock
     target:
       due: service_end_date
-      where: '"created_by_id" IS NOT 1'
+      where: ("created_by_id" IS NULL OR "created_by_id" NOT IN (1))
       order:
       - service_end_date
       - id
@@ -1866,7 +1830,7 @@ generated:
       synthetic: clock
     target:
       due: end_date
-      where: '"reply_to_user_id" IS NOT 1'
+      where: ("reply_to_user_id" IS NULL OR "reply_to_user_id" NOT IN (1))
       order:
       - end_date
       - id
@@ -1896,8 +1860,9 @@ generated:
   - name: arrival:bill_approvals
     kind: arrival
     table: bill_approvals
-    confidence: 0.5
-    reason: growing table (978 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: 'growing table (978 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       column: approver_id
       table: users
@@ -1916,8 +1881,9 @@ generated:
   - name: arrival:bill_credits
     kind: arrival
     table: bill_credits
-    confidence: 0.5
-    reason: growing table (34 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: 'growing table (34 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       column: created_by_id
       table: users
@@ -1936,7 +1902,7 @@ generated:
   - name: arrival:bill_events
     kind: arrival
     table: bill_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (4073 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -1952,12 +1918,13 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:bill_line_items
     kind: arrival
     table: bill_line_items
-    confidence: 0.5
-    reason: growing table (919 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: 'growing table (919 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       synthetic: person
     target:
@@ -1966,7 +1933,8 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
@@ -1995,8 +1963,9 @@ generated:
   - name: arrival:bills
     kind: arrival
     table: bills
-    confidence: 0.5
-    reason: growing table (593 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: growing table (593 rows, created_at); new rows come from other people; copies the bill_approvals, bill_line_items
+      written with it
     actor:
       column: created_by_id
       table: users
@@ -2007,11 +1976,19 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
-    enabled: false
+      children:
+      - table: bill_approvals
+        fk: bill_id
+        created: created_at
+      - table: bill_line_items
+        fk: bill_id
+        created: created_at
+    enabled: true
   - name: arrival:cfi_jobs
     kind: arrival
     table: cfi_jobs
@@ -2039,7 +2016,7 @@ generated:
   - name: arrival:cfi_schedules
     kind: arrival
     table: cfi_schedules
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (10 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2055,11 +2032,11 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:cfi_templates
     kind: arrival
     table: cfi_templates
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (10 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2075,7 +2052,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:chart_of_accounts
     kind: arrival
     table: chart_of_accounts
@@ -2119,7 +2096,7 @@ generated:
   - name: arrival:credit_applications
     kind: arrival
     table: credit_applications
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (7 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2135,11 +2112,11 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:credit_events
     kind: arrival
     table: credit_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (498 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -2155,12 +2132,13 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:credit_line_items
     kind: arrival
     table: credit_line_items
-    confidence: 0.5
-    reason: growing table (237 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: 'growing table (237 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       synthetic: person
     target:
@@ -2169,7 +2147,8 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
@@ -2198,8 +2177,9 @@ generated:
   - name: arrival:credits
     kind: arrival
     table: credits
-    confidence: 0.5
-    reason: growing table (174 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: growing table (174 rows, created_at); new rows come from other people; copies the credit_line_items written with
+      it
     actor:
       column: created_by_id
       table: users
@@ -2210,11 +2190,16 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
-    enabled: false
+      children:
+      - table: credit_line_items
+        fk: credit_id
+        created: created_at
+    enabled: true
   - name: arrival:custom_fields
     kind: arrival
     table: custom_fields
@@ -2236,7 +2221,7 @@ generated:
   - name: arrival:document_folders
     kind: arrival
     table: document_folders
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (8 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2252,12 +2237,12 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:documents
     kind: arrival
     table: documents
     confidence: 0.7
-    reason: growing table (304 rows, created_at); new rows come from other people
+    reason: growing table (304 rows, created_at); new rows come from other people; copies the bills written with it
     actor:
       column: uploaded_by_id
       table: users
@@ -2275,12 +2260,17 @@ generated:
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: bills
+        fk: document_id
+        created: created_at
     enabled: true
   - name: arrival:estimate_line_items
     kind: arrival
     table: estimate_line_items
     confidence: 0.7
-    reason: growing table (501 rows, created_at); new rows come from other people
+    reason: 'growing table (501 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       synthetic: person
     target:
@@ -2294,12 +2284,13 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: true
+    enabled: false
   - name: arrival:estimates
     kind: arrival
     table: estimates
     confidence: 0.7
-    reason: growing table (227 rows, created_at); new rows come from other people
+    reason: growing table (227 rows, created_at); new rows come from other people; copies the estimate_line_items written
+      with it
     actor:
       synthetic: person
     target:
@@ -2314,11 +2305,15 @@ generated:
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: estimate_line_items
+        fk: estimate_id
+        created: created_at
     enabled: true
   - name: arrival:funding_accounts
     kind: arrival
     table: funding_accounts
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (20 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2334,7 +2329,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:inbox_items
     kind: arrival
     table: inbox_items
@@ -2360,7 +2355,7 @@ generated:
   - name: arrival:invoice_events
     kind: arrival
     table: invoice_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (784 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -2376,7 +2371,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:invoice_line_items
     kind: arrival
     table: invoice_line_items
@@ -2441,7 +2436,7 @@ generated:
   - name: arrival:item_events
     kind: arrival
     table: item_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (52 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -2457,7 +2452,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:items
     kind: arrival
     table: items
@@ -2499,7 +2494,7 @@ generated:
   - name: arrival:organization_events
     kind: arrival
     table: organization_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (44 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -2515,7 +2510,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:parties
     kind: arrival
     table: parties
@@ -2543,8 +2538,9 @@ generated:
   - name: arrival:payment_events
     kind: arrival
     table: payment_events
-    confidence: 0.5
-    reason: growing table (913 rows, created_at); new rows come from other people
+    confidence: 0.7
+    reason: 'growing table (913 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       column: actor_id
       table: users
@@ -2581,7 +2577,7 @@ generated:
   - name: arrival:payment_terms
     kind: arrival
     table: payment_terms
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (7 rows, created_at); new rows come from other people
     actor:
       column: created_by_id
@@ -2597,12 +2593,13 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:payments
     kind: arrival
     table: payments
     confidence: 0.7
-    reason: growing table (743 rows, created_at); new rows come from other people
+    reason: growing table (743 rows, created_at); new rows come from other people; copies the bill_credits, payment_events
+      written with it
     actor:
       column: created_by_id
       table: users
@@ -2619,6 +2616,13 @@ generated:
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: bill_credits
+        fk: payment_id
+        created: created_at
+      - table: payment_events
+        fk: payment_id
+        created: created_at
     enabled: true
   - name: arrival:procurement_addresses
     kind: arrival
@@ -2662,7 +2666,7 @@ generated:
   - name: arrival:purchase_order_line_items
     kind: arrival
     table: purchase_order_line_items
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (201 rows, created_at); new rows come from other people
     actor:
       synthetic: person
@@ -2672,11 +2676,12 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:purchase_order_notes
     kind: arrival
     table: purchase_order_notes
@@ -2723,7 +2728,7 @@ generated:
   - name: arrival:purchase_request_attachments
     kind: arrival
     table: purchase_request_attachments
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (16 rows, created_at); new rows come from other people
     actor:
       column: uploaded_by_id
@@ -2739,12 +2744,13 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:purchase_request_events
     kind: arrival
     table: purchase_request_events
     confidence: 0.7
-    reason: growing table (351 rows, created_at); new rows come from other people
+    reason: 'growing table (351 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       column: actor_id
       table: users
@@ -2760,11 +2766,11 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: true
+    enabled: false
   - name: arrival:purchase_request_line_items
     kind: arrival
     table: purchase_request_line_items
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (148 rows, created_at); new rows come from other people
     actor:
       synthetic: person
@@ -2774,11 +2780,12 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:purchase_request_notes
     kind: arrival
     table: purchase_request_notes
@@ -2804,7 +2811,8 @@ generated:
     kind: arrival
     table: purchase_requests
     confidence: 0.7
-    reason: growing table (55 rows, created_at); new rows come from other people
+    reason: growing table (55 rows, created_at); new rows come from other people; copies the bill_approvals, purchase_request_events
+      written with it
     actor:
       column: created_by_id
       table: users
@@ -2821,12 +2829,20 @@ generated:
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: bill_approvals
+        fk: purchase_request_id
+        created: created_at
+      - table: purchase_request_events
+        fk: purchase_request_id
+        created: created_at
     enabled: true
   - name: arrival:recurring_schedules
     kind: arrival
     table: recurring_schedules
     confidence: 0.7
-    reason: growing table (35 rows, created_at); new rows come from other people
+    reason: growing table (35 rows, created_at); new rows come from other people; copies the bill_approvals, invoice_line_items,
+      recurring_schedule_events written with it
     actor:
       column: reply_to_user_id
       table: users
@@ -2839,14 +2855,25 @@ generated:
       source: seed_reuse
       columns:
       - name
+      - description
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: bill_approvals
+        fk: recurring_schedule_id
+        created: created_at
+      - table: invoice_line_items
+        fk: recurring_schedule_id
+        created: created_at
+      - table: recurring_schedule_events
+        fk: schedule_id
+        created: created_at
     enabled: true
   - name: arrival:settings_audit_events
     kind: arrival
     table: settings_audit_events
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (118 rows, created_at); new rows come from other people
     actor:
       column: actor_id
@@ -2862,7 +2889,7 @@ generated:
     params:
       mode: sibling
       created: created_at
-    enabled: false
+    enabled: true
   - name: arrival:tax_form_filings
     kind: arrival
     table: tax_form_filings
@@ -2949,125 +2976,15 @@ generated:
     confidence: 0.6
     params:
       author: author_id
+      author_table: users
       text: body
       created: created_at
-      container: bill_id
-      membership:
-        table: bill_approvals
-        container: bill_id
-        person: approver_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:credit_notes
-    kind: talk
-    table: credit_notes
-    enabled: true
-    confidence: 0.6
-    params:
-      author: author_id
-      text: body
-      created: created_at
-      container: credit_id
-      membership:
-        table: bill_approvals
-        container: credit_id
-        person: approver_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:invoice_notes
-    kind: talk
-    table: invoice_notes
-    enabled: true
-    confidence: 0.6
-    params:
-      author: author_id
-      text: body
-      created: created_at
-      container: invoice_id
-      membership:
-        table: credit_applications
-        container: invoice_id
-        person: created_by_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:purchase_order_notes
-    kind: talk
-    table: purchase_order_notes
-    enabled: true
-    confidence: 0.6
-    params:
-      author: author_id
-      text: body
-      created: created_at
-      container: purchase_order_id
-      membership:
-        table: bills
-        container: purchase_order_id
-        person: created_by_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:purchase_request_notes
-    kind: talk
-    table: purchase_request_notes
-    enabled: true
-    confidence: 0.6
-    params:
-      author: author_id
-      text: body
-      created: created_at
-      container: purchase_request_id
-      membership:
-        table: bill_approvals
-        container: purchase_request_id
-        person: approver_id
-      mentions:
-        table: purchase_requests
-        message: deny_note_id
-        person: created_by_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:vendor_notes
-    kind: talk
-    table: vendor_notes
-    enabled: true
-    confidence: 0.6
-    params:
-      author: author_id
-      text: message
-      created: created_at
-      container: vendor_id
-      membership:
-        table: bills
-        container: vendor_id
-        person: created_by_id
-    actor:
-      table: users
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
-  - name: talk:vendor_w9_requests
-    kind: talk
-    table: vendor_w9_requests
-    enabled: true
-    confidence: 0.6
-    params:
-      author: requested_by_id
-      text: message
-      created: null
-      container: vendor_id
-      membership:
-        table: bills
-        container: vendor_id
-        person: created_by_id
+      containers:
+      - column: bill_id
+        membership:
+          table: bill_credits
+          container: bill_id
+          person: created_by_id
     actor:
       table: users
       others: true

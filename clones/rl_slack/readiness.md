@@ -1,6 +1,6 @@
 # Readiness: rl_slack
 
-Checked 2026-12-01 19:55 against http://localhost:3102. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
+Checked 2026-12-01 20:10 against http://localhost:3102. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
 
 | process | result | evidence | reason and fix suggestion |
 |---|---|---|---|
@@ -26,9 +26,9 @@ Checked 2026-12-01 19:55 against http://localhost:3102. Each process fired one r
 
 | process | page | result | change seen | screenshots |
 |---|---|---|---|---|
-| `advance:members.presenceStatus` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/threads | **fail** | no visible change within 20 s | [advance_members.presenceStatus-before.png](../../runs/check-ui-rl_slack-20261201-194754/advance_members.presenceStatus-before.png), [advance_members.presenceStatus-after.png](../../runs/check-ui-rl_slack-20261201-194754/advance_members.presenceStatus-after.png) |
-| `arrival:messages` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/threads | **fail** | no visible change within 20 s | [arrival_messages-before.png](../../runs/check-ui-rl_slack-20261201-194754/arrival_messages-before.png), [arrival_messages-after.png](../../runs/check-ui-rl_slack-20261201-194754/arrival_messages-after.png) |
-| `arrival:reactions` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/threads | **fail** | no visible change within 20 s | [arrival_reactions-before.png](../../runs/check-ui-rl_slack-20261201-194754/arrival_reactions-before.png), [arrival_reactions-after.png](../../runs/check-ui-rl_slack-20261201-194754/arrival_reactions-after.png) |
+| `advance:members.presenceStatus` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/threads | **fail** | no visible change within 20 s | [advance_members.presenceStatus-before.png](../../runs/check-ui-rl_slack-20261201-200756/advance_members.presenceStatus-before.png), [advance_members.presenceStatus-after.png](../../runs/check-ui-rl_slack-20261201-200756/advance_members.presenceStatus-after.png) |
+| `arrival:messages` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/member/5b88a0c5-acb7-4078-bb3f-c3f2ccadb423 | pass | changed after 1.0s, reloaded by the live script once idle (refresh: reload) | [arrival_messages-before.png](../../runs/check-ui-rl_slack-20261201-200756/arrival_messages-before.png), [arrival_messages-after.png](../../runs/check-ui-rl_slack-20261201-200756/arrival_messages-after.png) |
+| `arrival:reactions` | /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/threads | **fail** | page changes on its own; cannot attribute a change | [arrival_reactions-before.png](../../runs/check-ui-rl_slack-20261201-200756/arrival_reactions-before.png), [arrival_reactions-after.png](../../runs/check-ui-rl_slack-20261201-200756/arrival_reactions-after.png) |
 
 ## Fingerprint drift since `wd init`
 

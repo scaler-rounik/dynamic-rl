@@ -142,7 +142,8 @@ def _event_line(rec: dict) -> str:
     tgt = rec.get("target") or {}
     key = ",".join(f"{k}={v}" for k, v in (tgt.get("key") or {}).items())
     where = f"{tgt.get('table')}[{key}]" if tgt else ""
-    text = "; ".join(f"{c}: {str(v['value'])[:50]!r}" for c, v in (rec.get("text") or {}).items())
+    text = "; ".join(f"{c}: {str(v.get('value', v))[:50]!r}" for c, v in (rec.get("text") or {}).items()
+                     if isinstance(v, dict))
     return (f"{rec['at'][:19]} {rec['status']:6} {rec['process']:48} {rec.get('actor') or '':18} {where} "
             f"{len(rec.get('changes') or [])} rows {text} {rec.get('note') or ''}").rstrip()
 

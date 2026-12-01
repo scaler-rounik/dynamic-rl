@@ -325,11 +325,12 @@ class Discovery:
             else:
                 where = self._and(f"{ident(r['column'])} > 0", self._not_agents(f, agent))
                 params = {"decrement": r["column"]}
+            upcoming = order[0] if order and order[0] not in f.pk else None
             add({"name": f"take:{f.name}.{r['column']}", "kind": "take", "table": f.name, "column": r["column"],
                  "confidence": 0.85 if r["kind"] == "flag" else 0.7,
                  "reason": f"{r['column']} marks a limited thing; someone else uses one up",
                  "actor": default_actor,
-                 "target": {"where": where, "upcoming": order[0] if order else None, "order": order},
+                 "target": {"where": where, "upcoming": upcoming, "order": order},
                  "params": params})
 
         for lc in blocks["lifecycle"]:
@@ -349,7 +350,8 @@ class Discovery:
             actor = ({"column": counterparty, "table": f.actor_cols[counterparty]} if counterparty
                      else self._actor_for(f, default_actor))
             learned = self.transitions(f.name, lc["column"])
-            when_col = next((c for c in f.time_cols if not END_COL.search(c) and not CREATED_COL.search(c)), None)
+            when_col = next((c for c in f.time_cols if not END_COL.search(c) and not CREATED_COL.search(c)
+                             and self._has_future(f, c)), None)
             # The value the code itself writes wins (e.g. "canceled" over a seed-only "cancelled").
             preferred_cancel = next((v for v in cancel if v in lc["code_values"]), cancel[0] if cancel else None)
             if start and preferred_cancel:
@@ -498,10 +500,17 @@ class Discovery:
             for col, ref in f.fks.items():
                 if col in f.owner_cols or ref == f.name or (ref in self.facts and self.facts[ref].is_actor):
                     continue  # the author link or a self reference, not a conversation
-                member = next((m for m in sorted(self.facts.values(), key=lambda m: m.name)
-                               if m.name != f.name and m.owner_cols
-                               and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())), None)
-                if member:
+                def score(m: TableFacts) -> float:
+                    """A membership table pairs a container with a person: named after the container
+                    (conversation_members for conversations) or clearly about members/participants."""
+                    word = _singular(ref).lower()
+                    return ((2 if m.name.lower().startswith(word) else 0)
+                            + (1 if re.search(r"member|participant", m.name, re.I) else 0) - len(m.columns) / 100)
+
+                cands = [m for m in self.facts.values() if m.name != f.name and m.owner_cols
+                         and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())]
+                member = max(cands, key=score) if cands else None
+                if member and score(member) >= 1:
                     containers.append({"column": col, "membership": {
                         "table": member.name, "container": next(c for c, r in member.fks.items() if r == ref),
                         "person": member.owner_cols[0]}})
@@ -575,8 +584,20 @@ class Discovery:
         return None
 
     def _time_order(self, f: TableFacts) -> list[str]:
-        cols = [c for c in f.time_cols if not CREATED_COL.search(c)]
+        cols = [c for c in f.time_cols if not CREATED_COL.search(c) and self._has_future(f, c)]
         return cols[:2] + f.pk
+
+    def _has_future(self, f: TableFacts, col: str) -> bool:
+        """Does this time column hold values after the clone's own now (a schedule), not only past stamps?"""
+        from .clock import clone_now
+        from .values import format_time, time_format
+
+        sample = self.c.scalar(f"SELECT {ident(col)} FROM {ident(f.name)} WHERE {ident(col)} IS NOT NULL LIMIT 1")
+        fmt = time_format(sample)
+        if fmt is None or fmt.startswith("%H"):
+            return False
+        now = format_time(clone_now(repo_mod.clock(self.repo), self.entry), fmt)
+        return bool(self.c.query(f"SELECT 1 AS x FROM {ident(f.name)} WHERE {ident(col)} > {lit(now)} LIMIT 1"))
 
     def _text_columns(self, f: TableFacts, min_len: int = 25) -> list[str]:
         out = []

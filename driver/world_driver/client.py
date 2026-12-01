@@ -198,6 +198,12 @@ class CloneClient:
             ]
         return self._columns[table]
 
+    def readable(self, table: str, alias: str = "") -> str:
+        """Column list for SELECT that leaves out BLOB columns (/api/sql cannot return bytes)."""
+        pre = f"{alias}." if alias else ""
+        cols = [c.name for c in self.columns(table) if not (c.type in ("BLOB", "BYTEA") or "BINARY" in c.type)]
+        return ", ".join(f"{pre}{ident(x)}" for x in cols) or f"{pre}rowid"
+
     def primary_key(self, table: str) -> list[str]:
         cols = sorted((c for c in self.columns(table) if c.pk), key=lambda c: c.pk)
         return [c.name for c in cols]

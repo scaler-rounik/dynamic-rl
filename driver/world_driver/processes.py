@@ -22,6 +22,8 @@ from .values import format_time, label_pattern, new_id_like, parse_time, render_
 CREATED = re.compile(r"(created|posted|sent|submitted|published|added|updated|modified|review_date|^ts$|_ts$)", re.I)
 READ_FLAG = re.compile(r"^(is_)?(read|seen|viewed|opened)$", re.I)
 DISPLAY = ("display_name", "full_name", "real_name", "name", "title", "first_name", "username", "label")
+PERSON_DISPLAY = ("display_name", "displayName", "full_name", "fullName", "real_name", "realName", "name", "first_name",
+                  "firstName", "username")
 SYSTEM_ACTORS = {"clock", "market"}
 CANDIDATES = 200
 
@@ -164,15 +166,16 @@ class Context:
     def display_names_for(self, table: str, key: Any) -> Any:
         """A person's display name: from their own row, or through a linked people row (members -> users)."""
         cols = {c.name for c in self.c.columns(table)}
-        col = next((c for c in DISPLAY if c in cols), None)
         pk = self.c.primary_key(table)
         if len(pk) != 1:
             return None
-        if col:
-            return self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
+        for col in (c for c in PERSON_DISPLAY if c in cols):  # a name, never a job title
+            value = self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
+            if value:
+                return value
         for fk in self.c.foreign_keys(table):
             ref_cols = {c.name for c in self.c.columns(fk.ref_table)}
-            rc = next((c for c in DISPLAY if c in ref_cols), None)
+            rc = next((c for c in PERSON_DISPLAY if c in ref_cols), None)
             if rc:
                 return self.c.scalar(f"SELECT r.{ident(rc)} FROM {ident(table)} t JOIN {ident(fk.ref_table)} r ON "
                                      f"r.{ident(fk.ref_column or 'id')} = t.{ident(fk.column)} WHERE "

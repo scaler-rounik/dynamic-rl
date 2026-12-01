@@ -3,7 +3,7 @@
 clone: rl_slack
 extends: packs/chat.yaml
 generated:
-  generated_at: '2026-12-01T14:13:21Z'
+  generated_at: '2026-12-01T14:35:08Z'
   fingerprint: 561551978443ff854b453fdb0293ec2b7840d5f85872135a6ef2750310c7c89a
   category: chat
   category_reason: set in clones.yaml
@@ -35,7 +35,7 @@ generated:
   - table: conversation_members
     key: id
     name: null
-    count: 16
+    count: 18
     where: null
     synthetic: false
   - table: members
@@ -105,11 +105,11 @@ generated:
       owned_by_agent: false
       tracked: true
     - table: conversation_members
-      rows: 16
+      rows: 18
       owned_by_agent: false
       tracked: true
     - table: conversations
-      rows: 8
+      rows: 9
       owned_by_agent: false
       tracked: true
     - table: custom_emoji
@@ -153,7 +153,7 @@ generated:
       owned_by_agent: false
       tracked: true
     - table: mentions
-      rows: 178
+      rows: 179
       owned_by_agent: false
       tracked: true
     - table: message_drafts
@@ -161,7 +161,7 @@ generated:
       owned_by_agent: true
       tracked: true
     - table: messages
-      rows: 577
+      rows: 580
       owned_by_agent: false
       tracked: true
     - table: pinned_items
@@ -573,7 +573,7 @@ generated:
     - table: channel_members
       rows: 86
     - table: conversation_members
-      rows: 16
+      rows: 18
     - table: members
       rows: 16
     - table: users
@@ -789,7 +789,7 @@ generated:
     kind: arrival
     table: conversations
     confidence: 0.7
-    reason: growing table (8 rows, createdAt); new rows come from other people
+    reason: growing table (9 rows, createdAt); new rows come from other people
     actor:
       column: memberOneId
       table: members
@@ -836,7 +836,7 @@ generated:
     kind: arrival
     table: mentions
     confidence: 0.7
-    reason: 'growing table (178 rows, createdAt); new rows come from other people; off: its rows are written together with
+    reason: 'growing table (179 rows, createdAt); new rows come from other people; off: its rows are written together with
       a parent row (copied with it)'
     actor:
       column: mentionedMemberId
@@ -857,7 +857,7 @@ generated:
     kind: arrival
     table: messages
     confidence: 0.7
-    reason: growing table (577 rows, createdAt); new rows come from other people; copies the mentions written with it
+    reason: growing table (580 rows, createdAt); new rows come from other people; copies the mentions written with it
     actor:
       column: memberId
       table: members
@@ -914,30 +914,25 @@ generated:
       text: body
       created: createdAt
       containers:
-      - column: workspaceId
-        membership:
-          table: activity_notifications
-          container: workspaceId
-          person: recipientMemberId
       - column: conversationId
         membership:
-          table: activity_notifications
+          table: conversation_members
           container: conversationId
-          person: recipientMemberId
+          person: memberId
       - column: channelId
         membership:
-          table: activity_notifications
+          table: channel_members
           container: channelId
-          person: recipientMemberId
+          person: memberId
       - column: fileId
         membership:
-          table: canvas_access
-          container: canvasId
-          person: grantedBy
+          table: file_stars
+          container: fileId
+          person: memberId
       mentions:
-        table: channel_members
-        message: lastReadMessageId
-        person: memberId
+        table: activity_notifications
+        message: parentMessageId
+        person: recipientMemberId
     actor:
       table: members
       others: true

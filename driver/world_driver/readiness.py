@@ -91,8 +91,8 @@ class Checker:
         for fk in self.c.foreign_keys(table):
             if row.get(fk.column) is None:
                 continue
-            parent = self.c.query(f"SELECT * FROM {ident(fk.ref_table)} WHERE {ident(fk.ref_column or 'id')} = "
-                                  f"{lit(row[fk.column])} LIMIT 1")
+            parent = self.c.query(f"SELECT {self.c.readable(fk.ref_table)} FROM {ident(fk.ref_table)} WHERE "
+                                  f"{ident(fk.ref_column or 'id')} = {lit(row[fk.column])} LIMIT 1")
             if parent:
                 word = fk.ref_table.rstrip("s")
                 for k, v in parent[0].items():
@@ -183,8 +183,8 @@ class Checker:
             return result
         target_row = None
         if rec["target"]:
-            rows = self.c.query(f"SELECT rowid AS __rowid, * FROM {ident(rec['target']['table'])} "
-                                f"WHERE rowid = {int(rec['target']['rowid'])}")
+            rows = self.c.query(f"SELECT rowid AS __rowid, {self.c.readable(rec['target']['table'])} FROM "
+                                f"{ident(rec['target']['table'])} WHERE rowid = {int(rec['target']['rowid'])}")
             target_row = rows[0] if rows else None
         urls = self.endpoints(proc["table"], target_row)
         after = self.read(urls)

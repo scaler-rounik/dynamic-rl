@@ -1,10 +1,10 @@
 # Readiness: rl_zocdoc
 
-Checked 2026-12-01 19:33 against http://localhost:3101. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
+Checked 2026-12-01 20:07 against http://localhost:3101. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
 
 | process | result | evidence | reason and fix suggestion |
 |---|---|---|---|
-| `take:appointment_slots.is_booked` | pass | 1 rows; GET /api/directory/providers/steven-tucker-do-635388 shows it: .availability[0].slot_count: '8' -> '7' (+3 more) | - |
+| `take:appointment_slots.is_booked` | pass | 1 rows; GET /api/directory/providers/melissa-jennings-md-162903 shows it: .availability[0].slot_count: '5' -> '4' (+3 more) | - |
 | `cancel:appointments.status` | pass | target set up by the agent via POST /api/booking/reviewandbook/{public_id}/confirm; 2 rows; GET /api/patient/appointments shows it: [1].status: 'upcoming' -> 'canceled' (+3 more) | - |
 | `advance:appointments.status` | pass | target set up by the agent via POST /api/booking/reviewandbook/{public_id}/confirm; fired at its due time 2026-08-09T09:30:01+00:00; 1 rows; GET /api/patient/appointments shows it: /: 2 items -> 1 items (+2 more) | - |
 | `arrival:provider_reviews` | pass | 2 rows; GET /api/directory/providers/jennifer-melendez-md-616584 shows it: .review_count: '49' -> '50' (+1 more) | - |

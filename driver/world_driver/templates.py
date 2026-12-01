@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from .client import Change, CloneClient
+from .client import Change, CloneClient, SqlError
 from .sqlutil import ident, lit
 from .undo import revert
 from .values import parse_time, time_format
@@ -138,9 +138,10 @@ class Learner:
                 conds.append(f"{ident(name)} >= {lit(self.now.date().isoformat())}")
                 order = [ident(name), "rowid"]
         where = " AND ".join(conds) or "1"
-        rows = self.c.query(f"SELECT * FROM {ident(src.table)} WHERE {where} ORDER BY {', '.join(order)} LIMIT 1")
+        cols = self.c.readable(src.table)
+        rows = self.c.query(f"SELECT {cols} FROM {ident(src.table)} WHERE {where} ORDER BY {', '.join(order)} LIMIT 1")
         if not rows and conds:
-            rows = self.c.query(f"SELECT * FROM {ident(src.table)} ORDER BY rowid DESC LIMIT 1")
+            rows = self.c.query(f"SELECT {cols} FROM {ident(src.table)} ORDER BY rowid DESC LIMIT 1")
         return {**rows[0], "__table": src.table} if rows else None
 
     def _sample(self, spec_schema: dict[str, Any], name: str) -> Any:
@@ -210,7 +211,7 @@ class Learner:
             fks = {f.column: f.ref_table for f in self.c.foreign_keys(row["__table"])}
             for col, ref in fks.items():
                 if ref == src.table and row.get(col) is not None:
-                    got = self.c.query(f"SELECT * FROM {ident(ref)} WHERE id = {lit(row[col])} LIMIT 1")
+                    got = self.c.query(f"SELECT {self.c.readable(ref)} FROM {ident(ref)} WHERE id = {lit(row[col])} LIMIT 1")
                     if got:
                         return {**got[0], "__table": ref}
         return None
@@ -313,8 +314,8 @@ class Learner:
                 endpoint = f"{method.upper()} {path}"
                 try:
                     req = self.build(method, path, op)
-                except CannotBuild as exc:
-                    skipped.append({"endpoint": endpoint, "reason": str(exc)})
+                except (CannotBuild, SqlError) as exc:
+                    skipped.append({"endpoint": endpoint, "reason": f"could not build a request: {exc}"[:300]})
                     continue
                 marker = self.c.marker()
                 try:
