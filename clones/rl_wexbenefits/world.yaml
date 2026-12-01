@@ -3,7 +3,7 @@
 clone: rl_wexbenefits
 extends: packs/chat.yaml
 generated:
-  generated_at: '2026-12-01T14:07:37Z'
+  generated_at: '2026-12-01T14:56:06Z'
   fingerprint: 5d72e00bd5c83cfb75cef53118970e990e08fd62ac6222f2c9d7c32018f6dc0c
   category: chat
   category_reason: 'vocabulary scores {''health'': 4, ''chat'': 12, ''ticketing'': 0, ''mobility'': 0, ''travel'': 0, ''finance'':
@@ -13,6 +13,25 @@ generated:
     key: id
     id: 1
     source: login user 1 matched members.id
+    aliases:
+    - table: dependents
+      key: id
+      ids:
+      - 1
+      - 2
+      - 3
+      via: member_id
+    - table: providers
+      key: id
+      ids:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      via: member_id
   clock:
     mode: real
     anchor: null
@@ -66,7 +85,7 @@ generated:
       tracked: true
     - table: dependents
       rows: 3
-      owned_by_agent: true
+      owned_by_agent: false
       tracked: true
     - table: form_documents
       rows: 12
@@ -126,7 +145,7 @@ generated:
       tracked: true
     - table: providers
       rows: 7
-      owned_by_agent: true
+      owned_by_agent: false
       tracked: true
     - table: receipts
       rows: 55
@@ -348,8 +367,12 @@ generated:
       column: received_date
       end: false
     actor:
+    - table: dependents
+      rows: 3
     - table: members
       rows: 1
+    - table: providers
+      rows: 7
   processes:
   - name: drift:claim_denials.amount
     kind: drift
@@ -391,7 +414,7 @@ generated:
       synthetic: clock
     target:
       due: expires_on
-      where: '"member_id" IS NOT 1'
+      where: ("member_id" IS NULL OR "member_id" NOT IN (1))
       order:
       - expires_on
       - id

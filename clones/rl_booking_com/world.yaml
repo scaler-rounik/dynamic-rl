@@ -1,13 +1,13 @@
 # World for rl_booking_com. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
-# Effective world = packs/travel.yaml (+ the packs it extends) + generated + overrides.
+# Effective world = packs/generic.yaml (+ the packs it extends) + generated + overrides.
 clone: rl_booking_com
-extends: packs/travel.yaml
+extends: packs/generic.yaml
 generated:
-  generated_at: '2026-12-01T14:17:30Z'
+  generated_at: '2026-12-01T14:57:06Z'
   fingerprint: 1b88dbab0841b378c89873d6f81108c0940e668e2e09803aef2fe05c322bc60d
-  category: travel
+  category: generic
   category_reason: 'vocabulary scores {''health'': 1, ''chat'': 50, ''ticketing'': 2, ''mobility'': 11, ''travel'': 56, ''finance'':
-    4, ''payables'': 6}'
+    4, ''payables'': 6} (no clear winner)'
   agent: null
   clock:
     mode: real
@@ -729,9 +729,8 @@ generated:
     reason: confirmed -> cancelled
     target:
       where: '"status" IN (''confirmed'')'
-      upcoming: arrival_time
+      upcoming: null
       order:
-      - arrival_time
       - id
     params:
       set:
@@ -912,7 +911,7 @@ generated:
   - name: arrival:flight_offers
     kind: arrival
     table: flight_offers
-    confidence: 0.7
+    confidence: 0.5
     reason: growing table (6720 rows, created_at); new rows come from other people
     actor:
       synthetic: person
@@ -922,12 +921,11 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns:
-      - layovers_json
+      columns: []
     params:
       mode: sibling
       created: created_at
-    enabled: true
+    enabled: false
   - name: arrival:property_questions
     kind: arrival
     table: property_questions

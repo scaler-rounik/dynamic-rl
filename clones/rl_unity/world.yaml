@@ -3,35 +3,19 @@
 clone: rl_unity
 extends: packs/mobility.yaml
 generated:
-  generated_at: '2026-12-01T14:07:06Z'
+  generated_at: '2026-12-01T14:55:44Z'
   fingerprint: ce9b3daff312fabf22be957eb9482a0fcf0159fbd1924db3e32adc6ae2da9c3a
   category: mobility
   category_reason: 'vocabulary scores {''health'': 0, ''chat'': 1, ''ticketing'': 0, ''mobility'': 11, ''travel'': 2, ''finance'':
     2, ''payables'': 0}'
-  agent:
-    table: variable_type_namespaces
-    key: id
-    id: 1
-    source: login user 1 matched variable_type_namespaces.id
+  agent: null
   clock:
     mode: real
     anchor: null
     source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
   refresh: reload
   refresh_reason: focus re-fetch is off globally in frontend/lib/api/client.ts
-  actors:
-  - table: variable_type_enum_members
-    key: id
-    name: name
-    count: 6903
-    where: null
-    synthetic: false
-  - table: variable_type_namespaces
-    key: id
-    name: display_name
-    count: 113
-    where: '"id" != 1'
-    synthetic: false
+  actors: []
   blocks:
     entity:
     - table: animation_clips
@@ -440,11 +424,7 @@ generated:
     - table: volume_profile_overrides
       column: deleted_at
       end: false
-    actor:
-    - table: variable_type_enum_members
-      rows: 6903
-    - table: variable_type_namespaces
-      rows: 114
+    actor: []
   processes:
   - name: drift:animation_clips.frame_rate
     kind: drift
@@ -465,7 +445,8 @@ generated:
     kind: arrival
     table: assets
     confidence: 0.7
-    reason: growing table (36371 rows, created_at); new rows come from other people
+    reason: growing table (36371 rows, created_at); new rows come from other people; copies the game_objects, scenes written
+      with it
     actor:
       synthetic: person
     target:
@@ -475,25 +456,22 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - path
-      - guid
-      - content_path
-      - sprite_mesh_vertices
-      - sprite_mesh_triangles
-      - shader
-      - material_data
-      - material_properties
-      - preview_path
       - mesh_info
-      - lightmap_parameters
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: game_objects
+        fk: prefab_asset_id
+        created: created_at
+      - table: scenes
+        fk: asset_id
+        created: created_at
     enabled: true
   - name: arrival:cloud_projects
     kind: arrival
     table: cloud_projects
-    confidence: 0.7
+    confidence: 0.5
     reason: growing table (8 rows, created_at); new rows come from other people
     actor:
       synthetic: person
@@ -503,18 +481,17 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns:
-      - guid
-      - organization
+      columns: []
     params:
       mode: sibling
       created: created_at
-    enabled: true
+    enabled: false
   - name: arrival:component_instances
     kind: arrival
     table: component_instances
     confidence: 0.5
-    reason: growing table (482 rows, created_at); new rows come from other people
+    reason: 'growing table (482 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
     actor:
       synthetic: person
     target:
@@ -532,7 +509,8 @@ generated:
     kind: arrival
     table: game_objects
     confidence: 0.5
-    reason: growing table (145 rows, created_at); new rows come from other people
+    reason: growing table (145 rows, created_at); new rows come from other people; copies the component_instances written
+      with it
     actor:
       synthetic: person
     target:
@@ -545,9 +523,15 @@ generated:
     params:
       mode: sibling
       created: created_at
+      children:
+      - table: component_instances
+        fk: game_object_id
+        created: created_at
     enabled: false
   skipped: []
-  notes: []
+  notes:
+  - login user 1 from config not found in any people-like table; asking the clone's identity endpoint
+  - 'no identity endpoint matched a people table: no agent identity'
 
 overrides:
   # processes:                 # patch a generated process by name

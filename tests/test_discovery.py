@@ -46,7 +46,7 @@ def test_classifies_building_blocks(disc: Discovery):
     assert g["agent"]["table"] == "users" and g["agent"]["id"] == 1
     assert g["clock"]["mode"] == "frozen" and g["clock"]["anchor"] == "2026-07-23T00:00:00Z"
     assert g["refresh"] == "focus"
-    assert g["category"] == "health"
+    assert g["category"] in ("health", "generic")  # a thin fake vocabulary may not be a clear winner
     b = g["blocks"]
     assert {"table": "slots", "column": "is_booked", "kind": "flag", "free": 0, "taken": 1} in b["resource"]
     lc = next(x for x in b["lifecycle"] if x["table"] == "appointments")
@@ -72,6 +72,7 @@ def test_maps_blocks_to_processes(disc: Discovery):
 def test_regeneration_keeps_overrides(disc: Discovery, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(registry, "CLONES_DIR", tmp_path / "clones")
     entry = CloneEntry("rl_fake", "http://fake", disc.repo, "health", "none", None)
+    disc.entry = entry  # pack: health, as a clones.yaml entry would say
     path = write_generated(entry, disc.run())
     text = path.read_text()
     custom = ("overrides:\n  # my note: slower slot taking\n  processes:\n"

@@ -1,0 +1,3739 @@
+{
+  "templates": [
+    {
+      "endpoint": "PATCH /api/accounts/{account_id}",
+      "inputs": {
+        "account_id": {
+          "table": "accounts",
+          "column": "id",
+          "example": 5
+        },
+        "group_id": {
+          "table": "account_groups",
+          "column": "id",
+          "example": 2
+        },
+        "nickname": {
+          "table": "accounts",
+          "column": "nickname",
+          "example": "Individual"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "nickname": "{input.nickname}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.account_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"accounts\" SET \"nickname\" = {input.nickname}, \"updated_at\" = {now} WHERE \"id\" = {input.account_id}"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/5",
+        "body": {
+          "group_id": 2,
+          "nickname": "Individual"
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts"
+      ]
+    },
+    {
+      "endpoint": "POST /api/aggregation/real-estate",
+      "inputs": {
+        "name": {
+          "table": "real_estate_assets",
+          "column": "name",
+          "example": "Lake Eufaula lot"
+        },
+        "address": {
+          "table": "real_estate_assets",
+          "column": "address",
+          "example": "Lot 14 Arrowhead Point Rd, Canadian, OK 74425"
+        },
+        "market_value": {
+          "table": "real_estate_assets",
+          "column": "market_value",
+          "example": 42000.0
+        },
+        "loan_balance": {
+          "table": "real_estate_assets",
+          "column": "loan_balance",
+          "example": 0.0
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "real_estate_assets",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "name": "{input.name}",
+            "address": "{input.address}",
+            "market_value": "{input.market_value}",
+            "loan_balance": "{input.loan_balance}",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 3
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"real_estate_assets\" (\"id\", \"client_id\", \"name\", \"address\", \"market_value\", \"loan_balance\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, {input.name}, {input.address}, {input.market_value}, {input.loan_balance}, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/aggregation/real-estate",
+        "body": {
+          "name": "Lake Eufaula lot",
+          "address": "Lot 14 Arrowhead Point Rd, Canadian, OK 74425",
+          "market_value": 42000.0,
+          "loan_balance": 0.0
+        },
+        "status": 201
+      },
+      "tables": [
+        "real_estate_assets"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/aggregation/real-estate/{asset_id}",
+      "inputs": {
+        "asset_id": {
+          "table": "real_estate_assets",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "real_estate_assets",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.asset_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"real_estate_assets\" WHERE \"id\" = {input.asset_id}"
+      ],
+      "learned_from": {
+        "path": "/api/aggregation/real-estate/2",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "real_estate_assets"
+      ]
+    },
+    {
+      "endpoint": "POST /api/check-requests",
+      "inputs": {
+        "account_id": {
+          "table": "accounts",
+          "column": "id",
+          "example": 5
+        },
+        "frequency": {
+          "table": "security_events",
+          "column": "frequency",
+          "example": null
+        },
+        "second_issue_date": {
+          "table": "check_request_details",
+          "column": "second_issue_date",
+          "example": null
+        },
+        "end_date": {
+          "table": "check_request_details",
+          "column": "end_date",
+          "example": null
+        },
+        "amount": {
+          "table": "research_markets_calendar_events",
+          "column": "amount",
+          "example": 20.0
+        },
+        "delivery_method": {
+          "table": "check_request_details",
+          "column": "delivery_method",
+          "example": "standard"
+        },
+        "memo": {
+          "table": "check_request_details",
+          "column": "memo",
+          "example": null
+        },
+        "federal_percent": {
+          "table": "transfers",
+          "column": "federal_percent",
+          "example": 0.0
+        },
+        "state_percent": {
+          "table": "transfers",
+          "column": "state_percent",
+          "example": 0.0
+        }
+      },
+      "literal_inputs": {
+        "consent": true
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "transfers",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "source_account_id": "{input.account_id}",
+            "source_bank_id": null,
+            "destination_account_id": null,
+            "destination_bank_id": null,
+            "amount": "{input.amount}",
+            "federal_percent": "{input.federal_percent}",
+            "state_percent": "{input.federal_percent}",
+            "frequency": "{input.federal_percent.frequency}",
+            "transfer_date": "{now}",
+            "status": "{input.federal_percent.status}",
+            "created_at": "{now}",
+            "updated_at": "{now}",
+            "kind": "{input.federal_percent.kind}",
+            "contribution_year": null
+          },
+          "formats": {
+            "transfer_date": "%Y-%m-%d",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 3
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "check_request_details",
+          "values": {
+            "transfer_id": "{new_id}",
+            "payee_name": "{input.second_issue_date.payee_name}",
+            "mailing_address": "{input.second_issue_date.mailing_address}",
+            "delivery_method": "{input.delivery_method}",
+            "memo": null,
+            "fee": "{input.federal_percent}",
+            "second_issue_date": null,
+            "end_date": null
+          },
+          "formats": {},
+          "id_examples": {
+            "transfer_id": 3
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"transfers\" (\"id\", \"client_id\", \"source_account_id\", \"source_bank_id\", \"destination_account_id\", \"destination_bank_id\", \"amount\", \"federal_percent\", \"state_percent\", \"frequency\", \"transfer_date\", \"status\", \"created_at\", \"updated_at\", \"kind\", \"contribution_year\") VALUES ({new_id}, {actor}, {input.account_id}, NULL, NULL, NULL, {input.amount}, {input.federal_percent}, {input.federal_percent}, {input.federal_percent.frequency}, {now}, {input.federal_percent.status}, {now}, {now}, {input.federal_percent.kind}, NULL)",
+        "INSERT INTO \"check_request_details\" (\"transfer_id\", \"payee_name\", \"mailing_address\", \"delivery_method\", \"memo\", \"fee\", \"second_issue_date\", \"end_date\") VALUES ({new_id}, {input.second_issue_date.payee_name}, {input.second_issue_date.mailing_address}, {input.delivery_method}, NULL, {input.federal_percent}, NULL, NULL)"
+      ],
+      "learned_from": {
+        "path": "/api/check-requests",
+        "body": {
+          "account_id": 5,
+          "amount": 20.0,
+          "delivery_method": "standard",
+          "federal_percent": 0.0,
+          "state_percent": 0.0,
+          "consent": true
+        },
+        "status": 201
+      },
+      "tables": [
+        "check_request_details",
+        "transfers"
+      ]
+    },
+    {
+      "endpoint": "POST /api/is.AlertSettingsExperienceAPI/v1/Customer/phone/unenroll",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "mobile_verified": 0
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "alert_channel_preferences",
+          "values": {
+            "enrolled": 0,
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"mobile_verified\" = 0 WHERE \"id\" = 1",
+        "UPDATE \"alert_channel_preferences\" SET \"enrolled\" = 0, \"updated_at\" = {now} WHERE \"id\" = 2"
+      ],
+      "learned_from": {
+        "path": "/api/is.AlertSettingsExperienceAPI/v1/Customer/phone/unenroll",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "alert_channel_preferences",
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.CostBasisWebExperienceAPI/v1/Preferences",
+      "inputs": {},
+      "literal_inputs": {
+        "accountId": 4,
+        "defaultLotMethod": "HCLOT"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "cost_basis_method": "{input.defaultLotMethod}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.accountId}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"cost_basis_method\" = {input.defaultLotMethod} WHERE \"id\" = {input.accountId}"
+      ],
+      "learned_from": {
+        "path": "/api/is.CostBasisWebExperienceAPI/v1/Preferences",
+        "body": {
+          "accountId": 4,
+          "defaultLotMethod": "HCLOT"
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.IncomeWeb/v1/IncomePort/preferences/aggregate",
+      "inputs": {},
+      "literal_inputs": {
+        "accounts": [
+          {
+            "accountId": 3,
+            "accountType": "BROKERAGE",
+            "includeInIncome": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "include_in_income": 0
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 3
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"include_in_income\" = 0 WHERE \"id\" = 3"
+      ],
+      "learned_from": {
+        "path": "/api/is.IncomeWeb/v1/IncomePort/preferences/aggregate",
+        "body": {
+          "accounts": [
+            {
+              "accountId": 3,
+              "accountType": "BROKERAGE",
+              "includeInIncome": false
+            }
+          ]
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts"
+      ]
+    },
+    {
+      "endpoint": "POST /api/is.IpoWeb/V1/ipo/agreement",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "ipo_agreement_acceptances",
+          "values": {
+            "accepted_at": "{now}"
+          },
+          "formats": {
+            "accepted_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"ipo_agreement_acceptances\" SET \"accepted_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/is.IpoWeb/V1/ipo/agreement",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "ipo_agreement_acceptances"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.PaperlessExperienceAPI/v1/Paperless/email",
+      "inputs": {
+        "email": {
+          "table": "account_access_invitations",
+          "column": "email",
+          "example": "daniel.reyes@example.com"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.email.id}"
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 3
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 4
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"email\" = {input.email} WHERE \"id\" = 1",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 1",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = {input.email.id}",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 3",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 4"
+      ],
+      "learned_from": {
+        "path": "/api/is.PaperlessExperienceAPI/v1/Paperless/email",
+        "body": {
+          "email": "daniel.reyes@example.com"
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts",
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "POST /api/is.PortfolioCheckupWeb/v1/PortfoliocheckupPort/api/portfolios",
+      "inputs": {},
+      "literal_inputs": {
+        "portfolioName": "Growth Mix",
+        "accountsByType": {
+          "SCH": [
+            "3"
+          ]
+        },
+        "modelId": "103"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "client_portfolios",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "name": "{input.portfolioName}",
+            "model_id": "{input.modelId}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 4
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "client_portfolio_accounts",
+          "values": {
+            "portfolio_id": "{new_id}",
+            "account_id": "{new_id}"
+          },
+          "formats": {},
+          "id_examples": {
+            "portfolio_id": 4,
+            "account_id": 3
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"client_portfolios\" (\"id\", \"client_id\", \"name\", \"model_id\", \"created_at\") VALUES ({new_id}, {actor}, {input.portfolioName}, {input.modelId}, {now})",
+        "INSERT INTO \"client_portfolio_accounts\" (\"portfolio_id\", \"account_id\") VALUES ({new_id}, {new_id})"
+      ],
+      "learned_from": {
+        "path": "/api/is.PortfolioCheckupWeb/v1/PortfoliocheckupPort/api/portfolios",
+        "body": {
+          "portfolioName": "Growth Mix",
+          "accountsByType": {
+            "SCH": [
+              "3"
+            ]
+          },
+          "modelId": "103"
+        },
+        "status": 201
+      },
+      "tables": [
+        "client_portfolio_accounts",
+        "client_portfolios"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.PortfolioHealth/V1/portfoliohealth/preferences/com.schwab.client.accounts.PortfolioPerformance/phPreferences",
+      "inputs": {},
+      "literal_inputs": {
+        "timeRange": "LastYear",
+        "beginningValueState": true,
+        "netContributionsState": true,
+        "investmentChangeState": true,
+        "endingValueChangeState": true,
+        "showAnnualizedReturns": true
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "user_preferences",
+          "values": {
+            "value_json": "{\"timeRange\": \"LastYear\", \"beginningValueState\": true, \"netContributionsState\": true, \"investmentChangeState\": true, \"endingValueChangeState\": true, \"benchmarks\": {}, \"showAnnualizedReturns\": true, \"lastViewedPortfolioId\": null}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"user_preferences\" SET \"value_json\" = {\"timeRange\": \"LastYear\", \"beginningValueState\": true, \"netContributionsState\": true, \"investmentChangeState\": true, \"endingValueChangeState\": true, \"benchmarks\": {}, \"showAnnualizedReturns\": true, \"lastViewedPortfolioId\": null}, \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/is.PortfolioHealth/V1/portfoliohealth/preferences/com.schwab.client.accounts.PortfolioPerformance/phPreferences",
+        "body": {
+          "timeRange": "LastYear",
+          "beginningValueState": true,
+          "netContributionsState": true,
+          "investmentChangeState": true,
+          "endingValueChangeState": true,
+          "showAnnualizedReturns": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.SearchAsaServiceWeb/V1/SearchPort/search/history",
+      "inputs": {},
+      "literal_inputs": {
+        "query": "bonds"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "search_history",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "query": "{input.query}",
+            "searched_at": "{now}"
+          },
+          "formats": {
+            "searched_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"search_history\" (\"id\", \"client_id\", \"query\", \"searched_at\") VALUES ({new_id}, {actor}, {input.query}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/is.SearchAsaServiceWeb/V1/SearchPort/search/history",
+        "body": {
+          "query": "bonds"
+        },
+        "status": 204
+      },
+      "tables": [
+        "search_history"
+      ]
+    },
+    {
+      "endpoint": "POST /api/is.SecuritySettingsWeb/v1/securitysettings-web/credentials/login-id",
+      "inputs": {},
+      "literal_inputs": {
+        "newLoginId": "client2026"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "login_id": "{input.newLoginId}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"login_id\" = {input.newLoginId} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/is.SecuritySettingsWeb/v1/securitysettings-web/credentials/login-id",
+        "body": {
+          "newLoginId": "client2026"
+        },
+        "status": 200
+      },
+      "tables": [
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "POST /api/is.SecuritySettingsWeb/v1/securitysettings-web/credentials/password",
+      "inputs": {},
+      "literal_inputs": {
+        "oldPassword": "Welcome2026",
+        "newPassword": "Harbor2026x"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "password_hash": "9badac0e4cdac30bdbc7fa5ccf9163337b212d7ffca414ebc7bee86f1b6181ba",
+            "password_updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f",
+            "password_updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"password_hash\" = '9badac0e4cdac30bdbc7fa5ccf9163337b212d7ffca414ebc7bee86f1b6181ba', \"password_updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/is.SecuritySettingsWeb/v1/securitysettings-web/credentials/password",
+        "body": {
+          "oldPassword": "Welcome2026",
+          "newPassword": "Harbor2026x"
+        },
+        "status": 200
+      },
+      "tables": [
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.SecuritySettingsWeb/v1/securitysettings-web/web-session-timeout",
+      "inputs": {},
+      "literal_inputs": {
+        "sessionTimeout": "240"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "web_session_timeout": "{input.sessionTimeout}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"web_session_timeout\" = {input.sessionTimeout} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/is.SecuritySettingsWeb/v1/securitysettings-web/web-session-timeout",
+        "body": {
+          "sessionTimeout": "240"
+        },
+        "status": 200
+      },
+      "tables": [
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.myProfileExpWeb/V1/Account/email",
+      "inputs": {
+        "email": {
+          "table": "account_access_invitations",
+          "column": "email",
+          "example": "daniel.reyes@example.com"
+        }
+      },
+      "literal_inputs": {
+        "accountId": 4
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.accountId}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = {input.accountId}"
+      ],
+      "learned_from": {
+        "path": "/api/is.myProfileExpWeb/V1/Account/email",
+        "body": {
+          "email": "daniel.reyes@example.com",
+          "accountId": 4
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/is.myProfileExpWeb/V1/Customer/email",
+      "inputs": {
+        "email": {
+          "table": "account_access_invitations",
+          "column": "email",
+          "example": "daniel.reyes@example.com"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.email.id}"
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 3
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.email}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 4
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"email\" = {input.email} WHERE \"id\" = 1",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 1",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = {input.email.id}",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 3",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.email} WHERE \"id\" = 4"
+      ],
+      "learned_from": {
+        "path": "/api/is.myProfileExpWeb/V1/Customer/email",
+        "body": {
+          "email": "daniel.reyes@example.com"
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts",
+        "clients"
+      ]
+    },
+    {
+      "endpoint": "POST /api/pcu/analysis/submitEditedEmail.action",
+      "inputs": {},
+      "literal_inputs": {
+        "emailAddress": "client@example.com",
+        "graphicsEmail": true
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "clients",
+          "values": {
+            "updated_at": "{now}",
+            "email": "{input.emailAddress}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "pcu.email_format",
+            "value_json": "true",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.emailAddress}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.emailAddress}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 2
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.emailAddress}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 3
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "accounts",
+          "values": {
+            "updated_at": "{now}",
+            "account_email": "{input.emailAddress}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 4
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"clients\" SET \"updated_at\" = {now}, \"email\" = {input.emailAddress} WHERE \"id\" = 1",
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'pcu.email_format', 'true', {now}, {now})",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.emailAddress} WHERE \"id\" = 1",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.emailAddress} WHERE \"id\" = 2",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.emailAddress} WHERE \"id\" = 3",
+        "UPDATE \"accounts\" SET \"updated_at\" = {now}, \"account_email\" = {input.emailAddress} WHERE \"id\" = 4"
+      ],
+      "learned_from": {
+        "path": "/api/pcu/analysis/submitEditedEmail.action",
+        "body": {
+          "emailAddress": "client@example.com",
+          "graphicsEmail": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "accounts",
+        "clients",
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/preferences/{key}",
+      "inputs": {
+        "key": {
+          "table": "user_preferences",
+          "column": "key",
+          "example": "planning.terms.accepted"
+        },
+        "value": {
+          "table": "company_details",
+          "column": "value",
+          "example": "602-355-5380"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "user_preferences",
+          "values": {
+            "value_json": "\"602-355-5380\"",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.key.id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"user_preferences\" SET \"value_json\" = '\"602-355-5380\"', \"updated_at\" = {now} WHERE \"id\" = {input.key.id}"
+      ],
+      "learned_from": {
+        "path": "/api/preferences/planning.terms.accepted",
+        "body": {
+          "value": "602-355-5380"
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/research/legacy/charts/colors",
+      "inputs": {},
+      "literal_inputs": {
+        "custom_colors": [
+          "#7A3BC2",
+          "#12AB34"
+        ]
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "user_preferences",
+          "values": {
+            "value_json": "[\"#7A3BC2\", \"#12AB34\"]",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 19
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"user_preferences\" SET \"value_json\" = '[\"#7A3BC2\", \"#12AB34\"]', \"updated_at\" = {now} WHERE \"id\" = 19"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/charts/colors",
+        "body": {
+          "custom_colors": [
+            "#7A3BC2",
+            "#12AB34"
+          ]
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/research/legacy/charts/current",
+      "inputs": {
+        "symbol": {
+          "table": "legacy_market_etfs",
+          "column": "symbol",
+          "example": "DBA"
+        },
+        "range": {
+          "table": "legacy_intl_currency_moves",
+          "column": "range",
+          "example": "5Y"
+        },
+        "frequency": {
+          "table": "security_events",
+          "column": "frequency",
+          "example": "daily"
+        }
+      },
+      "literal_inputs": {
+        "start": "2025-10-29",
+        "end": "2026-10-28"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "user_preferences",
+          "values": {
+            "value_json": "{\"symbol\": \"DBA\", \"range\": \"5Y\", \"frequency\": \"daily\", \"start\": \"2025-10-29\", \"end\": \"2026-10-28\", \"custom\": false, \"style\": \"mountain\", \"scale\": \"linear\", \"events\": [], \"indicators\": [], \"comparisons\": [], \"color_index\": 1}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 29
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"user_preferences\" SET \"value_json\" = {\"symbol\": \"DBA\", \"range\": \"5Y\", \"frequency\": \"daily\", \"start\": \"2025-10-29\", \"end\": \"2026-10-28\", \"custom\": false, \"style\": \"mountain\", \"scale\": \"linear\", \"events\": [], \"indicators\": [], \"comparisons\": [], \"color_index\": 1}, \"updated_at\" = {now} WHERE \"id\" = 29"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/charts/current",
+        "body": {
+          "symbol": "DBA",
+          "range": "5Y",
+          "frequency": "daily",
+          "start": "2025-10-29",
+          "end": "2026-10-28"
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/research/legacy/charts/zoom-preference",
+      "inputs": {},
+      "literal_inputs": {
+        "is_zoom": true
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.legacy.charts.scroll_zoom",
+            "value_json": "true",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.legacy.charts.scroll_zoom', 'true', {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/charts/zoom-preference",
+        "body": {
+          "is_zoom": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/research/legacy/international/indices-selection",
+      "inputs": {},
+      "literal_inputs": {
+        "charts": [
+          "GB",
+          "HK"
+        ],
+        "table": [
+          "GB",
+          "JP",
+          "HK",
+          "BR",
+          "CN",
+          "HU",
+          "NZ",
+          "AR",
+          "SE",
+          "DE"
+        ]
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.legacy.intl_indices",
+            "value_json": "{text}",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.legacy.intl_indices', {text}, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/international/indices-selection",
+        "body": {
+          "charts": [
+            "GB",
+            "HK"
+          ],
+          "table": [
+            "GB",
+            "JP",
+            "HK",
+            "BR",
+            "CN",
+            "HU",
+            "NZ",
+            "AR",
+            "SE",
+            "DE"
+          ]
+        },
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/international/indices-selection",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.legacy.intl_indices",
+            "value_json": "null",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.legacy.intl_indices', 'null', {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/international/indices-selection",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "POST /api/research/legacy/news/saved-stories",
+      "inputs": {
+        "story_id": {
+          "table": "legacy_news_symbols",
+          "column": "story_id",
+          "example": 1322
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.legacy.saved_stories",
+            "value_json": "[{\"story_id\": 1322, \"saved_at\": \"2026-12-01T14:56:29\"}]",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.legacy.saved_stories', '[{\"story_id\": 1322, \"saved_at\": \"2026-12-01T14:56:29\"}]', {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/news/saved-stories",
+        "body": {
+          "story_id": 1322
+        },
+        "status": 201
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "POST /api/research/legacy/news/searches",
+      "inputs": {
+        "kind": {
+          "table": "research_markets_news_top_searches",
+          "column": "kind",
+          "example": "symbol"
+        }
+      },
+      "literal_inputs": {
+        "query": "dividend"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.legacy.news_searches",
+            "value_json": "{text}",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.legacy.news_searches', {text}, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/news/searches",
+        "body": {
+          "query": "dividend",
+          "kind": "symbol"
+        },
+        "status": 201
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/stocks/peer-companies/{symbol}",
+      "inputs": {
+        "symbol": {
+          "table": "legacy_peer_companies",
+          "column": "symbol",
+          "example": "MSFT"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "legacy_peer_companies",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.symbol.id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"legacy_peer_companies\" WHERE \"id\" = {input.symbol.id}"
+      ],
+      "learned_from": {
+        "path": "/api/research/legacy/stocks/peer-companies/MSFT",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "legacy_peer_companies"
+      ]
+    },
+    {
+      "endpoint": "POST /api/research/markets/news/searches",
+      "inputs": {
+        "term": {
+          "table": "research_article_terms",
+          "column": "term",
+          "example": "strength"
+        }
+      },
+      "literal_inputs": {
+        "mode": "keyword"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "user_preferences",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "key": "research.news_searches",
+            "value_json": "{text}",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 42
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"user_preferences\" (\"id\", \"client_id\", \"key\", \"value_json\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, 'research.news_searches', {text}, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/research/markets/news/searches",
+        "body": {
+          "mode": "keyword",
+          "term": "strength"
+        },
+        "status": 201
+      },
+      "tables": [
+        "user_preferences"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/research/tools/compare/comparisons/{comparison_id}",
+      "inputs": {
+        "comparison_id": {
+          "table": "research_tools_saved_comparisons",
+          "column": "id",
+          "example": 5
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "research_tools_saved_comparisons",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.comparison_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"research_tools_saved_comparisons\" WHERE \"id\" = {input.comparison_id}"
+      ],
+      "learned_from": {
+        "path": "/api/research/tools/compare/comparisons/5",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "research_tools_saved_comparisons"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/research/tools/screeners/saved-screens/{screen_id}",
+      "inputs": {
+        "screen_id": {
+          "table": "research_tools_screener_screens",
+          "column": "id",
+          "example": 56
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screen_criteria",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 317
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screen_criteria",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 318
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screen_criteria",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 319
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screen_criteria",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 320
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screen_criteria",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 321
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "research_tools_screener_screens",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.screen_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"research_tools_screener_screen_criteria\" WHERE \"id\" = 317",
+        "DELETE FROM \"research_tools_screener_screen_criteria\" WHERE \"id\" = 318",
+        "DELETE FROM \"research_tools_screener_screen_criteria\" WHERE \"id\" = 319",
+        "DELETE FROM \"research_tools_screener_screen_criteria\" WHERE \"id\" = 320",
+        "DELETE FROM \"research_tools_screener_screen_criteria\" WHERE \"id\" = 321",
+        "DELETE FROM \"research_tools_screener_screens\" WHERE \"id\" = {input.screen_id}"
+      ],
+      "learned_from": {
+        "path": "/api/research/tools/screeners/saved-screens/56",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "research_tools_screener_screen_criteria",
+        "research_tools_screener_screens"
+      ]
+    },
+    {
+      "endpoint": "POST /api/secured/bonds/specialist-contact-requests",
+      "inputs": {},
+      "literal_inputs": {
+        "source": "faqs",
+        "interests": [
+          "build_portfolio",
+          "retirement"
+        ],
+        "investableAssets": "100k_500k"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "specialist_contact_requests",
+          "values": {
+            "id": "{new_id}",
+            "source": "{input.source}",
+            "interests": "[\"build_portfolio\", \"retirement\"]",
+            "investable_assets": "{input.investableAssets}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"specialist_contact_requests\" (\"id\", \"source\", \"interests\", \"investable_assets\", \"created_at\") VALUES ({new_id}, {input.source}, '[\"build_portfolio\", \"retirement\"]', {input.investableAssets}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/secured/bonds/specialist-contact-requests",
+        "body": {
+          "source": "faqs",
+          "interests": [
+            "build_portfolio",
+            "retirement"
+          ],
+          "investableAssets": "100k_500k"
+        },
+        "status": 201
+      },
+      "tables": [
+        "specialist_contact_requests"
+      ]
+    },
+    {
+      "endpoint": "POST /api/trade/orders/{order_id}/cancel",
+      "inputs": {
+        "order_id": {
+          "table": "orders",
+          "column": "id",
+          "example": 61
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "orders",
+          "values": {
+            "status": "canceled",
+            "canceled_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "canceled_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.order_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"orders\" SET \"status\" = 'canceled', \"canceled_at\" = {now}, \"updated_at\" = {now} WHERE \"id\" = {input.order_id}"
+      ],
+      "learned_from": {
+        "path": "/api/trade/orders/61/cancel",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "orders"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/transfers/banks/{bank_id}",
+      "inputs": {
+        "bank_id": {
+          "table": "external_banks",
+          "column": "id",
+          "example": 3
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "external_banks",
+          "values": {
+            "active": 0,
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.bank_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"external_banks\" SET \"active\" = 0, \"updated_at\" = {now} WHERE \"id\" = {input.bank_id}"
+      ],
+      "learned_from": {
+        "path": "/api/transfers/banks/3",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "external_banks"
+      ]
+    },
+    {
+      "endpoint": "POST /api/transfers/{transfer_id}/cancel",
+      "inputs": {
+        "transfer_id": {
+          "table": "transfers",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "transfers",
+          "values": {
+            "status": "cancelled",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.transfer_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"transfers\" SET \"status\" = 'cancelled', \"updated_at\" = {now} WHERE \"id\" = {input.transfer_id}"
+      ],
+      "learned_from": {
+        "path": "/api/transfers/2/cancel",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "transfers"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/watchlists/{watchlist_id}",
+      "inputs": {
+        "watchlist_id": {
+          "table": "watchlists",
+          "column": "id",
+          "example": 2
+        },
+        "name": {
+          "table": "watchlists",
+          "column": "name",
+          "example": "Cyber Security"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "watchlists",
+          "values": {
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.watchlist_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"watchlists\" SET \"updated_at\" = {now} WHERE \"id\" = {input.watchlist_id}"
+      ],
+      "learned_from": {
+        "path": "/api/watchlists/2",
+        "body": {
+          "name": "Cyber Security"
+        },
+        "status": 200
+      },
+      "tables": [
+        "watchlists"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/watchlists/{watchlist_id}",
+      "inputs": {
+        "watchlist_id": {
+          "table": "watchlists",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 10
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 11
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 12
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 13
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 14
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 15
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlist_items",
+          "values": {},
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 16
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "watchlists",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.watchlist_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 10",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 11",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 12",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 13",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 14",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 15",
+        "DELETE FROM \"watchlist_items\" WHERE \"id\" = 16",
+        "DELETE FROM \"watchlists\" WHERE \"id\" = {input.watchlist_id}"
+      ],
+      "learned_from": {
+        "path": "/api/watchlists/2",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "watchlist_items",
+        "watchlists"
+      ]
+    },
+    {
+      "endpoint": "POST /api/watchlists/{watchlist_id}/items",
+      "inputs": {
+        "watchlist_id": {
+          "table": "watchlists",
+          "column": "id",
+          "example": 2
+        },
+        "symbol": {
+          "table": "research_markets_sector_stock_list_items",
+          "column": "symbol",
+          "example": "ADT"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "watchlists",
+          "values": {
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.watchlist_id}"
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "watchlist_items",
+          "values": {
+            "id": "{new_id}",
+            "watchlist_id": "{input.watchlist_id}",
+            "security_id": 127,
+            "position": 7,
+            "purchase_date": null,
+            "quantity": null,
+            "cost_per_share": null,
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 17
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"watchlists\" SET \"updated_at\" = {now} WHERE \"id\" = {input.watchlist_id}",
+        "INSERT INTO \"watchlist_items\" (\"id\", \"watchlist_id\", \"security_id\", \"position\", \"purchase_date\", \"quantity\", \"cost_per_share\", \"created_at\", \"updated_at\") VALUES ({new_id}, {input.watchlist_id}, 127, 7, NULL, NULL, NULL, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/watchlists/2/items",
+        "body": {
+          "symbol": "ADT"
+        },
+        "status": 201
+      },
+      "tables": [
+        "watchlist_items",
+        "watchlists"
+      ]
+    },
+    {
+      "endpoint": "POST /api/wires",
+      "inputs": {
+        "account_id": {
+          "table": "accounts",
+          "column": "id",
+          "example": 5
+        },
+        "currency": {
+          "table": "research_security_profiles",
+          "column": "currency",
+          "example": null
+        },
+        "routing_number": {
+          "table": "external_banks",
+          "column": "routing_number",
+          "example": "103000648"
+        },
+        "amount": {
+          "table": "research_markets_calendar_events",
+          "column": "amount",
+          "example": 25.0
+        }
+      },
+      "literal_inputs": {
+        "destination": "domestic",
+        "recipient_name": "Wire Recipient",
+        "recipient_address": "100 Main St, New York, NY 10001",
+        "bank_name": "JPMorgan Chase Bank",
+        "recipient_account_number": "000123456789",
+        "consent": true
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "transfers",
+          "values": {
+            "id": "{new_id}",
+            "client_id": "{actor}",
+            "source_account_id": "{input.account_id}",
+            "source_bank_id": null,
+            "destination_account_id": null,
+            "destination_bank_id": null,
+            "amount": "{input.amount}",
+            "federal_percent": 0.0,
+            "state_percent": 0.0,
+            "frequency": "One-time",
+            "transfer_date": "{now}",
+            "status": "{input.routing_number.status}",
+            "created_at": "{now}",
+            "updated_at": "{now}",
+            "kind": "wire",
+            "contribution_year": null
+          },
+          "formats": {
+            "transfer_date": "%Y-%m-%d",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 3
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "wire_transfer_details",
+          "values": {
+            "transfer_id": "{new_id}",
+            "destination": "{input.destination}",
+            "recipient_name": "{input.recipient_name}",
+            "recipient_address": "{input.recipient_address}",
+            "bank_name": "{input.bank_name}",
+            "bank_routing": "{input.routing_number}",
+            "recipient_account_number": "{input.recipient_account_number}",
+            "further_credit": null,
+            "memo": null,
+            "fee": 15.0,
+            "bank_instructions": "{input.account_id.transfer_from_restrictions}",
+            "bank_identifier_type": "aba"
+          },
+          "formats": {},
+          "id_examples": {
+            "transfer_id": 3
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"transfers\" (\"id\", \"client_id\", \"source_account_id\", \"source_bank_id\", \"destination_account_id\", \"destination_bank_id\", \"amount\", \"federal_percent\", \"state_percent\", \"frequency\", \"transfer_date\", \"status\", \"created_at\", \"updated_at\", \"kind\", \"contribution_year\") VALUES ({new_id}, {actor}, {input.account_id}, NULL, NULL, NULL, {input.amount}, 0.0, 0.0, 'One-time', {now}, {input.routing_number.status}, {now}, {now}, 'wire', NULL)",
+        "INSERT INTO \"wire_transfer_details\" (\"transfer_id\", \"destination\", \"recipient_name\", \"recipient_address\", \"bank_name\", \"bank_routing\", \"recipient_account_number\", \"further_credit\", \"memo\", \"fee\", \"bank_instructions\", \"bank_identifier_type\") VALUES ({new_id}, {input.destination}, {input.recipient_name}, {input.recipient_address}, {input.bank_name}, {input.routing_number}, {input.recipient_account_number}, NULL, NULL, 15.0, {input.account_id.transfer_from_restrictions}, 'aba')"
+      ],
+      "learned_from": {
+        "path": "/api/wires",
+        "body": {
+          "account_id": 5,
+          "destination": "domestic",
+          "recipient_name": "Wire Recipient",
+          "recipient_address": "100 Main St, New York, NY 10001",
+          "bank_name": "JPMorgan Chase Bank",
+          "routing_number": "103000648",
+          "recipient_account_number": "000123456789",
+          "amount": 25.0,
+          "consent": true
+        },
+        "status": 201
+      },
+      "tables": [
+        "transfers",
+        "wire_transfer_details"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/CDs",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"page\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"screener\"}]}",
+      "request": {
+        "path": "/api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/CDs",
+        "body": {
+          "cusip": "25161FC22",
+          "page": "screener"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/GetBondDescription",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/RetailNotes",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/SetCheckboxPreference",
+      "reason": "answered 422: {\"detail\":\"value must be true or false\"}",
+      "request": {
+        "path": "/api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/SetCheckboxPreference",
+        "body": {
+          "value": "602-355-5380"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/{bondType}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[]\"},{\"type\":\"int_parsing\",\"loc\":[\"body\",\"page\"],\"msg\":\"In",
+      "request": {
+        "path": "/api/Areas/Trade/FixedIncomeSearch/FISearch.aspx/Corporates",
+        "body": {
+          "symbols": "[]",
+          "cusip": "32022RNY9",
+          "page": "screener"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/SavedSearch.aspx/DeleteSavedSearch",
+      "reason": "answered 404: {\"detail\":\"Saved search not found\"}",
+      "request": {
+        "path": "/api/Areas/Trade/FixedIncomeSearch/SavedSearch.aspx/DeleteSavedSearch",
+        "body": {
+          "savedSearchName": "Test",
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/Areas/Trade/FixedIncomeSearch/SavedSearch.aspx/SaveSearch",
+      "reason": "answered 422: {\"detail\":\"Criteria must be the Find Bonds query string, starting with &ProductSearch.Product=\"}",
+      "request": {
+        "path": "/api/Areas/Trade/FixedIncomeSearch/SavedSearch.aspx/SaveSearch",
+        "body": {
+          "savedSearchName": "Test",
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeFixedIncome/BidRequest/BidSummary",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeFixedIncome/BidRequest/CreateBid",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"BidRequestInfoList\",\"BidRequestInfo\"],\"msg\":\"Field required\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/TradeFixedIncome/BidRequest/CreateBid",
+        "body": {
+          "BidRequestInfoList": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeFixedIncome/BidRequest/ValidateBid",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"BidRequestInfoList\",\"BidRequestInfo\"],\"msg\":\"Field required\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/TradeFixedIncome/BidRequest/ValidateBid",
+        "body": {
+          "BidRequestInfoList": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeSource//MutualFunds/RiskAndTax/PortfolioStats",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Disclosures/SerDate",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/ETFs/Screener/Results",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FixedIncome/CdTreasuryLadder/DeleteLadder",
+      "reason": "answered 404: {\"detail\":\"Saved ladder not found\"}",
+      "request": {
+        "path": "/api/TradeSource/FixedIncome/CdTreasuryLadder/DeleteLadder",
+        "body": {
+          "name": "MARCUS CHUNG"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FixedIncome/CdTreasuryLadder/SaveLadder",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"ladder\",\"activeRungId\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"ladder\",\"couponFrequency",
+      "request": {
+        "path": "/api/TradeSource/FixedIncome/CdTreasuryLadder/SaveLadder",
+        "body": {
+          "ladder": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FundCompare/ComparisonData",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FundFinder/Init",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FundFinder/Results",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",\"criteria\"],\"msg\":\"Invalid JSON: expected value at line 1 column 1\",\"input\":\"GEV\",\"ctx\":{\"error\":\"expected value",
+      "request": {
+        "path": "/api/TradeSource/FundFinder/Results",
+        "body": {
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeSource/FundStrategy/Init",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/MutualFunds/RiskAndTax/PortfolioStats",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/MutualFunds/Screener/Results",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Screener/ClearPopupInputs",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Screener/PreScreen",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Screener/UpdateMostPopularPredefined",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Screener/UpdateMostRecentCriteria",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Screener/ViewMorePreScreen",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/StockCompare/ComparisonData",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/StockCompare/GetNews",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/StockCompare/LoadStocksNewsStory",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/RatingsChanges/AccountData",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/RatingsChanges/Init",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/RatingsChanges/Results",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Screener/GetSavedScreens",
+      "reason": "answered 422: {\"detail\":\"Unknown screenId: 217\"}",
+      "request": {
+        "path": "/api/TradeSource/Stocks/Screener/GetSavedScreens",
+        "body": {
+          "screenId": "217"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Screener/Init",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Screener/MarketCap",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Screener/PreferredSharesResults",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Screener/Results",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/BalanceSheet",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/CashFlow",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/CompanyProfile",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/IncomeStatement",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/PeersRatiosComparisonInit",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/PreferredSummary",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Stocks/Summary/Preferreds",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/TradeSource/Symbol/Validation",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"symbolList\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/TradeSource/Symbol/Validation",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/access/SecurityCredentials/GetCapPreferences",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/access/SecurityCredentials/UpdateCapPreferences",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"CapPreference\"],\"msg\":\"Field required\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/access/SecurityCredentials/UpdateCapPreferences",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/account-transfers",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"firm_id\"],\"msg\":\"Input should be a valid string\",\"input\":1},{\"type\":\"list_type\",\"loc\":[\"body\",\"account_holders\"]",
+      "request": {
+        "path": "/api/account-transfers",
+        "body": {
+          "firm_id": 1,
+          "receiving_account_id": 4,
+          "external_account_type": "Individual",
+          "external_account_number": "Z12345678",
+          "transfer_scope": "all",
+          "account_holders": "JOYCE SHANSHAN CHUNG",
+          "consent": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/account-transfers/{transfer_id}/cancel",
+      "reason": "answered 404: {\"detail\":\"Account transfer not found\"}",
+      "request": {
+        "path": "/api/account-transfers/2/cancel",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/accounts/summary-settings",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"accounts\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",",
+      "request": {
+        "path": "/api/accounts/summary-settings",
+        "body": {
+          "primary_account_id": 3,
+          "grouped": true,
+          "show_external_row": 1,
+          "account_order": [
+            1,
+            2,
+            3
+          ],
+          "accounts": [],
+          "groups": []
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/accounts/{account_id}/positions/{symbol}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\"],\"msg\":\"Value error, Provide reinvest or reinvest_capital_gains\",\"input\":{},\"ctx\":{\"error\":{}}}]}",
+      "request": {
+        "path": "/api/accounts/5/positions/TEM",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "PUT /api/aggregation/real-estate/{asset_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/alerts/stock-bond/bonds",
+      "reason": "answered 404: {\"detail\":\"Account not found\"}",
+      "request": {
+        "path": "/api/alerts/stock-bond/bonds",
+        "body": {
+          "accountId": "12345678",
+          "ratingAlert": true,
+          "corporate": false,
+          "preferred": false,
+          "municipalAll": false,
+          "municipalStates": [
+            "CA"
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/alerts/stock-bond/delivery-options",
+      "reason": "answered 404: {\"detail\":\"Account not found\"}",
+      "request": {
+        "path": "/api/alerts/stock-bond/delivery-options",
+        "body": {
+          "accountId": "12345678",
+          "email": "daniel.reyes@example.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/alerts/stock-bond/notice",
+      "reason": "answered 404: {\"detail\":\"Account not found\"}",
+      "request": {
+        "path": "/api/alerts/stock-bond/notice",
+        "body": {
+          "accountId": "12345678"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/alerts/stock-bond/securities/{symbol}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"path\",\"symbol\"],\"msg\":\"String should have at most 12 characters\",\"input\":\"$SPCBMIRGLUSD\",\"ctx\":{\"max_length\":12}}]}",
+      "request": {
+        "path": "/api/alerts/stock-bond/securities/$SPCBMIRGLUSD",
+        "body": {
+          "accountId": "12345678",
+          "emailEnabled": true,
+          "pushEnabled": false,
+          "rules": []
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/alerts/stock-bond/securities/{symbol}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"path\",\"symbol\"],\"msg\":\"String should have at most 12 characters\",\"input\":\"$SPCBMIRGLUSD\",\"ctx\":{\"max_length\":12}},{",
+      "request": {
+        "path": "/api/alerts/stock-bond/securities/$SPCBMIRGLUSD",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/check-requests/preview",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/customerAccount.CardServices/V1/DebitCard/S1",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid list\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/customerAccount.CardServices/V1/DebitCard/S1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/customerAccount.CardServices/V1/SignatureCards/order",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"brokerageAccount\",\"brokerageAccountId\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"brokerag",
+      "request": {
+        "path": "/api/customerAccount.CardServices/V1/SignatureCards/order",
+        "body": {
+          "brokerageAccount": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/Devices/get",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/Devices/update",
+      "reason": "answered 422: {\"detail\":\"Send DeviceAlias to rename or isTrusted=false to untrust.\"}",
+      "request": {
+        "path": "/api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/Devices/update",
+        "body": {
+          "SchwabDeviceId": "7"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/SecurityQandA/get",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/SecurityQandA/update",
+      "reason": "answered 422: {\"detail\":\"Select a valid security question.\"}",
+      "request": {
+        "path": "/api/enterpriseSecurity.CredentialManagementExt/RTLSelfService/SecurityQandA/update",
+        "body": {
+          "question": "How do I use drawing tools?",
+          "answer": "Customize your charts by drawing trendlines, shapes, or Fibonacci or Gann patterns.",
+          "verifyAnswer": "moby dick"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/holdings/rollover",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.AccountAccessExperience/V1/AccountAccess/MAA/agent-cancellation",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pendingDocumentId\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/is.AccountAccessExperience/V1/AccountAccess/MAA/agent-cancellation",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/is.AccountAccessExperience/V1/AccountAccess/MAA/agent-removal",
+      "reason": "answered 422: {\"detail\":\"Only View Only, Limited and Full Trading Authority roles can be removed online.\"}",
+      "request": {
+        "path": "/api/is.AccountAccessExperience/V1/AccountAccess/MAA/agent-removal",
+        "body": {
+          "roleId": 5
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.AccountAccessExperience/V1/AccountAccess/MAA/invite-agent",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"grantee\",\"firstName\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"grantee\",\"lastName\"],\"msg\"",
+      "request": {
+        "path": "/api/is.AccountAccessExperience/V1/AccountAccess/MAA/invite-agent",
+        "body": {
+          "grantee": {},
+          "roleType": "VO"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.AlertSettingsExperienceAPI/v1/Preferences",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"products\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",",
+      "request": {
+        "path": "/api/is.AlertSettingsExperienceAPI/v1/Preferences",
+        "body": {
+          "products": []
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.AlertSettingsExperienceAPI/v1/TradePositionResearch",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"alertPreferences\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\"",
+      "request": {
+        "path": "/api/is.AlertSettingsExperienceAPI/v1/TradePositionResearch",
+        "body": {
+          "alertPreferences": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.Balances/V1/Balances/balances/historicalexport",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/is.Beneficiaries/V1/Beneficiaries",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"disbursementInstruction\",\"distributionType\"],\"msg\":\"Field required\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/is.Beneficiaries/V1/Beneficiaries",
+        "body": {
+          "accountNumber": "1234-5678",
+          "disbursementInstruction": {},
+          "consentCmsAssetId": "SERVICE-BENEFICIARIES-IAGREE-DBINDBJT"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.Beneficiaries/V1/Beneficiaries/Beneficiaries",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid list\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/is.Beneficiaries/V1/Beneficiaries/Beneficiaries",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.Beneficiaries/V1/Beneficiaries/Beneficiaries/{beneficiaryId}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"title\"],\"msg\":\"String should have at most 5 characters\",\"input\":\"Confirm - TEM - Bought\",\"ctx\":{\"max_length\"",
+      "request": {
+        "path": "/api/is.Beneficiaries/V1/Beneficiaries/Beneficiaries/2",
+        "body": {
+          "beneficiaryType": "Individual",
+          "title": "Confirm - TEM - Bought",
+          "phone": "405-555-0173",
+          "email": "daniel.reyes@example.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.CSOptionChainsWeb/v1/OptionChainsPort/preference/com.schwab.client.optionchains.grid",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"Data\",\"columns\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"Data\",\"settlementType\"],\"msg\":\"",
+      "request": {
+        "path": "/api/is.CSOptionChainsWeb/v1/OptionChainsPort/preference/com.schwab.client.optionchains.grid",
+        "body": {
+          "Data": {},
+          "IsUpdate": false
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.CheckRequestWeb/V1/PostSelfServiceChecksValidation",
+      "reason": "answered 404: {\"detail\":\"Account not found\"}",
+      "request": {
+        "path": "/api/is.CheckRequestWeb/V1/PostSelfServiceChecksValidation",
+        "body": {
+          "productTypeCode": "S1",
+          "accountId": "12345678",
+          "registrationTypeCode": "IN",
+          "frequency": "ONETIME",
+          "requestedStartDate": "11/02/2026",
+          "requestAmount": 1,
+          "deliveryMethod": "M"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.ClientSummaryExpWeb/V1/api/MessageHighlights",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"messageId\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"missing\",\"loc\":[\"query\",\"messageState\"],\"msg\":\"Field requ",
+      "request": {
+        "path": "/api/is.ClientSummaryExpWeb/V1/api/MessageHighlights",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/is.FixedIncomeHub/V1/fixedincome/bonds/search",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"role\"],\"msg\":\"String should have at most 4 characters\",\"input\":\"seeded\",\"ctx\":{\"max_length\":4}}]}",
+      "request": {
+        "path": "/api/is.FixedIncomeHub/V1/fixedincome/bonds/search",
+        "body": {
+          "accountNumber": "12345678",
+          "side": "Bid",
+          "role": "seeded"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.FixedIncomeHub/V1/fixedincome/cds/search",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"role\"],\"msg\":\"String should have at most 4 characters\",\"input\":\"seeded\",\"ctx\":{\"max_length\":4}}]}",
+      "request": {
+        "path": "/api/is.FixedIncomeHub/V1/fixedincome/cds/search",
+        "body": {
+          "accountNumber": "12345678",
+          "side": "Bid",
+          "role": "seeded"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.FixedIncomeHub/V1/fixedincome/cusip-search",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/is.FixedIncomeTradeExperience/V1/fixedincome/orders",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.FixedIncomeTradeExperience/V1/fixedincome/orders",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.IncomeWeb/v1/IncomePort/income/export",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.IpoWeb/V1/ipo/eligibility",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"Schwab-Client-Ids\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/is.IpoWeb/V1/ipo/eligibility",
+        "body": {
+          "investmentExperience": "G",
+          "investmentKnowledge": "L",
+          "investmentObjective": [
+            "G",
+            "S"
+          ],
+          "isAssociatedToSecurity": false,
+          "isEmployedInSecurity": false,
+          "isFiduciary": false,
+          "isInvestmentProfessional": false,
+          "isResident": true,
+          "liquidNetworth": "025",
+          "ownsBrokerageOrBankingFirm": false,
+          "poId": "40871"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.IpoWeb/V1/ipo/order",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"Schwab-Client-Ids\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/is.IpoWeb/V1/ipo/order",
+        "body": {
+          "accountId": "12345678",
+          "maintenanceControlFunction": "ADT",
+          "publicOfferingId": "40871",
+          "cotpUnitQuantity": "00000150"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.IpoWeb/V1/ipo/order",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"header\",\"Schwab-Client-Ids\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/is.IpoWeb/V1/ipo/order",
+        "body": {
+          "accountId": "12345678",
+          "maintenanceControlFunction": "ADT",
+          "publicOfferingId": "40871",
+          "cotpUnitQuantity": "00000150"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.MessageCenterExperience/v1/messagecenter/document/multipart-upload",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/is.MessageCenterExperience/v1/messagecenter/document/multipart-upload",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.MessageCenterExperience/v1/messagecenter/message",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid list\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/is.MessageCenterExperience/v1/messagecenter/message",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/is.MessageCenterExperience/v1/messagecenter/message",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":11}]}",
+      "request": {
+        "path": "/api/is.MessageCenterExperience/v1/messagecenter/message",
+        "body": {
+          "id": 11,
+          "accountId": "1234-5678",
+          "body": "Could you tell me where to find the 2025 Form 5498 for my PCRA Trust account? I could not find it under Statements & Tax Forms.",
+          "title": "Confirm - TEM - Bought"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.PaperlessExperienceAPI/v1/Paperless",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.PortfolioCheckupWeb/v1/PortfoliocheckupPort/api/accounts/proposedassets",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.PortfolioCheckupWeb/v1/PortfoliocheckupPort/api/questionnaire",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"answerList\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List",
+      "request": {
+        "path": "/api/is.PortfolioCheckupWeb/v1/PortfoliocheckupPort/api/questionnaire",
+        "body": {
+          "questionnaireId": "2bd22dc2-a65e-4b04-b13f-a087191ebc5b",
+          "answerList": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.PortfolioHealth/V1/portfoliohealth/report",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/is.ResearchExperience/v1/preferences",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[]\"}]}",
+      "request": {
+        "path": "/api/is.ResearchExperience/v1/preferences",
+        "body": {
+          "symbols": "[]",
+          "modulePreferences": {
+            "markets": {
+              "collapsedModules": [
+                "Indices"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.RetailWireTransfersWeb/v1/ValidateWires",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"account\",\"accountId\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"account\",\"companyCode\"],\"m",
+      "request": {
+        "path": "/api/is.RetailWireTransfersWeb/v1/ValidateWires",
+        "body": {
+          "wireType": "0",
+          "account": {},
+          "currency": {},
+          "wireDate": "2026-11-02",
+          "wireAmount": {},
+          "bankName": "Citibank NA",
+          "beneficiaries": [],
+          "beneficiaryBanks": [],
+          "transferEffectiveDate": "2026-11-02"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/binaryfeedback",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":2}]}",
+      "request": {
+        "path": "/api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/binaryfeedback",
+        "body": {
+          "id": 2,
+          "usefulness": 1
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/survey",
+      "reason": "answered 404: {\"detail\":\"Conversation not found\"}",
+      "request": {
+        "path": "/api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/survey",
+        "body": {
+          "channelId": 1001
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/utterance",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\"],\"msg\":\"Value error, Send exactly one of userQuery or classifiedIntent\",\"input\":{},\"ctx\":{\"error\":{}}}]}",
+      "request": {
+        "path": "/api/is.SchwabAssistantExperienceWeb/SchwabAssistantInterface/SchwabAssistantPort/utterance",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/is.SearchAsaServiceWeb/V1/SearchPort/search",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"page\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"screener\"}]}",
+      "request": {
+        "path": "/api/is.SearchAsaServiceWeb/V1/SearchPort/search",
+        "body": {
+          "collectionNames": [
+            "English_Client_Center"
+          ],
+          "query": "uve",
+          "page": "screener"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.TradeBondLadder/V1/bondladder/quotes",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"side\"],\"msg\":\"Input should be 'BUY'\",\"input\":\"Bid\",\"ctx\":{\"expected\":\"'BUY'\"}}]}",
+      "request": {
+        "path": "/api/is.TradeBondLadder/V1/bondladder/quotes",
+        "body": {
+          "accountNumber": "1",
+          "commonSecurityGrpCode": "CD",
+          "maturityDateFrom": 1799964859402,
+          "maturityDateTo": 1802643259402,
+          "pricingQuantity": 3,
+          "side": "Bid"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.myProfileExpWeb/V1/Account/address",
+      "reason": "answered 422: {\"detail\":\"Enter a street address, city, state and 5-digit ZIP Code.\"}",
+      "request": {
+        "path": "/api/is.myProfileExpWeb/V1/Account/address",
+        "body": {
+          "accountId": 4
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.myProfileExpWeb/V1/Customer/address",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"type\"],\"msg\":\"Input should be 'HomeOrLegal' or 'Mailing'\",\"input\":\"live\",\"ctx\":{\"expected\":\"'HomeOrLegal' or '",
+      "request": {
+        "path": "/api/is.myProfileExpWeb/V1/Customer/address",
+        "body": {
+          "type": "live"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.myProfileExpWeb/V1/Customer/phone",
+      "reason": "answered 422: {\"detail\":\"At least one phone number is required.\"}",
+      "request": {
+        "path": "/api/is.myProfileExpWeb/V1/Customer/phone",
+        "body": {
+          "mobile": {},
+          "home": {},
+          "work": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.myProfileExpWeb/V1/Customer/sms/enroll",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/is.myProfileExpWeb/V1/Customer/sms/verify",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"code\"],\"msg\":\"String should have at least 6 characters\",\"input\":\"ZAR\",\"ctx\":{\"min_length\":6}}]}",
+      "request": {
+        "path": "/api/is.myProfileExpWeb/V1/Customer/sms/verify",
+        "body": {
+          "code": "ZAR"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.preferencesHubWeb/V1/PreferencesHubExperience/Preferences/update-toggle",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/is.trustedcontactWeb/V1/TrustedContacts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":2}]}",
+      "request": {
+        "path": "/api/is.trustedcontactWeb/V1/TrustedContacts",
+        "body": {
+          "id": 2,
+          "profileId": "1"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/is.trustedcontactWeb/V1/TrustedContacts/trustedcontacts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":2}]}",
+      "request": {
+        "path": "/api/is.trustedcontactWeb/V1/TrustedContacts/trustedcontacts",
+        "body": {
+          "id": 2,
+          "firstName": "TRUSTED",
+          "lastName": "CONTACT"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/is.trustedcontactWeb/V1/TrustedContacts/trustedcontacts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":2}]}",
+      "request": {
+        "path": "/api/is.trustedcontactWeb/V1/TrustedContacts/trustedcontacts",
+        "body": {
+          "id": 2,
+          "firstName": "TRUSTED",
+          "lastName": "CONTACT"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/onboard/application",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"answers\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"prof",
+      "request": {
+        "path": "/api/onboard/application",
+        "body": {
+          "step": "terms",
+          "answers": "{\"profile\": {\"email\": \"joyce.chung@example.com\", \"mobile_phone\": \"4055550187\", \"home\": {\"line1\": \"1420 N CLASSEN BLVD APT 3B\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73106\", \"international\": null, \"citizenship\": \"United States\"}, \"mailing_same\": false, \"mailing\": {\"line1\": \"PO BOX 20541\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73156\"}}, \"trusted_contacts\": [{\"first_name\": \"Marcus\", \"last_name\": \"Chung\", \"relationship\": \"Sibling\", \"country\": \"United States of America (the)\", \"phone\": null, \"email\": \"marcus.chung@example.com\", \"address\": {\"line1\": \"2209 NW 178th St\", \"line2\": \"\", \"city\": \"Edmond\", \"state\": \"OK\", \"postal_code\": \"73012\"}}, {\"first_name\": \"Hannah\", \"last_name\": \"Whitfield\", \"relationship\": \"Friend\", \"country\": \"United Kingdom of Great Britain and Northern Ireland (the)\", \"phone\": \"2079460321\", \"email\": null, \"address\": null}], \"purposes\": [\"General purposes\", \"College\"], \"purpose_other\": \"Home down payment\", \"sources\": [\"Salary, wages, or savings\", \"Investment capital gains\"], \"source_other\": \"Rental income\", \"employment\": {\"status\": \"Employed\", \"occupation\": \"Other\", \"occupation_other\": \"Clinical Informatics\", \"employer_name\": \"Prairie Ridge Health Systems\", \"employer_address\": {\"line1\": \"800 RESEARCH PKWY\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73104\"}}, \"regulatory\": {\"director\": true, \"director_symbols\": [\"PAYC\", \"DVN\"], \"beneficial_interest\": true, \"employer_letter\": false, \"employer_letter_file\": \"authorization-letter.pdf\"}, \"paperless\": {\"statements\": true, \"confirmations\": true, \"shareholder\": false, \"tax\": false}, \"trading\": {\"margin\": true, \"options\": true, \"thinkorswim\": false, \"options_level\": 1}, \"suitability\": {\"marital_status\": \"Single\", \"dependents\": 0, \"total_net_worth\": 250000, \"liquid_net_worth\": 110000, \"annual_income\": 96000, \"experience\": {\"stocks\": {\"knowledge\": \"Good\", \"years\": 6, \"trades_per_year\": 12, \"amount_per_trade\": 2500}, \"options\": {\"knowledge\": \"Limited\", \"years\": 1, \"trades_per_year\": 4, \"amount_per_trade\": 800}, \"bonds\": {\"knowledge\": \"Limited\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}, \"commodities\": {\"knowledge\": \"None\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}, \"other\": {\"knowledge\": \"DeclinedToProvide\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}}}, \"agreements\": {\"esign\": true, \"crs\": true, \"paperless\": true, \"margin\": true, \"cash\": false, \"backup_withholding\": null, \"irs\": false, \"contract\": false}}"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/onboard/application/submit",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"answers\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"prof",
+      "request": {
+        "path": "/api/onboard/application/submit",
+        "body": {
+          "step": "terms",
+          "answers": "{\"profile\": {\"email\": \"joyce.chung@example.com\", \"mobile_phone\": \"4055550187\", \"home\": {\"line1\": \"1420 N CLASSEN BLVD APT 3B\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73106\", \"international\": null, \"citizenship\": \"United States\"}, \"mailing_same\": false, \"mailing\": {\"line1\": \"PO BOX 20541\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73156\"}}, \"trusted_contacts\": [{\"first_name\": \"Marcus\", \"last_name\": \"Chung\", \"relationship\": \"Sibling\", \"country\": \"United States of America (the)\", \"phone\": null, \"email\": \"marcus.chung@example.com\", \"address\": {\"line1\": \"2209 NW 178th St\", \"line2\": \"\", \"city\": \"Edmond\", \"state\": \"OK\", \"postal_code\": \"73012\"}}, {\"first_name\": \"Hannah\", \"last_name\": \"Whitfield\", \"relationship\": \"Friend\", \"country\": \"United Kingdom of Great Britain and Northern Ireland (the)\", \"phone\": \"2079460321\", \"email\": null, \"address\": null}], \"purposes\": [\"General purposes\", \"College\"], \"purpose_other\": \"Home down payment\", \"sources\": [\"Salary, wages, or savings\", \"Investment capital gains\"], \"source_other\": \"Rental income\", \"employment\": {\"status\": \"Employed\", \"occupation\": \"Other\", \"occupation_other\": \"Clinical Informatics\", \"employer_name\": \"Prairie Ridge Health Systems\", \"employer_address\": {\"line1\": \"800 RESEARCH PKWY\", \"line2\": \"\", \"city\": \"OKLAHOMA CITY\", \"state\": \"OK\", \"postal_code\": \"73104\"}}, \"regulatory\": {\"director\": true, \"director_symbols\": [\"PAYC\", \"DVN\"], \"beneficial_interest\": true, \"employer_letter\": false, \"employer_letter_file\": \"authorization-letter.pdf\"}, \"paperless\": {\"statements\": true, \"confirmations\": true, \"shareholder\": false, \"tax\": false}, \"trading\": {\"margin\": true, \"options\": true, \"thinkorswim\": false, \"options_level\": 1}, \"suitability\": {\"marital_status\": \"Single\", \"dependents\": 0, \"total_net_worth\": 250000, \"liquid_net_worth\": 110000, \"annual_income\": 96000, \"experience\": {\"stocks\": {\"knowledge\": \"Good\", \"years\": 6, \"trades_per_year\": 12, \"amount_per_trade\": 2500}, \"options\": {\"knowledge\": \"Limited\", \"years\": 1, \"trades_per_year\": 4, \"amount_per_trade\": 800}, \"bonds\": {\"knowledge\": \"Limited\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}, \"commodities\": {\"knowledge\": \"None\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}, \"other\": {\"knowledge\": \"DeclinedToProvide\", \"years\": null, \"trades_per_year\": null, \"amount_per_trade\": null}}}, \"agreements\": {\"esign\": true, \"crs\": true, \"paperless\": true, \"margin\": true, \"cash\": false, \"backup_withholding\": null, \"irs\": false, \"contract\": false}}"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/analysis/submitMailSubscription.action",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/pcu/mp/deletePortfolio.action",
+      "reason": "answered 404: {\"detail\":\"Portfolio not found\"}",
+      "request": {
+        "path": "/api/pcu/mp/deletePortfolio.action",
+        "body": {
+          "portfolioId": 4
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/mp/enRiskProfileResults.action",
+      "reason": "answered 422: {\"detail\":\"Please select a response for Question # 1\"}",
+      "request": {
+        "path": "/api/pcu/mp/enRiskProfileResults.action",
+        "body": {
+          "enRiskQuestionnaireView": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/mp/riskProfileResults.action",
+      "reason": "answered 422: {\"detail\":\"Please select a response for Question # 1\"}",
+      "request": {
+        "path": "/api/pcu/mp/riskProfileResults.action",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/mp/saveManagePortfolioHoldings.action",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/pcu/mp/updatePortfolio.action",
+      "reason": "answered 422: {\"detail\":\"Portfolio name cannot be empty\"}",
+      "request": {
+        "path": "/api/pcu/mp/updatePortfolio.action",
+        "body": {
+          "portfolioId": 0,
+          "riskProfileCode": "103",
+          "accountIds": [
+            3
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/osh/enSaveOSHAccount.action",
+      "reason": "answered 422: {\"detail\":\"holdingsTypeCd must be EA for this action\"}",
+      "request": {
+        "path": "/api/pcu/osh/enSaveOSHAccount.action",
+        "body": {
+          "operationCreate": true,
+          "oshAccount": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/pcu/osh/saveOSHAccount.action",
+      "reason": "answered 422: {\"detail\":\"Please enter an Account Name/Number.\"}",
+      "request": {
+        "path": "/api/pcu/osh/saveOSHAccount.action",
+        "body": {
+          "operationCreate": true,
+          "oshAccount": {}
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/plan",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"step\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"terms\"}]}",
+      "request": {
+        "path": "/api/plan",
+        "body": {
+          "step": "terms",
+          "person": {},
+          "marital_status": "Single",
+          "state_of_residence": "Oklahoma"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/plan/simulate",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"step\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"terms\"}]}",
+      "request": {
+        "path": "/api/plan/simulate",
+        "body": {
+          "step": "terms",
+          "person": {},
+          "marital_status": "Single",
+          "state_of_residence": "Oklahoma"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/research/legacy/charts/saved",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"config\",\"symbol\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"config\",\"range\"],\"msg\":\"Field ",
+      "request": {
+        "path": "/api/research/legacy/charts/saved",
+        "body": {
+          "name": "$30,000, CD, 3YR, 3 Rung",
+          "is_default": 1,
+          "config": {}
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/charts/saved/{chart_id}",
+      "reason": "answered 404: {\"detail\":\"Saved chart not found\"}",
+      "request": {
+        "path": "/api/research/legacy/charts/saved/1228",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/research/legacy/compare/custom-view",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"tool\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"list_type\",\"loc\":[\"body\",\"fields\"],\"msg\":\"Input should be a va",
+      "request": {
+        "path": "/api/research/legacy/compare/custom-view",
+        "body": {
+          "name": "Global Real Estate",
+          "fields": "[\"IDCCurrentYield\", \"IDCCallIndicatorYN\", \"IDCCallPrice\", \"IDCPrice\", \"IDCConvertibleIndicator\", \"IDCCumulativeIndicator\", \"IDCSandPRating\", \"IDCMoodyRating\", \"IDCGICsSector\", \"IDCTicker\", \"IDCDescription1\", \"IDCDescription2\", \"IDCCommonTicker\", \"IDCCallDate\"]"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/research/legacy/etfs/comparisons",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[\\\"SCHD\\\", \\\"DIVB\\\", \\\"\\\", \\\"\\\", \\\"\\\"]\"}]}",
+      "request": {
+        "path": "/api/research/legacy/etfs/comparisons",
+        "body": {
+          "name": "Dividend income",
+          "symbols": "[\"SCHD\", \"DIVB\", \"\", \"\", \"\"]"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/etfs/comparisons/{name}",
+      "reason": "answered 404: {\"detail\":\"Saved comparison not found\"}",
+      "request": {
+        "path": "/api/research/legacy/etfs/comparisons/Dividend income",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/news/saved-stories/{story_id}",
+      "reason": "answered 404: {\"detail\":\"Story is not saved\"}",
+      "request": {
+        "path": "/api/research/legacy/news/saved-stories/1322",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/news/searches",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"query\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/research/legacy/news/searches",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/research/legacy/stocks/comparisons",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[\\\"SCHD\\\", \\\"DIVB\\\", \\\"\\\", \\\"\\\", \\\"\\\"]\"}]}",
+      "request": {
+        "path": "/api/research/legacy/stocks/comparisons",
+        "body": {
+          "name": "Dividend income",
+          "symbols": "[\"SCHD\", \"DIVB\", \"\", \"\", \"\"]"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/legacy/stocks/comparisons/{name}",
+      "reason": "answered 404: {\"detail\":\"Saved comparison not found\"}",
+      "request": {
+        "path": "/api/research/legacy/stocks/comparisons/Dividend income",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/research/legacy/stocks/peer-companies",
+      "reason": "answered 409: {\"detail\":\"MSFT is already in Your Companies.\"}",
+      "request": {
+        "path": "/api/research/legacy/stocks/peer-companies",
+        "body": {
+          "symbol": "MSFT"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/research/tools/compare/comparisons",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[\\\"SCHD\\\", \\\"DIVB\\\", \\\"\\\", \\\"\\\", \\\"\\\"]\"}]}",
+      "request": {
+        "path": "/api/research/tools/compare/comparisons",
+        "body": {
+          "toolType": "stock",
+          "name": "Dividend income",
+          "symbols": "[\"SCHD\", \"DIVB\", \"\", \"\", \"\"]"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/research/tools/compare/comparisons/{comparison_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"symbols\"],\"msg\":\"Input should be a valid list\",\"input\":\"[\\\"SCHD\\\", \\\"DIVB\\\", \\\"\\\", \\\"\\\", \\\"\\\"]\"}]}",
+      "request": {
+        "path": "/api/research/tools/compare/comparisons/5",
+        "body": {
+          "name": "Dividend income",
+          "symbols": "[\"SCHD\", \"DIVB\", \"\", \"\", \"\"]"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/research/tools/compare/custom-view",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"toolType\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a ",
+      "request": {
+        "path": "/api/research/tools/compare/custom-view",
+        "body": {
+          "id": 456,
+          "name": "Global Real Estate",
+          "rows": []
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/research/tools/compare/custom-view",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"toolType\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/research/tools/compare/custom-view",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/research/tools/compare/custom-view/active",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"toolType\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a ",
+      "request": {
+        "path": "/api/research/tools/compare/custom-view/active",
+        "body": {
+          "id": 20
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/research/tools/screeners/saved-screens",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"criteria\"],\"msg\":\"Input should be a valid list\",\"input\":\"GEV\"}]}",
+      "request": {
+        "path": "/api/research/tools/screeners/saved-screens",
+        "body": {
+          "universe": "preferred",
+          "name": "Technicals",
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/research/tools/screeners/saved-screens/{screen_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"criteria\"],\"msg\":\"Input should be a valid list\",\"input\":\"GEV\"}]}",
+      "request": {
+        "path": "/api/research/tools/screeners/saved-screens/56",
+        "body": {
+          "name": "Technicals",
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/schwab-screeners/v1/limitedAvailabilityMutualFunds",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/schwab-screeners/v1/sectorStockList",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/themes/positions/{basket_id}/orders",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"action\"],\"msg\":\"Input should be 'buy', 'sell' or 'sell_all'\",\"input\":\"buy_to_open\",\"ctx\":{\"expected\":\"'buy', '",
+      "request": {
+        "path": "/api/themes/positions/54/orders",
+        "body": {
+          "action": "buy_to_open"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/themes/{slug}/customize",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"holdings\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",",
+      "request": {
+        "path": "/api/themes/workforce-diversity-leaders/customize",
+        "body": {
+          "name": "Cyber Security",
+          "holdings": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/themes/{slug}/invested",
+      "reason": "answered 422: {\"detail\":\"Orders do not match a trade of this theme in this account\"}",
+      "request": {
+        "path": "/api/themes/cyber-security/invested",
+        "body": {
+          "client_theme_id": 2,
+          "account_id": 4,
+          "amount": 249.71,
+          "order_ids": [
+            41,
+            42
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/agreements/{code}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"path\",\"code\"],\"msg\":\"Input should be 'extended_hours', 'leveraged_etf' or 'stop_orders'\",\"input\":\"ZAR\",\"ctx\":{\"expect",
+      "request": {
+        "path": "/api/trade/agreements/ZAR",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/baskets",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"legs\"],\"msg\":\"Input should be a valid list\",\"input\":\"[{\\\"Symbol\\\": \\\"NVDA  261218P00455000\\\", \\\"PutCallInd\\\": \\\"P\\",
+      "request": {
+        "path": "/api/trade/baskets",
+        "body": {
+          "account_id": 5,
+          "theme_id": 2,
+          "amount": 500.0,
+          "legs": "[{\"Symbol\": \"NVDA  261218P00455000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 455.00 P\", \"Bid\": 238.05, \"Ask\": 245.25, \"Range\": \"ITM\", \"StrikePrice\": 455, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 30, \"LastSize\": 0, \"Last\": 0, \"Mark\": 241.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 241.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 247.051, \"Extrinsic\": -247.051, \"BreakEven\": 213.35}, {\"Symbol\": \"NVDA  261218P00460000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 460.00 P\", \"Bid\": 243.05, \"Ask\": 250.25, \"Range\": \"ITM\", \"StrikePrice\": 460, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 25, \"LastSize\": 0, \"Last\": 0, \"Mark\": 246.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 246.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 252.051, \"Extrinsic\": -252.051, \"BreakEven\": 213.35}]"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"exchange\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"NYSE\"}",
+      "request": {
+        "path": "/api/trade/orders",
+        "body": {
+          "account_id": 5,
+          "option_id": 415032,
+          "symbol": "TEM",
+          "trade_type": "call",
+          "action": "buy_to_open",
+          "unit": "shares",
+          "quantity": 1.0,
+          "order_type": "walk_limit",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day",
+          "all_or_none": 0,
+          "reinvest_dividends": 0,
+          "exchange": "NYSE"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders/batch",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"orders\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",\"m",
+      "request": {
+        "path": "/api/trade/orders/batch",
+        "body": {
+          "orders": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders/conditional",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"orders\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",\"m",
+      "request": {
+        "path": "/api/trade/orders/conditional",
+        "body": {
+          "condition": "OCO",
+          "orders": [],
+          "criteria": "GEV"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders/preview",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"exchange\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"NYSE\"}",
+      "request": {
+        "path": "/api/trade/orders/preview",
+        "body": {
+          "account_id": 5,
+          "option_id": 415032,
+          "symbol": "TEM",
+          "trade_type": "call",
+          "action": "buy_to_open",
+          "unit": "shares",
+          "quantity": 1.0,
+          "order_type": "walk_limit",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day",
+          "all_or_none": 0,
+          "reinvest_dividends": 0,
+          "exchange": "NYSE"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders/saved",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"exchange\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"NYSE\"}",
+      "request": {
+        "path": "/api/trade/orders/saved",
+        "body": {
+          "account_id": 5,
+          "option_id": 415032,
+          "symbol": "TEM",
+          "trade_type": "call",
+          "action": "buy_to_open",
+          "unit": "shares",
+          "quantity": 1.0,
+          "order_type": "walk_limit",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day",
+          "all_or_none": 0,
+          "reinvest_dividends": 0,
+          "exchange": "NYSE"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/trade/orders/saved/{order_id}",
+      "reason": "answered 404: {\"detail\":\"Saved order not found\"}",
+      "request": {
+        "path": "/api/trade/orders/saved/61",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/trade/orders/{order_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"exchange\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"NYSE\"}",
+      "request": {
+        "path": "/api/trade/orders/61",
+        "body": {
+          "account_id": 4,
+          "option_id": 175483,
+          "symbol": "TEM",
+          "trade_type": "call",
+          "action": "buy_to_open",
+          "unit": "shares",
+          "quantity": 1.0,
+          "order_type": "walk_limit",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day",
+          "all_or_none": 0,
+          "reinvest_dividends": 0,
+          "exchange": "NYSE"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/orders/{order_id}/change/preview",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"exchange\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"NYSE\"}",
+      "request": {
+        "path": "/api/trade/orders/61/change/preview",
+        "body": {
+          "account_id": 4,
+          "option_id": 175483,
+          "symbol": "WGO",
+          "trade_type": "call",
+          "action": "buy_to_open",
+          "unit": "shares",
+          "quantity": 1.0,
+          "order_type": "walk_limit",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day",
+          "all_or_none": 0,
+          "reinvest_dividends": 0,
+          "exchange": "NYSE"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/trade/orders/{order_id}/reinvest",
+      "reason": "answered 422: {\"detail\":\"Dividend reinvestment can only be changed on stock and ETF orders\"}",
+      "request": {
+        "path": "/api/trade/orders/61/reinvest",
+        "body": {
+          "reinvest_dividends": 0
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/spreads",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"strategy\"],\"msg\":\"Input should be 'vertical_call', 'vertical_put', 'calendar_call', 'calendar_put', 'diagonal_",
+      "request": {
+        "path": "/api/trade/spreads",
+        "body": {
+          "account_id": 5,
+          "symbol": "TEM",
+          "strategy": "The investment seeks to track as closely as possible, before fees and expenses, the total return of the Schwab Crypto Thematic Index that is designed to deliver global exposure to companies that may benefit from the development or utilization of cryptocurrencies (including bitcoin) and other digital assets, and the business activities connected to blockchain and other distributed ledger technology. The fund will not invest in cryptocurrency or digital assets directly. The investment adviser typically seeks to track the total return of the index by replicating the index. It is non-diversified.",
+          "legs": "[{\"Symbol\": \"NVDA  261218P00455000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 455.00 P\", \"Bid\": 238.05, \"Ask\": 245.25, \"Range\": \"ITM\", \"StrikePrice\": 455, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 30, \"LastSize\": 0, \"Last\": 0, \"Mark\": 241.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 241.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 247.051, \"Extrinsic\": -247.051, \"BreakEven\": 213.35}, {\"Symbol\": \"NVDA  261218P00460000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 460.00 P\", \"Bid\": 243.05, \"Ask\": 250.25, \"Range\": \"ITM\", \"StrikePrice\": 460, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 25, \"LastSize\": 0, \"Last\": 0, \"Mark\": 246.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 246.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 252.051, \"Extrinsic\": -252.051, \"BreakEven\": 213.35}]",
+          "order_type": "market",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/spreads/preview",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"strategy\"],\"msg\":\"Input should be 'vertical_call', 'vertical_put', 'calendar_call', 'calendar_put', 'diagonal_",
+      "request": {
+        "path": "/api/trade/spreads/preview",
+        "body": {
+          "account_id": 5,
+          "symbol": "TEM",
+          "strategy": "The investment seeks to track as closely as possible, before fees and expenses, the total return of the Schwab Crypto Thematic Index that is designed to deliver global exposure to companies that may benefit from the development or utilization of cryptocurrencies (including bitcoin) and other digital assets, and the business activities connected to blockchain and other distributed ledger technology. The fund will not invest in cryptocurrency or digital assets directly. The investment adviser typically seeks to track the total return of the index by replicating the index. It is non-diversified.",
+          "legs": "[{\"Symbol\": \"NVDA  261218P00455000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 455.00 P\", \"Bid\": 238.05, \"Ask\": 245.25, \"Range\": \"ITM\", \"StrikePrice\": 455, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 30, \"LastSize\": 0, \"Last\": 0, \"Mark\": 241.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 241.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 247.051, \"Extrinsic\": -247.051, \"BreakEven\": 213.35}, {\"Symbol\": \"NVDA  261218P00460000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 460.00 P\", \"Bid\": 243.05, \"Ask\": 250.25, \"Range\": \"ITM\", \"StrikePrice\": 460, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 25, \"LastSize\": 0, \"Last\": 0, \"Mark\": 246.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 246.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 252.051, \"Extrinsic\": -252.051, \"BreakEven\": 213.35}]",
+          "order_type": "market",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/trade/spreads/saved",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"strategy\"],\"msg\":\"Input should be 'vertical_call', 'vertical_put', 'calendar_call', 'calendar_put', 'diagonal_",
+      "request": {
+        "path": "/api/trade/spreads/saved",
+        "body": {
+          "account_id": 5,
+          "symbol": "TEM",
+          "strategy": "The investment seeks to track as closely as possible, before fees and expenses, the total return of the Schwab Crypto Thematic Index that is designed to deliver global exposure to companies that may benefit from the development or utilization of cryptocurrencies (including bitcoin) and other digital assets, and the business activities connected to blockchain and other distributed ledger technology. The fund will not invest in cryptocurrency or digital assets directly. The investment adviser typically seeks to track the total return of the index by replicating the index. It is non-diversified.",
+          "legs": "[{\"Symbol\": \"NVDA  261218P00455000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 455.00 P\", \"Bid\": 238.05, \"Ask\": 245.25, \"Range\": \"ITM\", \"StrikePrice\": 455, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 30, \"LastSize\": 0, \"Last\": 0, \"Mark\": 241.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 241.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 247.051, \"Extrinsic\": -247.051, \"BreakEven\": 213.35}, {\"Symbol\": \"NVDA  261218P00460000\", \"PutCallInd\": \"P\", \"Description\": \"NVDA 12/18/2026 460.00 P\", \"Bid\": 243.05, \"Ask\": 250.25, \"Range\": \"ITM\", \"StrikePrice\": 460, \"TotalVolume\": 0, \"SettlementType\": \"\", \"BidSize\": 25, \"AskSize\": 25, \"LastSize\": 0, \"Last\": 0, \"Mark\": 246.65, \"High\": 0, \"Low\": 0, \"High52Week\": 0, \"Low52Week\": 0, \"NetChange\": 0, \"Open\": 0, \"Close\": 246.34, \"OpenInterest\": 0, \"ChgPct\": 0, \"LastTradeTime\": \"\", \"Intrinsic\": 252.051, \"Extrinsic\": -252.051, \"BreakEven\": 213.35}]",
+          "order_type": "market",
+          "walk_start_price": 5.1,
+          "walk_end_price": 5.4,
+          "walk_price_increment": 0.05,
+          "walk_time_increment": 10,
+          "timing": "day"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/tradesource/MutualFunds/Summary/GrowthOfTenKChart",
+      "reason": "answered 422: {\"detail\":[{\"loc\":[\"symbol\"],\"msg\":\"Field required\"}]}",
+      "request": {
+        "path": "/api/tradesource/MutualFunds/Summary/GrowthOfTenKChart",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/tradesource/Symbol/Validation",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"symbolList\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/tradesource/Symbol/Validation",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/tradesource/chartapi/series",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"elements\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",",
+      "request": {
+        "path": "/api/tradesource/chartapi/series",
+        "body": {
+          "days": 365,
+          "elements": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/transfers",
+      "reason": "answered 422: {\"detail\":\"Amount exceeds available cash\"}",
+      "request": {
+        "path": "/api/transfers",
+        "body": {
+          "from_key": "schwab:2",
+          "to_key": "bank:1",
+          "amount": 250.0,
+          "frequency": "One-time",
+          "transfer_date": "2026-12-07",
+          "federal_percent": 0.0,
+          "state_percent": 0.0,
+          "consent": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/transfers/banks",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\"],\"msg\":\"Value error, Account numbers must match\",\"input\":{\"account_id\":5,\"routing_number\":\"103000648\",\"account_nu",
+      "request": {
+        "path": "/api/transfers/banks",
+        "body": {
+          "account_id": 5,
+          "routing_number": "103000648",
+          "account_number": "000004417",
+          "confirm_account_number": "000123456789",
+          "account_type": "savings",
+          "nickname": "Chase Savings",
+          "consent": true
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/transfers/banks/{bank_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/watchlists",
+      "reason": "answered 409: {\"detail\":\"A watchlist named \\\"Cyber Security\\\" already exists\"}",
+      "request": {
+        "path": "/api/watchlists",
+        "body": {
+          "name": "Cyber Security"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/watchlists/{watchlist_id}/items/{item_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"item_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"BONDS_MUNIA_30Y",
+      "request": {
+        "path": "/api/watchlists/2/items/BONDS_MUNIA_30YR+",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "DELETE /api/watchlists/{watchlist_id}/items/{item_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"item_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"BONDS_MUNIA_30Y",
+      "request": {
+        "path": "/api/watchlists/2/items/BONDS_MUNIA_30YR+",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/wires/preview",
+      "reason": "succeeded but changed nothing in the DB"
+    }
+  ]
+}

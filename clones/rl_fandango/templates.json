@@ -1,0 +1,761 @@
+{
+  "templates": [
+    {
+      "endpoint": "PUT /api/accounts/fan-alerts/{movie_id}",
+      "inputs": {
+        "movie_id": {
+          "table": "movies",
+          "column": "id",
+          "example": 247297
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "fan_alerts",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "movie_id": "{input.movie_id}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 21
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"fan_alerts\" (\"id\", \"user_id\", \"movie_id\", \"created_at\") VALUES ({new_id}, {actor}, {input.movie_id}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/fan-alerts/247297",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "fan_alerts"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/accounts/fanclub",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "is_fanclub_member": "{actor}",
+            "fanclub_joined_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "fanclub_joined_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"is_fanclub_member\" = {actor}, \"fanclub_joined_at\" = {now}, \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/fanclub",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/accounts/favorites/movies/{movie_id}",
+      "inputs": {
+        "movie_id": {
+          "table": "movies",
+          "column": "id",
+          "example": 247297
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "favorite_movies",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "movie_id": "{input.movie_id}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 36
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"favorite_movies\" (\"id\", \"user_id\", \"movie_id\", \"created_at\") VALUES ({new_id}, {actor}, {input.movie_id}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/favorites/movies/247297",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "favorite_movies"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/accounts/favorites/theaters/{theater_id}",
+      "inputs": {
+        "theater_id": {
+          "table": "theaters",
+          "column": "id",
+          "example": "AAXMB"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "favorite_theaters",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "theater_id": "{input.theater_id}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 27
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"favorite_theaters\" (\"id\", \"user_id\", \"theater_id\", \"created_at\") VALUES ({new_id}, {actor}, {input.theater_id}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/favorites/theaters/AAXMB",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "favorite_theaters"
+      ]
+    },
+    {
+      "endpoint": "POST /api/accounts/payment-methods",
+      "inputs": {},
+      "literal_inputs": {
+        "number": "4111 1111 1111 1111",
+        "expMonth": 12,
+        "expYear": 2029,
+        "securityCode": "123",
+        "billingZip": "10001"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "payment_methods",
+          "values": {
+            "is_default": 0
+          },
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "payment_methods",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "card_brand": "Visa",
+            "last4": "1111",
+            "exp_month": "{input.expMonth}",
+            "exp_year": "{input.expYear}",
+            "billing_zip": "{input.billingZip}",
+            "is_default": 1,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 14
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"payment_methods\" SET \"is_default\" = 0 WHERE \"id\" = 1",
+        "INSERT INTO \"payment_methods\" (\"id\", \"user_id\", \"card_brand\", \"last4\", \"exp_month\", \"exp_year\", \"billing_zip\", \"is_default\", \"created_at\") VALUES ({new_id}, {actor}, 'Visa', '1111', {input.expMonth}, {input.expYear}, {input.billingZip}, 1, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/payment-methods",
+        "body": {
+          "number": "4111 1111 1111 1111",
+          "expMonth": 12,
+          "expYear": 2029,
+          "securityCode": "123",
+          "billingZip": "10001"
+        },
+        "status": 201
+      },
+      "tables": [
+        "payment_methods"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/accounts/payment-methods/{card_id}",
+      "inputs": {
+        "card_id": {
+          "table": "rewards_cards",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "payment_methods",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.card_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"payment_methods\" WHERE \"id\" = {input.card_id}"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/payment-methods/2",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "payment_methods"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/accounts/payment-methods/{card_id}/default",
+      "inputs": {
+        "card_id": {
+          "table": "rewards_cards",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "payment_methods",
+          "values": {
+            "is_default": 0
+          },
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "payment_methods",
+          "values": {
+            "is_default": 1
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.card_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"payment_methods\" SET \"is_default\" = 0 WHERE \"id\" = 1",
+        "UPDATE \"payment_methods\" SET \"is_default\" = 1 WHERE \"id\" = {input.card_id}"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/payment-methods/2/default",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "payment_methods"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/accounts/ratings/{movie_id}",
+      "inputs": {
+        "movie_id": {
+          "table": "movies",
+          "column": "id",
+          "example": 247297
+        },
+        "stars": {
+          "table": "movie_ratings",
+          "column": "stars",
+          "example": 3.0
+        },
+        "review": {
+          "table": "movie_ratings",
+          "column": "review",
+          "example": ""
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "movie_ratings",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "movie_id": "{input.movie_id}",
+            "stars": "{input.stars}",
+            "review": "",
+            "created_at": "{now}",
+            "updated_at": "{now}",
+            "display_name": "Maya T",
+            "is_verified": 0
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 2341
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"movie_ratings\" (\"id\", \"user_id\", \"movie_id\", \"stars\", \"review\", \"created_at\", \"updated_at\", \"display_name\", \"is_verified\") VALUES ({new_id}, {actor}, {input.movie_id}, {input.stars}, '', {now}, {now}, 'Maya T', 0)"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/ratings/247297",
+        "body": {
+          "stars": 3.0,
+          "review": ""
+        },
+        "status": 200
+      },
+      "tables": [
+        "movie_ratings"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/accounts/rewards/{program_id}",
+      "inputs": {
+        "program_id": {
+          "table": "theater_rewards_programs",
+          "column": "id",
+          "example": 129
+        }
+      },
+      "literal_inputs": {
+        "cardNumber": "6018 4412 7735 0091"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "rewards_cards",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "program_id": "{input.program_id}",
+            "card_number": "{input.cardNumber}",
+            "created_at": "{now}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 14
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"rewards_cards\" (\"id\", \"user_id\", \"program_id\", \"card_number\", \"created_at\", \"updated_at\") VALUES ({new_id}, {actor}, {input.program_id}, {input.cardNumber}, {now}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/rewards/129",
+        "body": {
+          "cardNumber": "6018 4412 7735 0091"
+        },
+        "status": 200
+      },
+      "tables": [
+        "rewards_cards"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/accounts/settings/basic",
+      "inputs": {},
+      "literal_inputs": {
+        "firstName": "Maya"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "last_name": "",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"last_name\" = '', \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/settings/basic",
+        "body": {
+          "firstName": "Maya"
+        },
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/accounts/settings/email",
+      "inputs": {},
+      "literal_inputs": {
+        "newEmail": "new.address@example.com",
+        "confirmEmail": "new.address@example.com"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "email": "{input.newEmail}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"email\" = {input.newEmail}, \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/settings/email",
+        "body": {
+          "newEmail": "new.address@example.com",
+          "confirmEmail": "new.address@example.com"
+        },
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/accounts/settings/personalization",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "zip_code": null,
+            "birthday_month": null,
+            "birthday_day": null,
+            "favorite_genres_json": "[]",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"zip_code\" = NULL, \"birthday_month\" = NULL, \"birthday_day\" = NULL, \"favorite_genres_json\" = '[]', \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/accounts/settings/personalization",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/napi/location",
+      "inputs": {},
+      "literal_inputs": {
+        "location": "90210"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "recent_locations",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "label": "{input.location}",
+            "zip": "{input.location}",
+            "used_at": "{now}"
+          },
+          "formats": {
+            "used_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "location_zip": "{input.location}",
+            "location_label": "Beverly Hills, CA",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"recent_locations\" (\"id\", \"user_id\", \"label\", \"zip\", \"used_at\") VALUES ({new_id}, {actor}, {input.location}, {input.location}, {now})",
+        "UPDATE \"users\" SET \"location_zip\" = {input.location}, \"location_label\" = 'Beverly Hills, CA', \"updated_at\" = {now} WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/napi/location",
+        "body": {
+          "location": "90210"
+        },
+        "status": 200
+      },
+      "tables": [
+        "recent_locations",
+        "users"
+      ]
+    },
+    {
+      "endpoint": "POST /api/napi/newFanReviews",
+      "inputs": {
+        "review": {
+          "table": "movie_ratings",
+          "column": "review",
+          "example": "Solid. Not perfect but I'd watch it again."
+        }
+      },
+      "literal_inputs": {
+        "movieId": 240033,
+        "rating": 3.5,
+        "displayName": "Maya T"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "movie_ratings",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "movie_id": "{input.movieId}",
+            "stars": "{input.rating}",
+            "review": "{input.review}",
+            "created_at": "{now}",
+            "updated_at": "{now}",
+            "display_name": "{input.displayName}",
+            "is_verified": 0
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 2341
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"movie_ratings\" (\"id\", \"user_id\", \"movie_id\", \"stars\", \"review\", \"created_at\", \"updated_at\", \"display_name\", \"is_verified\") VALUES ({new_id}, {actor}, {input.movieId}, {input.rating}, {input.review}, {now}, {now}, {input.displayName}, 0)"
+      ],
+      "learned_from": {
+        "path": "/api/napi/newFanReviews",
+        "body": {
+          "movieId": 240033,
+          "rating": 3.5,
+          "displayName": "Maya T",
+          "review": "Solid. Not perfect but I'd watch it again."
+        },
+        "status": 200
+      },
+      "tables": [
+        "movie_ratings"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/ExpressMobileTicketingService/Reservations",
+      "reason": "answered 404: {\"detail\":\"Reservation not found\"}",
+      "request": {
+        "path": "/api/ExpressMobileTicketingService/Reservations",
+        "body": {
+          "reservationId": "r_8f2c1a"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/accounts/email-preferences",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/accounts/fan-alerts/{movie_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/accounts/fanclub",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/accounts/favorites/movies/{movie_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/accounts/favorites/theaters/{theater_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/accounts/orders/{order_id}/refund",
+      "reason": "answered 409: {\"detail\":\"This showtime has already started, so it can no longer be refunded online.\"}",
+      "request": {
+        "path": "/api/accounts/orders/17/refund",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/accounts/orders/{order_id}/refund/verify",
+      "reason": "answered 422: {\"detail\":\"We couldn't find an order matching that email address and confirmation number. Please check both and try again.\"}",
+      "request": {
+        "path": "/api/accounts/orders/17/refund/verify",
+        "body": {
+          "email": "maya.thompson@gmail.com",
+          "confirmationNumber": "A0180809415"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/accounts/payment-methods/{card_id}",
+      "reason": "answered 422: {\"detail\":\"Please enter a valid 4-digit security code.\"}",
+      "request": {
+        "path": "/api/accounts/payment-methods/2",
+        "body": {
+          "number": "************4242",
+          "expMonth": 10,
+          "expYear": 2031,
+          "securityCode": "123",
+          "billingZip": "10001"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/accounts/ratings/{movie_id}",
+      "reason": "answered 404: {\"detail\":\"Rating not found\"}",
+      "request": {
+        "path": "/api/accounts/ratings/247297",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "DELETE /api/accounts/rewards/{program_id}",
+      "reason": "answered 404: {\"detail\":\"No saved card for this program\"}",
+      "request": {
+        "path": "/api/accounts/rewards/129",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/accounts/settings/password",
+      "reason": "answered 422: {\"detail\":[{\"loc\":[\"body\",\"currentPassword\"],\"msg\":\"The current password you entered is incorrect.\",\"type\":\"value_error\"}]}",
+      "request": {
+        "path": "/api/accounts/settings/password",
+        "body": {
+          "currentPassword": "old-pass1",
+          "newPassword": "newpass12",
+          "confirmPassword": "newpass12"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/checkoutapi/orders",
+      "reason": "answered 404: {\"detail\":\"Reservation not found\"}",
+      "request": {
+        "path": "/api/checkoutapi/orders",
+        "body": {
+          "reservationId": "r_8f2c1a",
+          "email": "maya.thompson@gmail.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/checkoutapi/promo/validate",
+      "reason": "answered 404: {\"detail\":\"Reservation not found\"}",
+      "request": {
+        "path": "/api/checkoutapi/promo/validate",
+        "body": {
+          "reservationId": "r_8f2c1a",
+          "code": "SUMMERFUN"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/checkoutapi/reservations/v2",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"tickets\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",\"",
+      "request": {
+        "path": "/api/checkoutapi/reservations/v2",
+        "body": {
+          "showtimeId": "566863537",
+          "tickets": []
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/checkoutapi/reservations/{reservation_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/return/status",
+      "reason": "succeeded but changed nothing in the DB"
+    }
+  ]
+}

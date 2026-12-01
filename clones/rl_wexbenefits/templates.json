@@ -1,6 +1,41 @@
 {
   "templates": [
     {
+      "endpoint": "POST /api/REST/DocumentVerifier/VerifyDocument/{receipt_id}",
+      "inputs": {
+        "receipt_id": {
+          "table": "receipts",
+          "column": "id",
+          "example": 55
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "receipts",
+          "values": {
+            "verified_category": null
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.receipt_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"receipts\" SET \"verified_category\" = NULL WHERE \"id\" = {input.receipt_id}"
+      ],
+      "learned_from": {
+        "path": "/api/REST/DocumentVerifier/VerifyDocument/55",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "receipts"
+      ]
+    },
+    {
       "endpoint": "PUT /api/REST/Expense/{expense_id}/Status/{status_code}/",
       "inputs": {
         "expense_id": {
@@ -528,10 +563,6 @@
   "skipped": [
     {
       "endpoint": "POST /api/Profile/AddUpdateBankAccount.aspx/GetBankInfoFromRoutingNumber",
-      "reason": "succeeded but changed nothing in the DB"
-    },
-    {
-      "endpoint": "POST /api/REST/DocumentVerifier/VerifyDocument/{receipt_id}",
       "reason": "succeeded but changed nothing in the DB"
     },
     {

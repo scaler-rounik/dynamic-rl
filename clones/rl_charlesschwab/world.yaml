@@ -3,7 +3,7 @@
 clone: rl_charlesschwab
 extends: packs/finance.yaml
 generated:
-  generated_at: '2026-12-01T14:16:56Z'
+  generated_at: '2026-12-01T14:56:28Z'
   fingerprint: 23d4a08e6e716595581c1eeb71baf0ec643d0b19d13da2339c82e98558647cc8
   category: finance
   category_reason: 'vocabulary scores {''health'': 0, ''chat'': 29, ''ticketing'': 0, ''mobility'': 0, ''travel'': 1, ''finance'':
@@ -89,7 +89,7 @@ generated:
       owned_by_agent: true
       tracked: true
     - table: account_value_snapshots
-      rows: 3767
+      rows: 3910
       owned_by_agent: false
       tracked: true
     - table: accounts
@@ -2231,9 +2231,8 @@ generated:
     reason: OPEN -> CLOSED
     target:
       where: '"phase" IN (''OPEN'')'
-      upcoming: expected_pricing_date
+      upcoming: null
       order:
-      - expected_pricing_date
       - id
     params:
       set:
@@ -3636,7 +3635,7 @@ generated:
     kind: arrival
     table: account_value_snapshots
     confidence: 0.5
-    reason: growing table (3767 rows, created_at); new rows come from other people
+    reason: growing table (3910 rows, created_at); new rows come from other people
     actor:
       synthetic: person
     target:
@@ -3653,7 +3652,7 @@ generated:
   - name: arrival:assistant_turns
     kind: arrival
     table: assistant_turns
-    confidence: 0.7
+    confidence: 0.5
     reason: growing table (6 rows, created_at); new rows come from other people
     actor:
       synthetic: person
@@ -3663,12 +3662,11 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns:
-      - unique_id
+      columns: []
     params:
       mode: sibling
       created: created_at
-    enabled: true
+    enabled: false
   - name: arrival:investing_themes
     kind: arrival
     table: investing_themes
@@ -3835,7 +3833,6 @@ generated:
       columns:
       - title
       - body
-      - doc_key
     params:
       mode: sibling
       created: published_at

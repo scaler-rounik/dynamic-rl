@@ -3,7 +3,7 @@
 clone: rl_uber
 extends: packs/mobility.yaml
 generated:
-  generated_at: '2026-12-01T14:07:26Z'
+  generated_at: '2026-12-01T14:56:01Z'
   fingerprint: a928a3f7cd53e2cc44afb55e07218de174465e396efc68cc86a5e6cf7feca1ef
   category: mobility
   category_reason: 'vocabulary scores {''health'': 0, ''chat'': 1, ''ticketing'': 0, ''mobility'': 93, ''travel'': 2, ''finance'':
@@ -13,6 +13,7 @@ generated:
     key: id
     id: 1
     source: login user 1 matched users.id
+    aliases: []
   clock:
     mode: real
     anchor: null
@@ -348,7 +349,7 @@ generated:
       synthetic: user
     target:
       where: ("is_available" = 1)
-      upcoming: id
+      upcoming: null
       order:
       - id
     params:
@@ -364,7 +365,7 @@ generated:
     actor: *id001
     target:
       where: ("capacity" > 0)
-      upcoming: id
+      upcoming: null
       order:
       - id
     params:
@@ -379,9 +380,8 @@ generated:
     actor: *id001
     target:
       where: ("capacity" > 0)
-      upcoming: estimated_trip_time
+      upcoming: null
       order:
-      - estimated_trip_time
       - id
     params:
       decrement: capacity
@@ -395,9 +395,8 @@ generated:
     actor: *id001
     target:
       where: ("is_available" = 1)
-      upcoming: estimated_trip_time
+      upcoming: null
       order:
-      - estimated_trip_time
       - id
     params:
       set:
@@ -407,37 +406,19 @@ generated:
     kind: cancel
     table: trips
     column: status
-    actor: &id002
+    actor:
       column: passenger_contact_id
       table: ride_contacts
     confidence: 0.7
     reason: SCHEDULED -> CANCELED, done by the linked ride_contacts
     target:
       where: '"status" IN (''SCHEDULED'')'
-      upcoming: begin_trip_time
+      upcoming: null
       order:
-      - begin_trip_time
       - id
     params:
       set:
         status: CANCELED
-    enabled: true
-  - name: advance:trips.status
-    kind: advance
-    table: trips
-    column: status
-    actor: *id002
-    confidence: 0.6
-    reason: SCHEDULED -> COMPLETED once begin_trip_time has passed
-    target:
-      where: '"status" IN (''SCHEDULED'')'
-      due: begin_trip_time
-      order:
-      - begin_trip_time
-      - id
-    params:
-      set:
-        status: COMPLETED
     enabled: true
   - name: drift:eats_catalog_items.price
     kind: drift
@@ -524,7 +505,7 @@ generated:
       synthetic: clock
     target:
       due: phase_ends_at
-      where: '"user_id" IS NOT 1'
+      where: ("user_id" IS NULL OR "user_id" NOT IN (1))
       order:
       - phase_ends_at
       - id
@@ -544,9 +525,7 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - content_uuid
       - text
-      - avatar_url
     params:
       mode: sibling
       created: created_at

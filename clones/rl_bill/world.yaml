@@ -3,7 +3,7 @@
 clone: rl_bill
 extends: packs/payables.yaml
 generated:
-  generated_at: '2026-12-01T14:38:05Z'
+  generated_at: '2026-12-01T14:54:08Z'
   fingerprint: f7cf3fd1d8673229a60ebfb1624c238e653f4d5cf085d575879d887bec43cd0d
   category: payables
   category_reason: 'vocabulary scores {''health'': 0, ''chat'': 0, ''ticketing'': 0, ''mobility'': 0, ''travel'': 0, ''finance'':
@@ -22,12 +22,6 @@ generated:
   refresh_reason: focus re-fetch on by default; off for some hooks in 6 files (e.g. frontend/lib/hooks/useCreditMemos.ts,
     frontend/lib/hooks/useEstimates.ts, frontend/lib/hooks/useInvoicePages.ts)
   actors:
-  - table: approval_group_members
-    key: id
-    name: null
-    count: 9
-    where: null
-    synthetic: false
   - table: bank_account_users
     key: id
     name: null
@@ -1560,8 +1554,6 @@ generated:
       column: updated_at
       end: false
     actor:
-    - table: approval_group_members
-      rows: 9
     - table: approval_policy_rule_vendors
       rows: 1
     - table: bank_account_users
@@ -1857,6 +1849,26 @@ generated:
       mode: sibling
       created: created_at
     enabled: true
+  - name: arrival:approval_group_members
+    kind: arrival
+    table: approval_group_members
+    confidence: 0.7
+    reason: growing table (9 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
   - name: arrival:bill_approvals
     kind: arrival
     table: bill_approvals
@@ -2008,7 +2020,6 @@ generated:
       - template_name
       - error_message
       - delivery_target
-      - file_name
     params:
       mode: sibling
       created: created_at
@@ -2254,8 +2265,6 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - name
-      - name_normalized
       - description
     params:
       mode: sibling
@@ -2345,9 +2354,7 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns:
-      - subject
-      - sender
+      columns: []
     params:
       mode: sibling
       created: created_at
@@ -2525,12 +2532,9 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - email
       - company_name
       - legal_name
       - description
-      - default_1099_tax_category
-      - network_invite_email
     params:
       mode: sibling
       created: created_at
@@ -2905,7 +2909,6 @@ generated:
       source: seed_reuse
       columns:
       - payee_name1
-      - delivery_email
     params:
       mode: sibling
       created: created_at
@@ -2963,7 +2966,6 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - tax_category
       - description
     params:
       mode: sibling

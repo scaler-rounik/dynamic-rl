@@ -33,7 +33,7 @@
           },
           "formats": {},
           "id_examples": {
-            "id": "pm-a9a3d9f7eeb5"
+            "id": "pm-dbc510018673"
           }
         }
       ],
@@ -102,7 +102,7 @@
             "user_id": "{actor}",
             "term": "{input.keyword}",
             "term_norm": "thanks, see you then",
-            "searched_at": "2026-12-01T14:07:27.159828+00:00"
+            "searched_at": "2026-12-01T14:56:01.797045+00:00"
           },
           "formats": {},
           "id_examples": {
@@ -111,7 +111,7 @@
         }
       ],
       "sql": [
-        "INSERT INTO \"eats_search_history\" (\"id\", \"user_id\", \"term\", \"term_norm\", \"searched_at\") VALUES ({new_id}, {actor}, {input.keyword}, 'thanks, see you then', '2026-12-01T14:07:27.159828+00:00')"
+        "INSERT INTO \"eats_search_history\" (\"id\", \"user_id\", \"term\", \"term_norm\", \"searched_at\") VALUES ({new_id}, {actor}, {input.keyword}, 'thanks, see you then', '2026-12-01T14:56:01.797045+00:00')"
       ],
       "learned_from": {
         "path": "/api/_p/api/recordSearchV1",
@@ -384,7 +384,7 @@
             "bucket": "{input.bucket}",
             "status": "{input.status}",
             "title": "Trip",
-            "subtitle": "1 Dec \u2022 09:07",
+            "subtitle": "1 Dec \u2022 09:56",
             "description": "{input.fare}",
             "card_url": "",
             "map_image_light": "{input.fare.map_image_light}",
@@ -438,7 +438,7 @@
         }
       ],
       "sql": [
-        "INSERT INTO \"trips\" (\"id\", \"uuid\", \"user_id\", \"city_id\", \"product_id\", \"bucket\", \"status\", \"title\", \"subtitle\", \"description\", \"card_url\", \"map_image_light\", \"map_image_dark\", \"buttons\", \"fare\", \"driver\", \"vehicle_display_name\", \"vehicle_view_id\", \"marketplace\", \"payment_profile_uuid\", \"map_url\", \"rating\", \"waypoints\", \"begin_trip_time\", \"dropoff_time\", \"receipt_distance\", \"receipt_distance_label\", \"receipt_duration\", \"receipt_vehicle_type\", \"receipt_car_year\", \"is_scheduled_ride\", \"is_surge_trip\", \"is_uber_reserve\", \"is_connect_trip\", \"is_ridepool_trip\", \"disable_canceling\", \"disable_rating\", \"show_rating\", \"disable_resend_receipt\", \"extra\", \"created_at\", \"phase_started_at\", \"phase_ends_at\", \"phase_schedule\", \"product_image\", \"payments\", \"receipt_license_plate\", \"passenger_contact_id\", \"passenger_name\", \"passenger_phone\") VALUES ({new_id}, {unique}, {actor}, {input.rating}, NULL, {input.bucket}, {input.status}, 'Trip', '1 Dec \u2022 09:07', {input.fare}, '', {input.fare.map_image_light}, {input.fare.map_image_light}, {input.fare.buttons}, {input.fare}, {input.driver}, 'UberX', NULL, {input.fare.marketplace}, '', '', '5', '[\"\", \"\"]', {now}, {now}, '', '', '', 'UberX', '', 0, 0, 0, 0, 0, 1, 1, 0, 0, '', {now}, NULL, NULL, {input.fare.phase_schedule}, '', '[{\"type\": \"cash\", \"label\": \"Cash\", \"detail\": \"\", \"amount\": \"$29.61\"}]', '', NULL, '', '')"
+        "INSERT INTO \"trips\" (\"id\", \"uuid\", \"user_id\", \"city_id\", \"product_id\", \"bucket\", \"status\", \"title\", \"subtitle\", \"description\", \"card_url\", \"map_image_light\", \"map_image_dark\", \"buttons\", \"fare\", \"driver\", \"vehicle_display_name\", \"vehicle_view_id\", \"marketplace\", \"payment_profile_uuid\", \"map_url\", \"rating\", \"waypoints\", \"begin_trip_time\", \"dropoff_time\", \"receipt_distance\", \"receipt_distance_label\", \"receipt_duration\", \"receipt_vehicle_type\", \"receipt_car_year\", \"is_scheduled_ride\", \"is_surge_trip\", \"is_uber_reserve\", \"is_connect_trip\", \"is_ridepool_trip\", \"disable_canceling\", \"disable_rating\", \"show_rating\", \"disable_resend_receipt\", \"extra\", \"created_at\", \"phase_started_at\", \"phase_ends_at\", \"phase_schedule\", \"product_image\", \"payments\", \"receipt_license_plate\", \"passenger_contact_id\", \"passenger_name\", \"passenger_phone\") VALUES ({new_id}, {unique}, {actor}, {input.rating}, NULL, {input.bucket}, {input.status}, 'Trip', '1 Dec \u2022 09:56', {input.fare}, '', {input.fare.map_image_light}, {input.fare.map_image_light}, {input.fare.buttons}, {input.fare}, {input.driver}, 'UberX', NULL, {input.fare.marketplace}, '', '', '5', '[\"\", \"\"]', {now}, {now}, '', '', '', 'UberX', '', 0, 0, 0, 0, 0, 1, 1, 0, 0, '', {now}, NULL, NULL, {input.fare.phase_schedule}, '', '[{\"type\": \"cash\", \"label\": \"Cash\", \"detail\": \"\", \"amount\": \"$29.61\"}]', '', NULL, '', '')"
       ],
       "learned_from": {
         "path": "/api/rider/trips",

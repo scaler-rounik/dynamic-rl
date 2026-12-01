@@ -1,6 +1,6 @@
 # Readiness: rl_booking_com
 
-Checked 2026-12-01 19:47 against http://127.0.0.1:8104. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
+Checked 2026-12-01 20:27 against http://127.0.0.1:8104. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
 
 | process | result | evidence | reason and fix suggestion |
 |---|---|---|---|

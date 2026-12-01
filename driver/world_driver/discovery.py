@@ -24,6 +24,7 @@ from .values import label_pattern, parse_time, time_format
 SYSTEM_TABLE = re.compile(r"^(alembic_version|dbchangelog|sqlite_.*|_.*)$|dummy|mock|_fts|fts_|^mcp_", re.I)
 ACTOR_TABLE = re.compile(r"(^|_)(users?|members?|patients?|providers?|clients?|customers?|guests?|renters?|"
                          r"riders?|drivers?|people|persons?|contacts?|employees?|doctors?|hosts?|vendors?)$", re.I)
+NOT_PEOPLE = re.compile(r"enum|type|variable|setting|role|permission|group", re.I)  # *_members of an enum is not people
 PERSON_COLS = {"first_name", "last_name", "full_name", "display_name", "real_name", "email", "username"}
 LIFECYCLE_COL = re.compile(r"(^|_)(status|state|stage|phase)$|Status$|^presence|Presence$|presence$", re.I)
 RESOURCE_BOOL = re.compile(r"^(is_)?(booked|available|taken|sold|reserved|held|occupied|full|filled|free)$", re.I)
@@ -124,7 +125,10 @@ class Discovery:
             facts = TableFacts(t, self.c.row_count(t), cols, self.c.primary_key(t),
                                {f.column: f.ref_table for f in self.c.foreign_keys(t)}, t in tracked)
             names = {c.name for c in cols}
-            facts.is_actor = bool(ACTOR_TABLE.search(t)) or len(names & PERSON_COLS) >= 2
+            # People: named like it, or carrying person columns (an email, or first/last name), not just a "name".
+            facts.is_actor = (bool(ACTOR_TABLE.search(t)) or (
+                len(names & PERSON_COLS) >= 2 and bool(names & {"email", "first_name", "last_name", "username"}))) \
+                and not NOT_PEOPLE.search(t)
             facts.time_cols = [c.name for c in cols if c.type.startswith(("DATE", "TIME")) or TIME_NAME.search(c.name)]
             self.facts[t] = facts
             if not facts.tracked:
@@ -584,8 +588,10 @@ class Discovery:
         return None
 
     def _time_order(self, f: TableFacts) -> list[str]:
-        cols = [c for c in f.time_cols if not CREATED_COL.search(c) and self._has_future(f, c)]
-        return cols[:2] + f.pk
+        """Order targets soonest first: future date/datetime columns, then time-of-day columns, then the key."""
+        dates = [c for c in f.time_cols if not CREATED_COL.search(c) and self._has_future(f, c)]
+        times = [c.name for c in f.columns if c.type == "TIME" and c.name not in dates]
+        return dates[:1] + (times[:1] if dates else []) + f.pk
 
     def _has_future(self, f: TableFacts, col: str) -> bool:
         """Does this time column hold values after the clone's own now (a schedule), not only past stamps?"""
@@ -600,10 +606,21 @@ class Discovery:
         return bool(self.c.query(f"SELECT 1 AS x FROM {ident(f.name)} WHERE {ident(col)} > {lit(now)} LIMIT 1"))
 
     def _text_columns(self, f: TableFacts, min_len: int = 25) -> list[str]:
+        """Columns people write prose in: long values with spaces (or named body/text/...), never keys or ids."""
         out = []
+        unique = self.c.unique_columns(f.name) | {c for g in self.c.unique_groups(f.name) for c in g}
         for c in f.columns:
-            if c.name in f.pk or c.name in f.fks or not _is_text(c) or c.name in f.time_cols:
+            if c.name in f.pk or c.name in f.fks or not _is_text(c) or c.name in f.time_cols or c.name in unique:
                 continue
+            col = ident(c.name)
+            shape = self.c.query(
+                f"SELECT avg(instr(v, ' ') > 0) AS spaced, avg(instr(v, '/') > 0) AS slashed, "
+                f"avg(substr(ltrim(v), 1, 1) IN ('{{', '[')) AS jsonish FROM (SELECT {col} AS v FROM {ident(f.name)} "
+                f"WHERE {col} IS NOT NULL ORDER BY rowid DESC LIMIT 200)")[0]
+            named = re.search(r"^(text|body|message|content|comment|description|note|review)$", c.name, re.I)
+            prose = (shape["spaced"] or 0) >= 0.5 and (shape["slashed"] or 0) < 0.3 and (shape["jsonish"] or 0) < 0.3
+            if not named and not prose:
+                continue  # ids, paths, codes, slugs, JSON: not prose
             avg = self.c.scalar(f"SELECT avg(length({ident(c.name)})) FROM (SELECT {ident(c.name)} FROM "
                                 f"{ident(f.name)} ORDER BY rowid DESC LIMIT 200)")
             free_text = re.search(r"^(text|body|message|content|comment|description|note|review)$", c.name, re.I)
@@ -627,7 +644,9 @@ class Discovery:
         words = " ".join(list(self.facts) + list(spec.get("paths", {}))).lower()
         scores = {k: sum(words.count(w) for w in ws) for k, ws in CATEGORY_WORDS.items()}
         best = max(scores, key=lambda k: scores[k])
-        return (best if scores[best] else "generic"), f"vocabulary scores {scores}"
+        ranked = sorted(scores.values(), reverse=True)
+        clear = scores[best] >= 5 and scores[best] >= 1.5 * (ranked[1] if len(ranked) > 1 else 0)
+        return (best if clear else "generic"), f"vocabulary scores {scores}" + ("" if clear else " (no clear winner)")
 
     def run(self) -> dict[str, Any]:
         self.scan_tables()

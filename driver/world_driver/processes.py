@@ -159,6 +159,9 @@ class Context:
     def new_unique(self, table: str, column: str, example: Any, rng: random.Random) -> Any:
         if isinstance(example, int):
             return self.new_key(table, column, rng)
+        if isinstance(example, str) and re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+                                                  example, re.I):
+            return new_id_like([example], rng)  # a (prefixed) UUID gets a new UUID
         if isinstance(example, str) and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", example):
             return f"{example}-{rng.randrange(1000, 9999)}"
         return new_id_like([example], rng)

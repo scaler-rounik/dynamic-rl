@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01 19:47",
+  "checked_at": "2026-12-01 20:26",
   "results": [
     {
       "process": "expire:account_access_invitations.expires_at",
@@ -11,7 +11,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.282065+00:00",
+      "fire_at": "2026-12-01T14:56:33.501231+00:00",
       "status": "no target"
     },
     {
@@ -24,7 +24,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.287303+00:00",
+      "fire_at": "2026-12-01T14:56:33.508889+00:00",
       "status": "no target"
     },
     {
@@ -37,7 +37,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.292285+00:00",
+      "fire_at": "2026-12-01T14:56:33.515814+00:00",
       "status": "no target"
     },
     {
@@ -50,7 +50,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.297732+00:00",
+      "fire_at": "2026-12-01T14:56:33.525167+00:00",
       "status": "no target"
     },
     {
@@ -63,7 +63,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.302897+00:00",
+      "fire_at": "2026-12-01T14:56:33.532097+00:00",
       "status": "no target"
     },
     {
@@ -76,7 +76,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.307798+00:00",
+      "fire_at": "2026-12-01T14:56:33.539019+00:00",
       "status": "no target"
     },
     {
@@ -89,7 +89,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.312517+00:00",
+      "fire_at": "2026-12-01T14:56:33.545477+00:00",
       "status": "no target"
     },
     {
@@ -102,7 +102,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.317426+00:00",
+      "fire_at": "2026-12-01T14:56:33.551935+00:00",
       "status": "no target"
     },
     {
@@ -115,7 +115,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.322166+00:00",
+      "fire_at": "2026-12-01T14:56:33.558528+00:00",
       "status": "no target"
     },
     {
@@ -128,7 +128,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.326801+00:00",
+      "fire_at": "2026-12-01T14:56:33.565020+00:00",
       "status": "no target"
     },
     {
@@ -141,7 +141,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.331366+00:00",
+      "fire_at": "2026-12-01T14:56:33.571468+00:00",
       "status": "no target"
     },
     {
@@ -154,7 +154,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.336396+00:00",
+      "fire_at": "2026-12-01T14:56:33.577743+00:00",
       "status": "no target"
     },
     {
@@ -167,7 +167,7 @@
       "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.340874+00:00",
+      "fire_at": "2026-12-01T14:56:33.584276+00:00",
       "status": "no target"
     },
     {
@@ -175,18 +175,75 @@
       "kind": "arrival",
       "pass": false,
       "actor": "person-36",
-      "target": null,
-      "evidence": "SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: assistant_turns.unique_id\n[SQL: INSERT INTO \"assistant_turns\" (\"id\", \"session_id\", \"intent_name\", \"query_text\", \"response\", \"unique_id\", \"usefulness\", \"usefulness_comment\", \"created_at\") VALUES (7, 1, 'VIEW_ROUTING_NUMBERS', 'View routing ",
-      "reason": "The write itself failed; see evidence. Fix the process in overrides or disable it.",
+      "target": {
+        "table": "assistant_turns",
+        "key": {
+          "id": 7
+        },
+        "rowid": 7
+      },
+      "evidence": "1 rows written; none of 205 GET endpoints read differs",
+      "reason": "No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.345573+00:00",
+      "fire_at": "2026-12-01T14:56:33.590588+00:00",
+      "rows_changed": 1,
+      "endpoints_read": 205,
+      "reflected_by": [],
+      "reflected_templates": [],
+      "own_columns": [
+        "id",
+        "session_id",
+        "intent_name",
+        "query_text",
+        "response",
+        "unique_id",
+        "usefulness",
+        "usefulness_comment",
+        "created_at"
+      ],
+      "bag": {
+        "id": 7,
+        "session_id": 1,
+        "intent_name": "VIEW_ROUTING_NUMBERS",
+        "query_text": "View routing numbers",
+        "unique_id": "bf83b903-122f-4151-aa2d-ac4a1f2acbe3",
+        "created_at": "2026-12-01 14:56:33.590588",
+        "turn_id": 7,
+        "assistant_session_id": 1,
+        "token": "2e63cbccd3065133a6fe704a91cda92b",
+        "assistant_session_token": "2e63cbccd3065133a6fe704a91cda92b",
+        "client_id": 1,
+        "assistant_session_client_id": 1,
+        "survey_status": "declined",
+        "assistant_session_survey_status": "declined",
+        "assistant_session_created_at": "2026-09-14 15:02:00.000000",
+        "updated_at": "2026-09-14 15:06:00.000000",
+        "assistant_session_updated_at": "2026-09-14 15:06:00.000000",
+        "sessionid": 1,
+        "intentname": "VIEW_ROUTING_NUMBERS",
+        "querytext": "View routing numbers",
+        "uniqueid": "bf83b903-122f-4151-aa2d-ac4a1f2acbe3",
+        "createdat": "2026-12-01 14:56:33.590588",
+        "turnid": 7,
+        "assistantsessionid": 1,
+        "assistantsessiontoken": "2e63cbccd3065133a6fe704a91cda92b",
+        "clientid": 1,
+        "assistantsessionclientid": 1,
+        "surveystatus": "declined",
+        "assistantsessionsurveystatus": "declined",
+        "assistantsessioncreatedat": "2026-09-14 15:02:00.000000",
+        "updatedat": "2026-09-14 15:06:00.000000",
+        "assistantsessionupdatedat": "2026-09-14 15:06:00.000000"
+      },
+      "undo_errors": [],
+      "text": {},
       "status": "fail"
     },
     {
       "process": "arrival:investing_themes",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-13",
       "target": {
         "table": "investing_themes",
@@ -195,11 +252,11 @@
         },
         "rowid": 46
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows; GET /api/themes shows it: .items: 45 items -> 46 items",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:16:57.363221+00:00",
+      "fire_at": "2026-12-01T14:56:36.882646+00:00",
       "rows_changed": 1,
       "endpoints_read": 209,
       "reflected_by": [
@@ -237,8 +294,8 @@
         "volatility": "High",
         "valuation": "High",
         "display_order": 39,
-        "created_at": "2026-12-01 14:16:57.363221",
-        "updated_at": "2026-12-01 14:16:57.363221",
+        "created_at": "2026-12-01 14:56:36.882646",
+        "updated_at": "2026-12-01 14:56:36.882646",
         "since_inception_return": 95.07,
         "volatility_rank": 4,
         "valuation_rank": 17,
@@ -248,8 +305,8 @@
         "daychangepct": -0.82,
         "oneyearreturn": 39.83,
         "displayorder": 39,
-        "createdat": "2026-12-01 14:16:57.363221",
-        "updatedat": "2026-12-01 14:16:57.363221",
+        "createdat": "2026-12-01 14:56:36.882646",
+        "updatedat": "2026-12-01 14:56:36.882646",
         "sinceinceptionreturn": 95.07,
         "volatilityrank": 4,
         "valuationrank": 17,
@@ -262,7 +319,7 @@
           "value": "The Consumer and Business Travel theme focuses on companies serving consumer and business travelers, from booking to transport and accommodation. Companies within the theme include hotels, resorts, cruise lines, airlines, tour operators, and online travel agents (OTA).\n\nPeople have been traveling by land and sea for a long time, but the dawn of the jet age in the 1950s opened long-distance travel to greater numbers. Over the past decades, travel and tourism have grown to be a significant part of the global economy. The travel industry has continued to evolve. The rise of low-cost airlines has challenged incumbents, enabling more people to travel, and growing income levels around the world have expanded access to travel to more consumers. Online travel agents have become an integral part of many travelers\u2019 experience. Hotels, resorts, and cruise lines have aimed to provide more personalized experiences for a broader range of travelers. Travel and vacations are considered by many to be luxury spending, and demand can decrease during an economic downturn. Other disruptions, such as extreme weather events, can also negatively affect the travel industry. Travel can harm the environment, which may deter eco-conscious consumers or invite regulatory intervention."
         }
       },
-      "status": "fail"
+      "status": "pass"
     },
     {
       "process": "arrival:ipo_offerings",
@@ -276,11 +333,11 @@
         },
         "rowid": 40877
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows written; none of 247 GET endpoints read differs",
+      "reason": "No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:00.308819+00:00",
+      "fire_at": "2026-12-01T14:56:39.014134+00:00",
       "rows_changed": 1,
       "endpoints_read": 247,
       "reflected_by": [],
@@ -324,8 +381,8 @@
         "max_lot_size": 5000,
         "lot_increment": 100,
         "display_order": 3,
-        "created_at": "2026-12-01 14:17:00.308819",
-        "updated_at": "2026-12-01 14:17:00.308819",
+        "created_at": "2026-12-01 14:56:39.014134",
+        "updated_at": "2026-12-01 14:56:39.014134",
         "offering_id": 40877,
         "offertype": "IPO",
         "expectedpricingdate": "2026-11-12",
@@ -338,8 +395,8 @@
         "maxlotsize": 5000,
         "lotincrement": 100,
         "displayorder": 3,
-        "createdat": "2026-12-01 14:17:00.308819",
-        "updatedat": "2026-12-01 14:17:00.308819",
+        "createdat": "2026-12-01 14:56:39.014134",
+        "updatedat": "2026-12-01 14:56:39.014134",
         "offeringid": 40877
       },
       "undo_errors": [],
@@ -358,7 +415,7 @@
     {
       "process": "arrival:legacy_companies_in_news",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-10",
       "target": {
         "table": "legacy_companies_in_news",
@@ -367,11 +424,11 @@
         },
         "rowid": 11
       },
-      "evidence": "GET /api/research/securities answered 500; GET /api/research/security/MRP/growth-of-10k answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows; GET /api/research/legacy/ideas/stocks shows it: .companies_in_news: 10 items -> 11 items (+1 more)",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:02.992173+00:00",
+      "fire_at": "2026-12-01T14:56:42.156412+00:00",
       "rows_changed": 1,
       "endpoints_read": 247,
       "reflected_by": [
@@ -407,11 +464,11 @@
         "quoted_at": "2026-10-28 15:57:00.000000",
         "headline": "Class Action Lawsuit Filed: Fluence Energy, Inc. (FLNC) - Join by November 27, 2026 - Contact Levi &",
         "source": "Accesswire",
-        "published_at": "2026-12-01 14:17:02.992173",
+        "published_at": "2026-12-01 14:56:42.156412",
         "new_id": 11,
         "changepct": 3.25,
         "quotedat": "2026-10-28 15:57:00.000000",
-        "publishedat": "2026-12-01 14:17:02.992173",
+        "publishedat": "2026-12-01 14:56:42.156412",
         "newid": 11
       },
       "undo_errors": [],
@@ -421,12 +478,12 @@
           "value": "Class Action Lawsuit Filed: Fluence Energy, Inc. (FLNC) - Join by November 27, 2026 - Contact Levi &"
         }
       },
-      "status": "fail"
+      "status": "pass"
     },
     {
       "process": "arrival:legacy_holding_headlines",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-6",
       "target": {
         "table": "legacy_holding_headlines",
@@ -435,11 +492,11 @@
         },
         "rowid": 11
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows; GET /api/research/legacy/ideas/etfs shows it: .top_holdings.items: 10 items -> 11 items (+1 more)",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:05.936991+00:00",
+      "fire_at": "2026-12-01T14:56:44.792030+00:00",
       "rows_changed": 1,
       "endpoints_read": 247,
       "reflected_by": [
@@ -479,13 +536,13 @@
         "quoted_at": "2026-10-28 15:58:00.000000",
         "headline": "US STOCKS-Wall St treads water as chips rise, megacaps fall ahead of Fed, Big Tech earnings",
         "source": "Reuters News",
-        "published_at": "2026-12-01 14:17:05.936991",
+        "published_at": "2026-12-01 14:56:44.792030",
         "headline_id": 11,
         "fundsymbol": "SPY",
         "fundname": "State Street\u00ae SPDR\u00ae S&P 500\u00ae ETF Trust",
         "changepct": 1.14,
         "quotedat": "2026-10-28 15:58:00.000000",
-        "publishedat": "2026-12-01 14:17:05.936991",
+        "publishedat": "2026-12-01 14:56:44.792030",
         "headlineid": 11
       },
       "undo_errors": [],
@@ -499,25 +556,217 @@
           "value": "US STOCKS-Wall St treads water as chips rise, megacaps fall ahead of Fed, Big Tech earnings"
         }
       },
-      "status": "fail"
+      "status": "pass"
     },
     {
       "process": "arrival:research_articles",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-49",
-      "target": null,
-      "evidence": "SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: research_articles.doc_key\n[SQL: INSERT INTO \"research_articles\" (\"id\", \"security_id\", \"title\", \"source\", \"published_at\", \"body\", \"category\", \"doc_key\", \"product\", \"symbols\", \"legacy_only\", \"time_known\") VALUES (2697, 862, 'Evercore ISI Adj",
-      "reason": "The write itself failed; see evidence. Fix the process in overrides or disable it.",
+      "target": {
+        "table": "research_articles",
+        "key": {
+          "id": 2697
+        },
+        "rowid": 2697
+      },
+      "evidence": "1 rows; GET /api/is.ResearchExperience/v1/news/headlines shows it: .news[0].date: '2026-11-11T03:16:49-05:00' -> '<now>' (+4 more)",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:08.966538+00:00",
-      "status": "fail"
+      "fire_at": "2026-12-01T14:56:47.933026+00:00",
+      "rows_changed": 1,
+      "endpoints_read": 251,
+      "reflected_by": [
+        "/api/is.ResearchExperience/v1/news/headlines",
+        "/api/research/legacy/markets/snapshots/SO",
+        "/api/research/legacy/stocks/SO/news",
+        "/api/research/legacy/stocks/SO/snapshot",
+        "/api/research/markets/news/search"
+      ],
+      "reflected_templates": [
+        "/api/is.ResearchExperience/v1/news/headlines",
+        "/api/research/legacy/markets/snapshots/{symbol}",
+        "/api/research/legacy/stocks/{symbol}/news",
+        "/api/research/legacy/stocks/{symbol}/snapshot",
+        "/api/research/markets/news/search"
+      ],
+      "own_columns": [
+        "id",
+        "security_id",
+        "title",
+        "source",
+        "published_at",
+        "body",
+        "category",
+        "doc_key",
+        "product",
+        "symbols",
+        "legacy_only",
+        "time_known"
+      ],
+      "bag": {
+        "id": 2697,
+        "security_id": 862,
+        "title": "Evercore ISI Adjusts Price Target on Agilent Technologies to $172 From $178",
+        "source": "US Securities and Exchange Commission",
+        "published_at": "2026-12-01 14:56:47.933026",
+        "category": "market",
+        "doc_key": "104-705799005626WWD_____MDKVW____ET9MU47VKG1U1MD783OZ0-7",
+        "symbols": "SO",
+        "legacy_only": 0,
+        "article_id": 2697,
+        "securitie_id": 862,
+        "symbol": "SO",
+        "securitie_symbol": "SO",
+        "name": "SOUTHERN CO",
+        "securitie_name": "SOUTHERN CO",
+        "short_name": "SOUTHERN CO",
+        "securitie_short_name": "SOUTHERN CO",
+        "asset_type": "equity",
+        "securitie_asset_type": "equity",
+        "exchange": "NYSE",
+        "securitie_exchange": "NYSE",
+        "last_price": 93.61,
+        "securitie_last_price": 93.61,
+        "prev_close": 93.65,
+        "securitie_prev_close": 93.65,
+        "bid": 91.89,
+        "securitie_bid": 91.89,
+        "ask": 95.18,
+        "securitie_ask": 95.18,
+        "bid_size": 100,
+        "securitie_bid_size": 100,
+        "ask_size": 100,
+        "securitie_ask_size": 100,
+        "open_price": 0.0,
+        "securitie_open_price": 0.0,
+        "day_high": 0.0,
+        "securitie_day_high": 0.0,
+        "day_low": 0.0,
+        "securitie_day_low": 0.0,
+        "volume": 4443991,
+        "securitie_volume": 4443991,
+        "avg_volume": 7672011,
+        "securitie_avg_volume": 7672011,
+        "week52_high": 99.58,
+        "securitie_week52_high": 99.58,
+        "week52_low": 81.69,
+        "securitie_week52_low": 81.69,
+        "schwab_rating": "C",
+        "securitie_schwab_rating": "C",
+        "quote_time": "2026-11-11 00:55:53.784000",
+        "securitie_quote_time": "2026-11-11 00:55:53.784000",
+        "created_at": "2026-12-01 14:08:13.305255",
+        "securitie_created_at": "2026-12-01 14:08:13.305255",
+        "updated_at": "2026-12-01 14:13:00.230818",
+        "securitie_updated_at": "2026-12-01 14:13:00.230818",
+        "cusip": "842587107",
+        "securitie_cusip": "842587107",
+        "leveraged_inverse": 0,
+        "securitie_leveraged_inverse": 0,
+        "search_name": "southern co",
+        "securitie_search_name": "southern co",
+        "sub_asset_types": "[]",
+        "securitie_sub_asset_types": "[]",
+        "securitie_category": "Electric Utilities",
+        "is_future": 0,
+        "securitie_is_future": 0,
+        "optionable": 1,
+        "securitie_optionable": 1,
+        "avg_volume_label": "Below Average",
+        "securitie_avg_volume_label": "Below Average",
+        "post_market_change": -0.04,
+        "securitie_post_market_change": -0.04,
+        "last_size": 799591,
+        "securitie_last_size": 799591,
+        "market_type": "Closed",
+        "securitie_market_type": "Closed",
+        "trade_time": "2026-11-10 21:00:00.000000",
+        "securitie_trade_time": "2026-11-10 21:00:00.000000",
+        "securityid": 862,
+        "publishedat": "2026-12-01 14:56:47.933026",
+        "dockey": "104-705799005626WWD_____MDKVW____ET9MU47VKG1U1MD783OZ0-7",
+        "legacyonly": 0,
+        "articleid": 2697,
+        "securitieid": 862,
+        "securitiesymbol": "SO",
+        "securitiename": "SOUTHERN CO",
+        "shortname": "SOUTHERN CO",
+        "securitieshortname": "SOUTHERN CO",
+        "assettype": "equity",
+        "securitieassettype": "equity",
+        "securitieexchange": "NYSE",
+        "lastprice": 93.61,
+        "securitielastprice": 93.61,
+        "prevclose": 93.65,
+        "securitieprevclose": 93.65,
+        "securitiebid": 91.89,
+        "securitieask": 95.18,
+        "bidsize": 100,
+        "securitiebidsize": 100,
+        "asksize": 100,
+        "securitieasksize": 100,
+        "openprice": 0.0,
+        "securitieopenprice": 0.0,
+        "dayhigh": 0.0,
+        "securitiedayhigh": 0.0,
+        "daylow": 0.0,
+        "securitiedaylow": 0.0,
+        "securitievolume": 4443991,
+        "avgvolume": 7672011,
+        "securitieavgvolume": 7672011,
+        "week52high": 99.58,
+        "securitieweek52high": 99.58,
+        "week52low": 81.69,
+        "securitieweek52low": 81.69,
+        "schwabrating": "C",
+        "securitieschwabrating": "C",
+        "quotetime": "2026-11-11 00:55:53.784000",
+        "securitiequotetime": "2026-11-11 00:55:53.784000",
+        "createdat": "2026-12-01 14:08:13.305255",
+        "securitiecreatedat": "2026-12-01 14:08:13.305255",
+        "updatedat": "2026-12-01 14:13:00.230818",
+        "securitieupdatedat": "2026-12-01 14:13:00.230818",
+        "securitiecusip": "842587107",
+        "leveragedinverse": 0,
+        "securitieleveragedinverse": 0,
+        "searchname": "southern co",
+        "securitiesearchname": "southern co",
+        "subassettypes": "[]",
+        "securitiesubassettypes": "[]",
+        "securitiecategory": "Electric Utilities",
+        "isfuture": 0,
+        "securitieisfuture": 0,
+        "securitieoptionable": 1,
+        "avgvolumelabel": "Below Average",
+        "securitieavgvolumelabel": "Below Average",
+        "postmarketchange": -0.04,
+        "securitiepostmarketchange": -0.04,
+        "lastsize": 799591,
+        "securitielastsize": 799591,
+        "markettype": "Closed",
+        "securitiemarkettype": "Closed",
+        "tradetime": "2026-11-10 21:00:00.000000",
+        "securitietradetime": "2026-11-10 21:00:00.000000"
+      },
+      "undo_errors": [],
+      "text": {
+        "title": {
+          "source": "seed_reuse",
+          "value": "Evercore ISI Adjusts Price Target on Agilent Technologies to $172 From $178"
+        },
+        "body": {
+          "source": "seed_reuse",
+          "value": "05:49 AM EDT, 10/29/2026 (MT Newswires) -- Labcorp (LH) has an average rating of overweight and mean price target of $369.87, according to analysts polled by FactSet. (MT Newswires covers equity, comm..."
+        }
+      },
+      "status": "pass"
     },
     {
       "process": "arrival:secure_messages",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-44",
       "target": {
         "table": "secure_messages",
@@ -526,11 +775,11 @@
         },
         "rowid": 12
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows; GET /api/is.MessageCenterExperience/v1/messagecenter/message shows it: .messages: 11 items -> 12 items",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:08.986970+00:00",
+      "fire_at": "2026-12-01T14:56:50.919350+00:00",
       "rows_changed": 1,
       "endpoints_read": 213,
       "reflected_by": [
@@ -560,7 +809,7 @@
         "id": 12,
         "account_id": 3,
         "subject": "Your paperless preferences have been updated",
-        "created_at": "2026-12-01 14:17:08.986970",
+        "created_at": "2026-12-01 14:56:50.919350",
         "message_type": "Secure",
         "category": "Customer Service",
         "from_name": "SCHWAB CLIENT SERVICE",
@@ -649,7 +898,7 @@
         "secure_message_severity_score": 0,
         "secure_message_dismissed": 0,
         "accountid": 3,
-        "createdat": "2026-12-01 14:17:08.986970",
+        "createdat": "2026-12-01 14:56:50.919350",
         "messagetype": "Secure",
         "fromname": "SCHWAB CLIENT SERVICE",
         "isread": 1,
@@ -746,7 +995,7 @@
           "value": "We were unable to deliver a recent message to your primary email address. To keep receiving account alerts and paperless documents, please confirm your email address.<br><br><a href=\"/profile/paperless\">Review Email Address</a><br><br><b>Thank you for the opportunity to serve you.</b>"
         }
       },
-      "status": "fail"
+      "status": "pass"
     },
     {
       "process": "arrival:securities",
@@ -760,11 +1009,11 @@
         },
         "rowid": 7302
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows written; none of 251 GET endpoints read differs",
+      "reason": "No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does.",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:11.726899+00:00",
+      "fire_at": "2026-12-01T14:56:53.127780+00:00",
       "rows_changed": 1,
       "endpoints_read": 251,
       "reflected_by": [],
@@ -829,8 +1078,8 @@
         "last_price": 101.544,
         "prev_close": 101.58,
         "quote_time": "2026-12-01 14:13:46.789603",
-        "created_at": "2026-12-01 14:17:11.726899",
-        "updated_at": "2026-12-01 14:17:11.726899",
+        "created_at": "2026-12-01 14:56:53.127780",
+        "updated_at": "2026-12-01 14:56:53.127780",
         "cusip": "12677RER4",
         "leveraged_inverse": 0,
         "search_name": "sofi agentic ai etf",
@@ -842,8 +1091,8 @@
         "lastprice": 101.544,
         "prevclose": 101.58,
         "quotetime": "2026-12-01 14:13:46.789603",
-        "createdat": "2026-12-01 14:17:11.726899",
-        "updatedat": "2026-12-01 14:17:11.726899",
+        "createdat": "2026-12-01 14:56:53.127780",
+        "updatedat": "2026-12-01 14:56:53.127780",
         "leveragedinverse": 0,
         "searchname": "sofi agentic ai etf",
         "isfuture": 0,
@@ -869,7 +1118,7 @@
     {
       "process": "arrival:transactions",
       "kind": "arrival",
-      "pass": false,
+      "pass": true,
       "actor": "person-20",
       "target": {
         "table": "transactions",
@@ -878,11 +1127,11 @@
         },
         "rowid": 280
       },
-      "evidence": "GET /api/research/securities answered 500",
-      "reason": "The change breaks an invariant; disable the process or correct its params in overrides.",
+      "evidence": "1 rows; GET /api/accounts/3/positions/SWSCX/lots shows it: .cost_basis: '380.78' -> '381.33'",
+      "reason": "",
       "setup": null,
       "setup_endpoint": null,
-      "fire_at": "2026-12-01T14:17:14.432882+00:00",
+      "fire_at": "2026-12-01T14:56:56.122000+00:00",
       "rows_changed": 1,
       "endpoints_read": 258,
       "reflected_by": [
@@ -920,8 +1169,8 @@
         "quantity": 0.026,
         "price": 20.76,
         "amount": -0.55,
-        "created_at": "2026-12-01 14:17:14.432882",
-        "updated_at": "2026-12-01 14:17:14.432882",
+        "created_at": "2026-12-01 14:56:56.122000",
+        "updated_at": "2026-12-01 14:56:56.122000",
         "transaction_id": 280,
         "client_id": 1,
         "account_client_id": 1,
@@ -990,8 +1239,8 @@
         "accountid": 3,
         "tradedate": "2025-12-16",
         "settledate": "2025-12-16",
-        "createdat": "2026-12-01 14:17:14.432882",
-        "updatedat": "2026-12-01 14:17:14.432882",
+        "createdat": "2026-12-01 14:56:56.122000",
+        "updatedat": "2026-12-01 14:56:56.122000",
         "transactionid": 280,
         "clientid": 1,
         "accountclientid": 1,
@@ -1064,7 +1313,7 @@
           "value": "BANK INT ...526 SCHWAB BANK"
         }
       },
-      "status": "fail"
+      "status": "pass"
     }
   ],
   "drift": {

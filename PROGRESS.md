@@ -13,45 +13,42 @@
 - [x] M0 survey + baselines (`SURVEY.md`, `.baselines/`)
 - [x] M1 scaffold, CLI skeleton, packs, schema, registry, client, undo
   - live undo test on Zocdoc passes
-- [ ] M2 discovery, `world.yaml`, fingerprint
-  - Zocdoc: done (`clones/rl_zocdoc/`)
-  - Slack: blocked on its DB (see below)
+- [x] M2 discovery, `world.yaml`, fingerprint (Zocdoc; Slack after the user's `pnpm reset` DB)
 - [x] M3 write templates, change labelling (`undo.Writer`), protected set
   - Zocdoc: 14 templates learned and 11 skipped with reasons; 24 tasks → 19 protected rows
 - [x] M4 engine: live, episode, recording, reset, replay, fire
   - Zocdoc episode seed 42 ×2 gives identical per-table checksums; replay gives 0 mismatches
   - live mode at speed 60 works; reset brings the change log back to 0
-- [ ] M5 live-update proxy + human demo on both clones
+- [x] M5 live-update proxy + human demo on both clones
   - proxy done (`wd proxy`, `wd run --port`); pytest covers pass-through and injection
   - Zocdoc demo (`scripts/ui_demo.py rl_zocdoc`, `clones/rl_zocdoc/demo.yaml`):
     - slots tile 5→3 in 1.3 s; bell 2→3 in 1.8 s; no reload; screenshots in `runs/demo-rl_zocdoc-*`
-  - Slack: blocked on its DB
-- [ ] M6 readiness check + `readiness.md` (+ `--ui`)
+  - Slack demo (`clones/rl_slack/demo.yaml`): new message, unread 17→18, presence away→active
+- [x] M6 readiness check + `readiness.md` (+ `--ui`)
   - Zocdoc: 5/5 processes pass through the API (exact diffs), and 5/5 on screen through the proxy with no reload;
     `clones/rl_zocdoc/readiness.md`
   - A missing target is set up the way the agent would (a learned write template, undone afterwards);
     time-gated processes fire at their due time
-  - Slack: blocked on its DB
+  - Slack: 3/14 via API (others honestly invisible to the agent or covered by the real clock)
 - [x] M7 LLM layer + talk
   - `llm.yaml` (openai `gpt-4.1-mini`; key only in `.env`); `wd llm test` answers valid JSON in about 2 s
   - text source `llm`: episode text generated up front and cached by (seed, event id); a real LLM review on Zocdoc worked
   - `talk` discovered from data (message table + container with membership + optional mentions), on only with an
     LLM; tested end to end with a fake LLM (DM + mention, only the replier's own conversation is shown)
-  - Slack talk not run live yet (no DB)
-- [ ] M8 generality pass + `REPORT.md`
+  - Slack talk live: agent DM → Jennifer replied via gpt-4.1-mini about 30 s later, seeing only that DM
+- [x] M8 generality pass + `REPORT.md` (all 8 other clones init+check without errors; table in REPORT.md)
 
 ## Running sandboxes (local only)
 
 | clone | api | web | how |
 |---|---|---|---|
 | rl_zocdoc | 8101 | 3101 | `scripts/sandbox.sh rl_zocdoc 8101 3101`; proxy `wd proxy rl_zocdoc --port 9080` |
+| rl_slack | 8102 | 3102 | `scripts/sandbox.sh rl_slack 8102 3102 ../dynamic-rl/rl_slack/backend/data/data.db`; proxy `wd proxy rl_slack --port 9081` |
+| others | 8103–8110 | – | `API_ONLY=1 scripts/sandbox.sh <clone> <api> <web>` (started and stopped by scripts/generality.py) |
 
 ## Open questions to the user
-- **Slack DB** (asked 2026-12-01): the DB comes from a Google Drive zip (~84 MB, link in `rl_slack/README.md`) and is not in the repo. Options:
-  1. the user downloads it and gives a path;
-  2. I download it in the browser pane, with their OK;
-  3. I build a stand-in with the random seeder.
-  Also check whether that DB contains the `dbchangelog` triggers; Slack never installs them itself.
+- None blocking. The Slack DB came from the user's own `pnpm reset` in rl_slack (rl_slack re-baselined after it).
+  With the real Drive DB, re-run `wd init rl_slack` (protected rows will then resolve).
 
 ## Decisions
 - live.js fires `online` + `focus` + `visibilitychange`. SWR skips focus revalidation while it thinks it is offline (a

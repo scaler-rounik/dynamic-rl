@@ -1,0 +1,795 @@
+# World for rl_fandango. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/ticketing.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_fandango
+extends: packs/ticketing.yaml
+generated:
+  generated_at: '2026-12-01T14:57:12Z'
+  fingerprint: fd4764fc624fe13f75857fc530c7b4ab87a9d5e7ee0c624e5576dd7485867cc1
+  category: ticketing
+  category_reason: 'vocabulary scores {''health'': 0, ''chat'': 0, ''ticketing'': 49, ''mobility'': 0, ''travel'': 5, ''finance'':
+    11, ''payables'': 4}'
+  agent:
+    table: users
+    key: id
+    id: 1
+    source: login user 1 matched users.id
+    aliases: []
+  clock:
+    mode: running
+    anchor: '2026-10-08T16:00:00Z'
+    source: 'config.yaml + backend/app/datetime_override.py: datetime_override.py runs from the anchor at real speed (anchor
+      + elapsed)'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 1 files (e.g. frontend/components/StaticPages/hooks.ts)
+  actors:
+  - table: people
+    key: id
+    name: name
+    count: 3134
+    where: null
+    synthetic: false
+  - table: users
+    key: id
+    name: first_name
+    count: 9
+    where: '"id" NOT IN (1)'
+    synthetic: false
+  blocks:
+    entity:
+    - table: amenities
+      rows: 18
+      owned_by_agent: false
+      tracked: true
+    - table: articles
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: chain_ticket_types
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: concession_items
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: critic_reviews
+      rows: 1967
+      owned_by_agent: false
+      tracked: true
+    - table: curated_list_items
+      rows: 54
+      owned_by_agent: false
+      tracked: true
+    - table: fan_alerts
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: favorite_movies
+      rows: 35
+      owned_by_agent: false
+      tracked: true
+    - table: favorite_theaters
+      rows: 26
+      owned_by_agent: false
+      tracked: true
+    - table: genres
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: locations
+      rows: 32298
+      owned_by_agent: false
+      tracked: true
+    - table: movie_credits
+      rows: 2850
+      owned_by_agent: false
+      tracked: true
+    - table: movie_genres
+      rows: 410
+      owned_by_agent: false
+      tracked: true
+    - table: movie_photos
+      rows: 443
+      owned_by_agent: false
+      tracked: true
+    - table: movie_ratings
+      rows: 2340
+      owned_by_agent: false
+      tracked: true
+    - table: movies
+      rows: 294
+      owned_by_agent: false
+      tracked: true
+    - table: offers
+      rows: 43
+      owned_by_agent: false
+      tracked: true
+    - table: order_tickets
+      rows: 187
+      owned_by_agent: false
+      tracked: true
+    - table: orders
+      rows: 167
+      owned_by_agent: false
+      tracked: true
+    - table: payment_methods
+      rows: 13
+      owned_by_agent: false
+      tracked: true
+    - table: people
+      rows: 3134
+      owned_by_agent: false
+      tracked: true
+    - table: person_awards
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: person_film_credits
+      rows: 44
+      owned_by_agent: false
+      tracked: true
+    - table: person_photos
+      rows: 14526
+      owned_by_agent: false
+      tracked: true
+    - table: promo_codes
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: recent_locations
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: rewards_cards
+      rows: 13
+      owned_by_agent: false
+      tracked: true
+    - table: seat_layouts
+      rows: 21
+      owned_by_agent: false
+      tracked: true
+    - table: seat_reservations
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: showtime_amenities
+      rows: 78
+      owned_by_agent: false
+      tracked: true
+    - table: showtimes
+      rows: 631190
+      owned_by_agent: false
+      tracked: true
+    - table: theater_amenities
+      rows: 9751
+      owned_by_agent: false
+      tracked: true
+    - table: theater_rewards_programs
+      rows: 30
+      owned_by_agent: false
+      tracked: true
+    - table: theaters
+      rows: 1327
+      owned_by_agent: false
+      tracked: true
+    - table: users
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: videos
+      rows: 442
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: movies
+      column: status
+      values:
+      - coming_soon
+      - now_playing
+      code_values:
+      - coming_soon
+      - now_playing
+    - table: orders
+      column: status
+      values:
+      - cancelled
+      - confirmed
+      - failed
+      - pending
+      - refunded
+      code_values:
+      - confirmed
+      - expired
+    - table: seat_reservations
+      column: status
+      values:
+      - converted
+      code_values:
+      - held
+      - released
+    quantity:
+    - table: concession_items
+      column: base_price
+      counter: false
+    - table: movies
+      column: audience_score
+      counter: false
+    - table: movies
+      column: audience_rating_count
+      counter: true
+    - table: order_tickets
+      column: unit_price
+      counter: false
+    - table: order_tickets
+      column: unit_fee
+      counter: false
+    - table: orders
+      column: total
+      counter: false
+    - table: promo_codes
+      column: amount_off
+      counter: false
+    - table: promo_codes
+      column: percent_off
+      counter: false
+    - table: seat_layouts
+      column: total_seats
+      counter: false
+    - table: showtimes
+      column: adult_price
+      counter: false
+    - table: showtimes
+      column: senior_price
+      counter: false
+    - table: showtimes
+      column: child_price
+      counter: false
+    - table: showtimes
+      column: convenience_fee
+      counter: false
+    time_window:
+    - table: articles
+      column: published_at
+      end: false
+    - table: articles
+      column: updated_at
+      end: false
+    - table: critic_reviews
+      column: published_at
+      end: false
+    - table: fan_alerts
+      column: created_at
+      end: false
+    - table: favorite_movies
+      column: created_at
+      end: false
+    - table: favorite_theaters
+      column: created_at
+      end: false
+    - table: movie_ratings
+      column: created_at
+      end: false
+    - table: movie_ratings
+      column: updated_at
+      end: false
+    - table: movies
+      column: release_date
+      end: false
+    - table: movies
+      column: created_at
+      end: false
+    - table: movies
+      column: updated_at
+      end: false
+    - table: offers
+      column: starts_at
+      end: false
+    - table: offers
+      column: ends_at
+      end: true
+    - table: orders
+      column: purchased_at
+      end: false
+    - table: orders
+      column: refunded_at
+      end: false
+    - table: orders
+      column: updated_at
+      end: false
+    - table: payment_methods
+      column: created_at
+      end: false
+    - table: people
+      column: birth_date
+      end: false
+    - table: promo_codes
+      column: expires_at
+      end: true
+    - table: recent_locations
+      column: used_at
+      end: false
+    - table: rewards_cards
+      column: created_at
+      end: false
+    - table: rewards_cards
+      column: updated_at
+      end: false
+    - table: seat_reservations
+      column: created_at
+      end: false
+    - table: seat_reservations
+      column: expires_at
+      end: true
+    - table: showtimes
+      column: show_date
+      end: false
+    - table: showtimes
+      column: start_local
+      end: false
+    - table: showtimes
+      column: start_utc
+      end: false
+    - table: users
+      column: fanclub_joined_at
+      end: false
+    - table: users
+      column: joined_at
+      end: false
+    - table: users
+      column: created_at
+      end: false
+    - table: users
+      column: updated_at
+      end: false
+    - table: videos
+      column: published_at
+      end: false
+    actor:
+    - table: people
+      rows: 3134
+    - table: users
+      rows: 10
+  processes:
+  - name: cancel:orders.status
+    kind: cancel
+    table: orders
+    column: status
+    actor:
+      table: users
+      others: true
+    confidence: 0.5
+    reason: confirmed, pending -> cancelled
+    target:
+      where: '"status" IN (''confirmed'', ''pending'')'
+      upcoming: null
+      order:
+      - id
+    params:
+      set:
+        status: cancelled
+    enabled: false
+  - name: drift:concession_items.base_price
+    kind: drift
+    table: concession_items
+    column: base_price
+    confidence: 0.55
+    reason: base_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:order_tickets.unit_price
+    kind: drift
+    table: order_tickets
+    column: unit_price
+    confidence: 0.55
+    reason: unit_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id001
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:order_tickets.unit_fee
+    kind: drift
+    table: order_tickets
+    column: unit_fee
+    confidence: 0.4
+    reason: unit_fee is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id001
+    params:
+      integer: false
+    enabled: false
+  - name: drift:orders.total
+    kind: drift
+    table: orders
+    column: total
+    confidence: 0.4
+    reason: total is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: ("user_id" IS NULL OR "user_id" NOT IN (1))
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:promo_codes.amount_off
+    kind: drift
+    table: promo_codes
+    column: amount_off
+    confidence: 0.4
+    reason: amount_off is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - code
+    params:
+      integer: true
+    enabled: false
+  - name: drift:seat_layouts.total_seats
+    kind: drift
+    table: seat_layouts
+    column: total_seats
+    confidence: 0.4
+    reason: total_seats is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: drift:showtimes.adult_price
+    kind: drift
+    table: showtimes
+    column: adult_price
+    confidence: 0.55
+    reason: adult_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id002
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:showtimes.senior_price
+    kind: drift
+    table: showtimes
+    column: senior_price
+    confidence: 0.55
+    reason: senior_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: drift:showtimes.child_price
+    kind: drift
+    table: showtimes
+    column: child_price
+    confidence: 0.55
+    reason: child_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: drift:showtimes.convenience_fee
+    kind: drift
+    table: showtimes
+    column: convenience_fee
+    confidence: 0.4
+    reason: convenience_fee is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: expire:offers.ends_at
+    kind: expire
+    table: offers
+    column: ends_at
+    confidence: 0.65
+    reason: ends_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: ends_at
+      where: null
+      order:
+      - ends_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:promo_codes.expires_at
+    kind: expire
+    table: promo_codes
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: null
+      order:
+      - expires_at
+      - code
+    params: {}
+    enabled: true
+  - name: expire:seat_reservations.expires_at
+    kind: expire
+    table: seat_reservations
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: ("user_id" IS NULL OR "user_id" NOT IN (1))
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:articles
+    kind: arrival
+    table: articles
+    confidence: 0.7
+    reason: growing table (24 rows, published_at); new rows come from other people
+    actor:
+      synthetic: articleer
+      name_column: author
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - title
+      - dek
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  - name: arrival:critic_reviews
+    kind: arrival
+    table: critic_reviews
+    confidence: 0.7
+    reason: growing table (1967 rows, published_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - quote
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  - name: arrival:fan_alerts
+    kind: arrival
+    table: fan_alerts
+    confidence: 0.7
+    reason: growing table (20 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:favorite_movies
+    kind: arrival
+    table: favorite_movies
+    confidence: 0.7
+    reason: growing table (35 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:favorite_theaters
+    kind: arrival
+    table: favorite_theaters
+    confidence: 0.7
+    reason: growing table (26 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:movie_ratings
+    kind: arrival
+    table: movie_ratings
+    confidence: 0.7
+    reason: growing table (2340 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - review
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:movies
+    kind: arrival
+    table: movies
+    confidence: 0.7
+    reason: growing table (294 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - synopsis
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:payment_methods
+    kind: arrival
+    table: payment_methods
+    confidence: 0.7
+    reason: growing table (13 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:rewards_cards
+    kind: arrival
+    table: rewards_cards
+    confidence: 0.7
+    reason: growing table (13 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:seat_reservations
+    kind: arrival
+    table: seat_reservations
+    confidence: 0.7
+    reason: growing table (10 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:videos
+    kind: arrival
+    table: videos
+    confidence: 0.7
+    reason: growing table (442 rows, published_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - title
+      - description
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  skipped: []
+  notes: []
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

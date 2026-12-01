@@ -31,7 +31,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "c2d5510627fe490f95a3a6710"
+            "id": "966776a85beb4550a8246ff18"
           }
         }
       ],
@@ -104,7 +104,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "bd9d7b4ac66742e69a2744017"
+            "id": "65ecaf7491c542da9e8f70e1e"
           }
         },
         {
@@ -128,7 +128,7 @@
             "joinedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "e995750e43dd4eed8efbe121c"
+            "id": "1d77f387b60546e6bdeb40176"
           }
         }
       ],
@@ -393,6 +393,17 @@
         },
         {
           "op": "DELETE",
+          "table": "saved_items",
+          "values": {},
+          "formats": {
+            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "6a6f3c6b-87ee-433f-a5c5-bccf17ca9138"
+          }
+        },
+        {
+          "op": "DELETE",
           "table": "pinned_items",
           "values": {},
           "formats": {},
@@ -407,17 +418,6 @@
           "formats": {},
           "where": {
             "id": "f7fa661e-c17a-4a41-b2fc-aac99541f5c8"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "saved_items",
-          "values": {},
-          "formats": {
-            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "6a6f3c6b-87ee-433f-a5c5-bccf17ca9138"
           }
         },
         {
@@ -781,9 +781,9 @@
         "DELETE FROM \"channel_members\" WHERE \"id\" = '0814cb35-7f97-4e94-891f-f3854db64a80'",
         "DELETE FROM \"channel_members\" WHERE \"id\" = '0b2f4cd8-da87-4054-b34e-aed467373ca1'",
         "DELETE FROM \"channel_members\" WHERE \"id\" = 'd697a8ef-afc0-4066-b015-02e032393f6a'",
+        "DELETE FROM \"saved_items\" WHERE \"id\" = '6a6f3c6b-87ee-433f-a5c5-bccf17ca9138'",
         "DELETE FROM \"pinned_items\" WHERE \"id\" = '41397406-bbcf-4c7c-b7a5-e47294a5799c'",
         "DELETE FROM \"pinned_items\" WHERE \"id\" = 'f7fa661e-c17a-4a41-b2fc-aac99541f5c8'",
-        "DELETE FROM \"saved_items\" WHERE \"id\" = '6a6f3c6b-87ee-433f-a5c5-bccf17ca9138'",
         "DELETE FROM \"messages\" WHERE \"id\" = '0b018127-8d3c-4e5d-ad74-bd9ef6ce871a'",
         "DELETE FROM \"messages\" WHERE \"id\" = '12f53934-2e07-4820-9881-c346d09e362d'",
         "DELETE FROM \"activity_notifications\" WHERE \"id\" = '9ab8e03e-af2e-4b39-9ec4-73dc0b8b9793'",
@@ -905,28 +905,28 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "ac6290489a5749afb86537cd6"
+            "id": "460a5183b4a741f2b84e1ec38"
           }
         },
         {
           "op": "UPDATE",
           "table": "messages",
           "values": {
-            "searchKey": 7533533084889645634
+            "searchKey": 7533544439231283778
           },
           "formats": {
             "createdAt": "%Y-%m-%d %H:%M:%S.%f",
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "where": {
-            "id": "ac6290489a5749afb86537cd6"
+            "id": "460a5183b4a741f2b84e1ec38"
           }
         }
       ],
       "sql": [
         "UPDATE \"channels\" SET \"channelType\" = 'ARCHIVED', \"updatedAt\" = {now}, \"preArchiveType\" = {input.channel_id.channelType} WHERE \"id\" = {input.channel_id}",
         "INSERT INTO \"messages\" (\"id\", \"body\", \"image\", \"messageType\", \"canvasTitle\", \"canvasContent\", \"fileId\", \"memberId\", \"workspaceId\", \"channelId\", \"parentMessageId\", \"conversationId\", \"createdAt\", \"updatedAt\", \"isPinned\", \"pinnedAt\", \"pinnedBy\", \"isFileComment\", \"isDeleted\", \"deletedAt\", \"deletedBy\", \"isBroadcast\", \"isStreaming\", \"subtype\", \"blocks\", \"attachments\", \"metadata_json\", \"editedAt\", \"editedBy\", \"isEphemeral\", \"targetMemberId\", \"unfurls\", \"searchKey\") VALUES ({new_id}, {text}, NULL, 'TEXT', NULL, NULL, NULL, {unique}, {input.channel_id.workspaceId}, {input.channel_id}, NULL, NULL, {now}, {now}, 0, NULL, NULL, 0, 0, NULL, NULL, 0, 0, 'channel_archive', NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL)",
-        "UPDATE \"messages\" SET \"searchKey\" = 7533533084889645634 WHERE \"id\" = 'ac6290489a5749afb86537cd6'"
+        "UPDATE \"messages\" SET \"searchKey\" = 7533544439231283778 WHERE \"id\" = '460a5183b4a741f2b84e1ec38'"
       ],
       "learned_from": {
         "path": "/api/channels/c1725341-4514-4551-b42c-f7e67d6715ca/archive",
@@ -987,107 +987,133 @@
       ]
     },
     {
-      "endpoint": "POST /api/conversations/create-or-get",
+      "endpoint": "POST /api/conversations/{conversation_id}/mark-read",
       "inputs": {
-        "memberId": {
-          "table": "conversation_members",
-          "column": "memberId",
-          "example": "03807719-548a-42c2-8d6f-52397401207a"
-        },
-        "workspaceId": {
+        "conversation_id": {
           "table": "conversations",
-          "column": "workspaceId",
-          "example": "e467eabf-d3ed-4751-948f-7a724914cc09"
+          "column": "id",
+          "example": "761ded6d8b3b44aeae51a0a6f"
         }
       },
       "literal_inputs": {},
       "steps": [
         {
-          "op": "INSERT",
-          "table": "conversations",
-          "values": {
-            "id": "{new_id}",
-            "workspaceId": "{input.workspaceId}",
-            "memberOneId": "{unique}",
-            "memberTwoId": "{input.memberId}",
-            "isGroup": 0,
-            "name": null,
-            "createdAt": "{now}",
-            "updatedAt": "{now}",
-            "topic": null,
-            "topicSetBy": null,
-            "topicSetAt": null
-          },
-          "formats": {
-            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
-            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "id_examples": {
-            "id": "6fee088327094056a2ea01c55"
-          }
-        },
-        {
-          "op": "INSERT",
+          "op": "UPDATE",
           "table": "conversation_members",
           "values": {
-            "id": "{new_id}",
-            "conversationId": "{step0.id}",
-            "memberId": "{unique}",
-            "joinedAt": "{now}",
-            "lastViewedAt": "{now}",
-            "lastReadMessageId": null,
-            "isClosed": 0,
-            "hasLeft": 0,
-            "leftAt": null,
-            "isStarred": 0
+            "lastViewedAt": "{now}"
           },
           "formats": {
             "joinedAt": "%Y-%m-%d %H:%M:%S.%f",
             "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
-          "id_examples": {
-            "id": "52aaee923b6e4fbbb99dbd8ec"
-          }
-        },
-        {
-          "op": "INSERT",
-          "table": "conversation_members",
-          "values": {
-            "id": "{new_id}",
-            "conversationId": "{step0.id}",
-            "memberId": "{input.memberId}",
-            "joinedAt": "{now}",
-            "lastViewedAt": "{now}",
-            "lastReadMessageId": null,
-            "isClosed": 0,
-            "hasLeft": 0,
-            "leftAt": null,
-            "isStarred": 0
-          },
-          "formats": {
-            "joinedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "id_examples": {
-            "id": "1e7933a64f37451ab010231b1"
+          "where": {
+            "id": "a7289b5e1afb4697bb03ff502"
           }
         }
       ],
       "sql": [
-        "INSERT INTO \"conversations\" (\"id\", \"workspaceId\", \"memberOneId\", \"memberTwoId\", \"isGroup\", \"name\", \"createdAt\", \"updatedAt\", \"topic\", \"topicSetBy\", \"topicSetAt\") VALUES ({new_id}, {input.workspaceId}, {unique}, {input.memberId}, 0, NULL, {now}, {now}, NULL, NULL, NULL)",
-        "INSERT INTO \"conversation_members\" (\"id\", \"conversationId\", \"memberId\", \"joinedAt\", \"lastViewedAt\", \"lastReadMessageId\", \"isClosed\", \"hasLeft\", \"leftAt\", \"isStarred\") VALUES ({new_id}, {step0.id}, {unique}, {now}, {now}, NULL, 0, 0, NULL, 0)",
-        "INSERT INTO \"conversation_members\" (\"id\", \"conversationId\", \"memberId\", \"joinedAt\", \"lastViewedAt\", \"lastReadMessageId\", \"isClosed\", \"hasLeft\", \"leftAt\", \"isStarred\") VALUES ({new_id}, {step0.id}, {input.memberId}, {now}, {now}, NULL, 0, 0, NULL, 0)"
+        "UPDATE \"conversation_members\" SET \"lastViewedAt\" = {now} WHERE \"id\" = 'a7289b5e1afb4697bb03ff502'"
       ],
       "learned_from": {
-        "path": "/api/conversations/create-or-get",
+        "path": "/api/conversations/761ded6d8b3b44aeae51a0a6f/mark-read",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "conversation_members"
+      ]
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/mark-unread",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "761ded6d8b3b44aeae51a0a6f"
+        },
+        "messageId": {
+          "table": "activity_notifications",
+          "column": "messageId",
+          "example": "fdbff465-26cf-4509-8ded-59ae93fefd5b"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversation_members",
+          "values": {
+            "lastViewedAt": "{now}"
+          },
+          "formats": {
+            "joinedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "a7289b5e1afb4697bb03ff502"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversation_members\" SET \"lastViewedAt\" = {now} WHERE \"id\" = 'a7289b5e1afb4697bb03ff502'"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/761ded6d8b3b44aeae51a0a6f/mark-unread",
         "body": {
-          "memberId": "03807719-548a-42c2-8d6f-52397401207a",
-          "workspaceId": "e467eabf-d3ed-4751-948f-7a724914cc09"
+          "messageId": "fdbff465-26cf-4509-8ded-59ae93fefd5b"
         },
         "status": 200
       },
       "tables": [
-        "conversation_members",
+        "conversation_members"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/conversations/{conversation_id}/topic",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "761ded6d8b3b44aeae51a0a6f"
+        },
+        "topic": {
+          "table": "conversations",
+          "column": "topic",
+          "example": "Thanks, see you then"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "updatedAt": "{now}",
+            "topic": "{input.topic}",
+            "topicSetBy": "{input.conversation_id.memberOneId}",
+            "topicSetAt": "{now}"
+          },
+          "formats": {
+            "updatedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "topicSetAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"updatedAt\" = {now}, \"topic\" = {input.topic}, \"topicSetBy\" = {input.conversation_id.memberOneId}, \"topicSetAt\" = {now} WHERE \"id\" = {input.conversation_id}"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/761ded6d8b3b44aeae51a0a6f/topic",
+        "body": {
+          "topic": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
         "conversations"
       ]
     },
@@ -1121,7 +1147,7 @@
             "createdAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "c3be287b86f1401a8a179d864"
+            "id": "13dfaab0df4c4fbba3c813924"
           }
         }
       ],
@@ -1220,7 +1246,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "fa1cd0ab3ec94e3899e00dad0"
+            "id": "e78f5d8ea9bf43fab0d88762f"
           }
         }
       ],
@@ -1539,27 +1565,27 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "042026e8ff3f4ad2a7791578b"
+            "id": "829b2d91878a40a7b27093ef1"
           }
         },
         {
           "op": "UPDATE",
           "table": "messages",
           "values": {
-            "searchKey": 7533533087108432450
+            "searchKey": 7533544441605259842
           },
           "formats": {
             "createdAt": "%Y-%m-%d %H:%M:%S.%f",
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "where": {
-            "id": "042026e8ff3f4ad2a7791578b"
+            "id": "829b2d91878a40a7b27093ef1"
           }
         }
       ],
       "sql": [
         "INSERT INTO \"messages\" (\"id\", \"body\", \"image\", \"messageType\", \"canvasTitle\", \"canvasContent\", \"fileId\", \"memberId\", \"workspaceId\", \"channelId\", \"parentMessageId\", \"conversationId\", \"createdAt\", \"updatedAt\", \"isPinned\", \"pinnedAt\", \"pinnedBy\", \"isFileComment\", \"isDeleted\", \"deletedAt\", \"deletedBy\", \"isBroadcast\", \"isStreaming\", \"subtype\", \"blocks\", \"attachments\", \"metadata_json\", \"editedAt\", \"editedBy\", \"isEphemeral\", \"targetMemberId\", \"unfurls\", \"searchKey\") VALUES ({new_id}, {input.body}, NULL, {input.messageType}, NULL, NULL, NULL, {input.body.memberId}, {input.workspaceId}, {input.channelId}, NULL, NULL, {now}, {now}, 0, NULL, NULL, 0, 0, NULL, NULL, 0, 0, NULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, NULL)",
-        "UPDATE \"messages\" SET \"searchKey\" = 7533533087108432450 WHERE \"id\" = '042026e8ff3f4ad2a7791578b'"
+        "UPDATE \"messages\" SET \"searchKey\" = 7533544441605259842 WHERE \"id\" = '829b2d91878a40a7b27093ef1'"
       ],
       "learned_from": {
         "path": "/api/messages",
@@ -1808,7 +1834,7 @@
             "createdAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "dc808e84def94464899a569b8"
+            "id": "3ec829560df443e69e79d4b0b"
           }
         }
       ],
@@ -1868,7 +1894,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "2ac7708cd20946aca6b80e8bb"
+            "id": "2676b2287d7f4a4b9fb47f870"
           }
         }
       ],
@@ -1916,7 +1942,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "de4b3beb8e5e47a499a848d81"
+            "id": "01788a71678546b1b25be6a3f"
           }
         },
         {
@@ -1948,7 +1974,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "f49285ed4cac4c52aebb9f93b"
+            "id": "6d47e79ec372461b93aa1eb56"
           }
         },
         {
@@ -1979,7 +2005,7 @@
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "6420dc0cc45a4ffeb85b9316b"
+            "id": "cd80ee4f74274a34bbf9946c6"
           }
         },
         {
@@ -2003,7 +2029,7 @@
             "joinedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "id_examples": {
-            "id": "689b8d1358ab4fd4b654686db"
+            "id": "9369b63b09f54d8fa979188c7"
           }
         }
       ],
@@ -2082,6 +2108,939 @@
       },
       "literal_inputs": {},
       "steps": [
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "05a4dec0-a521-4644-91fc-385f04433273"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "0794f2e3-3747-4355-a804-6ba929fd516e"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "0b40bc9a-33b7-4501-a311-5563c04b9461"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "1136985f-6902-42e5-825a-9704e70f9310"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "148d40da-d702-42f5-bbdf-101467fc8dac"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "182ddbab-f1bb-403b-8733-8c52136f5b31"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "18f8ce46-5158-432b-8912-08bd719f81cd"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "19d7dc3d-8fca-4575-a114-8c0cc0f74df8"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "1e2a406f-1704-4720-a9b4-a6fec4bfaecd"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "221a66ac-b631-490a-b049-e985175c214a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "222bd3be-1fd5-4d07-a11f-af36a9099bee"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "227652ff-1757-4464-b1f7-9dddcb39cfb9"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "261ee3f2-4b00-41c3-97ed-03c0264b30fe"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "29f48337-5994-492d-a551-26bf89bf90f7"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "2c0448d5-4c3b-487e-a487-e2fe5a7380b1"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "30a2f5da-1fcb-4793-810a-d9efe63b80b6"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "341e0a25-14e5-47bd-926d-8e738c635709"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "3ecaae79-edd3-46ad-ad5e-83c25b7bebf9"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "42530e6a-8fc2-4719-a9d4-dd37dc0f78aa"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "42ff3f9c-a1a2-44c9-9a1e-423f22872931"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "462a05d3-eee3-4eea-9e85-2ea562cbc79e"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "489d6ef3-6eaa-4c98-a596-e69e31db1f36"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "5013c0bd-73ad-4cc9-9358-bf80744f022a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "50666838-7449-4134-bcd5-0ac29aec5253"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "51a9f3b3-2152-47b9-b02d-bf4ade9b9961"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "5a4f64c3-81fd-4b76-9e35-39a67eabe0b3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "5bf668b3-772f-474c-91b9-c83abc1dd3f0"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "5c4e636b-006a-4080-a7e0-8a8c0cd082df"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "5d750799-97f9-4319-a19d-09061b6c42c9"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "61c4d2e8-b264-4f27-9a6f-cda1e42b27e9"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "61c8d58b-95f6-41ea-96f9-b7d5be5f46c8"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "6f1cfc52-59e8-4738-b1a6-e13aa7766472"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "6ff99a68-9940-43c6-bb1c-fcff0b1368e1"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "71903772-034b-497c-973d-06a7c1a41dd6"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "73d3daac-4bf0-44bd-b272-f262059a7544"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "74af9412-4481-4666-8f25-28addebc26e3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "78a0e46b-2ccb-4ea6-a30b-33cf80890a9a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "7b57bca8-b665-4e01-b206-6cf24027c96f"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "7c55f190-6230-4b78-a123-d3b68cda29bf"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "7c776760-f2cb-43a7-a25c-3199c49f940f"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "7ea69b86-0d3e-4a05-91dc-5611034cbadb"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "7f2b7cac-5cc5-4330-a78f-8dbf688c2752"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "80bcfbeb-511e-43ab-973b-a76883fd6f80"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "81e63dff-adf2-4fe2-906e-43035704a9b6"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "849a1375-511f-406d-8937-d3c699d83739"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "8889bff5-8e86-49f0-9f7d-310ce873f1dc"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "8cea8082-29b7-4591-ad56-58ee52b3ea3c"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "936f215a-634c-4568-9569-0b226641b171"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "965c224f-d479-4555-9da5-f32ec9e82409"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "9cda37db-f0a6-4d09-92f6-d14385dbca3a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "9fae0e3f-6473-4d2e-b24e-8326404bee11"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "a2934df9-ebca-43f8-b5cb-1535d466fa64"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "a2a1d1f9-6b0e-4e3b-9c24-3cf08330d6a4"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "a2add931-a089-48f9-b6a2-4694fa855bbf"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "a6388760-6552-4cc3-b88e-ec00830be657"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "a64c08aa-c431-403b-87a5-5bbe3529c48d"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "a682eba5-c567-4165-a438-c0614c49188a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "a697c0f8-6e8c-4133-b4b6-221430834c1b"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ab1da08e-3589-4c82-bbeb-191aaa150cac"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ab27137b-b240-4cf8-babf-cf0d1ab86320"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "ad2a8577-95fa-46b1-9218-8c3f0bc07172"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "afc93917-7e70-4151-b8c0-6c87ef93ff64"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "b00b4259-c80c-4a29-9584-6f9971dd8e99"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "b18d87e6-5042-47dd-9ba0-63b0cd4ea6bc"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "b29ce2b3-dc90-4c8d-bf58-bbdb74a95dec"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "b531a3b0-e0b6-49bb-91f2-c97d858e63fd"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "baa0941a-7618-4b05-96dc-c06f02bdc290"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "bbc89a9c-2698-4b81-8e1e-742fed4cae44"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "bef270d0-53b7-49bb-a924-befaa646a34f"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "bfcb92d8-80b4-4514-a020-11b924d52db3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "c1a5d578-5760-418f-993f-08ff1a2c6e2b"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "c7b1167c-fc4a-457f-99e3-54bb1efb08bf"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "c8004c0b-c594-4cd5-b568-9df08776449f"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "caacfc99-ad4d-4151-b83e-d14cc3eca1e7"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "cb2431df-226a-40d5-84c2-530ae1ed15c4"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "cba73b69-64b4-4bc4-84c4-609c9b091791"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ceeb1196-148c-4446-bbab-87d3c838bc9a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "d5aac3da-829b-46e5-8140-1f43d4b4f3a2"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "dd4c7489-21c8-4e75-946c-de475c8d0949"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "dd7579da-9b0c-4383-8f8d-e663dfde83de"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "e5bd81bb-abb9-4d43-ae64-046d825d1e0d"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "e6d4d3d2-95b9-4a3a-9661-bc0733980745"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "e7b39199-2b15-4c2d-a8fb-30d6f239fbf5"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ea00cfc1-3eec-4b79-8330-d563286cdec3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ea1caf60-b234-4f24-a35f-23ae3a03ea59"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "ea26bb34-ebaa-46e1-87c2-565c2e1a198b"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ef73f21d-0699-4f38-9a02-cd4c24d352fb"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "f565a4f6-fce6-4f66-91dd-604e45fe4100"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "f93911dc-a024-4e1e-ad44-e42059416ee0"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {
+            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "fc8418e8-de12-4eca-9871-f57125d9a0aa"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "febd329f-5d06-4682-8b8f-2fb88709af6a"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "thread_subscriptions",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "fff3b92d-28b5-48d3-8c0e-a9eab53a0203"
+          }
+        },
         {
           "op": "DELETE",
           "table": "activity_notifications",
@@ -5263,937 +6222,453 @@
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "05a4dec0-a521-4644-91fc-385f04433273"
+            "id": "00f3ef22-f317-485a-9b3c-d6bdb5a3863c"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "0794f2e3-3747-4355-a804-6ba929fd516e"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "0b40bc9a-33b7-4501-a311-5563c04b9461"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "1136985f-6902-42e5-825a-9704e70f9310"
+            "id": "07f79f16-4302-41b0-9a57-81e0178337fc"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "148d40da-d702-42f5-bbdf-101467fc8dac"
+            "id": "0814cb35-7f97-4e94-891f-f3854db64a80"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "182ddbab-f1bb-403b-8733-8c52136f5b31"
+            "id": "084663e3-5f11-4373-8efb-c5a1810b2e67"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "18f8ce46-5158-432b-8912-08bd719f81cd"
+            "id": "09872873-a753-4e2b-8ae3-14e7be6435dd"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "19d7dc3d-8fca-4575-a114-8c0cc0f74df8"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "1e2a406f-1704-4720-a9b4-a6fec4bfaecd"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "221a66ac-b631-490a-b049-e985175c214a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "222bd3be-1fd5-4d07-a11f-af36a9099bee"
+            "id": "0b1456ea-bc3a-4c03-92b7-7894980231cc"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "227652ff-1757-4464-b1f7-9dddcb39cfb9"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "261ee3f2-4b00-41c3-97ed-03c0264b30fe"
+            "id": "0b2f4cd8-da87-4054-b34e-aed467373ca1"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "29f48337-5994-492d-a551-26bf89bf90f7"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "2c0448d5-4c3b-487e-a487-e2fe5a7380b1"
+            "id": "10398177-cd91-4918-b59f-8b359d21d5b3"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "30a2f5da-1fcb-4793-810a-d9efe63b80b6"
+            "id": "19d6d676-a85a-4a70-a0e1-8df4c57a3aa4"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "341e0a25-14e5-47bd-926d-8e738c635709"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "3ecaae79-edd3-46ad-ad5e-83c25b7bebf9"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "42530e6a-8fc2-4719-a9d4-dd37dc0f78aa"
+            "id": "22599cf4-6e41-4861-a07e-a9191f7a3558"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
+          "values": {},
+          "formats": {
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
+          },
+          "where": {
+            "id": "2597b937-59c1-4ae0-b6af-a78b428acb7d"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "channel_members",
           "values": {},
           "formats": {
             "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "where": {
-            "id": "42ff3f9c-a1a2-44c9-9a1e-423f22872931"
+            "id": "2a241e79-ccb8-4c8e-9c17-fdaff4924bab"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "462a05d3-eee3-4eea-9e85-2ea562cbc79e"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "489d6ef3-6eaa-4c98-a596-e69e31db1f36"
+            "id": "2cadcdbd-4dc4-4798-be2d-60b54494bbf4"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "5013c0bd-73ad-4cc9-9358-bf80744f022a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "50666838-7449-4134-bcd5-0ac29aec5253"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "51a9f3b3-2152-47b9-b02d-bf4ade9b9961"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "5a4f64c3-81fd-4b76-9e35-39a67eabe0b3"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "5bf668b3-772f-474c-91b9-c83abc1dd3f0"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "5c4e636b-006a-4080-a7e0-8a8c0cd082df"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "5d750799-97f9-4319-a19d-09061b6c42c9"
+            "id": "37a93aa4-e763-4afc-9437-3bd8ab9a8aec"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "61c4d2e8-b264-4f27-9a6f-cda1e42b27e9"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "61c8d58b-95f6-41ea-96f9-b7d5be5f46c8"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "6f1cfc52-59e8-4738-b1a6-e13aa7766472"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "6ff99a68-9940-43c6-bb1c-fcff0b1368e1"
+            "id": "3ce5bc58-9899-4980-9ff8-ddae4465322a"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "71903772-034b-497c-973d-06a7c1a41dd6"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "73d3daac-4bf0-44bd-b272-f262059a7544"
+            "id": "3fc07881-e364-4c72-baf7-e6c7ef2f74a0"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "74af9412-4481-4666-8f25-28addebc26e3"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "78a0e46b-2ccb-4ea6-a30b-33cf80890a9a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "7b57bca8-b665-4e01-b206-6cf24027c96f"
+            "id": "478a543c-7f6e-40e8-b2ba-5118b9636b3d"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "7c55f190-6230-4b78-a123-d3b68cda29bf"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "7c776760-f2cb-43a7-a25c-3199c49f940f"
+            "id": "4f430a2c-33ee-42da-867c-5f043501b7e2"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "7ea69b86-0d3e-4a05-91dc-5611034cbadb"
+            "id": "51d2a843-3bac-458b-b1b6-4d627e29430e"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "7f2b7cac-5cc5-4330-a78f-8dbf688c2752"
+            "id": "5477641f-f53e-47f3-965b-5a9697f23545"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "80bcfbeb-511e-43ab-973b-a76883fd6f80"
+            "id": "5672da52-b863-4019-a12a-2ea16c6dd142"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "81e63dff-adf2-4fe2-906e-43035704a9b6"
+            "id": "5e84b146-8f73-471e-9927-68c5df9f370d"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "849a1375-511f-406d-8937-d3c699d83739"
+            "id": "60da4de7-cfa6-45fd-946e-d3c1d2e58d00"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "8889bff5-8e86-49f0-9f7d-310ce873f1dc"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "8cea8082-29b7-4591-ad56-58ee52b3ea3c"
+            "id": "6388e167-3d1d-4630-866c-d641b23d9182"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "936f215a-634c-4568-9569-0b226641b171"
+            "id": "63f9d704-8bd6-4e9a-a40f-05e605ab1895"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "965c224f-d479-4555-9da5-f32ec9e82409"
+            "id": "7db84cf6-3b77-4e04-a37d-f41dd59c7e1f"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "9cda37db-f0a6-4d09-92f6-d14385dbca3a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "9fae0e3f-6473-4d2e-b24e-8326404bee11"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "a2934df9-ebca-43f8-b5cb-1535d466fa64"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "a2a1d1f9-6b0e-4e3b-9c24-3cf08330d6a4"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "a2add931-a089-48f9-b6a2-4694fa855bbf"
+            "id": "7ef8cede-a477-470f-accf-a6d69fc8df7a"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "a6388760-6552-4cc3-b88e-ec00830be657"
+            "id": "7f9f7dd8-240b-4614-b36e-31e813b0a440"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "a64c08aa-c431-403b-87a5-5bbe3529c48d"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "a682eba5-c567-4165-a438-c0614c49188a"
+            "id": "91759f30-6578-4d1b-b0a0-39e27aac64f2"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "a697c0f8-6e8c-4133-b4b6-221430834c1b"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "ab1da08e-3589-4c82-bbeb-191aaa150cac"
+            "id": "95aacf11-d189-4b7d-be88-5ba2b9305eaf"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "ab27137b-b240-4cf8-babf-cf0d1ab86320"
+            "id": "a095b7bb-f727-4451-89a3-3201019dbf88"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "ad2a8577-95fa-46b1-9218-8c3f0bc07172"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "afc93917-7e70-4151-b8c0-6c87ef93ff64"
+            "id": "a0d623aa-8b22-44ab-9e80-4ec7bde121fa"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "b00b4259-c80c-4a29-9584-6f9971dd8e99"
+            "id": "a48adda5-7d97-4adb-8772-9641ed82859f"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "b18d87e6-5042-47dd-9ba0-63b0cd4ea6bc"
+            "id": "b3b9ac9d-98c6-4157-812c-7840d336d2b2"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "b29ce2b3-dc90-4c8d-bf58-bbdb74a95dec"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "b531a3b0-e0b6-49bb-91f2-c97d858e63fd"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "baa0941a-7618-4b05-96dc-c06f02bdc290"
+            "id": "c6ba3538-8f44-4e18-bfa9-e6199ae33223"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "bbc89a9c-2698-4b81-8e1e-742fed4cae44"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "bef270d0-53b7-49bb-a924-befaa646a34f"
+            "id": "cfa89ecb-7c5d-495d-9faf-84c00551cff5"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "bfcb92d8-80b4-4514-a020-11b924d52db3"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "c1a5d578-5760-418f-993f-08ff1a2c6e2b"
+            "id": "d697a8ef-afc0-4066-b015-02e032393f6a"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "c7b1167c-fc4a-457f-99e3-54bb1efb08bf"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "c8004c0b-c594-4cd5-b568-9df08776449f"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "caacfc99-ad4d-4151-b83e-d14cc3eca1e7"
+            "id": "ecce855f-0727-4d7e-8b4a-1aa30ef5ce83"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "cb2431df-226a-40d5-84c2-530ae1ed15c4"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "cba73b69-64b4-4bc4-84c4-609c9b091791"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "ceeb1196-148c-4446-bbab-87d3c838bc9a"
+            "id": "ef60b622-b493-459f-967c-14ee6f4f34ae"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "d5aac3da-829b-46e5-8140-1f43d4b4f3a2"
+            "id": "f1bf5e87-efd5-411a-b242-0f877ffedd96"
           }
         },
         {
           "op": "DELETE",
-          "table": "thread_subscriptions",
+          "table": "channel_members",
           "values": {},
           "formats": {
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
+            "lastReadAt": "%Y-%m-%d %H:%M:%S"
           },
           "where": {
-            "id": "dd4c7489-21c8-4e75-946c-de475c8d0949"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "dd7579da-9b0c-4383-8f8d-e663dfde83de"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "e5bd81bb-abb9-4d43-ae64-046d825d1e0d"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "e6d4d3d2-95b9-4a3a-9661-bc0733980745"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "e7b39199-2b15-4c2d-a8fb-30d6f239fbf5"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "ea00cfc1-3eec-4b79-8330-d563286cdec3"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "ea1caf60-b234-4f24-a35f-23ae3a03ea59"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "ea26bb34-ebaa-46e1-87c2-565c2e1a198b"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "ef73f21d-0699-4f38-9a02-cd4c24d352fb"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "f565a4f6-fce6-4f66-91dd-604e45fe4100"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "f93911dc-a024-4e1e-ad44-e42059416ee0"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {
-            "subscribedAt": "%Y-%m-%d %H:%M:%S.%f",
-            "unsubscribedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "fc8418e8-de12-4eca-9871-f57125d9a0aa"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "febd329f-5d06-4682-8b8f-2fb88709af6a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "thread_subscriptions",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "fff3b92d-28b5-48d3-8c0e-a9eab53a0203"
+            "id": "f73d8fd5-e159-43a3-8019-a583da682510"
           }
         },
         {
@@ -6209,9 +6684,7 @@
           "op": "DELETE",
           "table": "mentions",
           "values": {},
-          "formats": {
-            "readAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
+          "formats": {},
           "where": {
             "id": "05e7ce52-ee3c-4a04-a64c-bbc17a1893cc"
           }
@@ -7127,6 +7600,18 @@
           "table": "conversation_members",
           "values": {},
           "formats": {
+            "joinedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "81ef7d1c4b2a4236b6ffca7f6"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "conversation_members",
+          "values": {},
+          "formats": {
             "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "where": {
@@ -7137,9 +7622,12 @@
           "op": "DELETE",
           "table": "conversation_members",
           "values": {},
-          "formats": {},
+          "formats": {
+            "joinedAt": "%Y-%m-%d %H:%M:%S.%f",
+            "lastViewedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
           "where": {
-            "id": "b3d4d3cb-e659-44d7-9478-ea2894a92c35"
+            "id": "a7289b5e1afb4697bb03ff502"
           }
         },
         {
@@ -7162,613 +7650,6 @@
           },
           "where": {
             "id": "d71b228b-f426-461f-b6b3-477e48717834"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "00f3ef22-f317-485a-9b3c-d6bdb5a3863c"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "07f79f16-4302-41b0-9a57-81e0178337fc"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "0814cb35-7f97-4e94-891f-f3854db64a80"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "084663e3-5f11-4373-8efb-c5a1810b2e67"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "09872873-a753-4e2b-8ae3-14e7be6435dd"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "0b1456ea-bc3a-4c03-92b7-7894980231cc"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "0b2f4cd8-da87-4054-b34e-aed467373ca1"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "10398177-cd91-4918-b59f-8b359d21d5b3"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "19d6d676-a85a-4a70-a0e1-8df4c57a3aa4"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "22599cf4-6e41-4861-a07e-a9191f7a3558"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "2597b937-59c1-4ae0-b6af-a78b428acb7d"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "2a241e79-ccb8-4c8e-9c17-fdaff4924bab"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "2cadcdbd-4dc4-4798-be2d-60b54494bbf4"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "37a93aa4-e763-4afc-9437-3bd8ab9a8aec"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "3ce5bc58-9899-4980-9ff8-ddae4465322a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "3fc07881-e364-4c72-baf7-e6c7ef2f74a0"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "478a543c-7f6e-40e8-b2ba-5118b9636b3d"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "4f430a2c-33ee-42da-867c-5f043501b7e2"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "51d2a843-3bac-458b-b1b6-4d627e29430e"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "5477641f-f53e-47f3-965b-5a9697f23545"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "5672da52-b863-4019-a12a-2ea16c6dd142"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "5e84b146-8f73-471e-9927-68c5df9f370d"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "60da4de7-cfa6-45fd-946e-d3c1d2e58d00"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "6388e167-3d1d-4630-866c-d641b23d9182"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "63f9d704-8bd6-4e9a-a40f-05e605ab1895"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "7db84cf6-3b77-4e04-a37d-f41dd59c7e1f"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "7ef8cede-a477-470f-accf-a6d69fc8df7a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "7f9f7dd8-240b-4614-b36e-31e813b0a440"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "91759f30-6578-4d1b-b0a0-39e27aac64f2"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "95aacf11-d189-4b7d-be88-5ba2b9305eaf"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "a095b7bb-f727-4451-89a3-3201019dbf88"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "a0d623aa-8b22-44ab-9e80-4ec7bde121fa"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "a48adda5-7d97-4adb-8772-9641ed82859f"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "b3b9ac9d-98c6-4157-812c-7840d336d2b2"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "c6ba3538-8f44-4e18-bfa9-e6199ae33223"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "cfa89ecb-7c5d-495d-9faf-84c00551cff5"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "d697a8ef-afc0-4066-b015-02e032393f6a"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "ecce855f-0727-4d7e-8b4a-1aa30ef5ce83"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "ef60b622-b493-459f-967c-14ee6f4f34ae"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "f1bf5e87-efd5-411a-b242-0f877ffedd96"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "channel_members",
-          "values": {},
-          "formats": {
-            "lastReadAt": "%Y-%m-%d %H:%M:%S"
-          },
-          "where": {
-            "id": "f73d8fd5-e159-43a3-8019-a583da682510"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "0c21df43-02eb-4572-aee1-4a12adf468fc"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "2af6b31e-afc6-4c49-8752-0e840a500679"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "41397406-bbcf-4c7c-b7a5-e47294a5799c"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "599664c2-7fd1-4acc-a5b0-2446161a52b0"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "5c1c74b1-14ff-49b7-9633-89b29c637742"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "60a7eb0d-b7d9-49a5-bd4e-03d2710a75b5"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "65c798f2-d7a4-4ce6-a893-06e061f14f85"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "6b7c02b8-2d15-48f0-84cf-306994b98ee5"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "71d3a16b-b2fb-4500-830c-4dfbe4cb5858"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "7a89f719-76de-4761-9b61-e5f590f62d9c"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "8e979f9a-5278-4f11-a396-602c89b9a9e6"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "94688fbc-af53-4035-b55f-0630dc402c63"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "ceeefa9f-d74c-473e-a3ea-2e5372869a12"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {
-            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "d6e30c13-1025-4985-853b-a2e5e9ce59e4"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "da4ef1cd-02d8-41a5-ae88-459a100261b2"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "pinned_items",
-          "values": {},
-          "formats": {},
-          "where": {
-            "id": "f7fa661e-c17a-4a41-b2fc-aac99541f5c8"
           }
         },
         {
@@ -8038,6 +7919,162 @@
           },
           "where": {
             "id": "f29c3093-56c3-4de8-8cfa-4978a377b875"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "0c21df43-02eb-4572-aee1-4a12adf468fc"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "2af6b31e-afc6-4c49-8752-0e840a500679"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "41397406-bbcf-4c7c-b7a5-e47294a5799c"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "599664c2-7fd1-4acc-a5b0-2446161a52b0"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "5c1c74b1-14ff-49b7-9633-89b29c637742"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "60a7eb0d-b7d9-49a5-bd4e-03d2710a75b5"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "65c798f2-d7a4-4ce6-a893-06e061f14f85"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "6b7c02b8-2d15-48f0-84cf-306994b98ee5"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "71d3a16b-b2fb-4500-830c-4dfbe4cb5858"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "7a89f719-76de-4761-9b61-e5f590f62d9c"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "8e979f9a-5278-4f11-a396-602c89b9a9e6"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "94688fbc-af53-4035-b55f-0630dc402c63"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "ceeefa9f-d74c-473e-a3ea-2e5372869a12"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {
+            "pinnedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "d6e30c13-1025-4985-853b-a2e5e9ce59e4"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "da4ef1cd-02d8-41a5-ae88-459a100261b2"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "pinned_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "f7fa661e-c17a-4a41-b2fc-aac99541f5c8"
           }
         },
         {
@@ -9253,9 +9290,7 @@
           "op": "DELETE",
           "table": "activity_notifications",
           "values": {},
-          "formats": {
-            "readAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
+          "formats": {},
           "where": {
             "id": "8bea9545-555d-47c2-9042-754e5eaae4a2"
           }
@@ -11594,9 +11629,7 @@
           "op": "DELETE",
           "table": "activity_notifications",
           "values": {},
-          "formats": {
-            "readAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
+          "formats": {},
           "where": {
             "id": "38735eef-40a5-4890-b1d8-ec00b0aa5748"
           }
@@ -12783,6 +12816,18 @@
           "table": "conversations",
           "values": {},
           "formats": {
+            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
+            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "761ded6d8b3b44aeae51a0a6f"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "conversations",
+          "values": {},
+          "formats": {
             "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
           },
           "where": {
@@ -12901,6 +12946,30 @@
         },
         {
           "op": "DELETE",
+          "table": "ChannelGroup",
+          "values": {},
+          "formats": {
+            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
+            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "708a03a7-7d56-404e-a857-98d4aa12e575"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "ChannelGroup",
+          "values": {},
+          "formats": {
+            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
+            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": "a240d0bd-4db1-4449-925c-bd438050866a"
+          }
+        },
+        {
+          "op": "DELETE",
           "table": "members",
           "values": {},
           "formats": {
@@ -12989,30 +13058,6 @@
         },
         {
           "op": "DELETE",
-          "table": "ChannelGroup",
-          "values": {},
-          "formats": {
-            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
-            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "708a03a7-7d56-404e-a857-98d4aa12e575"
-          }
-        },
-        {
-          "op": "DELETE",
-          "table": "ChannelGroup",
-          "values": {},
-          "formats": {
-            "createdAt": "%Y-%m-%d %H:%M:%S.%f",
-            "updatedAt": "%Y-%m-%d %H:%M:%S.%f"
-          },
-          "where": {
-            "id": "a240d0bd-4db1-4449-925c-bd438050866a"
-          }
-        },
-        {
-          "op": "DELETE",
           "table": "workspaces",
           "values": {},
           "formats": {},
@@ -13022,6 +13067,98 @@
         }
       ],
       "sql": [
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '05a4dec0-a521-4644-91fc-385f04433273'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '0794f2e3-3747-4355-a804-6ba929fd516e'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '0b40bc9a-33b7-4501-a311-5563c04b9461'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '1136985f-6902-42e5-825a-9704e70f9310'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '148d40da-d702-42f5-bbdf-101467fc8dac'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '182ddbab-f1bb-403b-8733-8c52136f5b31'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '18f8ce46-5158-432b-8912-08bd719f81cd'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '19d7dc3d-8fca-4575-a114-8c0cc0f74df8'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '1e2a406f-1704-4720-a9b4-a6fec4bfaecd'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '221a66ac-b631-490a-b049-e985175c214a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '222bd3be-1fd5-4d07-a11f-af36a9099bee'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '227652ff-1757-4464-b1f7-9dddcb39cfb9'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '261ee3f2-4b00-41c3-97ed-03c0264b30fe'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '29f48337-5994-492d-a551-26bf89bf90f7'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '2c0448d5-4c3b-487e-a487-e2fe5a7380b1'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '30a2f5da-1fcb-4793-810a-d9efe63b80b6'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '341e0a25-14e5-47bd-926d-8e738c635709'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '3ecaae79-edd3-46ad-ad5e-83c25b7bebf9'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '42530e6a-8fc2-4719-a9d4-dd37dc0f78aa'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '42ff3f9c-a1a2-44c9-9a1e-423f22872931'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '462a05d3-eee3-4eea-9e85-2ea562cbc79e'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '489d6ef3-6eaa-4c98-a596-e69e31db1f36'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5013c0bd-73ad-4cc9-9358-bf80744f022a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '50666838-7449-4134-bcd5-0ac29aec5253'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '51a9f3b3-2152-47b9-b02d-bf4ade9b9961'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5a4f64c3-81fd-4b76-9e35-39a67eabe0b3'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5bf668b3-772f-474c-91b9-c83abc1dd3f0'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5c4e636b-006a-4080-a7e0-8a8c0cd082df'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5d750799-97f9-4319-a19d-09061b6c42c9'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '61c4d2e8-b264-4f27-9a6f-cda1e42b27e9'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '61c8d58b-95f6-41ea-96f9-b7d5be5f46c8'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '6f1cfc52-59e8-4738-b1a6-e13aa7766472'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '6ff99a68-9940-43c6-bb1c-fcff0b1368e1'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '71903772-034b-497c-973d-06a7c1a41dd6'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '73d3daac-4bf0-44bd-b272-f262059a7544'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '74af9412-4481-4666-8f25-28addebc26e3'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '78a0e46b-2ccb-4ea6-a30b-33cf80890a9a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7b57bca8-b665-4e01-b206-6cf24027c96f'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7c55f190-6230-4b78-a123-d3b68cda29bf'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7c776760-f2cb-43a7-a25c-3199c49f940f'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7ea69b86-0d3e-4a05-91dc-5611034cbadb'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7f2b7cac-5cc5-4330-a78f-8dbf688c2752'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '80bcfbeb-511e-43ab-973b-a76883fd6f80'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '81e63dff-adf2-4fe2-906e-43035704a9b6'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '849a1375-511f-406d-8937-d3c699d83739'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '8889bff5-8e86-49f0-9f7d-310ce873f1dc'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '8cea8082-29b7-4591-ad56-58ee52b3ea3c'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '936f215a-634c-4568-9569-0b226641b171'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '965c224f-d479-4555-9da5-f32ec9e82409'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '9cda37db-f0a6-4d09-92f6-d14385dbca3a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '9fae0e3f-6473-4d2e-b24e-8326404bee11'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2934df9-ebca-43f8-b5cb-1535d466fa64'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2a1d1f9-6b0e-4e3b-9c24-3cf08330d6a4'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2add931-a089-48f9-b6a2-4694fa855bbf'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a6388760-6552-4cc3-b88e-ec00830be657'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a64c08aa-c431-403b-87a5-5bbe3529c48d'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a682eba5-c567-4165-a438-c0614c49188a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a697c0f8-6e8c-4133-b4b6-221430834c1b'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ab1da08e-3589-4c82-bbeb-191aaa150cac'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ab27137b-b240-4cf8-babf-cf0d1ab86320'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ad2a8577-95fa-46b1-9218-8c3f0bc07172'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'afc93917-7e70-4151-b8c0-6c87ef93ff64'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b00b4259-c80c-4a29-9584-6f9971dd8e99'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b18d87e6-5042-47dd-9ba0-63b0cd4ea6bc'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b29ce2b3-dc90-4c8d-bf58-bbdb74a95dec'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b531a3b0-e0b6-49bb-91f2-c97d858e63fd'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'baa0941a-7618-4b05-96dc-c06f02bdc290'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bbc89a9c-2698-4b81-8e1e-742fed4cae44'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bef270d0-53b7-49bb-a924-befaa646a34f'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bfcb92d8-80b4-4514-a020-11b924d52db3'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c1a5d578-5760-418f-993f-08ff1a2c6e2b'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c7b1167c-fc4a-457f-99e3-54bb1efb08bf'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c8004c0b-c594-4cd5-b568-9df08776449f'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'caacfc99-ad4d-4151-b83e-d14cc3eca1e7'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'cb2431df-226a-40d5-84c2-530ae1ed15c4'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'cba73b69-64b4-4bc4-84c4-609c9b091791'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ceeb1196-148c-4446-bbab-87d3c838bc9a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'd5aac3da-829b-46e5-8140-1f43d4b4f3a2'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'dd4c7489-21c8-4e75-946c-de475c8d0949'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'dd7579da-9b0c-4383-8f8d-e663dfde83de'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e5bd81bb-abb9-4d43-ae64-046d825d1e0d'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e6d4d3d2-95b9-4a3a-9661-bc0733980745'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e7b39199-2b15-4c2d-a8fb-30d6f239fbf5'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea00cfc1-3eec-4b79-8330-d563286cdec3'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea1caf60-b234-4f24-a35f-23ae3a03ea59'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea26bb34-ebaa-46e1-87c2-565c2e1a198b'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ef73f21d-0699-4f38-9a02-cd4c24d352fb'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'f565a4f6-fce6-4f66-91dd-604e45fe4100'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'f93911dc-a024-4e1e-ad44-e42059416ee0'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'fc8418e8-de12-4eca-9871-f57125d9a0aa'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'febd329f-5d06-4682-8b8f-2fb88709af6a'",
+        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'fff3b92d-28b5-48d3-8c0e-a9eab53a0203'",
         "DELETE FROM \"activity_notifications\" WHERE \"id\" = '69b382a2-aed9-47ca-a028-9c39f58c28e7'",
         "DELETE FROM \"reactions\" WHERE \"id\" = '00e9abb4-7cc7-4981-8d49-832eead2bd60'",
         "DELETE FROM \"activity_notifications\" WHERE \"id\" = '152a8158-37ba-47ef-bd42-db341a4d7aa4'",
@@ -13355,98 +13492,47 @@
         "DELETE FROM \"reactions\" WHERE \"id\" = 'f7e7e48e-f0d0-492a-9247-65bf305d5886'",
         "DELETE FROM \"activity_notifications\" WHERE \"id\" = 'aa231967-a4db-415b-8cb4-37551df2f111'",
         "DELETE FROM \"reactions\" WHERE \"id\" = 'fc4ae443-80eb-4cd5-b1a0-9578a24130fc'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '05a4dec0-a521-4644-91fc-385f04433273'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '0794f2e3-3747-4355-a804-6ba929fd516e'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '0b40bc9a-33b7-4501-a311-5563c04b9461'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '1136985f-6902-42e5-825a-9704e70f9310'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '148d40da-d702-42f5-bbdf-101467fc8dac'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '182ddbab-f1bb-403b-8733-8c52136f5b31'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '18f8ce46-5158-432b-8912-08bd719f81cd'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '19d7dc3d-8fca-4575-a114-8c0cc0f74df8'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '1e2a406f-1704-4720-a9b4-a6fec4bfaecd'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '221a66ac-b631-490a-b049-e985175c214a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '222bd3be-1fd5-4d07-a11f-af36a9099bee'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '227652ff-1757-4464-b1f7-9dddcb39cfb9'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '261ee3f2-4b00-41c3-97ed-03c0264b30fe'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '29f48337-5994-492d-a551-26bf89bf90f7'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '2c0448d5-4c3b-487e-a487-e2fe5a7380b1'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '30a2f5da-1fcb-4793-810a-d9efe63b80b6'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '341e0a25-14e5-47bd-926d-8e738c635709'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '3ecaae79-edd3-46ad-ad5e-83c25b7bebf9'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '42530e6a-8fc2-4719-a9d4-dd37dc0f78aa'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '42ff3f9c-a1a2-44c9-9a1e-423f22872931'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '462a05d3-eee3-4eea-9e85-2ea562cbc79e'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '489d6ef3-6eaa-4c98-a596-e69e31db1f36'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5013c0bd-73ad-4cc9-9358-bf80744f022a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '50666838-7449-4134-bcd5-0ac29aec5253'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '51a9f3b3-2152-47b9-b02d-bf4ade9b9961'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5a4f64c3-81fd-4b76-9e35-39a67eabe0b3'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5bf668b3-772f-474c-91b9-c83abc1dd3f0'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5c4e636b-006a-4080-a7e0-8a8c0cd082df'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '5d750799-97f9-4319-a19d-09061b6c42c9'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '61c4d2e8-b264-4f27-9a6f-cda1e42b27e9'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '61c8d58b-95f6-41ea-96f9-b7d5be5f46c8'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '6f1cfc52-59e8-4738-b1a6-e13aa7766472'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '6ff99a68-9940-43c6-bb1c-fcff0b1368e1'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '71903772-034b-497c-973d-06a7c1a41dd6'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '73d3daac-4bf0-44bd-b272-f262059a7544'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '74af9412-4481-4666-8f25-28addebc26e3'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '78a0e46b-2ccb-4ea6-a30b-33cf80890a9a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7b57bca8-b665-4e01-b206-6cf24027c96f'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7c55f190-6230-4b78-a123-d3b68cda29bf'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7c776760-f2cb-43a7-a25c-3199c49f940f'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7ea69b86-0d3e-4a05-91dc-5611034cbadb'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '7f2b7cac-5cc5-4330-a78f-8dbf688c2752'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '80bcfbeb-511e-43ab-973b-a76883fd6f80'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '81e63dff-adf2-4fe2-906e-43035704a9b6'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '849a1375-511f-406d-8937-d3c699d83739'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '8889bff5-8e86-49f0-9f7d-310ce873f1dc'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '8cea8082-29b7-4591-ad56-58ee52b3ea3c'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '936f215a-634c-4568-9569-0b226641b171'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '965c224f-d479-4555-9da5-f32ec9e82409'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '9cda37db-f0a6-4d09-92f6-d14385dbca3a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = '9fae0e3f-6473-4d2e-b24e-8326404bee11'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2934df9-ebca-43f8-b5cb-1535d466fa64'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2a1d1f9-6b0e-4e3b-9c24-3cf08330d6a4'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a2add931-a089-48f9-b6a2-4694fa855bbf'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a6388760-6552-4cc3-b88e-ec00830be657'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a64c08aa-c431-403b-87a5-5bbe3529c48d'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a682eba5-c567-4165-a438-c0614c49188a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'a697c0f8-6e8c-4133-b4b6-221430834c1b'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ab1da08e-3589-4c82-bbeb-191aaa150cac'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ab27137b-b240-4cf8-babf-cf0d1ab86320'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ad2a8577-95fa-46b1-9218-8c3f0bc07172'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'afc93917-7e70-4151-b8c0-6c87ef93ff64'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b00b4259-c80c-4a29-9584-6f9971dd8e99'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b18d87e6-5042-47dd-9ba0-63b0cd4ea6bc'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b29ce2b3-dc90-4c8d-bf58-bbdb74a95dec'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'b531a3b0-e0b6-49bb-91f2-c97d858e63fd'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'baa0941a-7618-4b05-96dc-c06f02bdc290'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bbc89a9c-2698-4b81-8e1e-742fed4cae44'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bef270d0-53b7-49bb-a924-befaa646a34f'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'bfcb92d8-80b4-4514-a020-11b924d52db3'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c1a5d578-5760-418f-993f-08ff1a2c6e2b'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c7b1167c-fc4a-457f-99e3-54bb1efb08bf'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'c8004c0b-c594-4cd5-b568-9df08776449f'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'caacfc99-ad4d-4151-b83e-d14cc3eca1e7'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'cb2431df-226a-40d5-84c2-530ae1ed15c4'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'cba73b69-64b4-4bc4-84c4-609c9b091791'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ceeb1196-148c-4446-bbab-87d3c838bc9a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'd5aac3da-829b-46e5-8140-1f43d4b4f3a2'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'dd4c7489-21c8-4e75-946c-de475c8d0949'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'dd7579da-9b0c-4383-8f8d-e663dfde83de'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e5bd81bb-abb9-4d43-ae64-046d825d1e0d'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e6d4d3d2-95b9-4a3a-9661-bc0733980745'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'e7b39199-2b15-4c2d-a8fb-30d6f239fbf5'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea00cfc1-3eec-4b79-8330-d563286cdec3'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea1caf60-b234-4f24-a35f-23ae3a03ea59'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ea26bb34-ebaa-46e1-87c2-565c2e1a198b'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'ef73f21d-0699-4f38-9a02-cd4c24d352fb'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'f565a4f6-fce6-4f66-91dd-604e45fe4100'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'f93911dc-a024-4e1e-ad44-e42059416ee0'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'fc8418e8-de12-4eca-9871-f57125d9a0aa'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'febd329f-5d06-4682-8b8f-2fb88709af6a'",
-        "DELETE FROM \"thread_subscriptions\" WHERE \"id\" = 'fff3b92d-28b5-48d3-8c0e-a9eab53a0203'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '00f3ef22-f317-485a-9b3c-d6bdb5a3863c'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '07f79f16-4302-41b0-9a57-81e0178337fc'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '0814cb35-7f97-4e94-891f-f3854db64a80'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '084663e3-5f11-4373-8efb-c5a1810b2e67'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '09872873-a753-4e2b-8ae3-14e7be6435dd'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '0b1456ea-bc3a-4c03-92b7-7894980231cc'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '0b2f4cd8-da87-4054-b34e-aed467373ca1'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '10398177-cd91-4918-b59f-8b359d21d5b3'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '19d6d676-a85a-4a70-a0e1-8df4c57a3aa4'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '22599cf4-6e41-4861-a07e-a9191f7a3558'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '2597b937-59c1-4ae0-b6af-a78b428acb7d'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '2a241e79-ccb8-4c8e-9c17-fdaff4924bab'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '2cadcdbd-4dc4-4798-be2d-60b54494bbf4'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '37a93aa4-e763-4afc-9437-3bd8ab9a8aec'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '3ce5bc58-9899-4980-9ff8-ddae4465322a'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '3fc07881-e364-4c72-baf7-e6c7ef2f74a0'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '478a543c-7f6e-40e8-b2ba-5118b9636b3d'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '4f430a2c-33ee-42da-867c-5f043501b7e2'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '51d2a843-3bac-458b-b1b6-4d627e29430e'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '5477641f-f53e-47f3-965b-5a9697f23545'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '5672da52-b863-4019-a12a-2ea16c6dd142'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '5e84b146-8f73-471e-9927-68c5df9f370d'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '60da4de7-cfa6-45fd-946e-d3c1d2e58d00'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '6388e167-3d1d-4630-866c-d641b23d9182'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '63f9d704-8bd6-4e9a-a40f-05e605ab1895'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '7db84cf6-3b77-4e04-a37d-f41dd59c7e1f'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '7ef8cede-a477-470f-accf-a6d69fc8df7a'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '7f9f7dd8-240b-4614-b36e-31e813b0a440'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '91759f30-6578-4d1b-b0a0-39e27aac64f2'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = '95aacf11-d189-4b7d-be88-5ba2b9305eaf'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a095b7bb-f727-4451-89a3-3201019dbf88'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a0d623aa-8b22-44ab-9e80-4ec7bde121fa'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a48adda5-7d97-4adb-8772-9641ed82859f'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'b3b9ac9d-98c6-4157-812c-7840d336d2b2'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'c6ba3538-8f44-4e18-bfa9-e6199ae33223'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'cfa89ecb-7c5d-495d-9faf-84c00551cff5'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'd697a8ef-afc0-4066-b015-02e032393f6a'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'ecce855f-0727-4d7e-8b4a-1aa30ef5ce83'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'ef60b622-b493-459f-967c-14ee6f4f34ae'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'f1bf5e87-efd5-411a-b242-0f877ffedd96'",
+        "DELETE FROM \"channel_members\" WHERE \"id\" = 'f73d8fd5-e159-43a3-8019-a583da682510'",
         "DELETE FROM \"mentions\" WHERE \"id\" = '0571b588-43da-486a-a9f4-da0a944743ca'",
         "DELETE FROM \"mentions\" WHERE \"id\" = '05e7ce52-ee3c-4a04-a64c-bbc17a1893cc'",
         "DELETE FROM \"mentions\" WHERE \"id\" = '06be532a-4f1e-40a0-bf88-fb7a2c0041cc'",
@@ -13540,67 +13626,11 @@
         "DELETE FROM \"conversation_members\" WHERE \"id\" = '36171d20-40de-44a6-8622-db8384aa099a'",
         "DELETE FROM \"conversation_members\" WHERE \"id\" = '526fee5c-8aba-4515-b6dd-c738fa05344f'",
         "DELETE FROM \"conversation_members\" WHERE \"id\" = '580ea392-8b40-4c86-a008-d7b31ea7fb5e'",
+        "DELETE FROM \"conversation_members\" WHERE \"id\" = '81ef7d1c4b2a4236b6ffca7f6'",
         "DELETE FROM \"conversation_members\" WHERE \"id\" = 'a31ad989-cf26-4b1a-a3c8-ad33b2b78f3e'",
-        "DELETE FROM \"conversation_members\" WHERE \"id\" = 'b3d4d3cb-e659-44d7-9478-ea2894a92c35'",
+        "DELETE FROM \"conversation_members\" WHERE \"id\" = 'a7289b5e1afb4697bb03ff502'",
         "DELETE FROM \"conversation_members\" WHERE \"id\" = 'c6573eb4-13a0-4255-8d6c-6642cb071de6'",
         "DELETE FROM \"conversation_members\" WHERE \"id\" = 'd71b228b-f426-461f-b6b3-477e48717834'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '00f3ef22-f317-485a-9b3c-d6bdb5a3863c'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '07f79f16-4302-41b0-9a57-81e0178337fc'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '0814cb35-7f97-4e94-891f-f3854db64a80'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '084663e3-5f11-4373-8efb-c5a1810b2e67'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '09872873-a753-4e2b-8ae3-14e7be6435dd'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '0b1456ea-bc3a-4c03-92b7-7894980231cc'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '0b2f4cd8-da87-4054-b34e-aed467373ca1'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '10398177-cd91-4918-b59f-8b359d21d5b3'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '19d6d676-a85a-4a70-a0e1-8df4c57a3aa4'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '22599cf4-6e41-4861-a07e-a9191f7a3558'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '2597b937-59c1-4ae0-b6af-a78b428acb7d'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '2a241e79-ccb8-4c8e-9c17-fdaff4924bab'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '2cadcdbd-4dc4-4798-be2d-60b54494bbf4'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '37a93aa4-e763-4afc-9437-3bd8ab9a8aec'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '3ce5bc58-9899-4980-9ff8-ddae4465322a'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '3fc07881-e364-4c72-baf7-e6c7ef2f74a0'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '478a543c-7f6e-40e8-b2ba-5118b9636b3d'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '4f430a2c-33ee-42da-867c-5f043501b7e2'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '51d2a843-3bac-458b-b1b6-4d627e29430e'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '5477641f-f53e-47f3-965b-5a9697f23545'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '5672da52-b863-4019-a12a-2ea16c6dd142'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '5e84b146-8f73-471e-9927-68c5df9f370d'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '60da4de7-cfa6-45fd-946e-d3c1d2e58d00'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '6388e167-3d1d-4630-866c-d641b23d9182'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '63f9d704-8bd6-4e9a-a40f-05e605ab1895'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '7db84cf6-3b77-4e04-a37d-f41dd59c7e1f'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '7ef8cede-a477-470f-accf-a6d69fc8df7a'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '7f9f7dd8-240b-4614-b36e-31e813b0a440'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '91759f30-6578-4d1b-b0a0-39e27aac64f2'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = '95aacf11-d189-4b7d-be88-5ba2b9305eaf'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a095b7bb-f727-4451-89a3-3201019dbf88'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a0d623aa-8b22-44ab-9e80-4ec7bde121fa'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'a48adda5-7d97-4adb-8772-9641ed82859f'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'b3b9ac9d-98c6-4157-812c-7840d336d2b2'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'c6ba3538-8f44-4e18-bfa9-e6199ae33223'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'cfa89ecb-7c5d-495d-9faf-84c00551cff5'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'd697a8ef-afc0-4066-b015-02e032393f6a'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'ecce855f-0727-4d7e-8b4a-1aa30ef5ce83'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'ef60b622-b493-459f-967c-14ee6f4f34ae'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'f1bf5e87-efd5-411a-b242-0f877ffedd96'",
-        "DELETE FROM \"channel_members\" WHERE \"id\" = 'f73d8fd5-e159-43a3-8019-a583da682510'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '0c21df43-02eb-4572-aee1-4a12adf468fc'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '2af6b31e-afc6-4c49-8752-0e840a500679'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '41397406-bbcf-4c7c-b7a5-e47294a5799c'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '599664c2-7fd1-4acc-a5b0-2446161a52b0'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '5c1c74b1-14ff-49b7-9633-89b29c637742'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '60a7eb0d-b7d9-49a5-bd4e-03d2710a75b5'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '65c798f2-d7a4-4ce6-a893-06e061f14f85'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '6b7c02b8-2d15-48f0-84cf-306994b98ee5'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '71d3a16b-b2fb-4500-830c-4dfbe4cb5858'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '7a89f719-76de-4761-9b61-e5f590f62d9c'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '8e979f9a-5278-4f11-a396-602c89b9a9e6'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = '94688fbc-af53-4035-b55f-0630dc402c63'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'ceeefa9f-d74c-473e-a3ea-2e5372869a12'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'd6e30c13-1025-4985-853b-a2e5e9ce59e4'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'da4ef1cd-02d8-41a5-ae88-459a100261b2'",
-        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'f7fa661e-c17a-4a41-b2fc-aac99541f5c8'",
         "DELETE FROM \"saved_items\" WHERE \"id\" = '055f6b11-1dc4-4a53-b64f-3afb0d898f2c'",
         "DELETE FROM \"saved_items\" WHERE \"id\" = '09a4d99a-44de-4301-87e1-b103a4ff023f'",
         "DELETE FROM \"saved_items\" WHERE \"id\" = '106ddf2c-6691-4862-96cd-4208a01b0f2a'",
@@ -13625,6 +13655,22 @@
         "DELETE FROM \"saved_items\" WHERE \"id\" = 'e845f595-ed54-4c85-9ff0-18ced5e460b5'",
         "DELETE FROM \"saved_items\" WHERE \"id\" = 'f038f86f-bedd-4a0f-a680-dba9f1c67ef2'",
         "DELETE FROM \"saved_items\" WHERE \"id\" = 'f29c3093-56c3-4de8-8cfa-4978a377b875'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '0c21df43-02eb-4572-aee1-4a12adf468fc'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '2af6b31e-afc6-4c49-8752-0e840a500679'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '41397406-bbcf-4c7c-b7a5-e47294a5799c'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '599664c2-7fd1-4acc-a5b0-2446161a52b0'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '5c1c74b1-14ff-49b7-9633-89b29c637742'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '60a7eb0d-b7d9-49a5-bd4e-03d2710a75b5'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '65c798f2-d7a4-4ce6-a893-06e061f14f85'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '6b7c02b8-2d15-48f0-84cf-306994b98ee5'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '71d3a16b-b2fb-4500-830c-4dfbe4cb5858'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '7a89f719-76de-4761-9b61-e5f590f62d9c'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '8e979f9a-5278-4f11-a396-602c89b9a9e6'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = '94688fbc-af53-4035-b55f-0630dc402c63'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'ceeefa9f-d74c-473e-a3ea-2e5372869a12'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'd6e30c13-1025-4985-853b-a2e5e9ce59e4'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'da4ef1cd-02d8-41a5-ae88-459a100261b2'",
+        "DELETE FROM \"pinned_items\" WHERE \"id\" = 'f7fa661e-c17a-4a41-b2fc-aac99541f5c8'",
         "DELETE FROM \"messages\" WHERE \"id\" = '015c065d-3112-4e4c-ada7-2e5d4c28761c'",
         "DELETE FROM \"messages\" WHERE \"id\" = '0430ce6e-1892-4388-a0ee-7bbff6d7990a'",
         "DELETE FROM \"messages\" WHERE \"id\" = '05ea7307-0a90-4a7b-ab19-c641c8c6ac78'",
@@ -14106,6 +14152,7 @@
         "DELETE FROM \"files\" WHERE \"id\" = 'e80c955b-706a-4e08-914e-05234e78f3b8'",
         "DELETE FROM \"files\" WHERE \"id\" = 'ec49c3b2-5708-4c54-b18d-abe216b6df63'",
         "DELETE FROM \"conversations\" WHERE \"id\" = '48243c38-5530-4a31-85be-be4714c6fe61'",
+        "DELETE FROM \"conversations\" WHERE \"id\" = '761ded6d8b3b44aeae51a0a6f'",
         "DELETE FROM \"conversations\" WHERE \"id\" = '775ecd39-fd15-4169-a301-789377c36f48'",
         "DELETE FROM \"conversations\" WHERE \"id\" = 'db86d51e-4bd7-4686-9dbf-3212bdcec3a7'",
         "DELETE FROM \"conversations\" WHERE \"id\" = 'e4c50203-30d0-4bce-9c89-b90b85c221cb'",
@@ -14117,6 +14164,8 @@
         "DELETE FROM \"channels\" WHERE \"id\" = '9efd2ec2-1abe-4df7-b3ca-01ff323c0527'",
         "DELETE FROM \"channels\" WHERE \"id\" = 'c1725341-4514-4551-b42c-f7e67d6715ca'",
         "DELETE FROM \"channels\" WHERE \"id\" = 'e90e8e69-c2f2-48a6-b310-3f74f2e0acbc'",
+        "DELETE FROM \"ChannelGroup\" WHERE \"id\" = '708a03a7-7d56-404e-a857-98d4aa12e575'",
+        "DELETE FROM \"ChannelGroup\" WHERE \"id\" = 'a240d0bd-4db1-4449-925c-bd438050866a'",
         "DELETE FROM \"members\" WHERE \"id\" = '03807719-548a-42c2-8d6f-52397401207a'",
         "DELETE FROM \"members\" WHERE \"id\" = '04c405fd-192b-4c86-8339-3a1d18aeb4c9'",
         "DELETE FROM \"members\" WHERE \"id\" = '2af36980-8262-4124-8ff3-01d6bd3e109c'",
@@ -14125,8 +14174,6 @@
         "DELETE FROM \"members\" WHERE \"id\" = '8310f745-3f8b-497e-a7d2-f2a817e75193'",
         "DELETE FROM \"members\" WHERE \"id\" = 'a1f9a136-67a9-473b-b2b4-6612e8e4d8f4'",
         "DELETE FROM \"members\" WHERE \"id\" = 'e14588d4-9584-478d-9a31-4e656b7dbd32'",
-        "DELETE FROM \"ChannelGroup\" WHERE \"id\" = '708a03a7-7d56-404e-a857-98d4aa12e575'",
-        "DELETE FROM \"ChannelGroup\" WHERE \"id\" = 'a240d0bd-4db1-4449-925c-bd438050866a'",
         "DELETE FROM \"workspaces\" WHERE \"id\" = {input.workspace_id}"
       ],
       "learned_from": {
@@ -14167,7 +14214,7 @@
           "op": "UPDATE",
           "table": "workspaces",
           "values": {
-            "joinCode": "AA79C0",
+            "joinCode": "2C4D01",
             "updatedAt": "{now}"
           },
           "formats": {
@@ -14179,7 +14226,7 @@
         }
       ],
       "sql": [
-        "UPDATE \"workspaces\" SET \"joinCode\" = 'AA79C0', \"updatedAt\" = {now} WHERE \"id\" = {input.workspace_id}"
+        "UPDATE \"workspaces\" SET \"joinCode\" = '2C4D01', \"updatedAt\" = {now} WHERE \"id\" = {input.workspace_id}"
       ],
       "learned_from": {
         "path": "/api/workspaces/e467eabf-d3ed-4751-948f-7a724914cc09/new-join-code",
@@ -14323,6 +14370,10 @@
       }
     },
     {
+      "endpoint": "POST /api/conversations/create-or-get",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
       "endpoint": "POST /api/conversations/create-or-get-group",
       "reason": "answered 400: {\"detail\":\"Group conversation requires at least 2 members\"}",
       "request": {
@@ -14339,49 +14390,15 @@
     },
     {
       "endpoint": "PATCH /api/conversations/{conversation_id}/close",
-      "reason": "answered 403: {\"detail\":\"Not a participant of this conversation\"}",
-      "request": {
-        "path": "/api/conversations/775ecd39-fd15-4169-a301-789377c36f48/close",
-        "body": {
-          "isClosed": 0
-        }
-      }
-    },
-    {
-      "endpoint": "POST /api/conversations/{conversation_id}/mark-read",
-      "reason": "answered 403: {\"detail\":\"Not a member of this conversation\"}",
-      "request": {
-        "path": "/api/conversations/775ecd39-fd15-4169-a301-789377c36f48/mark-read",
-        "body": null
-      }
-    },
-    {
-      "endpoint": "POST /api/conversations/{conversation_id}/mark-unread",
-      "reason": "answered 403: {\"detail\":\"Not a member of this conversation\"}",
-      "request": {
-        "path": "/api/conversations/775ecd39-fd15-4169-a301-789377c36f48/mark-unread",
-        "body": {
-          "messageId": "fdbff465-26cf-4509-8ded-59ae93fefd5b"
-        }
-      }
+      "reason": "succeeded but changed nothing in the DB"
     },
     {
       "endpoint": "POST /api/conversations/{conversation_id}/members",
       "reason": "answered 400: {\"detail\":\"Can only add members to group conversations\"}",
       "request": {
-        "path": "/api/conversations/775ecd39-fd15-4169-a301-789377c36f48/members",
+        "path": "/api/conversations/761ded6d8b3b44aeae51a0a6f/members",
         "body": {
           "memberIds": []
-        }
-      }
-    },
-    {
-      "endpoint": "PATCH /api/conversations/{conversation_id}/topic",
-      "reason": "answered 403: {\"detail\":\"Not a participant of this conversation\"}",
-      "request": {
-        "path": "/api/conversations/775ecd39-fd15-4169-a301-789377c36f48/topic",
-        "body": {
-          "topic": "Thanks, see you then"
         }
       }
     },

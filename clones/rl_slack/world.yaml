@@ -3,7 +3,7 @@
 clone: rl_slack
 extends: packs/chat.yaml
 generated:
-  generated_at: '2026-12-01T14:35:08Z'
+  generated_at: '2026-12-01T14:55:59Z'
   fingerprint: 561551978443ff854b453fdb0293ec2b7840d5f85872135a6ef2750310c7c89a
   category: chat
   category_reason: set in clones.yaml
@@ -35,7 +35,7 @@ generated:
   - table: conversation_members
     key: id
     name: null
-    count: 18
+    count: 17
     where: null
     synthetic: false
   - table: members
@@ -105,7 +105,7 @@ generated:
       owned_by_agent: false
       tracked: true
     - table: conversation_members
-      rows: 18
+      rows: 17
       owned_by_agent: false
       tracked: true
     - table: conversations
@@ -153,7 +153,7 @@ generated:
       owned_by_agent: false
       tracked: true
     - table: mentions
-      rows: 179
+      rows: 178
       owned_by_agent: false
       tracked: true
     - table: message_drafts
@@ -161,7 +161,7 @@ generated:
       owned_by_agent: true
       tracked: true
     - table: messages
-      rows: 580
+      rows: 577
       owned_by_agent: false
       tracked: true
     - table: pinned_items
@@ -573,7 +573,7 @@ generated:
     - table: channel_members
       rows: 86
     - table: conversation_members
-      rows: 18
+      rows: 17
     - table: members
       rows: 16
     - table: users
@@ -600,38 +600,20 @@ generated:
     kind: cancel
     table: saved_items
     column: status
-    actor: &id001
+    actor:
       table: members
       others: true
     confidence: 0.5
     reason: IN_PROGRESS -> ARCHIVED
     target:
       where: '"status" IN (''IN_PROGRESS'')'
-      upcoming: savedAt
+      upcoming: null
       order:
-      - savedAt
       - id
     params:
       set:
         status: ARCHIVED
     enabled: false
-  - name: advance:saved_items.status
-    kind: advance
-    table: saved_items
-    column: status
-    actor: *id001
-    confidence: 0.6
-    reason: IN_PROGRESS -> COMPLETED once savedAt has passed
-    target:
-      where: '"status" IN (''IN_PROGRESS'')'
-      due: savedAt
-      order:
-      - savedAt
-      - id
-    params:
-      set:
-        status: COMPLETED
-    enabled: true
   - name: expire:accounts.expires_at
     kind: expire
     table: accounts
@@ -821,9 +803,7 @@ generated:
     text:
       source: seed_reuse
       columns:
-      - title
       - content
-      - fileUrl
     params:
       mode: sibling
       created: createdAt
@@ -836,7 +816,7 @@ generated:
     kind: arrival
     table: mentions
     confidence: 0.7
-    reason: 'growing table (179 rows, createdAt); new rows come from other people; off: its rows are written together with
+    reason: 'growing table (178 rows, createdAt); new rows come from other people; off: its rows are written together with
       a parent row (copied with it)'
     actor:
       column: mentionedMemberId
@@ -857,7 +837,7 @@ generated:
     kind: arrival
     table: messages
     confidence: 0.7
-    reason: growing table (580 rows, createdAt); new rows come from other people; copies the mentions written with it
+    reason: growing table (577 rows, createdAt); new rows come from other people; copies the mentions written with it
     actor:
       column: memberId
       table: members

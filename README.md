@@ -51,7 +51,9 @@ rl_zocdoc:
   agent_user_id: null                 # optional; normally from the clone's config.yaml
 ```
 
-Then run `wd init rl_zocdoc` and `wd check rl_zocdoc`.
+Then run `wd init rl_zocdoc` and `wd check rl_zocdoc`. Run both while nobody is using the clone: they call
+write endpoints and fire events, and undo everything after their start marker (a browser tab left open on the clone
+counts as someone using it).
 
 ## Commands
 
@@ -139,7 +141,7 @@ overrides:          # yours; kept on every `wd init`
 ## Tests
 
 ```bash
-.venv/bin/pytest            # 21 tests; tests/test_live_zocdoc.py also runs when the Zocdoc sandbox is up
+.venv/bin/pytest            # 22 tests; tests/test_live_zocdoc.py also runs when the Zocdoc sandbox is up
 ```
 
 They cover: classifiers, schedule determinism, episode determinism and replay, template parameterisation, undo,

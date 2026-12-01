@@ -78,6 +78,7 @@ class Checker:
         self.gets = [p for p, ops in sorted(self.spec.get("paths", {}).items())
                      if "get" in ops and not PLATFORM.match(p)]
         self.templates: dict[str, str] = {}
+        self.last_setup_changes: list[Any] = []
 
     # ── which endpoints to read for a target ───────────────────────────────
     def bag(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
@@ -154,11 +155,13 @@ class Checker:
         eng = Engine(self.e, self.w, self.c, mode="check", seed=11, record=False, log=lambda _m: None)
         marker = self.c.marker()
         fire_at = clone_now(self.w.clock, self.e)
+        setup_changes: list[Any] = []
         pre = self.c.marker()  # just before the process's own writes (after any setup)
         rec = eng.fire(proc, fire_at, f"{proc['name']}#check")
         setup = setup_endpoint = None
         if rec["status"] == "noop" and "no candidate" in rec["note"]:
             setup = setup_endpoint = self.setup_target(proc)
+            setup_changes = self.last_setup_changes
             if setup:
                 pre = self.c.marker()
                 rec = eng.fire(proc, fire_at, f"{proc['name']}#check")
@@ -174,7 +177,7 @@ class Checker:
                                   "actor": rec["actor"], "target": rec["target"], "evidence": "", "reason": "",
                                   "setup": setup, "setup_endpoint": setup_endpoint, "fire_at": fire_at.isoformat()}
         if rec["status"] == "noop":
-            revert(self.c, self.c.since(marker))
+            revert(self.c, setup_changes)
             note = rec["note"] + (f" (even after the agent set one up via {setup})" if setup else "")
             result.update(status="no target", evidence=note, reason=FIX["no_target"])
             return result
@@ -189,11 +192,16 @@ class Checker:
         urls = self.endpoints(proc["table"], target_row)
         after = self.read(urls)
         problems = self.invariants(rec["changes"], proc)
-        problems += [f"GET {u} answered {s}" for u, (s, _b) in after.items() if s >= 500]
-        undone = revert(self.c, self.c.since(pre))  # only the process's own writes: setup stays for "before"
+        broken_after = {u for u, (st, _b) in after.items() if st >= 500}
+        # Undo only what this check wrote: the process's own world:* rows first (setup stays for "before"), then the
+        # agent setup call's own changes. Anyone else using the clone meanwhile is left alone.
+        undone = revert(self.c, [c for c in self.c.since(pre) if c.author.startswith("world:")])
         before = self.read(urls)
         again = self.read(urls)
-        undone.errors += revert(self.c, self.c.since(marker)).errors
+        # A 5xx counts against the process only if that endpoint answered fine without the change.
+        problems += [f"GET {u} answered {after[u][0]} after the change ({before[u][0]} without it)"
+                     for u in sorted(broken_after) if before[u][0] < 500]
+        undone.errors += revert(self.c, setup_changes).errors
         reflected = []
         for u in urls:
             sa, ba = after[u]
@@ -250,9 +258,13 @@ class Checker:
                 req = learner.build(method.lower(), api_path, op)
             except CannotBuild:
                 continue
+            m0 = self.c.marker()
             resp = self.c.t.request(req.method, req.path, json=req.body)
+            self.last_setup_changes = self.c.since(m0)  # this call's own changes (its window is milliseconds)
             if 200 <= resp.status_code < 300:
                 return tpl["endpoint"]
+            revert(self.c, self.last_setup_changes)
+            self.last_setup_changes = []
         return None
 
     def drift(self) -> dict[str, Any]:

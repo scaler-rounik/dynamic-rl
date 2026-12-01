@@ -1,6 +1,6 @@
 # Readiness: rl_charlesschwab
 
-Checked 2026-12-01 19:47 against http://127.0.0.1:8105. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
+Checked 2026-12-01 20:26 against http://127.0.0.1:8105. Each process fired one real event, was read back through the clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` re-enables one.
 
 | process | result | evidence | reason and fix suggestion |
 |---|---|---|---|
@@ -17,17 +17,15 @@ Checked 2026-12-01 19:47 against http://127.0.0.1:8105. Each process fired one r
 | `expire:research_option_strategy_groups.second_expiration` | no target now | the clone's own clock already covers this time | No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides. |
 | `expire:research_option_strategy_groups.expiration_type` | no target now | the clone's own clock already covers this time | No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides. |
 | `expire:secure_messages.expires_at` | no target now | the clone's own clock already covers this time | No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides. |
-| `arrival:assistant_turns` | **fail** | SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: assistant_turns.unique_id
-[SQL: INSERT INTO "assistant_turns" ("id", "session_id", "intent_name", "query_text", "response", "unique_id", "usefulness", "usefulness_comment", "created_at") VALUES (7, 1, 'VIEW_ROUTING_NUMBERS', 'View routing  | The write itself failed; see evidence. Fix the process in overrides or disable it. |
-| `arrival:investing_themes` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:ipo_offerings` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:legacy_companies_in_news` | **fail** | GET /api/research/securities answered 500; GET /api/research/security/MRP/growth-of-10k answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:legacy_holding_headlines` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:research_articles` | **fail** | SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: research_articles.doc_key
-[SQL: INSERT INTO "research_articles" ("id", "security_id", "title", "source", "published_at", "body", "category", "doc_key", "product", "symbols", "legacy_only", "time_known") VALUES (2697, 862, 'Evercore ISI Adj | The write itself failed; see evidence. Fix the process in overrides or disable it. |
-| `arrival:secure_messages` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:securities` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
-| `arrival:transactions` | **fail** | GET /api/research/securities answered 500 | The change breaks an invariant; disable the process or correct its params in overrides. |
+| `arrival:assistant_turns` | **fail** | 1 rows written; none of 205 GET endpoints read differs | No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does. |
+| `arrival:investing_themes` | pass | 1 rows; GET /api/themes shows it: .items: 45 items -> 46 items | - |
+| `arrival:ipo_offerings` | **fail** | 1 rows written; none of 247 GET endpoints read differs | No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does. |
+| `arrival:legacy_companies_in_news` | pass | 1 rows; GET /api/research/legacy/ideas/stocks shows it: .companies_in_news: 10 items -> 11 items (+1 more) | - |
+| `arrival:legacy_holding_headlines` | pass | 1 rows; GET /api/research/legacy/ideas/etfs shows it: .top_holdings.items: 10 items -> 11 items (+1 more) | - |
+| `arrival:research_articles` | pass | 1 rows; GET /api/is.ResearchExperience/v1/news/headlines shows it: .news[0].date: '2026-11-11T03:16:49-05:00' -> '<now>' (+4 more) | - |
+| `arrival:secure_messages` | pass | 1 rows; GET /api/is.MessageCenterExperience/v1/messagecenter/message shows it: .messages: 11 items -> 12 items | - |
+| `arrival:securities` | **fail** | 1 rows written; none of 251 GET endpoints read differs | No API read returns this change: the value is likely computed in code or never read back. Template request: read it from the stored column, or expose an endpoint that does. |
+| `arrival:transactions` | pass | 1 rows; GET /api/accounts/3/positions/SWSCX/lots shows it: .cost_basis: '380.78' -> '381.33' | - |
 | `cancel:ipo_offerings.phase` | not checked (disabled) | confidence 0.50 below the 0.6 bar | enable in overrides to include it |
 | `drift:bond_offerings.price` | not checked (disabled) | confidence 0.55 below the 0.6 bar | enable in overrides to include it |
 | `drift:bond_quotes.price` | not checked (disabled) | confidence 0.55 below the 0.6 bar | enable in overrides to include it |

@@ -3,7 +3,7 @@
 clone: rl_rentcafe
 extends: packs/travel.yaml
 generated:
-  generated_at: '2026-12-01T14:06:54Z'
+  generated_at: '2026-12-01T14:55:34Z'
   fingerprint: f79dbe04aec4faeec839b36e3028947f1f06ba0517fb9e80098cc1cb325dcdf8
   category: travel
   category_reason: 'vocabulary scores {''health'': 5, ''chat'': 0, ''ticketing'': 0, ''mobility'': 4, ''travel'': 13, ''finance'':
@@ -13,6 +13,7 @@ generated:
     key: id
     id: '1'
     source: login user 1 matched renter_profiles.id
+    aliases: []
   clock:
     mode: real
     anchor: null
@@ -480,7 +481,7 @@ generated:
   - name: arrival:resident_ledger_entries
     kind: arrival
     table: resident_ledger_entries
-    confidence: 0.5
+    confidence: 0.7
     reason: growing table (90 rows, posted_on); new rows come from other people
     actor:
       synthetic: person
@@ -490,29 +491,12 @@ generated:
       - id
     text:
       source: seed_reuse
-      columns: []
+      columns:
+      - description
     params:
       mode: sibling
       created: posted_on
-    enabled: false
-  - name: talk:rental_reviews
-    kind: talk
-    table: rental_reviews
     enabled: true
-    confidence: 0.6
-    params:
-      author: user_id
-      text: body
-      created: posted_on
-      container: property_id
-      membership:
-        table: lease_applications
-        container: property_id
-        person: user_id
-    actor:
-      table: renter_profiles
-      others: true
-    reason: people answer the agent's direct messages and mentions after a short delay
   skipped:
   - table: lease_documents
     reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
