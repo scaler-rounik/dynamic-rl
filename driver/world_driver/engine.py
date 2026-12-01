@@ -24,7 +24,9 @@ from typing import Any, Callable
 
 from .client import CloneClient
 from .clock import UTC, VirtualClock, clone_now, parse_anchor
-from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, cascade, pick_actor, target_ref)
+from .client import TRIGGER_AUTHOR
+from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, addressed, cascade, pick_actor, talk,
+                        target_ref)
 from .registry import RUNS_DIR, ROOT, CloneEntry
 from .undo import Writer, revert
 from .world import World
@@ -111,6 +113,10 @@ class Engine:
         self.pause_after = int((world.pack.get("failures") or {}).get("pause_after", 3))
         self.run_dir: Path | None = None
         self.start_marker = client.marker()
+        self.llm = llm
+        self.talk_procs = [p for p in world.enabled() if p["kind"] == "talk"] if llm is not None else []
+        self.talk_marker = self.start_marker
+        self.pending_talk: list[dict[str, Any]] = []
         if record:
             stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
             base = f"{entry.name}-{mode}-s{self.seed}-{stamp}"
@@ -121,6 +127,10 @@ class Engine:
             self.run_dir = RUNS_DIR / self.run_id
             self.run_dir.mkdir(parents=True)
             self._write_meta()
+        if llm is not None:
+            llm.seed = self.seed
+            if self.run_dir:
+                llm.client.log_path = self.run_dir / "llm.jsonl"
 
     # ── recording ──────────────────────────────────────────────────────────
     def _write_meta(self, **extra: Any) -> None:
@@ -148,9 +158,12 @@ class Engine:
                 fh.write(json.dumps(record, default=str, sort_keys=True) + "\n")
 
     # ── firing one event ───────────────────────────────────────────────────
-    def fire(self, proc: dict[str, Any], when: dt.datetime, event_id: str, t: float = 0.0) -> dict[str, Any]:
+    def fire(self, proc: dict[str, Any], when: dt.datetime, event_id: str, t: float = 0.0,
+             reply: dict[str, Any] | None = None) -> dict[str, Any]:
         out = Outcome()
         w = Writer(self.c, "pending")
+        if self.llm is not None:
+            self.llm.event_id = event_id
 
         def pick(row: dict[str, Any] | None) -> Any:
             label, key = pick_actor(proc, row, self.ctx, when)
@@ -159,9 +172,14 @@ class Engine:
             return key
 
         try:
-            if proc["kind"] not in EXECUTORS:
+            if proc["kind"] == "talk":
+                if reply is None or self.llm is None:
+                    raise NoOp("talk answers a message addressed to someone; it needs an LLM")
+                row = talk(proc, self.ctx, w, when, out, reply["message"], reply["person"], self.llm)
+            elif proc["kind"] not in EXECUTORS:
                 raise NoOp(f"{proc['kind']} runs only as a follow-up")
-            row = EXECUTORS[proc["kind"]](proc, self.ctx, w, when, out, pick)
+            else:
+                row = EXECUTORS[proc["kind"]](proc, self.ctx, w, when, out, pick)
             out.target = target_ref(self.ctx, proc["table"], row)
             for follower in self.followers.get(proc["name"], []):
                 try:
@@ -196,6 +214,46 @@ class Engine:
         self._append("events.jsonl", record)
         return record
 
+    # ── LLM: episode text up front, and talk ───────────────────────────────
+    def _pregenerate(self, schedule: list[dict[str, Any]]) -> None:
+        """Episode text from the LLM is generated before the run and cached by (seed, event id)."""
+        if self.llm is None or self.mode != "episode":
+            return
+        for e in schedule:
+            proc = self.world.process(e["process"])
+            spec = proc.get("text") or {}
+            if spec.get("source") != "llm":
+                continue
+            self.llm.event_id = e["id"]
+            for col in spec.get("columns", []):
+                examples = [str(self.ctx.text.seed_reuse(proc["table"], col, random.Random(f"ex:{proc['table']}:{col}:{k}")))
+                            for k in range(3)]
+                self.llm(proc["table"], col, {"process": proc["name"]}, self.ctx.rng(f"pregen:{e['id']}"),
+                         examples=examples, now=self.start + dt.timedelta(seconds=e["t"]))
+
+    def _talk(self, elapsed: float) -> list[dict[str, Any]]:
+        """Queue replies to new agent messages addressed to someone; fire the replies that are due."""
+        if not self.talk_procs:
+            return []
+        agent = (self.world.agent or {}).get("id")
+        fresh = self.c.since(self.talk_marker)
+        if fresh:
+            self.talk_marker = fresh[-1].id
+        for ch in fresh:
+            if ch.op != "INSERT" or ch.author != TRIGGER_AUTHOR or not ch.new:
+                continue
+            for proc in self.talk_procs:
+                if ch.table != proc["table"] or str(ch.new.get(proc["params"]["author"])) != str(agent):
+                    continue
+                for person in addressed(proc, self.ctx, ch.new):
+                    delay = _talk_delay(self.world.pack, self.ctx.rng(f"talk-delay:{proc['name']}"))
+                    self.pending_talk.append({"t": elapsed + delay, "proc": proc, "message": ch.new, "person": person,
+                                              "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
+        due = sorted((x for x in self.pending_talk if x["t"] <= elapsed), key=lambda x: (x["t"], x["id"]))
+        self.pending_talk = [x for x in self.pending_talk if x["t"] > elapsed]
+        return [self.fire(x["proc"], self.start + dt.timedelta(seconds=x["t"]), x["id"], x["t"],
+                          reply={"message": x["message"], "person": x["person"]}) for x in due]
+
     # ── the run loop ───────────────────────────────────────────────────────
     def run(self, should_stop: Callable[[], bool] = lambda: False, on_event: Callable[[dict], None] | None = None,
             tick: float = 1.0) -> dict[str, Any]:
@@ -206,6 +264,7 @@ class Engine:
             self._append("schedule.jsonl", e)
         self.log(f"{self.mode} run {getattr(self, 'run_id', '-')}: seed {self.seed}, start {self.start.isoformat()}, "
                  f"speed {self.speed}{' (instant)' if self.instant else ''}, {len(schedule)} events scheduled")
+        self._pregenerate(schedule)
         i, fired = 0, Counter()
         while not should_stop():
             if self.instant:
@@ -223,7 +282,12 @@ class Engine:
                 fired[rec["status"]] += 1
                 if on_event:
                     on_event(rec)
-            if self.duration is not None and elapsed >= self.duration and i >= len(schedule):
+            for rec in self._talk(elapsed):
+                fired[rec["status"]] += 1
+                if on_event:
+                    on_event(rec)
+            if self.duration is not None and elapsed >= self.duration and i >= len(schedule) \
+                    and not self.pending_talk:
                 break
             if self.duration is None and elapsed > horizon - 60:  # live: schedule the next window
                 window += 1
@@ -244,6 +308,11 @@ class Engine:
             (self.run_dir / "checksums.json").write_text(json.dumps(digest, indent=2) + "\n")
             self._write_meta(summary=summary)
         return summary
+
+
+def _talk_delay(pack: dict[str, Any], rng: random.Random) -> float:
+    d = (pack.get("delays") or {}).get("talk") or {"min": 20, "max": 180}
+    return rng.uniform(float(d["min"]), float(d["max"]))
 
 
 def default_start(world: World, entry: CloneEntry, start: str | None) -> dt.datetime | None:

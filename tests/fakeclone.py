@@ -85,3 +85,35 @@ def snapshot(conn_path: Path, tables: list[str]) -> dict[str, list[tuple]]:
         return {t: conn.execute(f'SELECT rowid, * FROM "{t}" ORDER BY rowid').fetchall() for t in tables}
     finally:
         conn.close()
+
+
+CHAT = """
+CREATE TABLE convs (id VARCHAR(12) PRIMARY KEY, name TEXT);
+CREATE TABLE conv_members (id INTEGER PRIMARY KEY, conv_id VARCHAR(12) NOT NULL REFERENCES convs(id),
+  user_id INTEGER NOT NULL REFERENCES users(id));
+CREATE TABLE chat_messages (id VARCHAR(16) PRIMARY KEY, conv_id VARCHAR(12) NOT NULL REFERENCES convs(id),
+  user_id INTEGER NOT NULL REFERENCES users(id), text TEXT NOT NULL, created_at DATETIME NOT NULL);
+CREATE TABLE chat_mentions (id INTEGER PRIMARY KEY, message_id VARCHAR(16) NOT NULL REFERENCES chat_messages(id),
+  user_id INTEGER NOT NULL REFERENCES users(id));
+INSERT INTO users VALUES (3, 'Third Person', '2026-07-03 10:00:00');
+INSERT INTO convs VALUES ('DM12', 'dm'), ('CGEN', 'general');
+INSERT INTO conv_members VALUES (1, 'DM12', 1), (2, 'DM12', 2), (3, 'CGEN', 1), (4, 'CGEN', 2), (5, 'CGEN', 3);
+INSERT INTO chat_messages VALUES ('CM1', 'DM12', 2, 'are you joining the review later today?', '2026-07-22 09:00:00'),
+  ('CM2', 'CGEN', 3, 'deploy is done, all green on staging', '2026-07-22 09:30:00'),
+  ('CM3', 'CGEN', 1, 'great work everyone, thanks for the push', '2026-07-22 09:40:00'),
+  ('CM4', 'CGEN', 2, 'next sprint planning is on thursday', '2026-07-22 10:00:00'),
+  ('CM5', 'DM12', 1, 'yes I will be there in five minutes', '2026-07-22 10:05:00');
+"""
+
+
+def add_chat(path: Path) -> Path:
+    conn = sqlite3.connect(path)
+    conn.executescript(CHAT)
+    for table in ("convs", "conv_members", "chat_messages", "chat_mentions"):
+        cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{table}")')]
+        for op in ("INSERT", "UPDATE", "DELETE"):
+            conn.executescript(trigger_sql(table, cols, op))
+    conn.execute("DELETE FROM dbchangelog")
+    conn.commit()
+    conn.close()
+    return path

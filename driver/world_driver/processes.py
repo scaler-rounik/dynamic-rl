@@ -149,6 +149,14 @@ class Context:
             return f"{example}-{rng.randrange(1000, 9999)}"
         return new_id_like([example], rng)
 
+    def display_names_for(self, table: str, key: Any) -> Any:
+        cols = {c.name for c in self.c.columns(table)}
+        col = next((c for c in DISPLAY if c in cols), None)
+        pk = self.c.primary_key(table)
+        if not col or len(pk) != 1:
+            return None
+        return self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
+
     def display_names(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
         """{provider: "Dr. Ada Lane", ...} for the row's foreign-key parents (for text templates)."""
         out: dict[str, Any] = {}
@@ -343,7 +351,7 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
     if actor.get("name_column"):
         row[actor["name_column"]] = ctx.text.seed_reuse(table, actor["name_column"], ctx.rng(f"name:{proc['name']}"),
                                                         avoid=sib.get(actor["name_column"]))
-    vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat())}
+    vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat()), "actor": out.actor, "now": now}
     for c in (proc.get("text") or {}).get("columns", []):
         row[c], how = ctx.text.write(proc.get("text") or {}, table, c, vars_, ctx.rng(f"text:{proc['name']}"),
                                      avoid=sib.get(c))
@@ -403,3 +411,69 @@ def cascade(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, paren
 
 EXECUTORS = {"take": take, "cancel": set_values, "advance": set_values, "drift": drift, "expire": expire,
              "arrival": arrival}
+
+
+def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> list[Any]:
+    """Who a new message from the agent is addressed to: the other member of a two-person conversation,
+    and anyone it mentions. Only people other than the agent."""
+    p = proc.get("params") or {}
+    agent = (ctx.world.agent or {}).get("id")
+    out: list[Any] = []
+    mem = p.get("membership") or {}
+    container = message.get(p.get("container"))
+    if mem and container is not None:
+        members = [r["k"] for r in ctx.c.query(
+            f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
+            f"{lit(container)} LIMIT 3")]
+        if len(members) == 2:
+            out += [m for m in members if str(m) != str(agent)]
+    men = p.get("mentions") or {}
+    pk = ctx.c.primary_key(proc["table"])
+    if men and pk:
+        out += [r["k"] for r in ctx.c.query(
+            f"SELECT {ident(men['person'])} AS k FROM {ident(men['table'])} WHERE {ident(men['message'])} = "
+            f"{lit(message.get(pk[0]))}") if str(r["k"]) != str(agent)]
+    return sorted(set(out), key=str)
+
+
+def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: Outcome, message: dict[str, Any],
+         person: Any, llm: Any) -> dict[str, Any]:
+    """`person` answers the agent's `message`, seeing only the conversation they belong to (PARE)."""
+    p = proc.get("params") or {}
+    table, text_col, author = proc["table"], p["text"], p["author"]
+    created, container = p.get("created"), p.get("container")
+    order = ident(created) if created else "rowid"
+    convo = ctx.c.query(f"SELECT {ident(author)} AS a, {ident(text_col)} AS t FROM {ident(table)} WHERE "
+                        f"{ident(container)} = {lit(message.get(container))} ORDER BY {order} DESC, rowid DESC LIMIT 12")
+    names = {}
+    people = (ctx.world.agent or {}).get("table")
+    for r in convo:
+        if r["a"] not in names and people:
+            names[r["a"]] = ctx.display_names_for(people, r["a"])
+    label = f"{singular(people or 'person')}-{person}"
+    out.actor = label
+    w.author = f"world:{label}"
+    from .llm import actor_prompt, parse_action
+
+    actions = {"reply": 'args {"text": "<your message>"}', "none": "args {} (do not answer)"}
+    system = actor_prompt(ctx.world, f"{names.get(person) or label}", now, actions,
+                          persona="You are a member of this conversation at work.")
+    transcript = "\n".join(f"{names.get(r['a']) or r['a']}: {r['t']}" for r in reversed(convo))
+    user = f"The conversation you are in (oldest first):\n{transcript}\n\nThe last message is addressed to you."
+    answer = parse_action(llm.client.complete(system, user, purpose=f"talk {proc['name']}"), list(actions))
+    out.text["llm"] = {"action": (answer or {}).get("action"), "reason": (answer or {}).get("reason")}
+    if not answer or answer["action"] != "reply" or not str(answer["args"].get("text") or "").strip():
+        raise NoOp("chose not to answer" if answer else "no valid answer from the LLM: do nothing")
+    row = {k: v for k, v in message.items() if not k.startswith("__")}
+    for c in ctx.c.primary_key(table):
+        row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
+    for c in ctx.c.unique_columns(table) - set(ctx.c.primary_key(table)):
+        row[c] = ctx.new_unique(table, c, message.get(c), ctx.rng(f"id:{table}"))
+    for c in ctx.c.columns(table):
+        if CREATED.search(c.name) and parse_time(message.get(c.name)) is not None:
+            row[c.name] = ctx.fmt(table, c.name, now)
+    row[author] = person
+    row[text_col] = str(answer["args"]["text"]).strip()
+    out.text[text_col] = {"source": "llm", "value": row[text_col]}
+    w.insert(table, row)
+    return row

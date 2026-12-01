@@ -375,7 +375,46 @@ class Discovery:
                  "target": {"order": [created] + f.pk},
                  "text": {"source": "seed_reuse", "columns": text_cols},
                  "params": {"mode": "sibling", "created": created}})
+        procs.extend(self._talk(agent))
         return procs
+
+    def _talk(self, agent: dict[str, Any] | None) -> list[dict[str, Any]]:
+        """talk: people answer the agent's messages. Needs a message table (author + free text) whose container has a
+        membership table; a mentions table is optional. Exists only when an LLM is configured."""
+        from .llm import load_config
+
+        if not agent:
+            return []
+        llm_on = load_config() is not None
+        out = []
+        for f in self.facts.values():
+            if not f.owner_cols or f.agent_only or not f.tracked:
+                continue
+            text = next((c.name for c in f.columns if re.search(r"^(text|body|message|content)$", c.name, re.I)), None)
+            created = next((c for c in f.time_cols if CREATED_COL.search(c)), None)
+            for col, ref in f.fks.items():
+                if col in f.owner_cols or ref == agent["table"] or (ref in self.facts and self.facts[ref].is_actor):
+                    continue  # the author link, not a conversation
+                member = next((m for m in self.facts.values() if m.name != f.name and m.owner_cols
+                               and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())), None)
+                if not text or not member:
+                    continue
+                mentions = next((n for n in self.facts.values() if f.name in n.fks.values() and n.owner_cols
+                                 and n.name not in (f.name, member.name)), None)
+                params = {"author": f.owner_cols[0], "text": text, "created": created, "container": col,
+                          "membership": {"table": member.name,
+                                         "container": next(c for c, r in member.fks.items() if r == ref),
+                                         "person": member.owner_cols[0]}}
+                if mentions:
+                    params["mentions"] = {"table": mentions.name,
+                                          "message": next(c for c, r in mentions.fks.items() if r == f.name),
+                                          "person": mentions.owner_cols[0]}
+                out.append({"name": f"talk:{f.name}", "kind": "talk", "table": f.name, "enabled": llm_on,
+                            "confidence": 0.6, "params": params, "actor": {"table": agent["table"], "others": True},
+                            "reason": ("people answer the agent's direct messages and mentions after a short delay"
+                                       + ("" if llm_on else "; off: no LLM configured (llm.yaml + key in .env)"))})
+                break
+        return out
 
     def _growing(self, f: TableFacts) -> str | None:
         """The created-at column of a table that grows with other people's posts, else None."""

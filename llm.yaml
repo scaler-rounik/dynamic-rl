@@ -1,0 +1,9 @@
+# Optional LLM layer. Everything works without it: no key -> text comes from seed_reuse/template and `talk` is off.
+# The key itself lives only in the gitignored .env, under the variable named by key_env. Never put it here.
+provider: openai            # openai (any OpenAI-compatible endpoint) | anthropic | none
+model: gpt-4.1-mini
+base_url: https://api.openai.com/v1
+key_env: OPENAI_API_KEY
+temperature: 0
+timeout_s: 20
+max_tokens: 300

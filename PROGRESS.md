@@ -32,7 +32,12 @@
   - A missing target is set up the way the agent would (a learned write template, undone afterwards);
     time-gated processes fire at their due time
   - Slack: blocked on its DB
-- [ ] M7 LLM layer + talk
+- [x] M7 LLM layer + talk
+  - `llm.yaml` (openai `gpt-4.1-mini`; key only in `.env`); `wd llm test` answers valid JSON in about 2 s
+  - text source `llm`: episode text generated up front and cached by (seed, event id); a real LLM review on Zocdoc worked
+  - `talk` discovered from data (message table + container with membership + optional mentions), on only with an
+    LLM; tested end to end with a fake LLM (DM + mention, only the replier's own conversation is shown)
+  - Slack talk not run live yet (no DB)
 - [ ] M8 generality pass + `REPORT.md`
 
 ## Running sandboxes (local only)

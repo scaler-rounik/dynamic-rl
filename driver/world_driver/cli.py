@@ -296,7 +296,24 @@ def llm() -> None:
 @llm.command("test")
 def llm_test() -> None:
     """Check the configured LLM answers (never prints the key)."""
-    _todo("llm test")
+    from .llm import LLMClient, load_config, parse_action
+    from .registry import RUNS_DIR
+
+    cfg = load_config()
+    if cfg is None:
+        click.echo("no LLM configured: llm.yaml provider is none, or its key_env is not set (put it in .env). "
+                   "Everything still works: text uses seed_reuse/template and talk is off.")
+        return
+    client = LLMClient(cfg, RUNS_DIR / "llm-test.jsonl")
+    system = 'Answer with exactly one JSON object: {"action": "none", "args": {}, "reason": "<three words>"}'
+    t0 = __import__("time").monotonic()
+    text = client.complete(system, "Say nothing.", purpose="wd llm test")
+    ok = parse_action(text, ["none"]) is not None
+    click.echo(f"{cfg.provider} {cfg.model}: {'answered with valid JSON' if ok else 'NO valid answer'} in "
+               f"{__import__('time').monotonic() - t0:.1f}s (key from ${cfg.key_env}, not shown); "
+               f"logged to runs/llm-test.jsonl")
+    if not ok:
+        raise SystemExit(1)
 
 
 @main.command()

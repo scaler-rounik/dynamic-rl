@@ -48,7 +48,9 @@ class TextSource:
         """(value, how) for one text column, by the process's text source with fallbacks."""
         source = spec.get("source") or (self.pack.get("text") or {}).get("source") or "seed_reuse"
         if source == "llm" and self.llm is not None:
-            out = self.llm(table=table, column=column, ctx=ctx, rng=rng)
+            examples = [str(self.seed_reuse(table, column, random.Random(f"ex:{table}:{column}:{i}")))
+                        for i in range(3)]
+            out = self.llm(table, column, ctx, rng, examples=examples, now=ctx.get("now"))
             if out:
                 return out, "llm"
             source = "seed_reuse"
