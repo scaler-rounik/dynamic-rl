@@ -47,7 +47,7 @@ def test_writer_labels_only_its_own_rows_and_revert_restores_everything(client: 
     w.update("slots", client.rowids("slots", "id = 100"), {"is_booked": 1})
     w.insert("notifications", {"id": 2, "user_id": 1, "text": "Ada :ok booked", "is_read": 0,
                                "created_at": "2026-07-23 00:00:00"})
-    w.insert("messages", {"id": "M2", "author_id": 2, "body": "new", "created_at": "2026-07-23 00:00:01"})
+    w.insert("messages", {"id": "M9", "author_id": 2, "body": "new", "created_at": "2026-07-23 00:00:01"})
     w.delete("slots", client.rowids("slots", "id = 102"))
     mine = w.finish()
 

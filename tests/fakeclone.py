@@ -37,7 +37,11 @@ INSERT INTO providers VALUES (10, 'Dr. Ada Lane'), (11, 'Dr. Ben Ortiz');
 INSERT INTO slots VALUES (100, 10, '2026-07-23', 0), (101, 10, '2026-07-23', 0), (102, 11, '2026-07-24', 1);
 INSERT INTO appointments VALUES (1, 1, 10, 'upcoming', 120.0, '2026-07-25 09:00:00');
 INSERT INTO notifications VALUES (1, 1, 'Welcome: it''s 9:30', 1, '2026-07-20 00:00:00');
-INSERT INTO messages VALUES ('M1', 2, 'hello :wave: there', '2026-07-22 08:00:00');
+INSERT INTO messages VALUES ('M1', 2, 'hello :wave: there, the standup moved to ten', '2026-07-22 08:00:00'),
+  ('M2', 1, 'thanks, I will update the planning doc today', '2026-07-22 08:05:00'),
+  ('M3', 2, 'the deploy finished without errors this morning', '2026-07-22 09:00:00'),
+  ('M4', 2, 'can someone review the onboarding checklist please', '2026-07-22 10:00:00'),
+  ('M5', 1, 'lunch at noon works for me, see you all there', '2026-07-22 11:00:00');
 """
 
 

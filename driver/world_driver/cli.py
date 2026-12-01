@@ -24,7 +24,30 @@ def main() -> None:
 @click.argument("clone")
 def init(clone: str) -> None:
     """Discover building blocks and processes; write clones/<clone>/world.yaml (keeps overrides)."""
-    _todo("init")
+    import json
+
+    from .discovery import Discovery
+    from .registry import client_for, entry
+    from .world import write_generated
+
+    e = entry(clone)
+    client = client_for(clone)
+    d = Discovery(e, client)
+    generated = d.run()
+    path = write_generated(e, generated)
+    (e.dir / "fingerprint.json").write_text(json.dumps(
+        {**d.fingerprint(), "generated_at": generated["generated_at"]}, indent=2) + "\n")
+    agent = generated["agent"]
+    click.echo(f"{clone}: category {generated['category']}, clock {generated['clock']['mode']}, "
+               f"refresh {generated['refresh']}, agent "
+               f"{agent['table'] + '#' + str(agent['id']) if agent else 'none'}")
+    for p in generated["processes"]:
+        click.echo(f"  {'on ' if p['enabled'] else 'off'} {p['confidence']:.2f}  {p['name']:55} {p.get('reason', '')[:70]}")
+    for s in generated["skipped"]:
+        click.echo(f"  skip {s['table']}: {s['reason']}")
+    for n in generated["notes"]:
+        click.echo(f"  note: {n}")
+    click.echo(f"wrote {path.relative_to(path.parents[2])} and fingerprint.json")
 
 
 @main.command()

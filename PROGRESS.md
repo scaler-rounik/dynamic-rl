@@ -1,0 +1,45 @@
+# World Driver: progress
+
+> Resume rule: re-read `docs/TASK.md` (the user's brief) and this file, run `.venv/bin/wd baseline verify`,
+> then continue from the first unchecked item. Update this file at each milestone and commit.
+
+## Ground rules in force
+- Nothing under `~/codingplayground/dynamic-rl/` is ever modified. Use read-only git with `--no-optional-locks`.
+- Clones run only from `.sandboxes/<clone>` via `scripts/sandbox.sh <clone> <api> <web>`.
+- Commits here are made by the agent at each milestone, as the user asked. No remote.
+- LLM key: only in the gitignored `.env`.
+
+## Milestones
+- [x] M0 survey + baselines (`SURVEY.md`, `.baselines/`)
+- [x] M1 scaffold, CLI skeleton, packs, schema, registry, client, undo
+  - live undo test on Zocdoc passes
+- [ ] M2 discovery, `world.yaml`, fingerprint
+  - Zocdoc: done (`clones/rl_zocdoc/`)
+  - Slack: blocked on its DB (see below)
+- [ ] M3 write templates, change labelling (done in `undo.Writer`), protected set
+- [ ] M4 engine: live, episode, recording, reset, replay, fire
+- [ ] M5 live-update proxy + human demo on both clones
+- [ ] M6 readiness check + `readiness.md` (+ `--ui`)
+- [ ] M7 LLM layer + talk
+- [ ] M8 generality pass + `REPORT.md`
+
+## Running sandboxes (local only)
+
+| clone | api | web | how |
+|---|---|---|---|
+| rl_zocdoc | 8101 | 3101 | `scripts/sandbox.sh rl_zocdoc 8101 3101` |
+
+## Open questions to the user
+- **Slack DB** (asked 2026-12-01): the DB comes from a Google Drive zip (~84 MB, link in `rl_slack/README.md`) and is not in the repo. Options:
+  1. the user downloads it and gives a path;
+  2. I download it in the browser pane, with their OK;
+  3. I build a stand-in with the random seeder.
+  Also check whether that DB contains the `dbchangelog` triggers; Slack never installs them itself.
+
+## Decisions
+- "Owned by the agent" is decided per row: a table is the agent's own only if every row's owner column is the agent.
+  Other people act on the agent's rows only through a linked counterparty (e.g. a provider cancels the agent's appointment).
+- Status values come from the DB plus string literals the backend writes near that table's model (±5 lines).
+  The change log is cleared at every clone start, so it rarely has history.
+- When no other person rows exist (Zocdoc has one patient), other people exist only as labels (`world:patient-<n>`).
+- `revert(..., purge=True)` also deletes the change-log rows of both the original and the undo, so the log returns to its marker.

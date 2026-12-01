@@ -76,9 +76,10 @@ def _basic_token(auth: Any) -> str | None:
 class LocalTransport:
     """Runs SQL against a local SQLite file, mimicking `/api/sql` (one statement, autocommit). For tests."""
 
-    def __init__(self, path: str):
-        self.conn = sqlite3.connect(path, isolation_level=None)
+    def __init__(self, path: str, routes: dict[str, Any] | None = None):
+        self.conn = sqlite3.connect(path, isolation_level=None, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row
+        self.routes = routes or {}  # "GET /api/x" -> JSON body (or callable returning one)
 
     def sql(self, statement: str) -> dict[str, Any]:
         try:
@@ -90,7 +91,10 @@ class LocalTransport:
         return {"success": True, "rows_affected": cur.rowcount}
 
     def request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
-        raise NotImplementedError("LocalTransport has no HTTP API")
+        body = self.routes.get(f"{method} {path.split('?')[0]}")
+        if body is None:
+            return httpx.Response(404, json={"detail": "Not Found"})
+        return httpx.Response(200, json=body(self) if callable(body) else body)
 
     def close(self) -> None:
         self.conn.close()

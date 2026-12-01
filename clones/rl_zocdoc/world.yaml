@@ -1,0 +1,444 @@
+# World for rl_zocdoc. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/health.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_zocdoc
+extends: packs/health.yaml
+generated:
+  generated_at: '2026-12-01T13:24:09Z'
+  fingerprint: 9cd3b10fb4cead7c93f6d134e2fb533ea2600e1b17eff516df45b88ae11c145c
+  category: health
+  category_reason: set in clones.yaml
+  agent:
+    table: patient_users
+    key: id
+    id: 1
+    source: login user '2269f94b-be61-436b-ae93-251560170cf4' matched patient_users.external_id
+  clock:
+    mode: frozen
+    anchor: '2026-07-23T00:00:00Z'
+    source: 'config.yaml + backend/app/datetime_override.py: datetime_override.py returns the anchor for utcnow/now/today'
+  refresh: focus
+  refresh_reason: no focus re-fetch opt-out found in frontend/
+  actors:
+  - table: providers
+    key: id
+    name: full_name
+    count: 3525
+    where: null
+    synthetic: false
+  - table: patient_users
+    key: id
+    name: null
+    count: 0
+    where: null
+    synthetic: true
+  blocks:
+    entity:
+    - table: appointment_issue_reports
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: appointment_slots
+      rows: 309798
+      owned_by_agent: false
+      tracked: true
+    - table: appointment_tasks
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: appointments
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: booking_drafts
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: care_team_members
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: cities
+      rows: 437
+      owned_by_agent: false
+      tracked: true
+    - table: city_metros
+      rows: 521
+      owned_by_agent: false
+      tracked: true
+    - table: directory_faq_templates
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: guided_conditions
+      rows: 1736
+      owned_by_agent: false
+      tracked: true
+    - table: guided_node_conditions
+      rows: 1921
+      owned_by_agent: false
+      tracked: true
+    - table: guided_nodes
+      rows: 111
+      owned_by_agent: false
+      tracked: true
+    - table: guided_options
+      rows: 164
+      owned_by_agent: false
+      tracked: true
+    - table: insurance_carriers
+      rows: 92
+      owned_by_agent: false
+      tracked: true
+    - table: insurance_plans
+      rows: 1029
+      owned_by_agent: false
+      tracked: true
+    - table: locations
+      rows: 1120
+      owned_by_agent: false
+      tracked: true
+    - table: metros
+      rows: 38
+      owned_by_agent: false
+      tracked: true
+    - table: notifications
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: patient_users
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: practice_addresses
+      rows: 2361
+      owned_by_agent: false
+      tracked: true
+    - table: practice_faqs
+      rows: 10818
+      owned_by_agent: false
+      tracked: true
+    - table: practices
+      rows: 1803
+      owned_by_agent: false
+      tracked: true
+    - table: procedures
+      rows: 19
+      owned_by_agent: false
+      tracked: true
+    - table: provider_faqs
+      rows: 14100
+      owned_by_agent: false
+      tracked: true
+    - table: provider_reviews
+      rows: 17121
+      owned_by_agent: false
+      tracked: true
+    - table: providers
+      rows: 3525
+      owned_by_agent: false
+      tracked: true
+    - table: reasons_for_visit
+      rows: 4920
+      owned_by_agent: false
+      tracked: true
+    - table: report_issue_options
+      rows: 21
+      owned_by_agent: false
+      tracked: true
+    - table: report_issue_types
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: saved_practices
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: saved_providers
+      rows: 6
+      owned_by_agent: true
+      tracked: true
+    - table: specialties
+      rows: 60
+      owned_by_agent: false
+      tracked: true
+    - table: states
+      rows: 25
+      owned_by_agent: false
+      tracked: true
+    - table: user_insurance_plans
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: user_settings
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: well_guide_items
+      rows: 6
+      owned_by_agent: true
+      tracked: true
+    - table: zips
+      rows: 657
+      owned_by_agent: false
+      tracked: true
+    resource:
+    - table: appointment_slots
+      column: is_booked
+      kind: flag
+      free: 0
+      taken: 1
+    lifecycle:
+    - table: appointments
+      column: status
+      values:
+      - canceled
+      - cancelled
+      - completed
+      code_values:
+      - all
+      - canceled
+      - completed
+      - past
+      - upcoming
+    - table: patient_users
+      column: address_state
+      values: []
+      code_values: []
+    - table: well_guide_items
+      column: status
+      values:
+      - due
+      code_values:
+      - done
+      - due
+    quantity:
+    - table: appointments
+      column: user_rating
+      counter: false
+    - table: insurance_carriers
+      column: plan_count
+      counter: true
+    - table: practices
+      column: member_count
+      counter: true
+    - table: provider_reviews
+      column: rating
+      counter: false
+    - table: providers
+      column: rating
+      counter: false
+    - table: providers
+      column: review_count
+      counter: true
+    - table: providers
+      column: star_percent
+      counter: false
+    - table: providers
+      column: wait_time_rating
+      counter: false
+    - table: providers
+      column: bedside_manner_rating
+      counter: false
+    - table: specialties
+      column: provider_count
+      counter: true
+    time_window:
+    - table: appointment_issue_reports
+      column: created_at
+      end: false
+    - table: appointment_slots
+      column: slot_date
+      end: false
+    - table: appointment_slots
+      column: slot_time
+      end: false
+    - table: appointments
+      column: scheduled_at
+      end: false
+    - table: booking_drafts
+      column: scheduled_at
+      end: false
+    - table: notifications
+      column: created_at
+      end: false
+    - table: provider_reviews
+      column: review_date
+      end: false
+    - table: providers
+      column: created_at
+      end: false
+    - table: saved_practices
+      column: saved_at
+      end: false
+    - table: saved_providers
+      column: saved_at
+      end: false
+    actor:
+    - table: patient_users
+      rows: 1
+    - table: providers
+      rows: 3525
+  processes:
+  - name: take:appointment_slots.is_booked
+    kind: take
+    table: appointment_slots
+    column: is_booked
+    confidence: 0.85
+    reason: is_booked marks a limited thing; someone else uses one up
+    actor:
+      synthetic: patient
+    target:
+      where: ("is_booked" = 0)
+      upcoming: slot_date
+      order:
+      - slot_date
+      - slot_time
+      - id
+    params:
+      set:
+        is_booked: 1
+    enabled: true
+  - name: cancel:appointments.status
+    kind: cancel
+    table: appointments
+    column: status
+    actor: &id001
+      column: provider_id
+      table: providers
+    confidence: 0.7
+    reason: upcoming -> canceled, done by the linked providers
+    target:
+      where: '"status" IN (''upcoming'')'
+      upcoming: scheduled_at
+      order:
+      - scheduled_at
+      - id
+    params:
+      set:
+        status: canceled
+    enabled: true
+  - name: cascade:notifications<-cancel:appointments.status
+    kind: cascade
+    table: notifications
+    follows: cancel:appointments.status
+    confidence: 0.65
+    reason: when the world changes the agent's appointments row, the agent hears about it in notifications
+    actor: *id001
+    params:
+      action: notify
+      owner:
+        user_id: '{target.user_id}'
+      event: cancel
+    text:
+      source: template
+      template: notification
+      columns:
+      - text
+    enabled: true
+  - name: advance:appointments.status
+    kind: advance
+    table: appointments
+    column: status
+    actor: *id001
+    confidence: 0.6
+    reason: upcoming -> completed once scheduled_at has passed
+    target:
+      where: '"status" IN (''upcoming'')'
+      due: scheduled_at
+      order:
+      - scheduled_at
+      - id
+    params:
+      set:
+        status: completed
+    enabled: true
+  - name: drift:providers.rating
+    kind: drift
+    table: providers
+    column: rating
+    confidence: 0.4
+    reason: rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id002
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:providers.star_percent
+    kind: drift
+    table: providers
+    column: star_percent
+    confidence: 0.4
+    reason: star_percent is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: true
+    enabled: false
+  - name: drift:providers.wait_time_rating
+    kind: drift
+    table: providers
+    column: wait_time_rating
+    confidence: 0.4
+    reason: wait_time_rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: drift:providers.bedside_manner_rating
+    kind: drift
+    table: providers
+    column: bedside_manner_rating
+    confidence: 0.4
+    reason: bedside_manner_rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: arrival:provider_reviews
+    kind: arrival
+    table: provider_reviews
+    confidence: 0.7
+    reason: growing table (17121 rows, review_date); new rows come from other people
+    actor:
+      synthetic: reviewer
+      name_column: author
+    target:
+      order:
+      - review_date
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: review_date
+    enabled: true
+  skipped:
+  - table: well_guide_items
+    reason: status is the agent's own state and no one else is linked to the row
+  notes:
+  - 'patient_users holds only the agent: other patient_users exist only as labels (world:patient-<n>), never as rows'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

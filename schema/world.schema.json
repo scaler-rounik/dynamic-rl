@@ -3,78 +3,240 @@
   "title": "world.yaml",
   "description": "Per-clone data for the World Driver: which generic process runs on which table and columns. `generated` is rewritten by `wd init`; `overrides` is for people and is always preserved.",
   "type": "object",
-  "required": ["clone", "extends", "generated"],
+  "required": [
+    "clone",
+    "extends",
+    "generated"
+  ],
   "additionalProperties": false,
   "properties": {
-    "clone": {"type": "string"},
-    "extends": {"type": "string", "pattern": "^packs/[a-z_]+\\.yaml$"},
-    "generated": {"$ref": "#/$defs/generated"},
-    "overrides": {"$ref": "#/$defs/overrides"}
+    "clone": {
+      "type": "string"
+    },
+    "extends": {
+      "type": "string",
+      "pattern": "^packs/[a-z_]+\\.yaml$"
+    },
+    "generated": {
+      "$ref": "#/$defs/generated"
+    },
+    "overrides": {
+      "$ref": "#/$defs/overrides"
+    }
   },
   "$defs": {
     "generated": {
       "type": "object",
-      "required": ["fingerprint", "category", "agent", "clock", "refresh", "processes"],
+      "required": [
+        "fingerprint",
+        "category",
+        "agent",
+        "clock",
+        "refresh",
+        "processes"
+      ],
       "properties": {
-        "generated_at": {"type": "string"},
-        "fingerprint": {"type": "string"},
-        "category": {"type": "string"},
-        "category_reason": {"type": "string"},
+        "generated_at": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "category_reason": {
+          "type": "string"
+        },
         "agent": {
-          "type": "object",
-          "required": ["table", "key", "id"],
-          "properties": {
-            "table": {"type": "string"},
-            "key": {"type": "string"},
-            "id": {},
-            "source": {"type": "string"}
-          }
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "table",
+                "key",
+                "id"
+              ],
+              "properties": {
+                "table": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "id": {},
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
         },
         "clock": {
           "type": "object",
-          "required": ["mode"],
+          "required": [
+            "mode"
+          ],
           "properties": {
-            "mode": {"enum": ["real", "frozen", "running"]},
-            "anchor": {"type": ["string", "null"]},
-            "source": {"type": "string"}
+            "mode": {
+              "enum": [
+                "real",
+                "frozen",
+                "running"
+              ]
+            },
+            "anchor": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "type": "string"
+            }
           }
         },
-        "refresh": {"enum": ["focus", "reload"]},
-        "refresh_reason": {"type": "string"},
-        "actors": {"type": "array", "items": {"$ref": "#/$defs/actorSource"}},
-        "blocks": {"type": "object"},
-        "processes": {"type": "array", "items": {"$ref": "#/$defs/process"}},
-        "skipped": {"type": "array"}
+        "refresh": {
+          "enum": [
+            "focus",
+            "reload"
+          ]
+        },
+        "refresh_reason": {
+          "type": "string"
+        },
+        "actors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actorSource"
+          }
+        },
+        "blocks": {
+          "type": "object"
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/process"
+          }
+        },
+        "skipped": {
+          "type": "array"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "actorSource": {
       "type": "object",
-      "required": ["table", "key"],
+      "required": [
+        "table",
+        "key"
+      ],
       "properties": {
-        "table": {"type": "string"},
-        "key": {"type": "string"},
-        "name": {"type": ["string", "null"]},
-        "count": {"type": "integer"},
-        "where": {"type": ["string", "null"]},
-        "synthetic": {"type": "boolean"}
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "count": {
+          "type": "integer"
+        },
+        "where": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        }
       }
     },
     "process": {
       "type": "object",
-      "required": ["name", "kind", "table", "enabled"],
+      "required": [
+        "name",
+        "kind",
+        "table",
+        "enabled"
+      ],
       "properties": {
-        "name": {"type": "string"},
-        "kind": {"enum": ["arrival", "take", "advance", "drift", "expire", "cancel", "cascade", "talk"]},
-        "table": {"type": "string"},
-        "enabled": {"type": "boolean"},
-        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
-        "reason": {"type": "string"},
-        "rate": {"type": "number", "minimum": 0},
-        "column": {"type": ["string", "null"]},
-        "actor": {"type": ["string", "null"]},
-        "target": {"type": "object"},
-        "text": {"type": "object"},
-        "params": {"type": "object"}
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "arrival",
+            "take",
+            "advance",
+            "drift",
+            "expire",
+            "cancel",
+            "cascade",
+            "talk"
+          ]
+        },
+        "table": {
+          "type": "string"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "reason": {
+          "type": "string"
+        },
+        "rate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor": {
+          "type": [
+            "object",
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": "object"
+        },
+        "text": {
+          "type": "object"
+        },
+        "params": {
+          "type": "object"
+        },
+        "follows": {
+          "type": "string"
+        }
       },
       "additionalProperties": true
     },
@@ -82,14 +244,42 @@
       "type": "object",
       "description": "Human edits. `processes.<name>` patches a generated process (e.g. {enabled: false} or {rate: 30}); `add` lists extra processes; `dynamic_tasks` lists task ids whose protected rows may change.",
       "properties": {
-        "pack": {"type": "string"},
-        "refresh": {"enum": ["focus", "reload"]},
-        "clock": {"type": "object"},
-        "agent": {"type": "object"},
-        "processes": {"type": "object", "additionalProperties": {"type": "object"}},
-        "add": {"type": "array", "items": {"$ref": "#/$defs/process"}},
-        "dynamic_tasks": {"type": "array", "items": {"type": "string"}},
-        "protected_extra": {"type": "array"}
+        "pack": {
+          "type": "string"
+        },
+        "refresh": {
+          "enum": [
+            "focus",
+            "reload"
+          ]
+        },
+        "clock": {
+          "type": "object"
+        },
+        "agent": {
+          "type": "object"
+        },
+        "processes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "add": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/process"
+          }
+        },
+        "dynamic_tasks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protected_extra": {
+          "type": "array"
+        }
       },
       "additionalProperties": true
     }
