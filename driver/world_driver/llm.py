@@ -34,6 +34,7 @@ Rules:
 - Behave like a real person using {product}: brief, natural, specific to what you can see.
 - Never mention tasks, tests, simulations, AI, assistants, or what anyone should do next.
 - If a request to you is vague, be strict: ask a short clarifying question or decline, do not guess.
+- Never write placeholders such as "[insert link]" or "[name]". If you do not have something, say you will send it later.
 - Doing nothing is a valid choice.
 - Answer with exactly one JSON object and nothing else: {{"action": "<one of: {actions}>", "args": {{...}}, "reason": "<short>"}}
   {action_help}

@@ -100,7 +100,7 @@ The user's `@channel ... react to this message` in Acme `#general` got no respon
 - **Wrong mentions table:** talk discovery picked `activity_notifications` (first alphabetically) instead of
   `mentions`, so @-mentions never addressed anyone; only DMs worked. It now prefers a table named for mentions and
   its direct message link (`mentions.messageId` → `mentionedMemberId`).
-- **Timing race:** Slack writes mention rows just after the message. The engine now decides who is addressed 3 s
+- **Timing race:** Slack writes mention rows just after the message. The engine now decides who is addressed 1.5 s
   after an agent message.
 - **Broadcasts:** an @channel/@here (more than two people mentioned) gets at most two seeded responders, not
   everyone.
@@ -113,6 +113,27 @@ The user's `@channel ... react to this message` in Acme `#general` got no respon
   such colons as `char(58)`, exact through the real endpoint. 195 reactions and 175 activity rows in the Slack
   sandbox had been corrupted by earlier undos; they were repaired (the original DB has none) without leaving
   change-log noise. Zocdoc had none.
+
+### Faster replies, and replies in the right voice (same evening)
+
+The user asked for quicker replies. Changes:
+- **`wd run --reply-in MIN-MAX`** (seconds): people answer within that window instead of the pack's realistic
+  delay (minutes). The delay is drawn from the run's seed, so episodes still replay. Demo:
+  `wd run rl_slack --mode live --busy 6 --reply-in 3-8`. The settle time before deciding who is addressed is 1.5 s.
+- **Measured live:** Jennifer's replies landed **5.3 s** and **6.3 s** after the agent's DM (DB timestamps), on the
+  open page, with no reload. The LLM call itself takes ~1.5–1.9 s; the page shows it within its 2 s poll.
+- **Bug found and fixed, people's names:** a Slack `members` row has no name; the lookup followed its first link
+  with any name column, which is the **workspace** ("TechStart Inc"). So the LLM was told "You are TechStart Inc"
+  and both sides of the DM were "TechStart Inc", and Jennifer replied "Hi Jennifer, just checking in…" as if she
+  were asking. Name lookup now prefers links to a people table (one with email/username/first or last name/phone/
+  password columns) and falls back across name columns when one is empty. Now: "You are Jennifer Boyle", the agent
+  is "Stephanie Cochran", and she answers Stephanie. Test added.
+- **Bug found and fixed, arrival authors:** arrivals could post as someone who is not in the conversation (two
+  strangers' messages appeared in the agent–Jennifer DM). An arrival into a conversation now picks its author from
+  that conversation's members, never the agent; with no other member it does nothing. Test added.
+- **Placeholders:** one reply said "[insert link]". The actor prompt now forbids placeholders; the same request now
+  gets "I'll send you the link to the Q3 security audit doc shortly."
+- Each fix was followed by `wd reset rl_slack` (world-only), so the user's own messages stayed.
 
 ## No-key runs
 

@@ -24,6 +24,7 @@ READ_FLAG = re.compile(r"^(is_)?(read|seen|viewed|opened)$", re.I)
 DISPLAY = ("display_name", "full_name", "real_name", "name", "title", "first_name", "username", "label")
 PERSON_DISPLAY = ("display_name", "displayName", "full_name", "fullName", "real_name", "realName", "name", "first_name",
                   "firstName", "username")
+PEOPLE_HINT = re.compile(r"^(e_?mail|user_?name|first_?name|last_?name|phone|password(_?hash)?)$", re.I)
 SYSTEM_ACTORS = {"clock", "market"}
 CANDIDATES = 200
 
@@ -176,13 +177,21 @@ class Context:
             value = self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
             if value:
                 return value
+        # Follow links to a people table first: a member row links to its workspace (which has a "name" too) and to
+        # its user, and the person's name is the user's. The stable sort keeps the schema's order among equals.
+        links = []
         for fk in self.c.foreign_keys(table):
-            ref_cols = {c.name for c in self.c.columns(fk.ref_table)}
-            rc = next((c for c in PERSON_DISPLAY if c in ref_cols), None)
-            if rc:
-                return self.c.scalar(f"SELECT r.{ident(rc)} FROM {ident(table)} t JOIN {ident(fk.ref_table)} r ON "
-                                     f"r.{ident(fk.ref_column or 'id')} = t.{ident(fk.column)} WHERE "
-                                     f"t.{ident(pk[0])} = {lit(key)}")
+            ref_cols = [c.name for c in self.c.columns(fk.ref_table)]
+            names = [c for c in PERSON_DISPLAY if c in ref_cols]
+            if names:
+                links.append((-sum(1 for c in ref_cols if PEOPLE_HINT.match(c)), fk, names))
+        for _, fk, names in sorted(links, key=lambda x: x[0]):
+            for rc in names:  # an empty display name falls back to the next name column
+                value = self.c.scalar(f"SELECT r.{ident(rc)} FROM {ident(table)} t JOIN {ident(fk.ref_table)} r ON "
+                                      f"r.{ident(fk.ref_column or 'id')} = t.{ident(fk.column)} WHERE "
+                                      f"t.{ident(pk[0])} = {lit(key)}")
+                if value:
+                    return value
         return None
 
     def display_names(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
@@ -396,6 +405,7 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
                 row[c.name] = render_label(pattern, now)
     actor = proc.get("actor") or {}
     if actor.get("others") and actor.get("column"):
+        actor_key = _member_author(proc, ctx, sib, actor, actor_key, out, w)
         row[actor["column"]] = actor_key
     if actor.get("name_column"):
         row[actor["name_column"]] = ctx.text.seed_reuse(table, actor["name_column"], ctx.rng(f"name:{proc['name']}"),
@@ -445,6 +455,29 @@ def _side_effects(specs: list[dict[str, Any]], sib: dict[str, Any], pk: list[str
             if when is None or t is None or abs((t - when).total_seconds()) <= 5:
                 out.append((spec, r))
     return out
+
+
+def _member_author(proc: dict[str, Any], ctx: Context, sib: dict[str, Any], actor: dict[str, Any], key: Any,
+                   out: Outcome, w: Writer) -> Any:
+    """A person can only post where they are a member: when the new row lands in a conversation or channel with a
+    membership table, its author is one of that container's members (never the agent)."""
+    for cont in (proc.get("params") or {}).get("containers") or []:
+        value = sib.get(cont["column"])
+        mem = cont["membership"]
+        if value is None or mem.get("person_table") != actor.get("table"):
+            continue
+        mine = {str(i) for i in ctx.agent_ids(actor.get("table"))}
+        members = sorted((r["k"] for r in ctx.c.query(
+            f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
+            f"{lit(value)} LIMIT 500") if str(r["k"]) not in mine), key=str)
+        if not members:
+            raise NoOp("nobody but the agent can post there")
+        if key not in members:
+            key = ctx.rng(f"member:{proc['name']}").choice(members)
+            out.actor = f"{singular(actor['table'])}-{key}"
+            w.author = f"world:{out.actor}"
+        return key
+    return key
 
 
 def _bump_counters(table: str, row: dict[str, Any], ctx: Context, w: Writer) -> None:

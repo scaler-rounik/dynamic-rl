@@ -160,3 +160,46 @@ def test_talk_can_react_instead_of_replying(chat, monkeypatch: pytest.MonkeyPatc
     assert client.query("SELECT user_id, value FROM chat_reactions WHERE message_id = 'CM8'") == [
         {"user_id": 2, "value": ":tada:"}]
     assert "react" in fake.calls[0][1]["messages"][0]["content"]  # the choice was offered
+
+
+def test_arrival_author_is_a_member_of_the_conversation(chat, monkeypatch: pytest.MonkeyPatch):
+    entry, client, _ = chat
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    write_generated(entry, Discovery(entry, client).run())
+    world = load_world(entry)
+    proc = world.process("arrival:chat_messages")
+    assert proc["params"]["containers"][0]["membership"]["table"] == "conv_members"
+    eng = Engine(entry, world, client, mode="episode", seed=9, duration=600, start=START, record=False,
+                 log=lambda _m: None)
+    import copy
+    dm = copy.deepcopy(proc)
+    dm.setdefault("target", {})["where"] = "conv_id = 'DM12'"  # only the agent (1) and user 2 are in this DM
+    for i in range(6):
+        rec = eng.fire(dm, START, f"dm#{i}")
+        assert rec["status"] == "ok" and rec["actor"] == "user-2", rec
+    authors = {r["user_id"] for r in client.query("SELECT user_id FROM chat_messages WHERE conv_id = 'DM12' AND "
+                                                  "id NOT IN ('CM1', 'CM5')")}
+    assert authors == {2}
+
+
+def test_person_name_comes_through_the_user_link_not_the_workspace(tmp_path: Path):
+    import sqlite3
+    from types import SimpleNamespace
+
+    from world_driver.processes import Context
+    db = tmp_path / "m.db"
+    con = sqlite3.connect(db)
+    con.executescript("""
+        CREATE TABLE workspaces (id TEXT PRIMARY KEY, name TEXT);
+        CREATE TABLE users (id TEXT PRIMARY KEY, name TEXT, email TEXT, displayName TEXT);
+        CREATE TABLE members (id TEXT PRIMARY KEY, workspaceId TEXT REFERENCES workspaces(id),
+                              userId TEXT REFERENCES users(id), title TEXT);
+        INSERT INTO workspaces VALUES ('w1', 'TechStart Inc');
+        INSERT INTO users VALUES ('u1', 'Jennifer Boyle', 'jb@example.com', '');
+        INSERT INTO members VALUES ('m1', 'w1', 'u1', 'Product Manager');
+    """)
+    con.commit()
+    con.close()
+    ctx = SimpleNamespace(c=CloneClient("rl_fake", LocalTransport(str(db), {})))
+    # Slack's shape: the workspace link comes first and has a "name"; the user's displayName is empty.
+    assert Context.display_names_for(ctx, "members", "m1") == "Jennifer Boyle"

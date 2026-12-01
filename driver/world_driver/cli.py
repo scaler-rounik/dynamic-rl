@@ -166,8 +166,10 @@ def _event_line(rec: dict) -> str:
 @click.option("--quiet", is_flag=True, help="Do not print each event.")
 @click.option("--busy", type=float, default=1.0, show_default=True,
               help="Multiply every rate (for demos); the pack's realistic numbers stay as they are.")
+@click.option("--reply-in", default=None, metavar="MIN-MAX",
+              help="Seconds before a person answers a DM or mention, e.g. 3-8 (default: the pack's talk delay).")
 def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None,
-        start: str | None, instant: bool, quiet: bool, busy: float) -> None:
+        start: str | None, instant: bool, quiet: bool, busy: float, reply_in: str | None) -> None:
     """Run the world: live (always on) or episode (seeded, recorded, replayable)."""
     import json
     import threading
@@ -179,9 +181,18 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
 
     if instant and mode != "episode":
         raise click.ClickException("--instant is for episodes")
+    window = None
+    if reply_in:
+        try:
+            lo, hi = (float(x) for x in reply_in.split("-", 1))
+        except ValueError as exc:
+            raise click.ClickException("--reply-in takes MIN-MAX seconds, e.g. 3-8") from exc
+        if not 0 <= lo <= hi:
+            raise click.ClickException("--reply-in needs 0 <= MIN <= MAX")
+        window = (lo, hi)
     e = entry(clone)
     world = load_world(e)
-    eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed,
+    eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed, reply_in=window,
                  duration=parse_duration(duration), start=parse_anchor(start), instant=instant,
                  llm=_llm_writer(world), log=click.echo, busy=busy)
     stop = threading.Event()

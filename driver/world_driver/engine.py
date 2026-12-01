@@ -32,7 +32,7 @@ from .undo import Writer, revert
 from .world import World
 
 LIVE_WINDOW_S = 3600.0
-SETTLE_S = 3.0  # wait this long after an agent message before deciding who it addresses
+SETTLE_S = 1.5  # wait this long after an agent message before deciding who it addresses
 
 
 def parse_duration(text: str | None) -> float | None:
@@ -97,7 +97,7 @@ class Engine:
                  seed: int | None = None, speed: float = 1.0, duration: float | None = None,
                  start: dt.datetime | None = None, instant: bool = False, record: bool = True,
                  llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
-                 busy: float = 1.0):
+                 busy: float = 1.0, reply_in: tuple[float, float] | None = None):
         self.entry, self.world, self.c = entry, world, client
         self.mode = mode
         self.seed = seed if seed is not None else (42 if mode == "episode" else int(time.time()))
@@ -105,6 +105,7 @@ class Engine:
         self.duration = duration if duration is not None else (600.0 if mode == "episode" else None)
         self.instant = instant
         self.busy = busy  # demo knob: multiplies every rate (the pack's realistic numbers stay as they are)
+        self.reply_in = reply_in  # demo knob: seconds before a person answers (else the pack's talk delay)
         self.log = log
         self.start = start or clone_now(world.clock, entry)
         self.clock = VirtualClock(self.start, speed, manual=instant)
@@ -155,6 +156,7 @@ class Engine:
             "fingerprint": json.loads(fp_path.read_text()) if fp_path.exists() else None,
             "baselines_sha256": hashlib.sha256(b"".join(p.read_bytes() for p in baselines)).hexdigest(),
             "processes": {n: r for n, r in rates(self.world, self.busy).items()}, "busy": self.busy,
+            "reply_in": self.reply_in,
             "followers": {k: [p["name"] for p in v] for k, v in self.followers.items()},
             "started_wall": dt.datetime.now(UTC).isoformat(),
             **extra,
@@ -268,7 +270,8 @@ class Engine:
                 rng = self.ctx.rng(f"talk-pick:{proc['name']}")
                 people = sorted(rng.sample(people, k=min(2, len(people))), key=str)
             for person in people:
-                delay = _talk_delay(self.world.pack, self.ctx.rng(f"talk-delay:{proc['name']}"))
+                rng = self.ctx.rng(f"talk-delay:{proc['name']}")
+                delay = rng.uniform(*self.reply_in) if self.reply_in else _talk_delay(self.world.pack, rng)
                 self.pending_talk.append({"t": elapsed + delay, "proc": proc, "message": ch.new, "person": person,
                                           "broadcast": broadcast, "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
         due = sorted((x for x in self.pending_talk if x["t"] <= elapsed), key=lambda x: (x["t"], x["id"]))
