@@ -1,0 +1,393 @@
+"""Run one grader task in the dynamic world, grade it, and explain what happened.
+
+A task run:
+ 1. marks the change log and grades the start state ("before"; a task that already passes cannot measure anything);
+ 2. starts the world, fully dynamic (protection off), optionally aimed at the task: the world's own processes,
+    restricted to the rows the task names and the rows pointing at them (that doctor's slots, that channel's
+    messages), fire early and often;
+ 3. the task is done by the API agent, or by a person in the browser (the run waits for "grade now");
+ 4. grades the end state ("after") and records every change, the agent's and the world's, plus the impact;
+ 5. optionally repeats the agent on the same start state with the world off ("static"), for comparison;
+ 6. explains a failure with the LLM: why the grader failed, whether the world caused it, and how the feature's
+    FEATURES.md section could change so the task holds up in a dynamic world;
+ 7. undoes everything since the mark, so the next task starts from the same state.
+Everything is written to runs/tasks/<run id>/ (run.json, llm.jsonl, changes.jsonl).
+"""
+
+from __future__ import annotations
+
+import copy
+import datetime as dt
+import json
+import threading
+import time
+import traceback
+from collections import Counter
+from pathlib import Path
+from typing import Any, Callable
+
+from . import features as feats
+from . import tasks as tasks_mod
+from .agent import ApiAgent
+from .client import TRIGGER_AUTHOR, CloneClient
+from .clock import clone_now
+from .engine import Engine
+from .llm import LLMClient, LLMWriter, load_config
+from .registry import RUNS_DIR, CloneEntry, client_for
+from .sqlutil import ident, in_list
+from .undo import revert
+from .world import load_world
+
+TASKRUNS = RUNS_DIR / "tasks"
+AIM = {"none": 0, "light": 3, "heavy": 60, "all": 400}  # events per aimed process ("all" drains every related row)
+EXPLAIN_SYSTEM = """\
+You review a grader task that was run in a *dynamic* copy of a web app: while the agent worked, simulated other
+people and the passage of time also changed the app's data. Decide why the result is what it is, from the evidence
+only. `computed_verdict` compares the runs and is reliable: if the same agent also failed with the world off
+(`grader_after_static_run_world_off` reward < 1), the world did not cause the failure. Then say how the feature's
+FEATURES.md section (from which tasks and graders are generated) should change so
+tasks generated from it stay fair in a dynamic world: for example grade the agent's own outcome instead of a fixed
+row, accept equivalent outcomes, pick targets the world cannot take away, or tell the agent what to do when the
+target is gone. Keep the section's existing format.
+Answer with one JSON object only:
+{"verdict": "world-caused" | "agent-error" | "grader-too-strict" | "task-impossible" | "data-mismatch" | "passed",
+ "why": "<2-4 plain sentences>",
+ "evidence": ["<short fact>", ...],
+ "features_md": {"problem": "<one sentence>", "change": "<what to change, 1-3 sentences>",
+                 "new_section": "<the full replacement markdown of that feature section, or empty>"}}
+"""
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], per_proc: int) -> list[dict[str, Any]]:
+    """The world's processes, each restricted to the task's rows (or rows pointing at them), fired early."""
+    out: list[dict[str, Any]] = []
+    if per_proc <= 0 or not rows:
+        return out
+    for proc in world.enabled():
+        if proc["kind"] in ("talk", "cascade"):
+            continue
+        table = proc["table"]
+        conds = []
+        pk = client.primary_key(table)
+        if table in rows and len(pk) == 1:
+            conds.append(f"{ident(pk[0])} IN {in_list(rows[table])}")
+        for fk in client.foreign_keys(table):
+            if fk.ref_table in rows:
+                conds.append(f"{ident(fk.column)} IN {in_list(rows[fk.ref_table])}")
+        if not conds:
+            continue
+        p = copy.deepcopy(proc)
+        p["name"] = proc["name"] + "@task"
+        target = p.setdefault("target", {})
+        target["where"] = f"({' OR '.join(conds)})" + (f" AND ({target['where']})" if target.get("where") else "")
+        gap = 0.5 if per_proc > 10 else 3.0
+        out += [{"t": round(1.0 + k * gap + 0.01 * len(out), 3), "id": f"{p['name']}#{k}", "proc": p}
+                for k in range(per_proc)]
+    return out
+
+
+class TaskRun:
+    def __init__(self, entry: CloneEntry, task: dict[str, Any], *, doer: str = "agent", world_on: bool = True,
+                 aim: str = "light", busy: float = 6.0, seed: int | None = None, static_baseline: bool = True,
+                 reply_in: tuple[float, float] | None = (3.0, 8.0), max_steps: int = 30, explain: bool = True,
+                 log: Callable[[str], None] = lambda _m: None):
+        self.entry, self.task = entry, task
+        self.doer, self.world_on, self.aim, self.busy = doer, world_on, aim, busy
+        self.seed = seed if seed is not None else int(time.time()) % 100000
+        self.static_baseline = static_baseline and doer == "agent" and world_on
+        self.reply_in, self.max_steps, self.explain_on, self.log = reply_in, max_steps, explain, log
+        stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+        self.id = f"{stamp}-{entry.name}-{task['id'][:8]}"
+        self.dir = TASKRUNS / self.id
+        self.dir.mkdir(parents=True, exist_ok=True)
+        self.grade_now = threading.Event()
+        self.stop = threading.Event()
+        self.engine: Engine | None = None
+        self.state: dict[str, Any] = {
+            "id": self.id, "clone": entry.name, "doer": doer, "world": world_on, "aim": aim, "busy": busy,
+            "seed": self.seed, "static_baseline": self.static_baseline, "status": "queued", "phase": "queued",
+            "queued_at": _now(), "task": {k: task.get(k) for k in ("id", "source", "feature", "instructions",
+                                                                   "starting_url", "category", "criteria", "dir")},
+            "steps": [], "events": [], "task_runnable": (task.get("runnable") or {}).get("status"),
+        }
+        self.save()
+
+    # ── bookkeeping ────────────────────────────────────────────────────────
+    def save(self) -> None:
+        tmp = self.dir / "run.json.tmp"
+        tmp.write_text(json.dumps(self.state, indent=1, default=str))
+        tmp.replace(self.dir / "run.json")
+
+    def phase(self, status: str, phase: str) -> None:
+        self.state.update(status=status, phase=phase)
+        self.log(f"[{self.id}] {phase}")
+        self.save()
+
+    def _llm(self) -> LLMClient | None:
+        cfg = load_config()
+        return LLMClient(cfg, self.dir / "llm.jsonl") if cfg else None
+
+    # ── the run ────────────────────────────────────────────────────────────
+    def run(self) -> dict[str, Any]:
+        client = client_for(self.entry.name)
+        marker = None
+        try:
+            self.state["started_at"] = _now()
+            marker = client.marker()
+            self.state["start_marker"] = marker
+            self.phase("running", "grading the start state")
+            self.state["before"] = tasks_mod.grade(self.task, tasks_mod.fetch_state(client))
+            self.state["passes_before"] = self.state["before"]["reward"] >= 1.0
+
+            dynamic = self._attempt(client, marker, world_on=self.world_on, label="dynamic")
+            self.state["after"] = dynamic["grade"]
+            self.state["agent"] = dynamic.get("agent")
+            self.state["changes"] = dynamic["changes"]
+            self.state["impact"] = dynamic.get("impact")
+            self.state["world_run_id"] = dynamic.get("world_run_id")
+
+            if self.static_baseline and not self.stop.is_set():
+                self.phase("running", "undoing, then the same agent with the world off (baseline)")
+                self.state["undo_between"] = self._undo(client, marker)
+                static = self._attempt(client, client.marker(), world_on=False, label="static")
+                self.state["static"] = {"grade": static["grade"], "agent": static.get("agent"),
+                                        "changes": static["changes"]}
+            self.state["verdict"] = self._verdict()
+            if self.explain_on and not self.stop.is_set():
+                self.phase("running", "explaining the result")
+                self.state["explanation"] = self.explain()
+            self.state["status"] = "stopped" if self.stop.is_set() else "done"
+        except Exception as exc:
+            self.state.update(status="failed", error=f"{type(exc).__name__}: {exc}",
+                              traceback=traceback.format_exc(limit=6))
+        finally:
+            if self.engine is not None:
+                self.stop.set()
+            if marker is not None:
+                try:
+                    self.state["phase"] = "undoing every change since the start"
+                    self.save()
+                    self.state["undo"] = self._undo(client, marker)
+                except Exception as exc:
+                    self.state["undo_error"] = f"{type(exc).__name__}: {exc}"
+            self.state["finished_at"] = _now()
+            self.state["phase"] = self.state["status"]
+            self.save()
+        return self.state
+
+    def _attempt(self, client: CloneClient, marker: int, *, world_on: bool, label: str) -> dict[str, Any]:
+        """One attempt: world (maybe) + doer, then grade and collect changes. Does not undo."""
+        out: dict[str, Any] = {}
+        thread = None
+        world_stop = threading.Event()
+        if world_on:
+            self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
+            world = load_world(self.entry)
+            rows = self.task.get("rows") or {}
+            extra = aimed_events(world, client, rows, AIM.get(self.aim, 0))
+            cfg = load_config()
+            writer = LLMWriter(world, LLMClient(cfg)) if cfg else None
+            self.engine = Engine(self.entry, world, client_for(self.entry.name), mode="live", seed=self.seed,
+                                 busy=self.busy, reply_in=self.reply_in, protect=False, extra=extra,
+                                 impact_tasks=[self.task["id"]], llm=writer, label=f"task-{self.task['id'][:8]}",
+                                 log=lambda _m: None)
+            out["world_run_id"] = self.engine.run_id
+            self.state["aimed_events"] = len(extra)
+
+            def on_event(rec: dict[str, Any]) -> None:
+                self.state["events"].append({"at": rec["at"], "wall": _now(), "process": rec["process"],
+                                             "status": rec["status"], "actor": rec["actor"],
+                                             "target": rec.get("target"), "note": (rec.get("note") or "")[:160],
+                                             "attempt": label})
+            thread = threading.Thread(target=self.engine.run, kwargs={
+                "should_stop": lambda: world_stop.is_set() or self.stop.is_set(), "on_event": on_event},
+                name=f"world-{self.id}", daemon=True)
+            thread.start()
+            time.sleep(2.0)  # the aimed events fire from t=1s: the world moves first, like a busy app would
+        try:
+            if self.doer == "agent":
+                out["agent"] = self._agent(client, label)
+            else:
+                self.phase("waiting-for-person", f"{label}: waiting for you to do the task, then press Grade")
+                while not self.grade_now.is_set() and not self.stop.is_set():
+                    self.grade_now.wait(1.0)
+                    self.save()
+            time.sleep(2.0)  # let the last world events and replies land
+        finally:
+            world_stop.set()
+            if thread is not None:
+                thread.join(timeout=60)
+        self.phase("grading", f"{label}: grading the end state")
+        out["grade"] = tasks_mod.grade(self.task, tasks_mod.fetch_state(client),
+                                       (out.get("agent") or {}).get("answer") or tasks_mod.DEFAULT_RESPONSE)
+        changes = client.since(marker)
+        with (self.dir / f"changes-{label}.jsonl").open("w") as fh:
+            for c in changes:
+                fh.write(json.dumps({"id": c.id, "table": c.table, "op": c.op, "rowid": c.rowid, "author": c.author,
+                                     "old": c.old, "new": c.new}, default=str) + "\n")
+        by = Counter((("world" if c.author.startswith("world:") else "agent"), c.table, c.op) for c in changes)
+        out["changes"] = {"agent": sum(n for (w, _t, _o), n in by.items() if w == "agent"),
+                          "world": sum(n for (w, _t, _o), n in by.items() if w == "world"),
+                          "by_table": [{"who": w, "table": t, "op": o, "n": n} for (w, t, o), n in sorted(by.items())]}
+        if self.engine is not None and world_on:
+            rep = self.engine.impact.report() if self.engine.impact else {"tasks": {}}
+            out["impact"] = rep["tasks"].get(self.task["id"]) or {"level": "untouched", "count": 0, "hits": []}
+            self.engine = None
+        return out
+
+    def _agent(self, client: CloneClient, label: str) -> dict[str, Any]:
+        llm = self._llm()
+        if llm is None:
+            raise RuntimeError("the API agent needs an LLM key (OPENAI_API_KEY in .env)")
+        world = load_world(self.entry)
+        self.phase("running", f"{label}: the agent is doing the task")
+        product = self.entry.repo.replace("rl_", "").replace("_", " ").title()
+
+        def on_step(s: dict[str, Any]) -> None:
+            args = s.get("args") or {}
+            self.state["steps"].append({"attempt": label, "n": s["n"], "at": s["at"], "tool": s["tool"],
+                                        "call": f"{args.get('method', '')} {args.get('path', '')}".strip(),
+                                        "status": (s.get("result") or {}).get("status"),
+                                        "detail": json.dumps(args.get("body") or args.get("query") or
+                                                             args.get("answer") or "", default=str)[:300],
+                                        "result": str((s.get("result") or {}).get("body", ""))[:300]})
+            self.save()
+        agent = ApiAgent(client, llm, product, clone_now(world.clock, self.entry).strftime("%A %B %d %Y, %H:%M"),
+                         max_steps=self.max_steps, on_step=on_step, should_stop=self.stop.is_set)
+        t0 = time.monotonic()
+        res = agent.run(self.task.get("instructions") or self.task.get("simplified") or "",
+                        self.task.get("starting_url"))
+        return {"status": res["status"], "answer": res["answer"], "steps": len(res["steps"]),
+                "seconds": round(time.monotonic() - t0, 1)}
+
+    def _undo(self, client: CloneClient, marker: int) -> dict[str, Any]:
+        changes = client.since(marker)
+        result = revert(client, changes)
+        return {"changes": len(changes), "errors": list(getattr(result, "errors", []) or [])[:5]}
+
+    # ── judging ────────────────────────────────────────────────────────────
+    def _verdict(self) -> str:
+        s = self.state
+        if s.get("task_runnable") == "data-mismatch":
+            return "data-mismatch"
+        after = (s.get("after") or {}).get("reward", 0.0)
+        static = ((s.get("static") or {}).get("grade") or {}).get("reward")
+        level = (s.get("impact") or {}).get("level", "untouched")
+        if s.get("passes_before"):
+            return "passes-before-acting"
+        if after >= 1.0:
+            return "passed" if level == "untouched" else "passed-despite-world"
+        if static is not None and static >= 1.0:
+            return "failed-because-of-world" if level != "untouched" else "failed-only-with-world"
+        if static is not None:
+            return "failed-even-without-world"
+        return "failed" if level == "untouched" else "failed-world-touched-task"
+
+    def explain(self) -> dict[str, Any] | None:
+        s = self.state
+        if (s.get("after") or {}).get("reward", 0.0) >= 1.0 and not s.get("passes_before"):
+            return {"verdict": "passed", "why": "The grader passed." + (
+                " The world changed rows this task depends on, and the outcome still held." if
+                (s.get("impact") or {}).get("level", "untouched") != "untouched" else ""), "features_md": None}
+        llm = self._llm()
+        if llm is None:
+            return None
+        md = feats.current(self.entry, self.task.get("root"))
+        feature = feats.find(md[1], self.task.get("feature")) if md else None
+        grader_src = Path(self.task["dir"], "grader.py").read_text()[:7000]
+        steps = [f"{x['attempt']} #{x['n']} {x['tool']} {x['call']} -> {x['status']} {x['detail'][:120]}"
+                 for x in s["steps"]][:60]
+        hits = ((s.get("impact") or {}).get("hits") or [])[:15]
+        user = json.dumps({
+            "computed_verdict": s.get("verdict"),
+            "task_instructions": self.task.get("instructions"),
+            "grader_before_agent": s.get("before"), "grader_after_dynamic_run": s.get("after"),
+            "grader_after_static_run_world_off": (s.get("static") or {}).get("grade"),
+            "agent_final_answer": (s.get("agent") or {}).get("answer"), "agent_steps": steps,
+            "world_changes_touching_this_task": hits, "impact_level": (s.get("impact") or {}).get("level"),
+            "changes": s.get("changes"), "grader_py": grader_src,
+            "features_md_section": feature["text"] if feature else None,
+        }, default=str)[:24000]
+        text = llm.complete(EXPLAIN_SYSTEM, user, purpose="explain", max_tokens=2000)
+        try:
+            import re as _re
+
+            obj = json.loads(_re.search(r"\{.*\}", text or "", _re.S).group(0))
+        except Exception:
+            return {"verdict": s.get("verdict"), "why": "the explanation could not be parsed", "raw": (text or "")[:2000]}
+        fm = obj.get("features_md") or {}
+        if feature and md and fm.get("new_section"):
+            new_md = feats.replace_section(md[1], feature, fm["new_section"])
+            fm["feature"] = feature["title"]
+            fm["source"] = md[0]
+            fm["diff"] = feats.diff(md[1], new_md)
+            (self.dir / "FEATURES.suggested.md").write_text(new_md)
+        obj["features_md"] = fm or None
+        return obj
+
+
+# ── a queue per clone (used by the dashboard) ─────────────────────────────
+
+class TaskQueue:
+    """Runs queued task runs one at a time per clone (a clone has one database, so runs must not overlap)."""
+
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.queued: dict[str, list[TaskRun]] = {}
+        self.current: dict[str, TaskRun] = {}
+        self.workers: dict[str, threading.Thread] = {}
+        self.runs: dict[str, TaskRun] = {}
+
+    def submit(self, run: TaskRun) -> TaskRun:
+        with self.lock:
+            self.runs[run.id] = run
+            self.queued.setdefault(run.entry.name, []).append(run)
+            w = self.workers.get(run.entry.name)
+            if w is None or not w.is_alive():
+                w = threading.Thread(target=self._work, args=(run.entry.name,), daemon=True,
+                                     name=f"tasks-{run.entry.name}")
+                self.workers[run.entry.name] = w
+                w.start()
+        return run
+
+    def _work(self, clone: str) -> None:
+        while True:
+            with self.lock:
+                q = self.queued.get(clone) or []
+                if not q:
+                    self.current.pop(clone, None)
+                    return
+                run = q.pop(0)
+                self.current[clone] = run
+            if run.stop.is_set():
+                run.state.update(status="stopped", phase="removed from the queue")
+                run.save()
+                continue
+            run.run()
+
+    def cancel(self, run_id: str) -> bool:
+        run = self.runs.get(run_id)
+        if not run:
+            return False
+        run.stop.set()
+        run.grade_now.set()
+        return True
+
+    def snapshot(self) -> dict[str, Any]:
+        with self.lock:
+            return {"current": {k: v.id for k, v in self.current.items()},
+                    "queued": {k: [r.id for r in v] for k, v in self.queued.items() if v}}
+
+
+def load_runs(limit: int = 200) -> list[dict[str, Any]]:
+    out = []
+    for p in sorted(TASKRUNS.glob("*/run.json"), reverse=True)[:limit]:
+        try:
+            out.append(json.loads(p.read_text()))
+        except json.JSONDecodeError:
+            continue
+    return out

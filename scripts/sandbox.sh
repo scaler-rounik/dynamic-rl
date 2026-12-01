@@ -3,6 +3,12 @@
 #
 #   scripts/sandbox.sh <clone> <api_port> <web_port> [seed_db]
 #   API_ONLY=1 scripts/sandbox.sh ...   backend only (enough for wd init / wd check without --ui)
+#   SANDBOX_REF=<git ref> scripts/sandbox.sh rl_x@tasks ...   the repo's code with that ref's data.db
+#
+# <clone> may be "<repo>@<variant>": the copy goes to .sandboxes/<repo>@<variant>, the source is ../dynamic-rl/<repo>.
+# With SANDBOX_REF (e.g. an atomic-feature-tasks branch), the copy keeps the repo's current code and gets that ref's
+# backend/data/data.db (read with `git show <ref>:<path>`), the data the branch's tasks were written for. Current
+# code, because older branch code may freeze less of the clock (e.g. only utcnow, not date.today).
 #
 # 1. Clones ../dynamic-rl/<clone> into .sandboxes/<clone> (git clone --local --no-hardlinks), once.
 # 2. Optional seed_db: copied (with its -wal file) to the sandbox's backend/data/data.db. With no seed_db and no
@@ -16,10 +22,23 @@ set -euo pipefail
 
 CLONE=${1:?clone name}; API=${2:?api port}; WEB=${3:?web port}; SEED_DB=${4:-}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SRC="$ROOT/../dynamic-rl/$CLONE"
+REPO=${CLONE%%@*}
+SRC="$ROOT/../dynamic-rl/$REPO"
 BOX="$ROOT/.sandboxes/$CLONE"
 
 [ -d "$BOX/.git" ] || git clone -q --local --no-hardlinks "$SRC" "$BOX"
+if [ -n "${SANDBOX_REF:-}" ]; then
+  WANT=$(git --no-optional-locks -C "$SRC" rev-parse "$SANDBOX_REF^{commit}")
+  if [ "$(cat "$BOX/.data-ref" 2>/dev/null)" != "$WANT" ]; then
+    git -C "$BOX" checkout -q -f "$(git -C "$BOX" symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null | sed 's|^origin/||' || echo main)"
+    git --no-optional-locks -C "$SRC" show "$WANT:backend/data/data.db" > "$BOX/backend/data/data.db.new" || {
+      echo "$SANDBOX_REF has no backend/data/data.db in git; pass the data as seed_db instead"; exit 1; }
+    mv "$BOX/backend/data/data.db.new" "$BOX/backend/data/data.db"
+    rm -f "$BOX/backend/data/data.db-wal" "$BOX/backend/data/data.db-shm"
+    echo "$WANT" > "$BOX/.data-ref"
+    echo "sandbox $CLONE: current code with the data of $SANDBOX_REF ($WANT)"
+  fi
+fi
 if [ -n "$SEED_DB" ] && [ ! -f "$BOX/.seeded" ]; then
   cp "$SEED_DB" "$BOX/backend/data/data.db"
   [ -f "$SEED_DB-wal" ] && cp "$SEED_DB-wal" "$BOX/backend/data/data.db-wal"

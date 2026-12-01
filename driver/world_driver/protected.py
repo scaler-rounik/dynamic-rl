@@ -93,8 +93,13 @@ def build_protected(entry: CloneEntry, client: CloneClient) -> dict[str, Any]:
             m = TASK_FILE.match(path)
             task_id = m.group(2)
             t = tasks.setdefault(task_id, {"branch": ref.split("/", 3)[-1], "dir": str(path.rsplit("/", 1)[0]),
-                                           "tables": set(), "ints": set(), "strs": set(), "named": set()})
+                                           "tables": set(), "ints": set(), "strs": set(), "named": set(),
+                                           "consts": set()})
             text = blobs.get(f"{ref}:{path}", "")
+            if path.endswith("grader.py"):  # the grader's target constants: these must exist for the task to run
+                for name, rhs in CONST.findall(text):
+                    t["consts"].update((_word(name), int(x)) for x in INT_LIT.findall(rhs))
+                    t["consts"].update((None, s) for s in STRING_LIT.findall(rhs) if len(s) >= 4)
             if path.endswith("task.json"):
                 try:
                     text = " ".join(str(v) for v in json.loads(text).values())
@@ -160,8 +165,19 @@ def build_protected(entry: CloneEntry, client: CloneClient) -> dict[str, Any]:
                 mine[table].add(k)
         for table, ks in mine.items():
             rows[table] |= ks
+        # Target constants of the grader that match no row: the task was written for other data.
+        found_strs = {v for (_tb, v) in hits_str}
+        missing = []
+        for word, value in sorted(t["consts"], key=str):
+            if isinstance(value, int):
+                cand = _tables_for_word(word, tables) or sorted(t["tables"])
+                if cand and not any((tb, value) in hits_int for tb in cand):
+                    missing.append(f"{word or 'id'}={value}")
+            elif value not in found_strs and re.fullmatch(r"[A-Za-z0-9_-]{6,64}", value) and not value.isalpha():
+                missing.append(value)
         out_tasks[task_id] = {"branch": t["branch"], "dir": t["dir"], "tables": sorted(t["tables"]),
-                              "rows": {tb: sorted(ks, key=str) for tb, ks in sorted(mine.items())}}
+                              "rows": {tb: sorted(ks, key=str) for tb, ks in sorted(mine.items())},
+                              "missing": missing[:20]}
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "branches": branches,

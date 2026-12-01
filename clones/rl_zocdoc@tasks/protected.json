@@ -1,0 +1,454 @@
+{
+  "generated_at": "2026-12-01T16:54:53Z",
+  "branches": [
+    "refs/remotes/origin/atomic-feature-tasks/zocdoc-run1-20260727-acdc50"
+  ],
+  "tasks": {
+    "05e9ded4-f5e7-42a3-9f40-16e3b56b087b": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+      "tables": [
+        "booking_drafts"
+      ],
+      "rows": {
+        "providers": [
+          3098,
+          3523
+        ]
+      },
+      "missing": []
+    },
+    "07c72892-0d8e-464b-bb4a-e3b555fd138a": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/07c72892-0d8e-464b-bb4a-e3b555fd138a",
+      "tables": [
+        "patient_users"
+      ],
+      "rows": {
+        "booking_drafts": [
+          1
+        ],
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "0d55f2ab-74fe-4f5e-90fd-59e3aac9eb39": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/0d55f2ab-74fe-4f5e-90fd-59e3aac9eb39",
+      "tables": [
+        "saved_practices"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ],
+        "practices": [
+          1074,
+          1192,
+          1293
+        ],
+        "saved_practices": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "1c39576d-a5c2-4de7-b6f6-de287f1eb57e": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/1c39576d-a5c2-4de7-b6f6-de287f1eb57e",
+      "tables": [
+        "saved_practices"
+      ],
+      "rows": {
+        "practices": [
+          1074
+        ]
+      },
+      "missing": []
+    },
+    "3303b963-cf50-41bf-9303-01d8bd73f92a": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/3303b963-cf50-41bf-9303-01d8bd73f92a",
+      "tables": [
+        "patient_users"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "36df11ad-d706-4a40-aa27-842e9592045a": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/36df11ad-d706-4a40-aa27-842e9592045a",
+      "tables": [
+        "appointments"
+      ],
+      "rows": {
+        "booking_drafts": [
+          1
+        ],
+        "providers": [
+          3098
+        ]
+      },
+      "missing": []
+    },
+    "3731db82-0ac8-4614-9826-2e0ec021e361": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/3731db82-0ac8-4614-9826-2e0ec021e361",
+      "tables": [
+        "appointments"
+      ],
+      "rows": {
+        "appointments": [
+          4
+        ]
+      },
+      "missing": []
+    },
+    "3d3988f3-e27d-4e3f-9296-c4538999b8b6": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/3d3988f3-e27d-4e3f-9296-c4538999b8b6",
+      "tables": [
+        "patient_users"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "3d84aec9-8f68-4f2d-a381-719989714f1f": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/3d84aec9-8f68-4f2d-a381-719989714f1f",
+      "tables": [
+        "well_guide_items"
+      ],
+      "rows": {
+        "well_guide_items": [
+          2
+        ]
+      },
+      "missing": []
+    },
+    "4c2a9674-0bc4-40e1-8de6-9c55622fca08": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/4c2a9674-0bc4-40e1-8de6-9c55622fca08",
+      "tables": [
+        "booking_drafts"
+      ],
+      "rows": {
+        "booking_drafts": [
+          1
+        ],
+        "providers": [
+          3098
+        ]
+      },
+      "missing": []
+    },
+    "564aa7a5-de4b-488a-90aa-19a738de89b2": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/564aa7a5-de4b-488a-90aa-19a738de89b2",
+      "tables": [
+        "user_settings"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "6c7c4f1a-2f5a-4b7b-a006-8d991164db76": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/6c7c4f1a-2f5a-4b7b-a006-8d991164db76",
+      "tables": [
+        "care_team_members"
+      ],
+      "rows": {
+        "care_team_members": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "849a277c-77c1-47a4-9ba9-c5edb3fa3d43": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/849a277c-77c1-47a4-9ba9-c5edb3fa3d43",
+      "tables": [
+        "notifications"
+      ],
+      "rows": {
+        "notifications": [
+          1
+        ],
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "85e86ae3-fe5e-44c4-baa1-77d4fcb53e64": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/85e86ae3-fe5e-44c4-baa1-77d4fcb53e64",
+      "tables": [
+        "appointment_tasks",
+        "appointments"
+      ],
+      "rows": {
+        "booking_drafts": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "932ab2c9-3c73-4b0b-9e8a-f4022203bbd4": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/932ab2c9-3c73-4b0b-9e8a-f4022203bbd4",
+      "tables": [
+        "patient_users"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "93e78887-099a-4a6e-8a4a-006a6a8cbde0": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/93e78887-099a-4a6e-8a4a-006a6a8cbde0",
+      "tables": [
+        "well_guide_items"
+      ],
+      "rows": {
+        "well_guide_items": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "9c3e544d-ba17-4288-bce4-c03e86554f13": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/9c3e544d-ba17-4288-bce4-c03e86554f13",
+      "tables": [
+        "user_settings"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ],
+        "user_settings": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "9f1788a5-58cd-4747-8238-7daa071a0868": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/9f1788a5-58cd-4747-8238-7daa071a0868",
+      "tables": [
+        "saved_providers"
+      ],
+      "rows": {
+        "providers": [
+          122
+        ]
+      },
+      "missing": []
+    },
+    "a1990643-6491-4a85-a732-ec0bcc92435c": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/a1990643-6491-4a85-a732-ec0bcc92435c",
+      "tables": [
+        "saved_providers"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ],
+        "providers": [
+          1
+        ],
+        "saved_providers": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "aa13549d-8814-4884-baab-ce484d6b01e1": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/aa13549d-8814-4884-baab-ce484d6b01e1",
+      "tables": [
+        "user_insurance_plans"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "e6ca80db-8bd1-4187-9207-6caf2443b529": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/e6ca80db-8bd1-4187-9207-6caf2443b529",
+      "tables": [
+        "patient_users"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": []
+    },
+    "e6ee3c96-8de2-47fb-b363-9d4ea8e85e05": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/e6ee3c96-8de2-47fb-b363-9d4ea8e85e05",
+      "tables": [
+        "appointments"
+      ],
+      "rows": {
+        "appointments": [
+          3
+        ]
+      },
+      "missing": []
+    },
+    "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18",
+      "tables": [
+        "appointment_issue_reports",
+        "appointments"
+      ],
+      "rows": {
+        "appointments": [
+          4
+        ],
+        "report_issue_types": [
+          4
+        ]
+      },
+      "missing": []
+    },
+    "fddf3740-0aaa-4610-b185-80787f55d9f4": {
+      "branch": "atomic-feature-tasks/zocdoc-run1-20260727-acdc50",
+      "dir": "grader/staging/fddf3740-0aaa-4610-b185-80787f55d9f4",
+      "tables": [
+        "user_insurance_plans"
+      ],
+      "rows": {
+        "patient_users": [
+          1
+        ]
+      },
+      "missing": [
+        "W123456789"
+      ]
+    }
+  },
+  "rows": {
+    "appointments": [
+      3,
+      4
+    ],
+    "booking_drafts": [
+      1
+    ],
+    "care_team_members": [
+      1
+    ],
+    "notifications": [
+      1
+    ],
+    "patient_users": [
+      1
+    ],
+    "practices": [
+      1074,
+      1192,
+      1293
+    ],
+    "providers": [
+      1,
+      122,
+      3098,
+      3523
+    ],
+    "report_issue_types": [
+      4
+    ],
+    "saved_practices": [
+      1
+    ],
+    "saved_providers": [
+      1
+    ],
+    "user_settings": [
+      1
+    ],
+    "well_guide_items": [
+      1,
+      2
+    ]
+  },
+  "tables": {
+    "appointment_issue_reports": [
+      "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18"
+    ],
+    "appointment_tasks": [
+      "85e86ae3-fe5e-44c4-baa1-77d4fcb53e64"
+    ],
+    "appointments": [
+      "36df11ad-d706-4a40-aa27-842e9592045a",
+      "3731db82-0ac8-4614-9826-2e0ec021e361",
+      "85e86ae3-fe5e-44c4-baa1-77d4fcb53e64",
+      "e6ee3c96-8de2-47fb-b363-9d4ea8e85e05",
+      "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18"
+    ],
+    "booking_drafts": [
+      "05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+      "4c2a9674-0bc4-40e1-8de6-9c55622fca08"
+    ],
+    "care_team_members": [
+      "6c7c4f1a-2f5a-4b7b-a006-8d991164db76"
+    ],
+    "notifications": [
+      "849a277c-77c1-47a4-9ba9-c5edb3fa3d43"
+    ],
+    "patient_users": [
+      "07c72892-0d8e-464b-bb4a-e3b555fd138a",
+      "3303b963-cf50-41bf-9303-01d8bd73f92a",
+      "3d3988f3-e27d-4e3f-9296-c4538999b8b6",
+      "932ab2c9-3c73-4b0b-9e8a-f4022203bbd4",
+      "e6ca80db-8bd1-4187-9207-6caf2443b529"
+    ],
+    "saved_practices": [
+      "0d55f2ab-74fe-4f5e-90fd-59e3aac9eb39",
+      "1c39576d-a5c2-4de7-b6f6-de287f1eb57e"
+    ],
+    "saved_providers": [
+      "9f1788a5-58cd-4747-8238-7daa071a0868",
+      "a1990643-6491-4a85-a732-ec0bcc92435c"
+    ],
+    "user_insurance_plans": [
+      "aa13549d-8814-4884-baab-ce484d6b01e1",
+      "fddf3740-0aaa-4610-b185-80787f55d9f4"
+    ],
+    "user_settings": [
+      "564aa7a5-de4b-488a-90aa-19a738de89b2",
+      "9c3e544d-ba17-4288-bce4-c03e86554f13"
+    ],
+    "well_guide_items": [
+      "3d84aec9-8f68-4f2d-a381-719989714f1f",
+      "93e78887-099a-4a6e-8a4a-006a6a8cbde0"
+    ]
+  }
+}

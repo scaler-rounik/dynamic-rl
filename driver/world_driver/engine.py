@@ -25,7 +25,8 @@ from typing import Any, Callable
 from .client import CloneClient
 from .clock import UTC, VirtualClock, clone_now, parse_anchor
 from .client import TRIGGER_AUTHOR
-from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, addressed, cascade, pick_actor, talk,
+from .impact import ImpactTracker, TaskIndex
+from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, _plain, addressed, cascade, pick_actor, talk,
                         target_ref)
 from .registry import RUNS_DIR, ROOT, CloneEntry
 from .undo import Writer, revert
@@ -97,8 +98,18 @@ class Engine:
                  seed: int | None = None, speed: float = 1.0, duration: float | None = None,
                  start: dt.datetime | None = None, instant: bool = False, record: bool = True,
                  llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
-                 busy: float = 1.0, reply_in: tuple[float, float] | None = None):
+                 busy: float = 1.0, reply_in: tuple[float, float] | None = None, protect: bool = True,
+                 extra: list[dict[str, Any]] | None = None, impact_tasks: list[str] | None = None,
+                 label: str | None = None):
         self.entry, self.world, self.c = entry, world, client
+        # protect=False: fully dynamic. protected.json is not used to hold rows still; instead the impact on the
+        # tasks it lists is tracked and written to impact.json. `extra` = additional scheduled events
+        # [{"t", "id", "proc"}] (a task run aims the world at the task's rows); `label` names the run folder.
+        self.protect = protect
+        self.extra_procs = {e["proc"]["name"]: e["proc"] for e in (extra or [])}
+        self.extra = [{"t": e["t"], "process": e["proc"]["name"], "id": e["id"]} for e in (extra or [])]
+        self.status: dict[str, Any] = {}
+        self._status_at = 0.0
         self.mode = mode
         self.seed = seed if seed is not None else (42 if mode == "episode" else int(time.time()))
         self.speed = speed
@@ -110,9 +121,12 @@ class Engine:
         self.start = start or clone_now(world.clock, entry)
         self.clock = VirtualClock(self.start, speed, manual=instant)
         prot_path = entry.dir / "protected.json"
-        protected = Protected(json.loads(prot_path.read_text()) if prot_path.exists() else None,
-                              world.overrides.get("dynamic_tasks"))
+        prot_data = json.loads(prot_path.read_text()) if prot_path.exists() else None
+        protected = Protected(prot_data if protect else None, world.overrides.get("dynamic_tasks"))
         self.ctx = Context(client, world, self.seed, protected, lambda: clone_now(world.clock, entry), llm)
+        self.impact: ImpactTracker | None = None
+        if not protect or impact_tasks is not None:
+            self.impact = ImpactTracker(client, TaskIndex((prot_data or {}).get("tasks") or {}, impact_tasks))
         self.followers: dict[str, list[dict[str, Any]]] = {}
         for p in world.enabled():
             if p["kind"] == "cascade" and p.get("follows"):
@@ -129,7 +143,7 @@ class Engine:
         self.to_address: list[dict[str, Any]] = []  # agent messages waiting a moment for their mention rows
         if record:
             stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-            base = f"{entry.name}-{mode}-s{self.seed}-{stamp}"
+            base = f"{entry.name}-{label or mode}-s{self.seed}-{stamp}"
             self.run_id, n = base, 1
             while (RUNS_DIR / self.run_id).exists():  # two runs in the same second get their own folders
                 n += 1
@@ -156,7 +170,7 @@ class Engine:
             "fingerprint": json.loads(fp_path.read_text()) if fp_path.exists() else None,
             "baselines_sha256": hashlib.sha256(b"".join(p.read_bytes() for p in baselines)).hexdigest(),
             "processes": {n: r for n, r in rates(self.world, self.busy).items()}, "busy": self.busy,
-            "reply_in": self.reply_in,
+            "reply_in": self.reply_in, "protect": self.protect, "extra_events": len(self.extra),
             "followers": {k: [p["name"] for p in v] for k, v in self.followers.items()},
             "started_wall": dt.datetime.now(UTC).isoformat(),
             **extra,
@@ -224,7 +238,47 @@ class Engine:
                   "status": out.status, "actor": out.actor, "target": out.target, "ops": w.ops,
                   "changes": out.changes, "text": out.text, "note": out.note.strip()}
         self._append("events.jsonl", record)
+        if self.impact is not None and out.status == "ok":
+            for ch in out.changes:
+                try:
+                    self.impact.add(ch, actor=out.actor, at=record["at"], event=event_id)
+                except Exception as exc:  # impact is a report; it never stops the world
+                    self.log(f"(impact tracking failed: {type(exc).__name__}: {exc})")
         return record
+
+    def _proc(self, name: str) -> dict[str, Any]:
+        return self.extra_procs.get(name) or self.world.process(name)
+
+    # ── live status (status.json, read by the dashboard) ───────────────────
+    def write_status(self, schedule: list[dict[str, Any]], i: int, fired: Counter, by_process: Counter,
+                     elapsed: float, done: bool = False, force: bool = False) -> None:
+        if not self.run_dir or (not force and time.monotonic() - self._status_at < 1.0):
+            return
+        self._status_at = time.monotonic()
+        import os
+
+        upcoming = [{"in_s": round(e["t"] - elapsed, 1), "process": e["process"], "id": e["id"]}
+                    for e in schedule[i:i + 12] if e["process"] not in self.paused]
+        talk = [{"in_s": round(x["t"] - elapsed, 1), "person": str(x["person"]), "process": x["proc"]["name"],
+                 "id": x["id"], "message": _plain(x["message"].get(x["proc"]["params"].get("text") or "body"))[:120]}
+                for x in sorted(self.pending_talk, key=lambda x: x["t"])]
+        self.status = {
+            "run_id": getattr(self, "run_id", None), "clone": self.entry.name, "mode": self.mode, "pid": os.getpid(),
+            "protect": self.protect, "busy": self.busy, "reply_in": self.reply_in, "seed": self.seed,
+            "speed": self.speed, "updated_wall": dt.datetime.now(UTC).isoformat(), "elapsed_s": round(elapsed, 1),
+            "virtual_now": (self.start + dt.timedelta(seconds=elapsed)).isoformat(), "done": done,
+            "fired": dict(fired), "by_process": dict(by_process), "paused": sorted(self.paused),
+            "scheduled_total": len(schedule), "scheduled_left": max(len(schedule) - i, 0), "upcoming": upcoming,
+            "talk_queue": talk, "talk_waiting": len(self.to_address),
+            "impact": self.impact.report()["counts"] if self.impact is not None else None,
+        }
+        tmp = self.run_dir / "status.json.tmp"
+        tmp.write_text(json.dumps(self.status, default=str))
+        tmp.replace(self.run_dir / "status.json")
+        if self.impact is not None:
+            tmp = self.run_dir / "impact.json.tmp"
+            tmp.write_text(json.dumps(self.impact.report(), default=str, indent=1))
+            tmp.replace(self.run_dir / "impact.json")
 
     # ── LLM: episode text up front, and talk ───────────────────────────────
     def _pregenerate(self, schedule: list[dict[str, Any]]) -> None:
@@ -293,13 +347,15 @@ class Engine:
                     self.log(f"(event display failed: {type(exc).__name__}: {exc})")
         horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
         schedule = build_schedule(self.world, self.seed, self.start, 0.0, horizon, window=0, busy=self.busy)
+        schedule = sorted(schedule + self.extra, key=lambda e: (e["t"], e["process"], e["id"]))
         window = 0
         for e in schedule:
             self._append("schedule.jsonl", e)
         self.log(f"{self.mode} run {getattr(self, 'run_id', '-')}: seed {self.seed}, start {self.start.isoformat()}, "
                  f"speed {self.speed}{' (instant)' if self.instant else ''}, {len(schedule)} events scheduled")
         self._pregenerate(schedule)
-        i, fired = 0, Counter()
+        i, fired, by_process = 0, Counter(), Counter()
+        elapsed = 0.0
         while not should_stop():
             if self.instant:
                 if i >= len(schedule):
@@ -311,15 +367,19 @@ class Engine:
                 i += 1
                 if e["process"] in self.paused:
                     continue
-                proc = self.world.process(e["process"])
+                proc = self._proc(e["process"])
                 rec = self.fire(proc, self.start + dt.timedelta(seconds=e["t"]), e["id"], e["t"])
                 fired[rec["status"]] += 1
+                by_process[f"{rec['process']}|{rec['status']}"] += 1
                 if on_event:
                     on_event(rec)
             for rec in self._talk(elapsed):
                 fired[rec["status"]] += 1
+                by_process[f"{rec['process']}|{rec['status']}"] += 1
                 if on_event:
                     on_event(rec)
+            if not self.instant:
+                self.write_status(schedule, i, fired, by_process, elapsed)
             if self.duration is not None and elapsed >= self.duration and i >= len(schedule) \
                     and not self.pending_talk:
                 break
@@ -339,6 +399,9 @@ class Engine:
         summary = {"events": dict(fired), "paused": sorted(self.paused), "world_changes": len(mine),
                    "other_changes": len(changes) - len(mine), "checksums": digest,
                    "end_marker": self.c.marker(), "virtual_end": self.clock.now().isoformat()}
+        if self.impact is not None:
+            summary["impact"] = self.impact.report()["counts"]
+        self.write_status(schedule, i, fired, by_process, elapsed, done=True, force=True)
         if self.run_dir:
             (self.run_dir / "checksums.json").write_text(json.dumps(digest, indent=2) + "\n")
             self._write_meta(summary=summary)

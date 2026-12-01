@@ -71,3 +71,12 @@ rl_wexbenefits:
   repo_path: ../dynamic-rl/rl_wexbenefits
   auth: none
   agent_user_id: null
+
+# Task sandboxes: the code and data of a task branch, so its grader tasks run against what they were written for.
+rl_zocdoc@tasks:
+  url: http://localhost:3111
+  repo_path: ../dynamic-rl/rl_zocdoc
+  pack: health
+  auth: none
+  agent_user_id: null
+  sandbox_ref: refs/remotes/origin/atomic-feature-tasks/zocdoc-run1-20260727-acdc50

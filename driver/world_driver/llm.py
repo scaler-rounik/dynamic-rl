@@ -77,45 +77,82 @@ class LLMClient:
         self.log_path = log_path
         self._transport = transport  # tests inject a fake; default is HTTP
 
-    def _post(self, url: str, body: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
+    def _post(self, url: str, body: dict[str, Any], headers: dict[str, str], timeout: float | None = None) -> dict[str, Any]:
         if self._transport:
             return self._transport(url, body, headers)
-        r = httpx.post(url, json=body, headers=headers, timeout=self.cfg.timeout_s)
+        r = httpx.post(url, json=body, headers=headers, timeout=timeout or self.cfg.timeout_s)
         r.raise_for_status()
         return r.json()
 
-    def complete(self, system: str, user: str, purpose: str = "") -> str | None:
+    def complete(self, system: str, user: str, purpose: str = "", max_tokens: int | None = None) -> str | None:
         """The model's text, or None on any error (logged, key never included)."""
         t0 = time.monotonic()
-        text, error = None, None
+        text, error, usage = None, None, None
+        limit = max_tokens or self.cfg.max_tokens
         try:
             if self.cfg.provider == "anthropic":
-                body = {"model": self.cfg.model, "max_tokens": self.cfg.max_tokens, "temperature": self.cfg.temperature,
+                body = {"model": self.cfg.model, "max_tokens": limit, "temperature": self.cfg.temperature,
                         "system": system, "messages": [{"role": "user", "content": user}]}
                 data = self._post("https://api.anthropic.com/v1/messages", body,
                                   {"x-api-key": self.cfg.key or "", "anthropic-version": "2023-06-01"})
                 text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
             else:
-                body = {"model": self.cfg.model, "temperature": self.cfg.temperature, "max_tokens": self.cfg.max_tokens,
+                body = {"model": self.cfg.model, "temperature": self.cfg.temperature, "max_tokens": limit,
                         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
                 data = self._post(self.cfg.base_url.rstrip("/") + "/chat/completions", body,
                                   {"Authorization": f"Bearer {self.cfg.key or ''}"})
                 text = data["choices"][0]["message"]["content"]
+            usage = _usage(data)
         except Exception as exc:  # timeouts, HTTP errors, odd payloads: all mean "no answer"
-            error = f"{type(exc).__name__}: {str(exc)[:200]}"
-            if self.cfg.key:
-                error = error.replace(self.cfg.key, "***")
+            error = self._scrub(exc)
         self._log({"at": dt.datetime.now(dt.timezone.utc).isoformat(), "purpose": purpose, "provider": self.cfg.provider,
                    "model": self.cfg.model, "system_sha256": hashlib.sha256(system.encode()).hexdigest()[:16],
-                   "system": system, "user": user, "response": text, "error": error,
+                   "system": system, "user": user, "response": text, "error": error, "usage": usage,
                    "latency_s": round(time.monotonic() - t0, 3)})
         return text
+
+    def chat(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]], purpose: str = "",
+             max_tokens: int = 1200) -> dict[str, Any] | None:
+        """One tool-calling turn (OpenAI-compatible chat API). The assistant message, or None on any error."""
+        t0 = time.monotonic()
+        msg, error, usage = None, None, None
+        try:
+            if self.cfg.provider == "anthropic":
+                raise NotImplementedError("the task agent needs an OpenAI-compatible provider in llm.yaml")
+            body = {"model": self.cfg.model, "temperature": self.cfg.temperature, "max_tokens": max_tokens,
+                    "messages": messages, "tools": tools, "tool_choice": "auto", "parallel_tool_calls": False}
+            data = self._post(self.cfg.base_url.rstrip("/") + "/chat/completions", body,
+                              {"Authorization": f"Bearer {self.cfg.key or ''}"}, timeout=max(self.cfg.timeout_s, 90))
+            msg = data["choices"][0]["message"]
+            usage = _usage(data)
+        except Exception as exc:
+            error = self._scrub(exc)
+        last = messages[-1] if messages else {}
+        self._log({"at": dt.datetime.now(dt.timezone.utc).isoformat(), "purpose": purpose, "provider": self.cfg.provider,
+                   "model": self.cfg.model, "system_sha256": hashlib.sha256(
+                       str(messages[0].get("content") if messages else "").encode()).hexdigest()[:16],
+                   "user": str(last.get("content"))[:2000], "response": json.dumps(msg, default=str)[:4000] if msg
+                   else None, "error": error, "usage": usage, "turns": len(messages),
+                   "latency_s": round(time.monotonic() - t0, 3)})
+        return msg
+
+    def _scrub(self, exc: Exception) -> str:
+        error = f"{type(exc).__name__}: {str(exc)[:200]}"
+        return error.replace(self.cfg.key, "***") if self.cfg.key else error
 
     def _log(self, record: dict[str, Any]) -> None:
         if self.log_path:
             self.log_path.parent.mkdir(parents=True, exist_ok=True)
             with self.log_path.open("a") as fh:
                 fh.write(json.dumps(record, default=str) + "\n")
+
+
+def _usage(data: dict[str, Any]) -> dict[str, int] | None:
+    """Token counts from an OpenAI or Anthropic response: {"input": n, "output": m}."""
+    u = data.get("usage") or {}
+    inp = u.get("prompt_tokens", u.get("input_tokens"))
+    out = u.get("completion_tokens", u.get("output_tokens"))
+    return {"input": int(inp or 0), "output": int(out or 0)} if inp is not None or out is not None else None
 
 
 def parse_action(text: str | None, allowed: list[str]) -> dict[str, Any] | None:

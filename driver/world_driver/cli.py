@@ -168,10 +168,14 @@ def _event_line(rec: dict) -> str:
               help="Multiply every rate (for demos); the pack's realistic numbers stay as they are.")
 @click.option("--reply-in", default=None, metavar="MIN-MAX",
               help="Seconds before a person answers a DM or mention, e.g. 3-8 (default: the pack's talk delay).")
+@click.option("--unprotected", is_flag=True,
+              help="Fully dynamic: ignore protected.json, so the world may change rows grader tasks use; the impact "
+                   "on those tasks is written to the run's impact.json (see `wd impact`).")
 def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None,
-        start: str | None, instant: bool, quiet: bool, busy: float, reply_in: str | None) -> None:
+        start: str | None, instant: bool, quiet: bool, busy: float, reply_in: str | None, unprotected: bool) -> None:
     """Run the world: live (always on) or episode (seeded, recorded, replayable)."""
     import json
+    import signal
     import threading
 
     from .clock import parse_anchor
@@ -194,8 +198,9 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
     world = load_world(e)
     eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed, reply_in=window,
                  duration=parse_duration(duration), start=parse_anchor(start), instant=instant,
-                 llm=_llm_writer(world), log=click.echo, busy=busy)
+                 llm=_llm_writer(world), log=click.echo, busy=busy, protect=not unprotected)
     stop = threading.Event()
+    signal.signal(signal.SIGTERM, lambda *_a: stop.set())  # the dashboard stops runs with SIGTERM: finish cleanly
     if port:
         from .proxy import serve_in_thread
 
@@ -210,6 +215,33 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
     click.echo(json.dumps(summary, indent=2, default=str))
     if eng.run_dir:
         click.echo(f"run recorded in runs/{eng.run_id}/ (wd replay {eng.run_id}; wd reset {eng.run_id})")
+        if unprotected:
+            click.echo(f"impact on grader tasks: wd impact {eng.run_id}")
+
+
+@main.command()
+@click.argument("run_id")
+@click.option("--limit", type=int, default=20, show_default=True, help="Tasks to list.")
+def impact(run_id: str, limit: int) -> None:
+    """Which grader tasks a run's world changes touched (target / related / context), from its recorded events."""
+    import json
+
+    from .impact import from_events
+    from .registry import client_for, entry
+    from .runs import load_meta, run_dir
+
+    meta = load_meta(run_id)
+    e = entry(meta["clone"])
+    report = from_events(e, client_for(meta["clone"]), run_dir(run_id) / "events.jsonl")
+    (run_dir(run_id) / "impact.json").write_text(json.dumps(report, indent=1, default=str) + "\n")
+    c = report["counts"]
+    click.echo(f"{run_id}: {report['world_changes']} world changes; {report['tasks_known']} tasks: "
+               f"{c['target']} target, {c['related']} related, {c['context']} context, {c['untouched']} untouched")
+    for task_id, t in list(report["tasks"].items())[:limit]:
+        first = t["hits"][0]
+        click.echo(f"  {t['level']:8} {task_id}  {t['count']:3} changes, e.g. {first['op']} {first['table']} "
+                   f"{first['key']} by {first['actor']} {first.get('via', '')}")
+    click.echo(f"written to runs/{run_id}/impact.json")
 
 
 @main.command()

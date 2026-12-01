@@ -26,6 +26,12 @@ class CloneEntry:
     pack: str | None
     auth: Any
     agent_user_id: Any
+    sandbox_ref: str | None = None  # a task sandbox runs this git ref's code and data (e.g. an atomic branch)
+
+    @property
+    def repo(self) -> str:
+        """The repo name: "rl_zocdoc@tasks" is a sandbox variant of rl_zocdoc."""
+        return self.name.split("@", 1)[0]
 
     @property
     def dir(self) -> Path:
@@ -38,7 +44,7 @@ def load_registry(path: Path | None = None) -> dict[str, CloneEntry]:
     out = {}
     for name, entry in raw.items():
         entry = entry or {}
-        repo = Path(entry.get("repo_path") or f"../dynamic-rl/{name}")
+        repo = Path(entry.get("repo_path") or f"../dynamic-rl/{name.split('@', 1)[0]}")
         out[name] = CloneEntry(
             name=name,
             url=str(entry["url"]).rstrip("/"),
@@ -46,6 +52,7 @@ def load_registry(path: Path | None = None) -> dict[str, CloneEntry]:
             pack=entry.get("pack"),
             auth=entry.get("auth", "none"),
             agent_user_id=entry.get("agent_user_id"),
+            sandbox_ref=entry.get("sandbox_ref"),
         )
     return out
 
