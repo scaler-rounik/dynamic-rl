@@ -27,6 +27,11 @@
     - slots tile 5→3 in 1.3 s; bell 2→3 in 1.8 s; no reload; screenshots in `runs/demo-rl_zocdoc-*`
   - Slack: blocked on its DB
 - [ ] M6 readiness check + `readiness.md` (+ `--ui`)
+  - Zocdoc: 5/5 processes pass through the API (exact diffs), and 5/5 on screen through the proxy with no reload;
+    `clones/rl_zocdoc/readiness.md`
+  - A missing target is set up the way the agent would (a learned write template, undone afterwards);
+    time-gated processes fire at their due time
+  - Slack: blocked on its DB
 - [ ] M7 LLM layer + talk
 - [ ] M8 generality pass + `REPORT.md`
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 import click
 
@@ -88,7 +89,53 @@ def init(clone: str, learn: bool, protect: bool) -> None:
 @click.option("--ui", is_flag=True, help="Also check on screen through the proxy (needs Playwright).")
 def check(clone: str, ui: bool) -> None:
     """Readiness check: apply one event per process, read it back through the API, undo."""
-    _todo("check")
+    from .readiness import Checker, ui_check, write_report
+    from .registry import RUNS_DIR, ROOT, client_for, entry
+    from .world import load_world
+
+    e = entry(clone)
+    world = load_world(e)
+    for p in world.processes:  # re-check processes an earlier check disabled
+        if p.pop("disabled_by", None) == "readiness check":
+            p["enabled"] = True
+    client = client_for(clone)
+    start = client.marker()
+    checker = Checker(e, world, client)
+    procs = [p for p in world.enabled() if p["kind"] not in ("cascade", "talk")]
+    results = []
+    for p in procs:
+        try:
+            r = checker.check(p)
+        except Exception as exc:  # never leave a half-checked event behind
+            from .undo import revert as _revert
+
+            _revert(client, client.since(start))
+            r = {"process": p["name"], "kind": p["kind"], "pass": False, "status": "fail",
+                 "evidence": f"check crashed: {type(exc).__name__}: {exc}"[:300], "reason": "bug in the check; undone"}
+        results.append(r)
+        click.echo(f"  {r['status']:10} {p['name']:52} {r['evidence'][:110]}")
+    cascades = [p for p in world.enabled() if p["kind"] == "cascade"]
+    for p in cascades:  # a cascade is checked through the process it follows
+        parent = next((r for r in results if r["process"] == p.get("follows")), None)
+        ok = bool(parent and parent["pass"] and parent.get("rows_changed", 0) > 1)
+        status = "pass" if ok else ("no target" if parent and parent["status"] == "no target" else "fail")
+        results.append({"process": p["name"], "kind": "cascade", "pass": ok, "status": status, "follows": p.get("follows"),
+                        "evidence": f"fired with {p.get('follows')}: " + (parent or {}).get("evidence", "not run"),
+                        "reason": "" if ok else "Checked through the process it follows; see that row."})
+        click.echo(f"  {status:10} {p['name']:52} (with {p.get('follows')})")
+    disabled = [p for p in world.processes if not p.get("enabled")]
+    drift = checker.drift()
+    ui_results = None
+    if ui:
+        port = 9180
+        ui_results = ui_check(e, world, client, results, port, checker)
+        for u in ui_results:
+            click.echo(f"  ui {'pass' if u['pass'] else 'FAIL'} {u['process']:50} {u.get('page') or ''} {u.get('detail', '')}")
+            u["screenshots"] = [str(Path(s).relative_to(ROOT)) for s in u.get("screenshots", [])]
+    path = write_report(e, results, drift, disabled, ui_results)
+    assert client.marker() == start, f"check left change-log rows behind ({client.marker()} vs {start})"
+    passed = sum(r["status"] == "pass" for r in results)
+    click.echo(f"{passed}/{len(results)} processes pass; report: {path.relative_to(ROOT)}; change log back to {start}")
 
 
 def _event_line(rec: dict) -> str:

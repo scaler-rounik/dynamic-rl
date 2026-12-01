@@ -135,7 +135,8 @@ def load_world(entry: CloneEntry) -> World:
     # Readiness results (wd check) disable processes that failed, unless a person re-enabled them.
     readiness = entry.dir / "readiness.json"
     if readiness.exists():
-        failed = {r["process"] for r in json.loads(readiness.read_text()).get("results", []) if not r["pass"]}
+        failed = {r["process"] for r in json.loads(readiness.read_text()).get("results", [])
+                  if r.get("status") == "fail"}
         for p in procs:
             if p["name"] in failed and "enabled" not in patches.get(p["name"], {}):
                 p["enabled"] = False

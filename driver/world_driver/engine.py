@@ -170,6 +170,9 @@ class Engine:
                     out.note += f" [{follower['name']}: {exc}]"
             out.changes = [{"id": c.id, "table": c.table, "op": c.op, "rowid": c.rowid, "new": c.new, "old": c.old}
                            for c in w.finish()]
+            if out.target and out.target.get("rowid") is None:  # a new row: its rowid is in the change log
+                out.target["rowid"] = next((c["rowid"] for c in out.changes
+                                            if c["table"] == proc["table"] and c["op"] == "INSERT"), None)
             self.failures[proc["name"]] = 0
         except NoOp as exc:
             out.status, out.note = "noop", str(exc)
