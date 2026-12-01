@@ -195,7 +195,8 @@ def blocking(fn: Callable[..., Any]) -> Callable[..., Any]:
         try:
             result = await asyncio.get_running_loop().run_in_executor(None, lambda: fn(self, request, body or {}))
         except (KeyError, ValueError, FileNotFoundError) as exc:
-            return web.json_response({"error": str(exc)}, status=400)
+            msg = exc.args[0] if isinstance(exc, KeyError) and exc.args else str(exc)
+            return web.json_response({"error": str(msg)}, status=400)
         except Exception as exc:
             return web.json_response({"error": f"{type(exc).__name__}: {exc}",
                                       "traceback": traceback.format_exc(limit=5)}, status=500)
@@ -213,6 +214,31 @@ class Dashboard:
         self.jobs = Jobs()
         self.queue = TaskQueue()
         self._reach: dict[str, tuple[float, bool]] = {}
+        self._cache: dict[str, tuple[float, Any]] = {}
+        self._mark_interrupted()
+
+    def cached(self, key: str, ttl: float, fn: Callable[[], Any]) -> Any:
+        hit = self._cache.get(key)
+        if hit and time.monotonic() - hit[0] < ttl:
+            return hit[1]
+        value = fn()
+        self._cache[key] = (time.monotonic(), value)
+        return value
+
+    def _mark_interrupted(self) -> None:
+        """Runs left active by an earlier dashboard process can no longer finish: say so (and how to clean up)."""
+        for p in TASKRUNS.glob("*/run.json"):
+            try:
+                r = json.loads(p.read_text())
+            except json.JSONDecodeError:
+                continue
+            if r.get("status") in ("queued", "running", "waiting-for-person", "grading"):
+                was = r.get("status")
+                r.update(status="interrupted", phase="interrupted: the dashboard stopped during this run",
+                         error=f"the dashboard stopped while the run was {was}; changes since change-log id "
+                               f"{r.get('start_marker')} may not have been undone (wd reset {r.get('clone')} undoes "
+                               "the world's; agent changes need wd reset --all on the world run)")
+                p.write_text(json.dumps(r, indent=1, default=str))
 
     # helpers
     def registry(self) -> dict[str, CloneEntry]:
@@ -226,7 +252,7 @@ class Dashboard:
 
     def reachable(self, url: str) -> bool:
         hit = self._reach.get(url)
-        if hit and time.monotonic() - hit[0] < 5:
+        if hit and time.monotonic() - hit[0] < (5 if hit[1] else 1):  # "down" is re-checked soon (a sandbox starting)
             return hit[1]
         try:
             ok = httpx.get(url.rstrip("/") + "/api/openapi.json", timeout=1.5).status_code == 200
@@ -264,11 +290,11 @@ class Dashboard:
     def clone_row(self, entry: CloneEntry, live: list[dict[str, Any]]) -> dict[str, Any]:
         api, web_port = self.ports(entry)
         try:
-            branches = tasks_mod.branch_info(entry)
+            branches = self.cached(f"branches:{entry.name}", 30, lambda: tasks_mod.branch_info(entry))
         except Exception as exc:
             branches = {"present": False, "branches": [], "error": str(exc)}
         try:
-            tlist = tasks_mod.list_tasks(entry)
+            tlist = self.cached(f"tasks:{entry.name}", 10, lambda: tasks_mod.list_tasks(entry))
         except Exception:
             tlist = []
         counts: dict[str, int] = {}
@@ -297,6 +323,23 @@ class Dashboard:
                 repos.append({"repo": d.name, "registered": d.name in registered,
                               "has_frontend": (d / "frontend").is_dir()})
         return {"clones": rows, "repos": repos}
+
+    @blocking
+    def repo_branches(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """atomic-feature-tasks branches of any repo in ../dynamic-rl (read-only for-each-ref), and whether each
+        carries a data.db (a task sandbox can use it)."""
+        from .. import repo as repo_mod
+
+        repo = request.match_info["repo"]
+        path = REPOS / repo
+        if not (path / ".git").exists() or "/" in repo:
+            raise KeyError(f"no repo {repo}")
+        out = []
+        for ref in repo_mod.task_branches(path):
+            sha, date, subject = repo_mod.git(path, "log", "-1", "--format=%H%x09%cI%x09%s", ref).strip().split("\t", 2)
+            has_db = bool(repo_mod.git(path, "ls-tree", "--name-only", ref, "--", "backend/data/data.db").strip())
+            out.append({"ref": ref, "commit": sha, "date": date, "subject": subject, "has_data_db": has_db})
+        return {"repo": repo, "present": bool(out), "branches": out}
 
     @blocking
     def register(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -495,7 +538,12 @@ class Dashboard:
         rid, action = request.match_info["id"], request.match_info["action"]
         run = self.queue.runs.get(rid)
         if not run:
-            raise KeyError(f"run {rid} is not active in this dashboard")
+            p = TASKRUNS / rid / "run.json"
+            if p.exists():
+                st = json.loads(p.read_text()).get("status")
+                raise ValueError(f"run {rid} is {st}; only runs started by this dashboard process can be graded or "
+                                 "cancelled")
+            raise KeyError(f"no run {rid}")
         if action == "grade":
             run.grade_now.set()
         elif action == "cancel":
@@ -611,12 +659,16 @@ class Dashboard:
                 tl = tasks_mod.list_tasks(e)
             except Exception:
                 continue
-            ran = {r["task"]["id"] for r in load_runs(500) if r.get("clone") == e.name}
+            all_runs = [r for r in load_runs(500) if r.get("clone") == e.name]
+            active = {r["task"]["id"] for r in all_runs if r.get("status") in ("queued", "running",
+                                                                             "waiting-for-person", "grading")}
+            ran = {r["task"]["id"] for r in all_runs}
             c: dict[str, int] = {}
             for t in tl:
                 st = t["runnable"]["status"]
-                key = "never-run" if st in ("ok", "partial") and t["id"] not in ran else (
-                    "run-before" if t["id"] in ran else f"not-runnable:{st}")
+                key = "queued-or-running" if t["id"] in active else (
+                    "never-run" if st in ("ok", "partial") and t["id"] not in ran else (
+                        "run-before" if t["id"] in ran else f"not-runnable:{st}"))
                 c[key] = c.get(key, 0) + 1
             if tl:
                 not_queued[e.name] = c
@@ -668,6 +720,7 @@ class Dashboard:
         r = app.router
         r.add_get("/api/clones", self.get_clones)
         r.add_post("/api/clones/register", self.register)
+        r.add_get("/api/repos/{repo}/branches", self.repo_branches)
         r.add_post("/api/clones/{name}/sandbox/start", self.sandbox_start)
         r.add_post("/api/clones/{name}/world/start", self.world_start)
         r.add_post("/api/clones/{name}/proxy/start", self.proxy_start)

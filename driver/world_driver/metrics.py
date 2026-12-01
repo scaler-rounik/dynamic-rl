@@ -143,7 +143,9 @@ def world_events(recent: int = 80) -> dict[str, Any]:
                      "started": meta.get("started_wall"), "events": dict(c),
                      "world_changes": (meta.get("summary") or {}).get("world_changes"),
                      "impact": (meta.get("summary") or {}).get("impact"),
-                     "ended": bool(meta.get("summary")), "task_run": "-task-" in (meta.get("run_id") or "")})
+                     "ended": bool(meta.get("summary")) or not _is_live(meta_path.parent),
+                     "stopped_without_summary": not meta.get("summary") and not _is_live(meta_path.parent),
+                     "task_run": "-task-" in (meta.get("run_id") or "")})
         for e in events:
             st = e.get("status") or "?"
             status[st] += 1
@@ -162,6 +164,18 @@ def world_events(recent: int = 80) -> dict[str, Any]:
     return {"runs": runs[::-1], "status": dict(status), "by_kind": dict(by_kind),
             "by_process": {k: dict(v) for k, v in sorted(by_process.items())},
             "by_clone": {k: dict(v) for k, v in by_clone.items()}, "recent": latest[-recent:][::-1]}
+
+
+def _is_live(run_dir: Path, max_age_s: float = 15.0) -> bool:
+    p = run_dir / "status.json"
+    if not p.exists():
+        return False
+    try:
+        s = json.loads(p.read_text())
+        age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(s["updated_wall"])).total_seconds()
+    except (json.JSONDecodeError, KeyError, ValueError):
+        return False
+    return not s.get("done") and age <= max_age_s and _alive(s.get("pid"))
 
 
 def _alive(pid: int | None) -> bool:
