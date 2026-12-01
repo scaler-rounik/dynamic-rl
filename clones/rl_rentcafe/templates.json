@@ -1,0 +1,736 @@
+{
+  "templates": [
+    {
+      "endpoint": "DELETE /api/leasing/applications/{identifier}",
+      "inputs": {},
+      "literal_inputs": {
+        "identifier": 1
+      },
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "lease_documents",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.identifier}"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "lease_documents",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 2
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "lease_documents",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 3
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "lease_documents",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 4
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "lease_applications",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.identifier}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"lease_documents\" WHERE \"id\" = {input.identifier}",
+        "DELETE FROM \"lease_documents\" WHERE \"id\" = 2",
+        "DELETE FROM \"lease_documents\" WHERE \"id\" = 3",
+        "DELETE FROM \"lease_documents\" WHERE \"id\" = 4",
+        "DELETE FROM \"lease_applications\" WHERE \"id\" = {input.identifier}"
+      ],
+      "learned_from": {
+        "path": "/api/leasing/applications/1",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "lease_applications",
+        "lease_documents"
+      ]
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/cancel",
+      "inputs": {},
+      "literal_inputs": {
+        "identifier": 1
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "lease_applications",
+          "values": {
+            "status": "canceled",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "epoch_s"
+          },
+          "where": {
+            "id": "{input.identifier}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"lease_applications\" SET \"status\" = 'canceled', \"updated_at\" = {now} WHERE \"id\" = {input.identifier}"
+      ],
+      "learned_from": {
+        "path": "/api/leasing/applications/1/cancel",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "lease_applications"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/leasing/applications/{identifier}/documents/{document_id}",
+      "inputs": {
+        "document_id": {
+          "table": "lease_documents",
+          "column": "id",
+          "example": 4
+        }
+      },
+      "literal_inputs": {
+        "identifier": 1
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "lease_applications",
+          "values": {
+            "signed_documents": "[\"application_criteria\"]",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "epoch_s"
+          },
+          "where": {
+            "id": "{input.identifier}"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "lease_documents",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.document_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"lease_applications\" SET \"signed_documents\" = '[\"application_criteria\"]', \"updated_at\" = {now} WHERE \"id\" = {input.identifier}",
+        "DELETE FROM \"lease_documents\" WHERE \"id\" = {input.document_id}"
+      ],
+      "learned_from": {
+        "path": "/api/leasing/applications/1/documents/4",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "lease_applications",
+        "lease_documents"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/me",
+      "inputs": {
+        "first_name": {
+          "table": "rental_inquiries",
+          "column": "first_name",
+          "example": "Alex"
+        },
+        "last_name": {
+          "table": "rental_inquiries",
+          "column": "last_name",
+          "example": "Parker"
+        },
+        "phone": {
+          "table": "resident_emergency_contacts",
+          "column": "phone",
+          "example": "(714) 555-0163"
+        },
+        "alternate_phone": {
+          "table": "renter_profiles",
+          "column": "alternate_phone",
+          "example": ""
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "renter_profiles",
+          "values": {
+            "phone": "{input.phone}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.phone.id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"renter_profiles\" SET \"phone\" = {input.phone} WHERE \"id\" = {input.phone.id}"
+      ],
+      "learned_from": {
+        "path": "/api/users/me",
+        "body": {
+          "first_name": "Alex",
+          "last_name": "Parker",
+          "phone": "(714) 555-0163",
+          "alternate_phone": ""
+        },
+        "status": 200
+      },
+      "tables": [
+        "renter_profiles"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/me/notifications",
+      "inputs": {},
+      "literal_inputs": {
+        "contacted": true,
+        "tours": true,
+        "saved_searches": true,
+        "favorites": true,
+        "recommendations": true,
+        "newsletter": false,
+        "all_campaigns": true
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "renter_profiles",
+          "values": {
+            "notifications": "{\"contacted\": true, \"tours\": true, \"saved_searches\": true, \"favorites\": true, \"recommendations\": true, \"newsletter\": false, \"all_campaigns\": true}"
+          },
+          "formats": {},
+          "where": {
+            "id": "1"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"renter_profiles\" SET \"notifications\" = {\"contacted\": true, \"tours\": true, \"saved_searches\": true, \"favorites\": true, \"recommendations\": true, \"newsletter\": false, \"all_campaigns\": true} WHERE \"id\" = '1'"
+      ],
+      "learned_from": {
+        "path": "/api/users/me/notifications",
+        "body": {
+          "contacted": true,
+          "tours": true,
+          "saved_searches": true,
+          "favorites": true,
+          "recommendations": true,
+          "newsletter": false,
+          "all_campaigns": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "renter_profiles"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/users/me/preferences",
+      "inputs": {
+        "move_in": {
+          "table": "rental_inquiries",
+          "column": "move_in",
+          "example": "2027-06-01"
+        },
+        "phone": {
+          "table": "resident_emergency_contacts",
+          "column": "phone",
+          "example": "(714) 555-0163"
+        },
+        "parking": {
+          "table": "rental_properties",
+          "column": "parking",
+          "example": 1
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "renter_profiles",
+          "values": {
+            "phone": "{input.phone}",
+            "preferences": "{\"rent_budget\": null, \"annual_income\": \"\", \"credit_score\": \"\", \"guarantor\": null, \"adults\": null, \"children\": null, \"move_in\": \"2027-06-01\", \"contact_time\": \"Anytime\", \"bedrooms\": \"\", \"parking\": true, \"amenities\": [], \"laundry\": [], \"pets\": null, \"share_with_properties\": true}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.parking}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"renter_profiles\" SET \"phone\" = {input.phone}, \"preferences\" = {\"rent_budget\": null, \"annual_income\": \"\", \"credit_score\": \"\", \"guarantor\": null, \"adults\": null, \"children\": null, \"move_in\": \"2027-06-01\", \"contact_time\": \"Anytime\", \"bedrooms\": \"\", \"parking\": true, \"amenities\": [], \"laundry\": [], \"pets\": null, \"share_with_properties\": true} WHERE \"id\" = {input.parking}"
+      ],
+      "learned_from": {
+        "path": "/api/users/me/preferences",
+        "body": {
+          "move_in": "2027-06-01",
+          "phone": "(714) 555-0163",
+          "parking": 1
+        },
+        "status": 200
+      },
+      "tables": [
+        "renter_profiles"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/users/me/saved-searches/{identifier}",
+      "inputs": {
+        "title": {
+          "table": "rental_saved_searches",
+          "column": "title",
+          "example": "2 Bedroom Apartments for Rent in Marina del Rey, CA"
+        }
+      },
+      "literal_inputs": {
+        "identifier": 1
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "rental_saved_searches",
+          "values": {
+            "title": "{input.title}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.identifier}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"rental_saved_searches\" SET \"title\" = {input.title} WHERE \"id\" = {input.identifier}"
+      ],
+      "learned_from": {
+        "path": "/api/users/me/saved-searches/1",
+        "body": {
+          "title": "2 Bedroom Apartments for Rent in Marina del Rey, CA"
+        },
+        "status": 200
+      },
+      "tables": [
+        "rental_saved_searches"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/users/me/saved-searches/{identifier}",
+      "inputs": {},
+      "literal_inputs": {
+        "identifier": 1
+      },
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "rental_saved_searches",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.identifier}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"rental_saved_searches\" WHERE \"id\" = {input.identifier}"
+      ],
+      "learned_from": {
+        "path": "/api/users/me/saved-searches/1",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "rental_saved_searches"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/calculators/affordability",
+      "reason": "answered 404: {\"detail\":\"City not found\"}",
+      "request": {
+        "path": "/api/calculators/affordability",
+        "body": {
+          "city": "Huntington Beach",
+          "income": 5000
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PATCH /api/leasing/applications/{identifier}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"additional_applicants\"],\"msg\":\"Input should be a valid list\",\"input\":\"[]\"},{\"type\":\"dict_type\",\"loc\":[\"body\",\"answ",
+      "request": {
+        "path": "/api/leasing/applications/1",
+        "body": {
+          "inventory_id": 281017064827806,
+          "unit_id": 50759514,
+          "additional_applicants": "[]",
+          "step": "RentalOptions",
+          "answers": "{\"country\": \"United States\", \"prior_country\": \"United States\", \"employment_country\": \"United States\", \"additional_income\": \"0\", \"previous_additional_income\": \"0\", \"id_country\": \"United States\", \"emergency_country\": \"United States\", \"first_name\": \"Alex\", \"last_name\": \"Parker\", \"email\": \"alexparker2134@gmail.com\", \"phone\": \"(714) 555-0136\", \"move_in\": \"2027-06-01\", \"lease_term\": \"12\"}",
+          "signature": ""
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/documents",
+      "reason": "answered 422: {\"detail\":\"Unknown upload category\"}",
+      "request": {
+        "path": "/api/leasing/applications/1/documents",
+        "body": {
+          "kind": "residency_verification",
+          "name": "Request for Verification of Residency.pdf",
+          "mime_type": "application/pdf",
+          "content_base64": "JVBERi0="
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/leasing/applications/{identifier}/payment-methods",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"kind\"],\"msg\":\"Input should be 'bank', 'debit' or 'credit'\",\"input\":\"residency_verification\",\"ctx\":{\"expected\":",
+      "request": {
+        "path": "/api/leasing/applications/1/payment-methods",
+        "body": {
+          "kind": "residency_verification",
+          "last_four": "4242",
+          "holder": "Primary Applicant"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/leasing/applications/{identifier}/payment-methods/{kind}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"path\",\"kind\"],\"msg\":\"Input should be 'bank', 'debit' or 'credit'\",\"input\":\"residency_verification\",\"ctx\":{\"expected\":",
+      "request": {
+        "path": "/api/leasing/applications/1/payment-methods/residency_verification",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/payments",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"kind\"],\"msg\":\"Input should be 'bank', 'debit' or 'credit'\",\"input\":\"residency_verification\",\"ctx\":{\"expected\":",
+      "request": {
+        "path": "/api/leasing/applications/1/payments",
+        "body": {
+          "kind": "residency_verification",
+          "expected_total": 55,
+          "accepted": true,
+          "acknowledged_non_refundable": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/signatures",
+      "reason": "answered 422: {\"detail\":\"Insert every required signature and date\"}",
+      "request": {
+        "path": "/api/leasing/applications/1/signatures",
+        "body": {
+          "kind": "residency_verification",
+          "signature": "data:image/png;base64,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",
+          "initials": "AP",
+          "accepted_terms": true,
+          "inserted": [
+            0
+          ]
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/verification/complete",
+      "reason": "answered 409: {\"detail\":\"Identity verification is not the active step\"}",
+      "request": {
+        "path": "/api/leasing/applications/1/verification/complete",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/leasing/applications/{identifier}/verification/start",
+      "reason": "answered 409: {\"detail\":\"Identity verification is not the active step\"}",
+      "request": {
+        "path": "/api/leasing/applications/1/verification/start",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/rentals/{property_id}/favorite",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/rentals/{property_id}/inquiries",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"bool_type\",\"loc\":[\"body\",\"sms_opt_in\"],\"msg\":\"Input should be a valid boolean\",\"input\":0},{\"type\":\"bool_type\",\"loc\":[\"body\",\"similar_listing",
+      "request": {
+        "path": "/api/rentals/1310028/inquiries",
+        "body": {
+          "unit_id": 50759514,
+          "first_name": "Alex",
+          "last_name": "Parker",
+          "email": "alexparker2134@gmail.com",
+          "phone": "(714) 555-0136",
+          "move_in": "2027-06-01",
+          "intent": "tour",
+          "subject": "",
+          "sms_opt_in": 0,
+          "message": "",
+          "tour_date": "2026-10-13",
+          "tour_type": "in-person",
+          "similar_listings": 1
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/rentals/{property_id}/price-alert",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/rentals/1/price-alert",
+        "body": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/rentals/{property_id}/reviews",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"title\"],\"msg\":\"String should have at least 4 characters\",\"input\":\"\",\"ctx\":{\"min_length\":4}},{\"type\":\"string",
+      "request": {
+        "path": "/api/rentals/648389/reviews",
+        "body": {
+          "title": "",
+          "body": "So far I have no complaints. Very clean and very quiet. Other residents seem to be respectful of your privacy.",
+          "email": "",
+          "author": "Valorie",
+          "residency": "",
+          "ratings": "{}"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/residents/leases/{lease_id}/autopay",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/autopay",
+        "body": {
+          "account_id": 2,
+          "start_on": "2026-06-01",
+          "payment_day": 1,
+          "amount": 2520.0
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/residents/leases/{lease_id}/documents/{document_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/documents/4",
+        "body": {
+          "file_name": "renters-insurance.pdf",
+          "mime_type": "application/pdf",
+          "content_base64": "JVBERi0="
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/residents/leases/{lease_id}/emergency-contacts",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/emergency-contacts",
+        "body": {
+          "name": "Linda Parker",
+          "relationship": "Parent",
+          "address1": "8121 Warner Ave",
+          "address2": "",
+          "city": "Huntington Beach",
+          "state": "CA",
+          "zip": "92647",
+          "phone": "(714) 555-0163"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/residents/leases/{lease_id}/emergency-contacts/{contact_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/emergency-contacts/1",
+        "body": {
+          "name": "Linda Parker",
+          "relationship": "Parent",
+          "address1": "8121 Warner Ave",
+          "address2": "",
+          "city": "Huntington Beach",
+          "state": "CA",
+          "zip": "92647",
+          "phone": "(714) 555-0163"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/residents/leases/{lease_id}/emergency-contacts/{contact_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/emergency-contacts/1",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/residents/leases/{lease_id}/insurance",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/insurance",
+        "body": {
+          "plan_id": 3,
+          "payment_account_id": 2,
+          "start_on": "2026-10-14",
+          "payment_plan": "yearly",
+          "certify_no_losses": true,
+          "certify_no_animal_incidents": true,
+          "attest_statements": true
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/residents/leases/{lease_id}/insurance/{policy_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/insurance/1",
+        "body": {
+          "status": "canceled"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/residents/leases/{lease_id}/maintenance",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/maintenance",
+        "body": {
+          "category_id": 105,
+          "subcategory_id": 211,
+          "priority": "Low",
+          "description": "Two bulbs in the dining room ceiling fixture are out and the fixture is too high to reach safely. Please replace them.",
+          "permission_to_enter": 1,
+          "access_instructions": "Please call before arriving."
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/residents/leases/{lease_id}/settings/preferences",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/settings/preferences",
+        "body": {
+          "email_notifications": 1,
+          "voice_calls": 1,
+          "text_messages": 0,
+          "text_phone": "",
+          "essentials_email": 1,
+          "essentials_text": 0
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/residents/leases/{lease_id}/settings/profile",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/settings/profile",
+        "body": {
+          "phones": {}
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/residents/leases/{lease_id}/vehicles",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/vehicles",
+        "body": {
+          "year": "2021",
+          "make": "Honda",
+          "model": "Civic",
+          "color": "Silver",
+          "license_plate": "8RTK417",
+          "state": "CA"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/residents/leases/{lease_id}/vehicles/{vehicle_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/vehicles/1",
+        "body": {
+          "year": "2021",
+          "make": "Honda",
+          "model": "Civic",
+          "color": "Silver",
+          "license_plate": "8RTK417",
+          "state": "CA"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/residents/leases/{lease_id}/vehicles/{vehicle_id}",
+      "reason": "answered 404: {\"detail\":\"Residence not found\"}",
+      "request": {
+        "path": "/api/residents/leases/4/vehicles/1",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/storage-units/facility/inquiries",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"slug\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"string_too_short\",\"loc\":[\"body\",\"message\"],\"msg\":\"String shoul",
+      "request": {
+        "path": "/api/storage-units/facility/inquiries",
+        "body": {
+          "unit_id": 50759514,
+          "first_name": "Alex",
+          "last_name": "Parker",
+          "email": "alexparker2134@gmail.com",
+          "phone": "(714) 555-0136",
+          "move_in": "2027-06-01",
+          "message": ""
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/users/me/saved-searches",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"filters\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"city",
+      "request": {
+        "path": "/api/users/me/saved-searches",
+        "body": {
+          "title": "2 Bedroom Apartments for Rent in Marina del Rey, CA",
+          "filters": "{\"city\": \"marina-del-rey-ca\", \"min_price\": null, \"max_price\": null, \"beds\": [2], \"baths\": [], \"amenities\": [], \"online\": false, \"pet_friendly\": false, \"specials\": false, \"rewards\": false, \"laundry\": false, \"parking\": false, \"rating\": [], \"property_types\": [], \"pets\": [], \"move_in\": null, \"building\": \"\", \"company\": \"\", \"favorites\": false, \"sort\": \"best\", \"page\": 1, \"page_size\": 20, \"viewport\": null, \"polygon\": null}"
+        }
+      }
+    }
+  ]
+}

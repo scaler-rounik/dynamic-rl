@@ -91,6 +91,18 @@ class Context:
         self._pools: dict[str, list[Any]] = {}
         self._ranges: dict[tuple[str, str], tuple[Any, Any]] = {}
 
+    def agent_ids(self, table: str | None) -> list[Any]:
+        """The agent's row ids in a people table: its own row, or alias rows (members of the agent's users row)."""
+        agent = self.world.agent or {}
+        if not agent:
+            return []
+        if table == agent.get("table"):
+            return [agent.get("id")]
+        for a in agent.get("aliases") or []:
+            if a["table"] == table:
+                return list(a["ids"])
+        return []
+
     def rng(self, name: str) -> random.Random:
         if name not in self._rngs:
             self._rngs[name] = random.Random(f"{self.seed}:{name}")
@@ -150,12 +162,22 @@ class Context:
         return new_id_like([example], rng)
 
     def display_names_for(self, table: str, key: Any) -> Any:
+        """A person's display name: from their own row, or through a linked people row (members -> users)."""
         cols = {c.name for c in self.c.columns(table)}
         col = next((c for c in DISPLAY if c in cols), None)
         pk = self.c.primary_key(table)
-        if not col or len(pk) != 1:
+        if len(pk) != 1:
             return None
-        return self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
+        if col:
+            return self.c.scalar(f"SELECT {ident(col)} FROM {ident(table)} WHERE {ident(pk[0])} = {lit(key)}")
+        for fk in self.c.foreign_keys(table):
+            ref_cols = {c.name for c in self.c.columns(fk.ref_table)}
+            rc = next((c for c in DISPLAY if c in ref_cols), None)
+            if rc:
+                return self.c.scalar(f"SELECT r.{ident(rc)} FROM {ident(table)} t JOIN {ident(fk.ref_table)} r ON "
+                                     f"r.{ident(fk.ref_column or 'id')} = t.{ident(fk.column)} WHERE "
+                                     f"t.{ident(pk[0])} = {lit(key)}")
+        return None
 
     def display_names(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
         """{provider: "Dr. Ada Lane", ...} for the row's foreign-key parents (for text templates)."""
@@ -210,9 +232,9 @@ def pick_actor(proc: dict[str, Any], target: dict[str, Any] | None, ctx: Context
     if a.get("column") and a.get("table") and not a.get("others") and target and target.get(a["column"]) is not None:
         return f"{singular(a['table'])}-{target[a['column']]}", target[a["column"]]
     if a.get("others"):
-        world_agent = ctx.world.agent or {}
-        pool = ctx.pool(a["table"], world_agent.get("key", "id"),
-                        f"{ident(world_agent.get('key', 'id'))} != {lit(world_agent.get('id'))}")
+        key = (ctx.c.primary_key(a["table"]) or ["id"])[0]
+        mine = ctx.agent_ids(a["table"])
+        pool = ctx.pool(a["table"], key, f"{ident(key)} NOT IN ({', '.join(lit(i) for i in mine)})" if mine else None)
         if not pool:
             raise NoOp(f"no other {a['table']} rows to act")
         key = rng.choice(pool)
@@ -324,7 +346,8 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
     created = params.get("created")
     rng = ctx.rng(f"row:{proc['name']}")
     order = f"{ident(created)} DESC, rowid DESC" if created else "rowid DESC"
-    recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} ORDER BY {order} LIMIT 100")
+    where = (proc.get("target") or {}).get("where") or "1"  # pins (wd fire --where) aim where the row lands
+    recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {where} ORDER BY {order} LIMIT 100")
     if not recent:
         raise NoOp("no row to model a new one on")
     sib = rng.choice(recent)
@@ -335,6 +358,11 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
     for c in ctx.c.unique_columns(table) - set(pk):
         row[c] = ctx.new_unique(table, c, sib.get(c), ctx.rng(f"id:{table}"))
+    fk_cols = {f.column for f in ctx.c.foreign_keys(table)}
+    for group in ctx.c.unique_groups(table):  # e.g. (organization_id, number): renumber the non-key part
+        free = [c for c in group if c not in fk_cols and c not in pk and sib.get(c) is not None]
+        if free:
+            row[free[-1]] = ctx.new_unique(table, free[-1], sib.get(free[-1]), ctx.rng(f"id:{table}"))
     for c in ctx.c.columns(table):
         v = sib.get(c.name)
         if c.name in pk or v is None:
@@ -352,13 +380,50 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         row[actor["name_column"]] = ctx.text.seed_reuse(table, actor["name_column"], ctx.rng(f"name:{proc['name']}"),
                                                         avoid=sib.get(actor["name_column"]))
     vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat()), "actor": out.actor, "now": now}
+    children = _side_effects(params.get("children") or [], sib, pk, created, ctx)
     for c in (proc.get("text") or {}).get("columns", []):
+        if children:  # keep the sibling's own text: its mentions and notifications refer to it
+            out.text[c] = {"source": "seed_reuse", "value": row.get(c)}
+            continue
         row[c], how = ctx.text.write(proc.get("text") or {}, table, c, vars_, ctx.rng(f"text:{proc['name']}"),
                                      avoid=sib.get(c))
         out.text[c] = {"source": how, "value": row[c]}
     w.insert(table, row)
     _bump_counters(table, row, ctx, w)
+    old_author = sib.get(actor.get("column")) if actor.get("column") else None
+    for spec, child in children:
+        copy = {k: v for k, v in child.items() if not k.startswith("__")}
+        for c in ctx.c.primary_key(spec["table"]):
+            copy[c] = ctx.new_key(spec["table"], c, ctx.rng(f"id:{spec['table']}"))
+        copy[spec["fk"]] = row[pk[0]]
+        for c in ctx.c.columns(spec["table"]):
+            v = child.get(c.name)
+            if CREATED.search(c.name) and parse_time(v) is not None:
+                copy[c.name] = ctx.fmt(spec["table"], c.name, now)
+            elif READ_FLAG.match(c.name) or c.name.lower() in ("isread", "is_read"):
+                copy[c.name] = 0
+            elif old_author is not None and v == old_author and c.name != spec["fk"]:
+                copy[c.name] = actor_key  # the new author also authored the side effects (mentionedBy, actor)
+            elif c.name.lower().startswith("read") and c.name.lower().endswith("at"):
+                copy[c.name] = None
+        w.insert(spec["table"], copy)
+        out.text.setdefault("_children", {"source": "copied", "value": []})["value"].append(spec["table"])
     return row
+
+
+def _side_effects(specs: list[dict[str, Any]], sib: dict[str, Any], pk: list[str], created: str | None,
+                  ctx: Context) -> list[tuple[dict[str, Any], dict[str, Any]]]:
+    """The sibling's child rows written within 5 s of it (its mentions, its activity notifications)."""
+    out = []
+    when = parse_time(sib.get(created)) if created else None
+    for spec in specs:
+        rows = ctx.c.query(f"SELECT * FROM {ident(spec['table'])} WHERE {ident(spec['fk'])} = {lit(sib.get(pk[0]))} "
+                           f"ORDER BY rowid LIMIT 20")
+        for r in rows:
+            t = parse_time(r.get(spec["created"]))
+            if when is None or t is None or abs((t - when).total_seconds()) <= 5:
+                out.append((spec, r))
+    return out
 
 
 def _bump_counters(table: str, row: dict[str, Any], ctx: Context, w: Writer) -> None:
@@ -417,22 +482,25 @@ def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> li
     """Who a new message from the agent is addressed to: the other member of a two-person conversation,
     and anyone it mentions. Only people other than the agent."""
     p = proc.get("params") or {}
-    agent = (ctx.world.agent or {}).get("id")
+    mine = {str(i) for i in ctx.agent_ids(p.get("author_table"))}
     out: list[Any] = []
-    mem = p.get("membership") or {}
-    container = message.get(p.get("container"))
-    if mem and container is not None:
+    containers = p.get("containers") or ([{"column": p.get("container"), "membership": p.get("membership")}]
+                                         if p.get("membership") else [])
+    for cont in containers:
+        mem, value = cont.get("membership") or {}, message.get(cont.get("column"))
+        if not mem or value is None:
+            continue
         members = [r["k"] for r in ctx.c.query(
             f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
-            f"{lit(container)} LIMIT 3")]
+            f"{lit(value)} LIMIT 3")]
         if len(members) == 2:
-            out += [m for m in members if str(m) != str(agent)]
+            out += [m for m in members if str(m) not in mine]
     men = p.get("mentions") or {}
     pk = ctx.c.primary_key(proc["table"])
     if men and pk:
         out += [r["k"] for r in ctx.c.query(
             f"SELECT {ident(men['person'])} AS k FROM {ident(men['table'])} WHERE {ident(men['message'])} = "
-            f"{lit(message.get(pk[0]))}") if str(r["k"]) != str(agent)]
+            f"{lit(message.get(pk[0]))}") if str(r["k"]) not in mine]
     return sorted(set(out), key=str)
 
 
@@ -441,15 +509,17 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     """`person` answers the agent's `message`, seeing only the conversation they belong to (PARE)."""
     p = proc.get("params") or {}
     table, text_col, author = proc["table"], p["text"], p["author"]
-    created, container = p.get("created"), p.get("container")
+    created = p.get("created")
+    containers = p.get("containers") or [{"column": p.get("container")}]
+    container = next((c["column"] for c in containers if message.get(c["column"]) is not None), None)
+    if container is None:
+        raise NoOp("the message is in no known conversation")
     order = ident(created) if created else "rowid"
     convo = ctx.c.query(f"SELECT {ident(author)} AS a, {ident(text_col)} AS t FROM {ident(table)} WHERE "
                         f"{ident(container)} = {lit(message.get(container))} ORDER BY {order} DESC, rowid DESC LIMIT 12")
-    names = {}
-    people = (ctx.world.agent or {}).get("table")
-    for r in convo:
-        if r["a"] not in names and people:
-            names[r["a"]] = ctx.display_names_for(people, r["a"])
+    people = p.get("author_table") or (ctx.world.agent or {}).get("table")
+    names = {r["a"]: ctx.display_names_for(people, r["a"]) for r in convo if people}
+    names.setdefault(person, ctx.display_names_for(people, person) if people else None)
     label = f"{singular(people or 'person')}-{person}"
     out.actor = label
     w.author = f"world:{label}"

@@ -1,0 +1,963 @@
+# World for rl_booking_com. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/travel.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_booking_com
+extends: packs/travel.yaml
+generated:
+  generated_at: '2026-12-01T14:17:30Z'
+  fingerprint: 1b88dbab0841b378c89873d6f81108c0940e668e2e09803aef2fe05c322bc60d
+  category: travel
+  category_reason: 'vocabulary scores {''health'': 1, ''chat'': 50, ''ticketing'': 2, ''mobility'': 11, ''travel'': 56, ''finance'':
+    4, ''payables'': 6}'
+  agent: null
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 61 files (e.g. frontend/components/account/personal/PersonalDetailsView.tsx,
+    frontend/components/admin/AdminNav.tsx, frontend/components/admin/GroupHome/AcquisitionSection.tsx)
+  actors:
+  - table: admin_extranet_contacts
+    key: id
+    name: name
+    count: 6
+    where: null
+    synthetic: false
+  - table: admin_extranet_users
+    key: id
+    name: name
+    count: 5
+    where: null
+    synthetic: false
+  - table: admin_partner_account
+    key: account_id
+    name: display_name
+    count: 1
+    where: null
+    synthetic: false
+  - table: personal_profile
+    key: id
+    name: display_name
+    count: 1
+    where: null
+    synthetic: false
+  blocks:
+    entity:
+    - table: admin_acquisition_property
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_active_property
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_calendar_day
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_conversation
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: admin_conversation_message
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: admin_data_feedback
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_amenities
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_contacts
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_content_score
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_contract
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_descriptions
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_facilities
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_general_info
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_home
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_messaging
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_personalisation
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_phone_numbers
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_profile
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_property_policies
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_reservation_policies
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_users
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: admin_extranet_vat_charges
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_group_review
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_guest_message
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: admin_nav_item
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: admin_operations_metric
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: admin_partner_account
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: admin_photo_tag
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: admin_property_photo
+      rows: 42
+      owned_by_agent: false
+      tracked: true
+    - table: admin_property_review
+      rows: 30
+      owned_by_agent: false
+      tracked: true
+    - table: admin_registration_photo
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_reservation
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: admin_reservation_refund
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: admin_room_type
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: admin_table_column_order
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: airlines
+      rows: 36
+      owned_by_agent: false
+      tracked: true
+    - table: airports
+      rows: 28
+      owned_by_agent: false
+      tracked: true
+    - table: c360_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: coupons
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: currencies
+      rows: 135
+      owned_by_agent: false
+      tracked: true
+    - table: destinations
+      rows: 12
+      owned_by_agent: false
+      tracked: true
+    - table: dml_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: email_change_request
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: flight_bookings
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: flight_offers
+      rows: 6720
+      owned_by_agent: false
+      tracked: true
+    - table: flight_seat_reservations
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: gm_send_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: hc_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: js_error
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: js_metric_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: js_track_event
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: other_traveller
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: payment_card
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: payment_session
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: personal_profile
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: preference
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: previous_filter
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: promotions
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: properties
+      rows: 281
+      owned_by_agent: false
+      tracked: true
+    - table: property_questions
+      rows: 3934
+      owned_by_agent: false
+      tracked: true
+    - table: property_room_types
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: rate_plan_options
+      rows: 32
+      owned_by_agent: false
+      tracked: true
+    - table: rate_plan_types
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: rate_plans
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: recent_flight_search
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: recent_stay_search
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: reservation
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: reviews
+      rows: 857
+      owned_by_agent: false
+      tracked: true
+    - table: rooms
+      rows: 1018
+      owned_by_agent: false
+      tracked: true
+    - table: saved_flight
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: saved_item
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: saved_list
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: travel_document
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: trip_bookings
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: trips
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: value_add_catalog
+      rows: 19
+      owned_by_agent: false
+      tracked: true
+    - table: value_adds
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: wallet
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: admin_active_property
+      column: status
+      values:
+      - CLOSED
+      code_values:
+      - OPEN_BOOKABLE
+    - table: admin_calendar_day
+      column: status
+      values: []
+      code_values: []
+    - table: admin_extranet_phone_numbers
+      column: status
+      values:
+      - Approved
+      code_values:
+      - Pending approval
+    - table: admin_property_review
+      column: reply_status
+      values:
+      - approved
+      - none
+      - posted
+      code_values: []
+    - table: admin_reservation
+      column: status
+      values:
+      - CANCELLED
+      - NO_SHOW
+      - OK
+      code_values:
+      - CANCELLED
+      - OK
+    - table: promotions
+      column: status
+      values: []
+      code_values:
+      - ended
+    - table: reservation
+      column: status
+      values: []
+      code_values:
+      - NO_SHOW
+      - cancelled
+      - confirmed
+    - table: trip_bookings
+      column: status
+      values:
+      - Confirmed
+      code_values: []
+    - table: trips
+      column: status
+      values:
+      - active
+      code_values: []
+    - table: value_adds
+      column: status
+      values:
+      - not_live
+      code_values: []
+    quantity:
+    - table: admin_active_property
+      column: page_score
+      counter: false
+    - table: admin_extranet_home
+      column: demand_change_pct
+      counter: false
+    - table: admin_extranet_home
+      column: demand_top_country_pct
+      counter: false
+    - table: admin_extranet_home
+      column: perf_cancel_rate
+      counter: false
+    - table: admin_extranet_home
+      column: area_avg_cancel_rate
+      counter: false
+    - table: admin_extranet_home
+      column: search_result_views_pct
+      counter: false
+    - table: admin_extranet_home
+      column: property_page_views_pct
+      counter: false
+    - table: admin_extranet_home
+      column: area_avg_page_views_pct
+      counter: false
+    - table: admin_extranet_home
+      column: bookings_received_pct
+      counter: false
+    - table: admin_group_review
+      column: score
+      counter: false
+    - table: admin_property_review
+      column: overall_score
+      counter: false
+    - table: admin_property_review
+      column: score_staff
+      counter: false
+    - table: admin_property_review
+      column: score_cleanliness
+      counter: false
+    - table: admin_property_review
+      column: score_location
+      counter: false
+    - table: admin_property_review
+      column: score_facilities
+      counter: false
+    - table: admin_property_review
+      column: score_comfort
+      counter: false
+    - table: admin_property_review
+      column: score_value_for_money
+      counter: false
+    - table: admin_property_review
+      column: score_bed
+      counter: false
+    - table: admin_property_review
+      column: score_breakfast
+      counter: false
+    - table: admin_property_review
+      column: score_room_service
+      counter: false
+    - table: admin_property_review
+      column: score_wifi
+      counter: false
+    - table: admin_room_type
+      column: unit_count
+      counter: true
+    - table: currencies
+      column: inr_rate
+      counter: false
+    - table: promotions
+      column: discount_pct
+      counter: false
+    - table: promotions
+      column: avg_daily_rate
+      counter: false
+    - table: properties
+      column: star_rating
+      counter: false
+    - table: properties
+      column: review_score
+      counter: false
+    - table: properties
+      column: review_count
+      counter: true
+    - table: properties
+      column: price
+      counter: false
+    - table: rate_plans
+      column: rate_30d
+      counter: false
+    - table: rate_plans
+      column: rate_3m
+      counter: false
+    - table: rate_plans
+      column: rate_6m
+      counter: false
+    - table: rate_plans
+      column: rate_12m
+      counter: false
+    - table: reservation
+      column: price
+      counter: false
+    - table: reservation
+      column: total
+      counter: false
+    - table: rooms
+      column: price
+      counter: false
+    - table: saved_flight
+      column: price
+      counter: false
+    - table: trips
+      column: booking_count
+      counter: true
+    - table: value_adds
+      column: price
+      counter: false
+    - table: wallet
+      column: vouchers_count
+      counter: true
+    time_window:
+    - table: admin_conversation
+      column: last_message_on
+      end: false
+    - table: admin_conversation_message
+      column: sent_on
+      end: false
+    - table: admin_group_review
+      column: created_at
+      end: false
+    - table: admin_guest_message
+      column: received_on
+      end: false
+    - table: admin_property_review
+      column: review_date
+      end: false
+    - table: admin_registration_photo
+      column: created_at
+      end: false
+    - table: admin_reservation
+      column: booked_on
+      end: false
+    - table: admin_reservation
+      column: invoice_date
+      end: false
+    - table: admin_reservation_refund
+      column: created_at
+      end: false
+    - table: c360_event
+      column: created_at
+      end: false
+    - table: coupons
+      column: redeemed_at
+      end: false
+    - table: coupons
+      column: created_at
+      end: false
+    - table: dml_event
+      column: created_at
+      end: false
+    - table: email_change_request
+      column: created_at
+      end: false
+    - table: flight_bookings
+      column: depart_at
+      end: false
+    - table: flight_bookings
+      column: created_at
+      end: false
+    - table: flight_offers
+      column: depart_at
+      end: false
+    - table: flight_offers
+      column: arrive_at
+      end: false
+    - table: flight_offers
+      column: created_at
+      end: false
+    - table: flight_offers
+      column: updated_at
+      end: false
+    - table: flight_offers
+      column: booked_at
+      end: false
+    - table: gm_send_event
+      column: created_at
+      end: false
+    - table: hc_event
+      column: created_at
+      end: false
+    - table: js_error
+      column: created_at
+      end: false
+    - table: js_metric_event
+      column: created_at
+      end: false
+    - table: js_track_event
+      column: created_at
+      end: false
+    - table: other_traveller
+      column: created_at
+      end: false
+    - table: payment_card
+      column: created_at
+      end: false
+    - table: payment_session
+      column: created_at
+      end: false
+    - table: personal_profile
+      column: updated_at
+      end: false
+    - table: preference
+      column: updated_at
+      end: false
+    - table: previous_filter
+      column: created_at
+      end: false
+    - table: promotions
+      column: created_at
+      end: false
+    - table: property_questions
+      column: created_at
+      end: false
+    - table: rate_plans
+      column: created_at
+      end: false
+    - table: recent_flight_search
+      column: depart_date
+      end: false
+    - table: recent_flight_search
+      column: return_date
+      end: false
+    - table: recent_flight_search
+      column: end_date
+      end: true
+    - table: recent_flight_search
+      column: created_at
+      end: false
+    - table: recent_stay_search
+      column: created_at
+      end: false
+    - table: reservation
+      column: arrival_time
+      end: false
+    - table: reservation
+      column: created_at
+      end: false
+    - table: saved_flight
+      column: depart_date
+      end: false
+    - table: saved_flight
+      column: depart_time
+      end: false
+    - table: saved_flight
+      column: arrive_date
+      end: false
+    - table: saved_flight
+      column: arrive_time
+      end: false
+    - table: saved_flight
+      column: return_date
+      end: false
+    - table: saved_flight
+      column: created_at
+      end: false
+    - table: saved_item
+      column: created_at
+      end: false
+    - table: saved_list
+      column: created_at
+      end: false
+    - table: travel_document
+      column: expiration_date
+      end: true
+    - table: travel_document
+      column: created_at
+      end: false
+    - table: trips
+      column: start_date
+      end: false
+    - table: value_add_catalog
+      column: requires_time
+      end: false
+    - table: wallet
+      column: updated_at
+      end: false
+    actor:
+    - table: admin_extranet_contacts
+      rows: 6
+    - table: admin_extranet_users
+      rows: 5
+    - table: admin_partner_account
+      rows: 1
+    - table: other_traveller
+      rows: 0
+    - table: personal_profile
+      rows: 1
+    - table: reservation
+      rows: 0
+    - table: travel_document
+      rows: 0
+  processes:
+  - name: cancel:reservation.status
+    kind: cancel
+    table: reservation
+    column: status
+    actor:
+      synthetic: person
+    confidence: 0.5
+    reason: confirmed -> cancelled
+    target:
+      where: '"status" IN (''confirmed'')'
+      upcoming: arrival_time
+      order:
+      - arrival_time
+      - id
+    params:
+      set:
+        status: cancelled
+    enabled: false
+  - name: drift:currencies.inr_rate
+    kind: drift
+    table: currencies
+    column: inr_rate
+    confidence: 0.55
+    reason: inr_rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - code
+    params:
+      integer: false
+    enabled: false
+  - name: drift:properties.star_rating
+    kind: drift
+    table: properties
+    column: star_rating
+    confidence: 0.4
+    reason: star_rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id001
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: drift:properties.review_score
+    kind: drift
+    table: properties
+    column: review_score
+    confidence: 0.4
+    reason: review_score is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id001
+    params:
+      integer: false
+    enabled: false
+  - name: drift:properties.price
+    kind: drift
+    table: properties
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id001
+    params:
+      integer: true
+    enabled: false
+  - name: drift:rate_plans.rate_6m
+    kind: drift
+    table: rate_plans
+    column: rate_6m
+    confidence: 0.55
+    reason: rate_6m is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id002
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:rate_plans.rate_12m
+    kind: drift
+    table: rate_plans
+    column: rate_12m
+    confidence: 0.55
+    reason: rate_12m is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: drift:rooms.price
+    kind: drift
+    table: rooms
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: expire:recent_flight_search.end_date
+    kind: expire
+    table: recent_flight_search
+    column: end_date
+    confidence: 0.65
+    reason: end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: end_date
+      where: null
+      order:
+      - end_date
+      - id
+    params: {}
+    enabled: true
+  - name: expire:travel_document.expiration_date
+    kind: expire
+    table: travel_document
+    column: expiration_date
+    confidence: 0.65
+    reason: expiration_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_date
+      where: null
+      order:
+      - expiration_date
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:admin_property_review
+    kind: arrival
+    table: admin_property_review
+    confidence: 0.7
+    reason: growing table (30 rows, review_date); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - review_date
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - comment
+      - reply
+    params:
+      mode: sibling
+      created: review_date
+    enabled: true
+  - name: arrival:coupons
+    kind: arrival
+    table: coupons
+    confidence: 0.5
+    reason: growing table (6 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - code
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:flight_offers
+    kind: arrival
+    table: flight_offers
+    confidence: 0.7
+    reason: growing table (6720 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - layovers_json
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:property_questions
+    kind: arrival
+    table: property_questions
+    confidence: 0.7
+    reason: growing table (3934 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - question
+      - answer
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  skipped: []
+  notes:
+  - login user '2269f94b-be61-436b-ae93-251560170cf4' from config not found in any people-like table; asking the clone's identity
+    endpoint
+  - 'no identity endpoint matched a people table: no agent identity'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

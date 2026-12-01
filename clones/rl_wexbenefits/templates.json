@@ -1,0 +1,840 @@
+{
+  "templates": [
+    {
+      "endpoint": "PUT /api/REST/Expense/{expense_id}/Status/{status_code}/",
+      "inputs": {
+        "expense_id": {
+          "table": "tracked_expenses",
+          "column": "id",
+          "example": 33502419
+        }
+      },
+      "literal_inputs": {
+        "status_code": 0
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "tracked_expenses",
+          "values": {
+            "paid_amount": 0
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.expense_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"tracked_expenses\" SET \"paid_amount\" = 0 WHERE \"id\" = {input.expense_id}"
+      ],
+      "learned_from": {
+        "path": "/api/REST/Expense/33502419/Status/0/",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "tracked_expenses"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/expenses/{expense_id}/note",
+      "inputs": {
+        "expense_id": {
+          "table": "tracked_expenses",
+          "column": "id",
+          "example": 33502419
+        }
+      },
+      "literal_inputs": {
+        "note": "Called provider."
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "tracked_expenses",
+          "values": {
+            "notes": "{input.note}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.expense_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"tracked_expenses\" SET \"notes\" = {input.note} WHERE \"id\" = {input.expense_id}"
+      ],
+      "learned_from": {
+        "path": "/api/expenses/33502419/note",
+        "body": {
+          "note": "Called provider."
+        },
+        "status": 200
+      },
+      "tables": [
+        "tracked_expenses"
+      ]
+    },
+    {
+      "endpoint": "POST /api/messages/archive",
+      "inputs": {},
+      "literal_inputs": {
+        "message_ids": [
+          12,
+          13
+        ]
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "messages",
+          "values": {
+            "is_archived": 1
+          },
+          "formats": {},
+          "where": {
+            "id": 12
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "messages",
+          "values": {
+            "is_archived": 1
+          },
+          "formats": {},
+          "where": {
+            "id": 13
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"messages\" SET \"is_archived\" = 1 WHERE \"id\" = 12",
+        "UPDATE \"messages\" SET \"is_archived\" = 1 WHERE \"id\" = 13"
+      ],
+      "learned_from": {
+        "path": "/api/messages/archive",
+        "body": {
+          "message_ids": [
+            12,
+            13
+          ]
+        },
+        "status": 200
+      },
+      "tables": [
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "POST /api/messages/{message_id}/read",
+      "inputs": {
+        "message_id": {
+          "table": "messages",
+          "column": "id",
+          "example": 84
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "messages",
+          "values": {
+            "is_read": 1
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.message_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"messages\" SET \"is_read\" = 1 WHERE \"id\" = {input.message_id}"
+      ],
+      "learned_from": {
+        "path": "/api/messages/84/read",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "POST /api/profile/debit-cards/{card_id}/order-replacement",
+      "inputs": {
+        "card_id": {
+          "table": "debit_cards",
+          "column": "id",
+          "example": 1
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "debit_cards",
+          "values": {
+            "replacement_ordered_on": "{now}"
+          },
+          "formats": {
+            "replacement_ordered_on": "%Y-%m-%d"
+          },
+          "where": {
+            "id": "{input.card_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"debit_cards\" SET \"replacement_ordered_on\" = {now} WHERE \"id\" = {input.card_id}"
+      ],
+      "learned_from": {
+        "path": "/api/profile/debit-cards/1/order-replacement",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "debit_cards"
+      ]
+    },
+    {
+      "endpoint": "POST /api/profile/debit-cards/{card_id}/report-lost-stolen",
+      "inputs": {
+        "card_id": {
+          "table": "debit_cards",
+          "column": "id",
+          "example": 1
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "debit_cards",
+          "values": {
+            "status": "Lost/Stolen"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.card_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"debit_cards\" SET \"status\" = 'Lost/Stolen' WHERE \"id\" = {input.card_id}"
+      ],
+      "learned_from": {
+        "path": "/api/profile/debit-cards/1/report-lost-stolen",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "debit_cards"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/receipts/{receipt_id}",
+      "inputs": {
+        "receipt_id": {
+          "table": "receipts",
+          "column": "id",
+          "example": 55
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "receipts",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.receipt_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"receipts\" WHERE \"id\" = {input.receipt_id}"
+      ],
+      "learned_from": {
+        "path": "/api/receipts/55",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "receipts"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/reimbursement/cart",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "receipts",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 54
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "receipts",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 55
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "claim_cart_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "claim_cart_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"receipts\" WHERE \"id\" = 54",
+        "DELETE FROM \"receipts\" WHERE \"id\" = 55",
+        "DELETE FROM \"claim_cart_items\" WHERE \"id\" = 1",
+        "DELETE FROM \"claim_cart_items\" WHERE \"id\" = 2"
+      ],
+      "learned_from": {
+        "path": "/api/reimbursement/cart",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "claim_cart_items",
+        "receipts"
+      ]
+    },
+    {
+      "endpoint": "POST /api/reimbursement/cart/submit",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "claims",
+          "values": {
+            "id": "{new_id}",
+            "member_id": "{actor}",
+            "enrollment_id": 694913,
+            "claim_number": "{unique}",
+            "service_start": "2026-10-14",
+            "service_end": "2026-10-14",
+            "submitted_date": "{now}",
+            "provider": "Riverbend Physical Therapy",
+            "recipient_name": "Jordan Ellis",
+            "claim_status": "Pending",
+            "claim_amount": 49.23,
+            "paid_amount": 0,
+            "pending_amount": 49.23,
+            "denied_amount": 0,
+            "expense_category": "Medical Expenses",
+            "summary_expense": "Medical",
+            "source": "Online",
+            "receipt_status": "Received",
+            "expense_type": "Physical Therapy",
+            "description": "{text}",
+            "payee_name": null,
+            "miles": 18,
+            "mileage_rate": 0.235,
+            "payee_account_number": null,
+            "payee_address_line1": null,
+            "payee_address_line2": null,
+            "payee_address_line3": null,
+            "payee_city": null,
+            "payee_state": null,
+            "payee_zip": null,
+            "denied_amount_eligible": 0,
+            "submission_batch_id": "{unique}"
+          },
+          "formats": {
+            "submitted_date": "%Y-%m-%d"
+          },
+          "id_examples": {
+            "id": 329189949
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "receipts",
+          "values": {
+            "claim_id": "{step0.id}",
+            "cart_item_id": null
+          },
+          "formats": {},
+          "where": {
+            "id": 54
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "claims",
+          "values": {
+            "id": "{new_id}",
+            "member_id": "{actor}",
+            "enrollment_id": 694913,
+            "claim_number": "{unique}",
+            "service_start": "2026-10-16",
+            "service_end": "2026-10-16",
+            "submitted_date": "{now}",
+            "provider": "Northfield Imaging Center",
+            "recipient_name": "Owen Ellis",
+            "claim_status": "Pending",
+            "claim_amount": 128.5,
+            "paid_amount": 0,
+            "pending_amount": 128.5,
+            "denied_amount": 0,
+            "expense_category": "Medical Expenses",
+            "summary_expense": "Medical",
+            "source": "Online",
+            "receipt_status": "Received",
+            "expense_type": "X-ray",
+            "description": "{text}",
+            "payee_name": "Northfield Imaging Center",
+            "miles": null,
+            "mileage_rate": null,
+            "payee_account_number": "NIC-3302187",
+            "payee_address_line1": "960 Quarry Stone Blvd",
+            "payee_address_line2": null,
+            "payee_address_line3": null,
+            "payee_city": "Springfield",
+            "payee_state": "IL",
+            "payee_zip": "62702",
+            "denied_amount_eligible": 0,
+            "submission_batch_id": "{unique}"
+          },
+          "formats": {
+            "submitted_date": "%Y-%m-%d"
+          },
+          "id_examples": {
+            "id": 329189950
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "receipts",
+          "values": {
+            "claim_id": "{step2.id}",
+            "cart_item_id": null
+          },
+          "formats": {},
+          "where": {
+            "id": 55
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "claim_cart_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 1
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "claim_cart_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"claims\" (\"id\", \"member_id\", \"enrollment_id\", \"claim_number\", \"service_start\", \"service_end\", \"submitted_date\", \"provider\", \"recipient_name\", \"claim_status\", \"claim_amount\", \"paid_amount\", \"pending_amount\", \"denied_amount\", \"expense_category\", \"summary_expense\", \"source\", \"receipt_status\", \"expense_type\", \"description\", \"payee_name\", \"miles\", \"mileage_rate\", \"payee_account_number\", \"payee_address_line1\", \"payee_address_line2\", \"payee_address_line3\", \"payee_city\", \"payee_state\", \"payee_zip\", \"denied_amount_eligible\", \"submission_batch_id\") VALUES ({new_id}, {actor}, 694913, {unique}, '2026-10-14', '2026-10-14', {now}, 'Riverbend Physical Therapy', 'Jordan Ellis', 'Pending', 49.23, 0, 49.23, 0, 'Medical Expenses', 'Medical', 'Online', 'Received', 'Physical Therapy', {text}, NULL, 18, 0.235, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 0, {unique})",
+        "UPDATE \"receipts\" SET \"claim_id\" = {step0.id}, \"cart_item_id\" = NULL WHERE \"id\" = 54",
+        "INSERT INTO \"claims\" (\"id\", \"member_id\", \"enrollment_id\", \"claim_number\", \"service_start\", \"service_end\", \"submitted_date\", \"provider\", \"recipient_name\", \"claim_status\", \"claim_amount\", \"paid_amount\", \"pending_amount\", \"denied_amount\", \"expense_category\", \"summary_expense\", \"source\", \"receipt_status\", \"expense_type\", \"description\", \"payee_name\", \"miles\", \"mileage_rate\", \"payee_account_number\", \"payee_address_line1\", \"payee_address_line2\", \"payee_address_line3\", \"payee_city\", \"payee_state\", \"payee_zip\", \"denied_amount_eligible\", \"submission_batch_id\") VALUES ({new_id}, {actor}, 694913, {unique}, '2026-10-16', '2026-10-16', {now}, 'Northfield Imaging Center', 'Owen Ellis', 'Pending', 128.5, 0, 128.5, 0, 'Medical Expenses', 'Medical', 'Online', 'Received', 'X-ray', {text}, 'Northfield Imaging Center', NULL, NULL, 'NIC-3302187', '960 Quarry Stone Blvd', NULL, NULL, 'Springfield', 'IL', '62702', 0, {unique})",
+        "UPDATE \"receipts\" SET \"claim_id\" = {step2.id}, \"cart_item_id\" = NULL WHERE \"id\" = 55",
+        "DELETE FROM \"claim_cart_items\" WHERE \"id\" = 1",
+        "DELETE FROM \"claim_cart_items\" WHERE \"id\" = 2"
+      ],
+      "learned_from": {
+        "path": "/api/reimbursement/cart/submit",
+        "body": null,
+        "status": 201
+      },
+      "tables": [
+        "claim_cart_items",
+        "claims",
+        "receipts"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/reimbursement/cart/{submission_id}",
+      "inputs": {
+        "submission_id": {
+          "table": "claim_cart_items",
+          "column": "submission_id",
+          "example": "c3d84e17-0a62-4f9b-b5e1-7e2f9d06a438"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "receipts",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 55
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "claim_cart_items",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.submission_id.id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"receipts\" WHERE \"id\" = 55",
+        "DELETE FROM \"claim_cart_items\" WHERE \"id\" = {input.submission_id.id}"
+      ],
+      "learned_from": {
+        "path": "/api/reimbursement/cart/c3d84e17-0a62-4f9b-b5e1-7e2f9d06a438",
+        "body": null,
+        "status": 204
+      },
+      "tables": [
+        "claim_cart_items",
+        "receipts"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/Profile/AddUpdateBankAccount.aspx/GetBankInfoFromRoutingNumber",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/REST/DocumentVerifier/VerifyDocument/{receipt_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/REST/HsaTransactions/distribution/payees/",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"Name\":\"Payee is required.\",\"AccountNumber\":\"Account number is required.\",\"AddressLineOne\":\"Address Line 1 is required.\",\"City\":\"City is re",
+      "request": {
+        "path": "/api/REST/HsaTransactions/distribution/payees/",
+        "body": {
+          "PayeeId": -1
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/contact-information",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"mobile\":\"Mobile Number is required.\"}}}",
+      "request": {
+        "path": "/api/contact-information",
+        "body": {
+          "time_zone_id": 12,
+          "email": "jordan.ellis@gmail.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/contact-information/check",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"mobile\":\"Mobile Number is required.\"}}}",
+      "request": {
+        "path": "/api/contact-information/check",
+        "body": {
+          "time_zone_id": 12,
+          "email": "jordan.ellis@gmail.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/expenses",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"expense_type_id\"],\"msg\":\"Input should be less than or equal to 13\",\"input\":33502419,\"ctx\":{\"le\":13}},{\"type\"",
+      "request": {
+        "path": "/api/expenses",
+        "body": {
+          "provider_id": 7,
+          "expense_type_id": 33502419,
+          "description": "Office visit, lab panel",
+          "service_date": "2026-10-15",
+          "billed_amount": 200,
+          "amount": 35,
+          "provider_name": "Lakeside Family Clinic",
+          "recipient_ids": "[1]",
+          "notes": "Paid at checkout with a personal card."
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/expenses/{expense_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"recipient_ids\"],\"msg\":\"Input should be a valid list\",\"input\":\"[1]\"}]}",
+      "request": {
+        "path": "/api/expenses/33502419",
+        "body": {
+          "provider_id": 4,
+          "description": "Office visit, lab panel",
+          "service_date": "2026-10-15",
+          "billed_amount": 200,
+          "amount": 35,
+          "provider_name": "Lakeside Family Clinic",
+          "recipient_ids": "[1]",
+          "notes": "Paid at checkout with a personal card."
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/expenses/{expense_id}",
+      "reason": "answered 409: {\"detail\":\"Paid expenses cannot be removed.\"}",
+      "request": {
+        "path": "/api/expenses/33502419",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/expenses/{expense_id}/mark-paid",
+      "reason": "answered 409: {\"detail\":\"This expense has already been paid.\"}",
+      "request": {
+        "path": "/api/expenses/33502419/mark-paid",
+        "body": {
+          "mode": "mark_paid"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/notification-preferences",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/profile/bank-accounts/{account_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/profile/contact",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/profile/dependents",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"relationship\":\"Relationship is required.\"}}}",
+      "request": {
+        "path": "/api/profile/dependents",
+        "body": {
+          "first_name": "Owen",
+          "middle_initial": "T",
+          "last_name": "Ellis",
+          "birth_date": "2017-02-23",
+          "gender": "Male",
+          "full_time_student": 0
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/profile/dependents/{dependent_id}",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"relationship\":\"Relationship is required.\"}}}",
+      "request": {
+        "path": "/api/profile/dependents/3",
+        "body": {
+          "first_name": "Owen",
+          "middle_initial": "T",
+          "last_name": "Ellis",
+          "birth_date": "2017-02-23",
+          "gender": "Male",
+          "full_time_student": 0
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/profile/dependents/{dependent_id}/issue-card",
+      "reason": "answered 409: {\"detail\":\"A card cannot be issued for this dependent.\"}",
+      "request": {
+        "path": "/api/profile/dependents/3/issue-card",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/profile/password",
+      "reason": "answered 422: {\"detail\":\"New Password is incorrect: Your password must contain at least eight characters, one upper case letter, one number and one special character. Special",
+      "request": {
+        "path": "/api/profile/password",
+        "body": {
+          "current_password": "Thanks, see you then",
+          "new_password": "Thanks, see you then",
+          "confirm_password": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/profile/password/check-current",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/profile/payment-methods/{pid}",
+      "reason": "answered 404: {\"detail\":\"Payment method not found.\"}",
+      "request": {
+        "path": "/api/profile/payment-methods/1",
+        "body": {
+          "primary_method": "WEX Benefits Card",
+          "alternate_method": "Direct Deposit"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/profile/representatives",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\"],\"msg\":\"Value error, Omit name, SSN and birth date when dependent_id is given.\",\"input\":{\"dependent_id\":3,\"relati",
+      "request": {
+        "path": "/api/profile/representatives",
+        "body": {
+          "dependent_id": 3,
+          "relationship_type": "Authorized Representative",
+          "address_line1": "88 Willow Bend Ln",
+          "city": "Springfield",
+          "state": "IL",
+          "zip_code": "62711",
+          "phone": "(217) 555-0193",
+          "first_name": "Denise",
+          "middle_initial": "A",
+          "last_name": "Carter",
+          "birth_date": "1968-11-27"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/profile/representatives/{representative_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/profile/security-questions",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"items\"],\"msg\":\"List should have at least 5 items after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",\"m",
+      "request": {
+        "path": "/api/profile/security-questions",
+        "body": {
+          "items": []
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/profile/username",
+      "reason": "answered 422: {\"detail\":\"The Current Username entered is not correct.\"}",
+      "request": {
+        "path": "/api/profile/username",
+        "body": {
+          "current_username": "participant",
+          "new_username": "participant.new",
+          "confirm_username": "participant.new"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/profile/username/check-current",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/providers",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"zip\":\"Zip Code is required.\"}}}",
+      "request": {
+        "path": "/api/providers",
+        "body": {
+          "name": "Maple Grove Pharmacy",
+          "account_number": "MGP-2290457",
+          "address_line1": "1488 Maple Grove Dr",
+          "city": "Springfield",
+          "state": "IL"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/providers/{provider_id}",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"zip\":\"Zip Code is required.\"}}}",
+      "request": {
+        "path": "/api/providers/7",
+        "body": {
+          "name": "Maple Grove Pharmacy",
+          "account_number": "MGP-2290457",
+          "address_line1": "1488 Maple Grove Dr",
+          "city": "Springfield",
+          "state": "IL"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/receipts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"file\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/receipts",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/reimbursement/cart",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"pay_from\":\"Pay From is required.\",\"payee.name\":\"Payee is required.\",\"payee.account_number\":\"Account number is required.\",\"payee.address_li",
+      "request": {
+        "path": "/api/reimbursement/cart",
+        "body": {
+          "expense_id": 33502419,
+          "recipient_id": -3,
+          "pay_to": "Someone Else",
+          "service_start": "2026-10-16",
+          "service_end": "2026-10-16",
+          "amount": 128.5,
+          "provider": "Northfield Imaging Center",
+          "category": "Medical",
+          "description": "Left wrist X-ray, two views, after a soccer fall"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/reimbursement/cart/check",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"pay_from\":\"Pay From is required.\",\"payee.name\":\"Payee is required.\",\"payee.account_number\":\"Account number is required.\",\"payee.address_li",
+      "request": {
+        "path": "/api/reimbursement/cart/check",
+        "body": {
+          "expense_id": 33502419,
+          "recipient_id": -3,
+          "pay_to": "Someone Else",
+          "service_start": "2026-10-16",
+          "service_end": "2026-10-16",
+          "amount": 128.5,
+          "provider": "Northfield Imaging Center",
+          "category": "Medical",
+          "description": "Left wrist X-ray, two views, after a soccer fall"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/reimbursement/cart/{submission_id}",
+      "reason": "answered 422: {\"detail\":{\"errors\":{\"pay_from\":\"Pay From is required.\",\"payee.name\":\"Payee is required.\",\"payee.account_number\":\"Account number is required.\",\"payee.address_li",
+      "request": {
+        "path": "/api/reimbursement/cart/c3d84e17-0a62-4f9b-b5e1-7e2f9d06a438",
+        "body": {
+          "expense_id": 33502419,
+          "recipient_id": -3,
+          "pay_to": "Someone Else",
+          "service_start": "2026-10-16",
+          "service_end": "2026-10-16",
+          "amount": 128.5,
+          "provider": "Northfield Imaging Center",
+          "category": "Medical",
+          "description": "Left wrist X-ray, two views, after a soccer fall"
+        }
+      }
+    }
+  ]
+}

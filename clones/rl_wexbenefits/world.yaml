@@ -1,0 +1,433 @@
+# World for rl_wexbenefits. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/chat.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_wexbenefits
+extends: packs/chat.yaml
+generated:
+  generated_at: '2026-12-01T14:07:37Z'
+  fingerprint: 5d72e00bd5c83cfb75cef53118970e990e08fd62ac6222f2c9d7c32018f6dc0c
+  category: chat
+  category_reason: 'vocabulary scores {''health'': 4, ''chat'': 12, ''ticketing'': 0, ''mobility'': 0, ''travel'': 0, ''finance'':
+    4, ''payables'': 5}'
+  agent:
+    table: members
+    key: id
+    id: 1
+    source: login user 1 matched members.id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 1 files (e.g. frontend/lib/api.ts)
+  actors:
+  - table: members
+    key: id
+    name: null
+    count: 0
+    where: null
+    synthetic: true
+  blocks:
+    entity:
+    - table: authorized_representatives
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: bank_accounts
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: bank_institutions
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: banners
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: claim_cart_items
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: claim_denials
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: claims
+      rows: 48
+      owned_by_agent: true
+      tracked: true
+    - table: debit_card_purses
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: debit_cards
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: dependents
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: form_documents
+      rows: 12
+      owned_by_agent: false
+      tracked: false
+    - table: member_addresses
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: member_security_questions
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: member_tasks
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: members
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: messages
+      rows: 84
+      owned_by_agent: true
+      tracked: true
+    - table: notification_preferences
+      rows: 12
+      owned_by_agent: true
+      tracked: true
+    - table: payment_claims
+      rows: 45
+      owned_by_agent: false
+      tracked: true
+    - table: payments
+      rows: 32
+      owned_by_agent: true
+      tracked: true
+    - table: payout_methods
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: plan_administrators
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: plan_documents
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: plan_enrollments
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: promo_tiles
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: providers
+      rows: 7
+      owned_by_agent: true
+      tracked: true
+    - table: receipts
+      rows: 55
+      owned_by_agent: true
+      tracked: false
+    - table: statements
+      rows: 39
+      owned_by_agent: true
+      tracked: false
+    - table: tracked_expenses
+      rows: 5
+      owned_by_agent: true
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: bank_accounts
+      column: status
+      values:
+      - Active
+      code_values: []
+    - table: claim_cart_items
+      column: payee_state
+      values:
+      - IL
+      code_values: []
+    - table: claim_denials
+      column: status
+      values:
+      - Denied
+      code_values:
+      - Denied
+    - table: claims
+      column: claim_status
+      values:
+      - Denied
+      - Paid
+      code_values: []
+    - table: claims
+      column: receipt_status
+      values:
+      - New Needed
+      - Received
+      code_values: []
+    - table: claims
+      column: payee_state
+      values: []
+      code_values: []
+    - table: debit_card_purses
+      column: status
+      values:
+      - Active
+      code_values:
+      - Active
+    - table: debit_cards
+      column: status
+      values:
+      - Active
+      code_values: []
+    - table: members
+      column: marital_status
+      values:
+      - Single
+      code_values: []
+    - table: payments
+      column: status
+      values:
+      - Paid
+      code_values: []
+    quantity:
+    - table: claim_cart_items
+      column: amount
+      counter: false
+    - table: claim_denials
+      column: amount
+      counter: false
+    - table: claims
+      column: claim_amount
+      counter: false
+    - table: claims
+      column: paid_amount
+      counter: false
+    - table: claims
+      column: pending_amount
+      counter: false
+    - table: claims
+      column: denied_amount
+      counter: false
+    - table: claims
+      column: mileage_rate
+      counter: false
+    - table: claims
+      column: denied_amount_eligible
+      counter: false
+    - table: payment_claims
+      column: amount
+      counter: false
+    - table: payments
+      column: amount
+      counter: false
+    - table: tracked_expenses
+      column: amount
+      counter: false
+    - table: tracked_expenses
+      column: paid_amount
+      counter: false
+    - table: tracked_expenses
+      column: billed_amount
+      counter: false
+    time_window:
+    - table: authorized_representatives
+      column: birth_date
+      end: false
+    - table: claim_cart_items
+      column: created_at
+      end: false
+    - table: claim_cart_items
+      column: updated_at
+      end: false
+    - table: claim_cart_items
+      column: service_start
+      end: false
+    - table: claim_cart_items
+      column: service_end
+      end: false
+    - table: claim_denials
+      column: status_date
+      end: false
+    - table: claims
+      column: service_start
+      end: false
+    - table: claims
+      column: service_end
+      end: false
+    - table: claims
+      column: submitted_date
+      end: false
+    - table: debit_cards
+      column: expires_on
+      end: true
+    - table: debit_cards
+      column: effective_on
+      end: false
+    - table: debit_cards
+      column: replacement_ordered_on
+      end: false
+    - table: dependents
+      column: birth_date
+      end: false
+    - table: dependents
+      column: card_requested_on
+      end: false
+    - table: member_tasks
+      column: created_at
+      end: false
+    - table: members
+      column: account_status_effective_date
+      end: false
+    - table: members
+      column: last_login_at
+      end: false
+    - table: members
+      column: created_at
+      end: false
+    - table: members
+      column: updated_at
+      end: false
+    - table: members
+      column: current_login_at
+      end: false
+    - table: messages
+      column: sent_at
+      end: false
+    - table: payments
+      column: payment_date
+      end: false
+    - table: plan_enrollments
+      column: plan_start
+      end: false
+    - table: plan_enrollments
+      column: plan_end
+      end: false
+    - table: plan_enrollments
+      column: plan_initialize_date
+      end: false
+    - table: plan_enrollments
+      column: effective_date
+      end: false
+    - table: plan_enrollments
+      column: final_filing_date
+      end: false
+    - table: plan_enrollments
+      column: final_service_date
+      end: false
+    - table: plan_enrollments
+      column: employer_contribution_to_date
+      end: false
+    - table: plan_enrollments
+      column: contributions_to_date
+      end: false
+    - table: providers
+      column: created_at
+      end: false
+    - table: providers
+      column: updated_at
+      end: false
+    - table: receipts
+      column: uploaded_at
+      end: false
+    - table: statements
+      column: start_date
+      end: false
+    - table: statements
+      column: end_date
+      end: true
+    - table: tracked_expenses
+      column: service_date
+      end: false
+    - table: tracked_expenses
+      column: received_date
+      end: false
+    actor:
+    - table: members
+      rows: 1
+  processes:
+  - name: drift:claim_denials.amount
+    kind: drift
+    table: claim_denials
+    column: amount
+    confidence: 0.4
+    reason: amount is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:payment_claims.amount
+    kind: drift
+    table: payment_claims
+    column: amount
+    confidence: 0.4
+    reason: amount is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: expire:debit_cards.expires_on
+    kind: expire
+    table: debit_cards
+    column: expires_on
+    confidence: 0.65
+    reason: expires_on is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_on
+      where: '"member_id" IS NOT 1'
+      order:
+      - expires_on
+      - id
+    params: {}
+    enabled: true
+  skipped:
+  - table: form_documents
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: receipts
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: statements
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: bank_accounts
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: claim_cart_items
+    reason: payee_state is the agent's own state and no one else is linked to the row
+  - table: claims
+    reason: claim_status is the agent's own state and no one else is linked to the row
+  - table: claims
+    reason: receipt_status is the agent's own state and no one else is linked to the row
+  - table: claims
+    reason: payee_state is the agent's own state and no one else is linked to the row
+  - table: debit_cards
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: payments
+    reason: status is the agent's own state and no one else is linked to the row
+  notes:
+  - 'members holds only the agent: other members exist only as labels (world:member-<n>), never as rows'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

@@ -1,0 +1,961 @@
+# World for rl_slack. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/chat.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_slack
+extends: packs/chat.yaml
+generated:
+  generated_at: '2026-12-01T14:13:21Z'
+  fingerprint: 561551978443ff854b453fdb0293ec2b7840d5f85872135a6ef2750310c7c89a
+  category: chat
+  category_reason: set in clones.yaml
+  agent:
+    table: users
+    key: id
+    id: efa4dfb3-26cd-4556-b288-c1134a3b5151
+    source: GET /api/auth/me returned id 'efa4dfb3-26cd-4556-b288-c1134a3b5151', matched users.id
+    aliases:
+    - table: members
+      key: id
+      ids:
+      - c7eb67ed-05b5-43ee-bc4a-d5d3d8949042
+      - 7671a4de-97d0-4105-8bb0-7c7d3d204fa7
+      via: userId
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: reload
+  refresh_reason: focus re-fetch is off globally in frontend/components/convex-client-provider.tsx, frontend/components/query-provider.tsx
+  actors:
+  - table: channel_members
+    key: id
+    name: null
+    count: 86
+    where: null
+    synthetic: false
+  - table: conversation_members
+    key: id
+    name: null
+    count: 16
+    where: null
+    synthetic: false
+  - table: members
+    key: id
+    name: null
+    count: 14
+    where: '"id" NOT IN (''c7eb67ed-05b5-43ee-bc4a-d5d3d8949042'', ''7671a4de-97d0-4105-8bb0-7c7d3d204fa7'')'
+    synthetic: false
+  - table: users
+    key: id
+    name: name
+    count: 7
+    where: '"id" NOT IN (''efa4dfb3-26cd-4556-b288-c1134a3b5151'')'
+    synthetic: false
+  blocks:
+    entity:
+    - table: ChannelGroup
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: access_logs
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: accounts
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: activity_notifications
+      rows: 704
+      owned_by_agent: false
+      tracked: true
+    - table: bookmarks
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: bots
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: call_participants
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: calls
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: canvas_access
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: canvases
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: channel_members
+      rows: 86
+      owned_by_agent: false
+      tracked: true
+    - table: channel_notification_preferences
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: channels
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: conversation_members
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: conversations
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: custom_emoji
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: file_sections
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: file_stars
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: files
+      rows: 46
+      owned_by_agent: false
+      tracked: true
+    - table: hidden_users
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: huddle_participants
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: huddles
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: integration_logs
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: invitations
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: members
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: mentions
+      rows: 178
+      owned_by_agent: false
+      tracked: true
+    - table: message_drafts
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: messages
+      rows: 577
+      owned_by_agent: false
+      tracked: true
+    - table: pinned_items
+      rows: 32
+      owned_by_agent: false
+      tracked: true
+    - table: reactions
+      rows: 424
+      owned_by_agent: false
+      tracked: true
+    - table: reminders
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: saved_items
+      rows: 48
+      owned_by_agent: false
+      tracked: true
+    - table: scheduled_messages
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: sessions
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: shared_channel_invites
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: team_profile_fields
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: team_profile_sections
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: thread_subscriptions
+      rows: 170
+      owned_by_agent: false
+      tracked: true
+    - table: user_profile_values
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: usergroup_members
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: usergroups
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: users
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: verification_tokens
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: workspaces
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: accounts
+      column: session_state
+      values: []
+      code_values: []
+    - table: invitations
+      column: status
+      values: []
+      code_values: []
+    - table: members
+      column: status
+      values:
+      - Available
+      - Focus time
+      - Heads down coding
+      - In a meeting
+      - Lunch break
+      - On vacation
+      - Taking a break
+      - Working from home
+      code_values: []
+    - table: members
+      column: presenceStatus
+      values:
+      - ACTIVE
+      - AWAY
+      code_values: []
+    - table: saved_items
+      column: status
+      values:
+      - ARCHIVED
+      - COMPLETED
+      - IN_PROGRESS
+      code_values: []
+    - table: shared_channel_invites
+      column: status
+      values: []
+      code_values: []
+    quantity: []
+    time_window:
+    - table: ChannelGroup
+      column: createdAt
+      end: false
+    - table: ChannelGroup
+      column: updatedAt
+      end: false
+    - table: access_logs
+      column: dateFirst
+      end: false
+    - table: access_logs
+      column: dateLast
+      end: false
+    - table: accounts
+      column: expires_at
+      end: true
+    - table: activity_notifications
+      column: readAt
+      end: false
+    - table: activity_notifications
+      column: createdAt
+      end: false
+    - table: bookmarks
+      column: createdAt
+      end: false
+    - table: bookmarks
+      column: updatedAt
+      end: false
+    - table: bots
+      column: updatedAt
+      end: false
+    - table: call_participants
+      column: joinedAt
+      end: false
+    - table: call_participants
+      column: leftAt
+      end: false
+    - table: calls
+      column: dateStart
+      end: false
+    - table: calls
+      column: dateEnd
+      end: false
+    - table: calls
+      column: createdAt
+      end: false
+    - table: calls
+      column: updatedAt
+      end: false
+    - table: canvas_access
+      column: grantedAt
+      end: false
+    - table: canvases
+      column: createdAt
+      end: false
+    - table: canvases
+      column: updatedAt
+      end: false
+    - table: canvases
+      column: deletedAt
+      end: false
+    - table: channel_members
+      column: joinedAt
+      end: false
+    - table: channel_members
+      column: lastReadAt
+      end: false
+    - table: channel_members
+      column: invitedAt
+      end: false
+    - table: channel_members
+      column: leftAt
+      end: false
+    - table: channel_notification_preferences
+      column: mutedUntil
+      end: true
+    - table: channel_notification_preferences
+      column: createdAt
+      end: false
+    - table: channel_notification_preferences
+      column: updatedAt
+      end: false
+    - table: channels
+      column: createdAt
+      end: false
+    - table: channels
+      column: updatedAt
+      end: false
+    - table: channels
+      column: topicSetAt
+      end: false
+    - table: channels
+      column: purposeSetAt
+      end: false
+    - table: conversation_members
+      column: joinedAt
+      end: false
+    - table: conversation_members
+      column: lastViewedAt
+      end: false
+    - table: conversation_members
+      column: leftAt
+      end: false
+    - table: conversations
+      column: createdAt
+      end: false
+    - table: conversations
+      column: updatedAt
+      end: false
+    - table: conversations
+      column: topicSetAt
+      end: false
+    - table: custom_emoji
+      column: createdAt
+      end: false
+    - table: file_sections
+      column: createdAt
+      end: false
+    - table: file_stars
+      column: createdAt
+      end: false
+    - table: files
+      column: createdAt
+      end: false
+    - table: files
+      column: updatedAt
+      end: false
+    - table: files
+      column: publicSharedAt
+      end: false
+    - table: hidden_users
+      column: createdAt
+      end: false
+    - table: huddle_participants
+      column: joinedAt
+      end: false
+    - table: huddle_participants
+      column: leftAt
+      end: false
+    - table: huddle_participants
+      column: createdAt
+      end: false
+    - table: huddles
+      column: startedAt
+      end: false
+    - table: huddles
+      column: endedAt
+      end: false
+    - table: huddles
+      column: createdAt
+      end: false
+    - table: huddles
+      column: updatedAt
+      end: false
+    - table: integration_logs
+      column: date
+      end: false
+    - table: invitations
+      column: createdAt
+      end: false
+    - table: invitations
+      column: updatedAt
+      end: false
+    - table: members
+      column: startDate
+      end: false
+    - table: members
+      column: createdAt
+      end: false
+    - table: members
+      column: updatedAt
+      end: false
+    - table: members
+      column: dndNextExpiration
+      end: true
+    - table: members
+      column: dndSnoozeExpiration
+      end: true
+    - table: members
+      column: statusExpiration
+      end: true
+    - table: members
+      column: deactivatedAt
+      end: false
+    - table: mentions
+      column: readAt
+      end: false
+    - table: mentions
+      column: createdAt
+      end: false
+    - table: message_drafts
+      column: createdAt
+      end: false
+    - table: message_drafts
+      column: updatedAt
+      end: false
+    - table: messages
+      column: createdAt
+      end: false
+    - table: messages
+      column: updatedAt
+      end: false
+    - table: messages
+      column: pinnedAt
+      end: false
+    - table: messages
+      column: deletedAt
+      end: false
+    - table: messages
+      column: editedAt
+      end: false
+    - table: pinned_items
+      column: pinnedAt
+      end: false
+    - table: reactions
+      column: createdAt
+      end: false
+    - table: reminders
+      column: time
+      end: false
+    - table: reminders
+      column: completeTs
+      end: false
+    - table: reminders
+      column: createdAt
+      end: false
+    - table: saved_items
+      column: savedAt
+      end: false
+    - table: saved_items
+      column: reminderDate
+      end: false
+    - table: saved_items
+      column: updatedAt
+      end: false
+    - table: scheduled_messages
+      column: postAt
+      end: false
+    - table: scheduled_messages
+      column: createdAt
+      end: false
+    - table: scheduled_messages
+      column: updatedAt
+      end: false
+    - table: sessions
+      column: expires
+      end: true
+    - table: shared_channel_invites
+      column: createdAt
+      end: false
+    - table: shared_channel_invites
+      column: updatedAt
+      end: false
+    - table: shared_channel_invites
+      column: acceptedAt
+      end: false
+    - table: thread_subscriptions
+      column: subscribedAt
+      end: false
+    - table: thread_subscriptions
+      column: unsubscribedAt
+      end: false
+    - table: thread_subscriptions
+      column: lastReadAt
+      end: false
+    - table: user_profile_values
+      column: createdAt
+      end: false
+    - table: user_profile_values
+      column: updatedAt
+      end: false
+    - table: usergroup_members
+      column: addedAt
+      end: false
+    - table: usergroups
+      column: dateCreate
+      end: false
+    - table: usergroups
+      column: dateUpdate
+      end: false
+    - table: usergroups
+      column: dateDelete
+      end: false
+    - table: users
+      column: emailVerified
+      end: false
+    - table: users
+      column: createdAt
+      end: false
+    - table: users
+      column: updatedAt
+      end: false
+    - table: verification_tokens
+      column: expires
+      end: true
+    - table: workspaces
+      column: createdAt
+      end: false
+    - table: workspaces
+      column: updatedAt
+      end: false
+    actor:
+    - table: channel_members
+      rows: 86
+    - table: conversation_members
+      rows: 16
+    - table: members
+      rows: 16
+    - table: users
+      rows: 8
+  processes:
+  - name: advance:members.presenceStatus
+    kind: advance
+    table: members
+    column: presenceStatus
+    actor:
+      self: true
+    confidence: 0.75
+    reason: 'presence-like values [''ACTIVE'', ''AWAY'']: people come and go'
+    target:
+      where: ("id" NOT IN ('c7eb67ed-05b5-43ee-bc4a-d5d3d8949042', '7671a4de-97d0-4105-8bb0-7c7d3d204fa7'))
+      order:
+      - id
+    params:
+      cycle:
+      - ACTIVE
+      - AWAY
+    enabled: true
+  - name: cancel:saved_items.status
+    kind: cancel
+    table: saved_items
+    column: status
+    actor: &id001
+      table: members
+      others: true
+    confidence: 0.5
+    reason: IN_PROGRESS -> ARCHIVED
+    target:
+      where: '"status" IN (''IN_PROGRESS'')'
+      upcoming: savedAt
+      order:
+      - savedAt
+      - id
+    params:
+      set:
+        status: ARCHIVED
+    enabled: false
+  - name: advance:saved_items.status
+    kind: advance
+    table: saved_items
+    column: status
+    actor: *id001
+    confidence: 0.6
+    reason: IN_PROGRESS -> COMPLETED once savedAt has passed
+    target:
+      where: '"status" IN (''IN_PROGRESS'')'
+      due: savedAt
+      order:
+      - savedAt
+      - id
+    params:
+      set:
+        status: COMPLETED
+    enabled: true
+  - name: expire:accounts.expires_at
+    kind: expire
+    table: accounts
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: ("userId" IS NULL OR "userId" NOT IN ('efa4dfb3-26cd-4556-b288-c1134a3b5151'))
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:channel_notification_preferences.mutedUntil
+    kind: expire
+    table: channel_notification_preferences
+    column: mutedUntil
+    confidence: 0.65
+    reason: mutedUntil is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: mutedUntil
+      where: ("memberId" IS NULL OR "memberId" NOT IN ('c7eb67ed-05b5-43ee-bc4a-d5d3d8949042', '7671a4de-97d0-4105-8bb0-7c7d3d204fa7'))
+      order:
+      - mutedUntil
+      - id
+    params: {}
+    enabled: true
+  - name: expire:members.dndNextExpiration
+    kind: expire
+    table: members
+    column: dndNextExpiration
+    confidence: 0.65
+    reason: dndNextExpiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: dndNextExpiration
+      where: null
+      order:
+      - dndNextExpiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:members.dndSnoozeExpiration
+    kind: expire
+    table: members
+    column: dndSnoozeExpiration
+    confidence: 0.65
+    reason: dndSnoozeExpiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: dndSnoozeExpiration
+      where: null
+      order:
+      - dndSnoozeExpiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:members.statusExpiration
+    kind: expire
+    table: members
+    column: statusExpiration
+    confidence: 0.65
+    reason: statusExpiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: statusExpiration
+      where: null
+      order:
+      - statusExpiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:sessions.expires
+    kind: expire
+    table: sessions
+    column: expires
+    confidence: 0.65
+    reason: expires is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires
+      where: ("userId" IS NULL OR "userId" NOT IN ('efa4dfb3-26cd-4556-b288-c1134a3b5151'))
+      order:
+      - expires
+      - id
+    params: {}
+    enabled: true
+  - name: expire:verification_tokens.expires
+    kind: expire
+    table: verification_tokens
+    column: expires
+    confidence: 0.65
+    reason: expires is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires
+      where: null
+      order:
+      - expires
+      - identifier
+    params: {}
+    enabled: true
+  - name: arrival:activity_notifications
+    kind: arrival
+    table: activity_notifications
+    confidence: 0.7
+    reason: growing table (704 rows, createdAt); new rows come from other people
+    actor:
+      column: recipientMemberId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: createdAt
+    enabled: true
+  - name: arrival:channels
+    kind: arrival
+    table: channels
+    confidence: 0.7
+    reason: growing table (16 rows, createdAt); new rows come from other people
+    actor:
+      column: topicSetBy
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: createdAt
+    enabled: true
+  - name: arrival:conversations
+    kind: arrival
+    table: conversations
+    confidence: 0.7
+    reason: growing table (8 rows, createdAt); new rows come from other people
+    actor:
+      column: memberOneId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: createdAt
+    enabled: true
+  - name: arrival:files
+    kind: arrival
+    table: files
+    confidence: 0.7
+    reason: growing table (46 rows, createdAt); new rows come from other people; copies the messages written with it
+    actor:
+      column: memberId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - title
+      - content
+      - fileUrl
+    params:
+      mode: sibling
+      created: createdAt
+      children:
+      - table: messages
+        fk: fileId
+        created: createdAt
+    enabled: true
+  - name: arrival:mentions
+    kind: arrival
+    table: mentions
+    confidence: 0.7
+    reason: 'growing table (178 rows, createdAt); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
+    actor:
+      column: mentionedMemberId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: createdAt
+    enabled: false
+  - name: arrival:messages
+    kind: arrival
+    table: messages
+    confidence: 0.7
+    reason: growing table (577 rows, createdAt); new rows come from other people; copies the mentions written with it
+    actor:
+      column: memberId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: createdAt
+      children:
+      - table: mentions
+        fk: messageId
+        created: createdAt
+    enabled: true
+  - name: arrival:reactions
+    kind: arrival
+    table: reactions
+    confidence: 0.7
+    reason: growing table (424 rows, createdAt); new rows come from other people; copies the activity_notifications written
+      with it
+    actor:
+      column: memberId
+      table: members
+      others: true
+    target:
+      order:
+      - createdAt
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: createdAt
+      children:
+      - table: activity_notifications
+        fk: reactionId
+        created: createdAt
+    enabled: true
+  - name: talk:messages
+    kind: talk
+    table: messages
+    enabled: true
+    confidence: 0.6
+    params:
+      author: memberId
+      author_table: members
+      text: body
+      created: createdAt
+      containers:
+      - column: workspaceId
+        membership:
+          table: activity_notifications
+          container: workspaceId
+          person: recipientMemberId
+      - column: conversationId
+        membership:
+          table: activity_notifications
+          container: conversationId
+          person: recipientMemberId
+      - column: channelId
+        membership:
+          table: activity_notifications
+          container: channelId
+          person: recipientMemberId
+      - column: fileId
+        membership:
+          table: canvas_access
+          container: canvasId
+          person: grantedBy
+      mentions:
+        table: channel_members
+        message: lastReadMessageId
+        person: memberId
+    actor:
+      table: members
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  skipped:
+  - table: accounts
+    reason: session_state is the agent's own state and no one else is linked to the row
+  - table: invitations
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: shared_channel_invites
+    reason: status is the agent's own state and no one else is linked to the row
+  notes:
+  - login user 'UI1KYHGVEVM' from config not found in any people-like table; asking the clone's identity endpoint
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

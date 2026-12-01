@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-01 19:37",
+  "results": [
+    {
+      "process": "arrival:assets",
+      "kind": "arrival",
+      "pass": false,
+      "actor": "person-22",
+      "target": null,
+      "evidence": "SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: assets.project_id, assets.path\n[SQL: INSERT INTO \"assets\" (\"id\", \"project_id\", \"parent_id\", \"name\", \"path\", \"guid\", \"kind\", \"asset_type\", \"icon\", \"root\", \"size_bytes\", \"order_index\", \"depth\", \"is_expanded\", \"created_at\", \"modified_at\", \"ex",
+      "reason": "The write itself failed; see evidence. Fix the process in overrides or disable it.",
+      "setup": null,
+      "setup_endpoint": null,
+      "fire_at": "2026-12-01T14:07:13.086604+00:00",
+      "status": "fail"
+    },
+    {
+      "process": "arrival:cloud_projects",
+      "kind": "arrival",
+      "pass": false,
+      "actor": "person-11",
+      "target": null,
+      "evidence": "SqlError: (sqlite3.IntegrityError) UNIQUE constraint failed: cloud_projects.guid\n[SQL: INSERT INTO \"cloud_projects\" (\"id\", \"guid\", \"name\", \"organization\", \"created_at\") VALUES (9, '41dcc25a-1b31-5063-865c-d5e24ca89ec6', 'Tower Defence Jam', 'unity_F4153F3B379DBC9FC744', '2026-12-01 14:07:13.277211')",
+      "reason": "The write itself failed; see evidence. Fix the process in overrides or disable it.",
+      "setup": null,
+      "setup_endpoint": null,
+      "fire_at": "2026-12-01T14:07:13.277211+00:00",
+      "status": "fail"
+    }
+  ],
+  "drift": {
+    "openapi_changed": false,
+    "tables_changed": false,
+    "affected": []
+  },
+  "ui": null
+}

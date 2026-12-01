@@ -33,11 +33,14 @@ from world_driver.undo import revert  # noqa: E402
 from world_driver.world import load_world  # noqa: E402
 
 READ = """(spec) => {
-  const el = spec.css ? document.querySelector(spec.css)
+  let el = spec.css ? document.querySelector(spec.css)
     : [...document.querySelectorAll('body *')]
         .filter(e => e.innerText && e.innerText.replace(/\\s+/g, ' ').includes(spec.text))
         .sort((a, b) => a.innerText.length - b.innerText.length)[0];
+  for (let i = 0; el && i < (spec.up || 0); i++) el = el.parentElement;
   if (!el) return null;
+  if (spec.html) return el.outerHTML.replace(/src="[^"]*"/g, '').replace(/\\s+/g, ' ');
+  if (spec.last) return el.innerText.replace(/\\s+/g, ' ').trim().slice(-spec.last);
   return spec.attr ? el.getAttribute(spec.attr) : el.innerText.replace(/\\s+/g, ' ').trim();
 }"""
 
@@ -97,21 +100,57 @@ def main() -> int:
                     tgt["where"] = f"({tgt['where']}) AND ({step['fire']['where']})" if tgt.get("where") \
                         else step["fire"]["where"]
                 fired.append(eng.fire(proc, clone_now(world.clock, e), f"{proc['name']}#demo"))
+            reload_mode = world.refresh == "reload"  # the live script reloads by itself once the page is idle
             t0, after = time.time(), before
-            while time.time() - t0 < 10 and after == before:
+            while time.time() - t0 < (20 if reload_mode else 10) and (after == before or not after):
                 page.wait_for_timeout(250)
-                after = page.evaluate(READ, watch)
+                try:
+                    after = page.evaluate(READ, watch)
+                except Exception:  # mid-reload
+                    after = None
             seconds = round(time.time() - t0, 1)
+            page.wait_for_load_state("networkidle")
+            page.wait_for_timeout(1500)
+            try:
+                after = page.evaluate(READ, watch) or after  # the settled value, not a mid-reload blank
+            except Exception:
+                pass
             same_doc = page.evaluate("window.__wdDemoMark === 'same-document'")
+            if reload_mode and not same_doc:
+                same_doc = "reloaded by the live script (refresh: reload)"
             page.wait_for_timeout(600)
             page.screenshot(path=str(out / f"{step['name']}-after.png"))
-            ok = after != before and same_doc
+            ok = bool(after) and after != before and bool(same_doc)
+            if step.get("expect") == "event_text":  # the fired row's own text must be on the page now
+                texts = [str(v["value"]) for f in fired for k, v in (f.get("text") or {}).items()
+                         if not k.startswith("_") and v.get("value")]
+                body = page.evaluate("document.body.innerText")
+                def shown(t: str) -> str:  # rich-text JSON (e.g. {"ops": [{"insert": ...}]}) shows its strings
+                    try:
+                        leaves: list[str] = []
+
+                        def walk(x: Any) -> None:
+                            if isinstance(x, str):
+                                leaves.append(x)
+                            elif isinstance(x, dict):
+                                [walk(v) for v in x.values()]
+                            elif isinstance(x, list):
+                                [walk(v) for v in x]
+
+                        walk(json.loads(t))
+                        t = max(leaves, key=len) if leaves else t
+                    except (ValueError, TypeError):
+                        pass
+                    return t.strip().split("\n")[0][:60]
+
+                ok = ok and bool(texts) and all(shown(t) in body for t in texts)
             results.append({"step": step["name"], "page": step["page"], "before": before, "after": after,
                             "changed_in_s": seconds if after != before else None, "no_reload": same_doc,
                             "pass": ok, "events": [{k: f[k] for k in ("process", "status", "actor", "target", "note")}
                                                    for f in fired]})
-            print(f"{'PASS' if ok else 'FAIL'} {step['name']}: {before!r} -> {after!r} in {seconds}s, "
-                  f"no reload: {same_doc}")
+            show = (lambda v: (v[:70] + "...") if isinstance(v, str) and len(v) > 70 else v)
+            print(f"{'PASS' if ok else 'FAIL'} {step['name']}: {show(before)!r} -> {show(after)!r} in {seconds}s, "
+                  f"no manual reload: {same_doc}")
         browser.close()
     if not args.keep:
         undone = revert(client, client.since(start))

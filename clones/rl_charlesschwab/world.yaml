@@ -1,0 +1,4022 @@
+# World for rl_charlesschwab. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/finance.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_charlesschwab
+extends: packs/finance.yaml
+generated:
+  generated_at: '2026-12-01T14:16:56Z'
+  fingerprint: 23d4a08e6e716595581c1eeb71baf0ec643d0b19d13da2339c82e98558647cc8
+  category: finance
+  category_reason: 'vocabulary scores {''health'': 0, ''chat'': 29, ''ticketing'': 0, ''mobility'': 0, ''travel'': 1, ''finance'':
+    268, ''payables'': 1}'
+  agent:
+    table: clients
+    key: id
+    id: 1
+    source: login user 1 matched clients.id
+    aliases:
+    - table: beneficiary_profiles
+      key: id
+      ids:
+      - 1
+      - 2
+      - 3
+      - 4
+      via: client_id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 10 files (e.g. frontend/components/accounts/SummarySettings/SummarySettingsDialog.tsx,
+    frontend/components/messages/MessageDialog/MessageDialog.tsx, frontend/components/research/ResearchHeader/ResearchHeader.tsx)
+  actors:
+  - table: account_access_invitations
+    key: id
+    name: first_name
+    count: 2
+    where: null
+    synthetic: false
+  - table: company_executives
+    key: id
+    name: first_name
+    count: 1757
+    where: null
+    synthetic: false
+  - table: legacy_index_members
+    key: id
+    name: null
+    count: 144
+    where: null
+    synthetic: false
+  - table: clients
+    key: id
+    name: null
+    count: 0
+    where: null
+    synthetic: true
+  blocks:
+    entity:
+    - table: account_access_invitations
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: account_access_roles
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: account_alert_preferences
+      rows: 15
+      owned_by_agent: false
+      tracked: true
+    - table: account_applications
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: account_beneficiaries
+      rows: 7
+      owned_by_agent: true
+      tracked: true
+    - table: account_documents
+      rows: 269
+      owned_by_agent: false
+      tracked: false
+    - table: account_groups
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: account_transfer_requests
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: account_value_snapshots
+      rows: 3767
+      owned_by_agent: false
+      tracked: true
+    - table: accounts
+      rows: 5
+      owned_by_agent: true
+      tracked: true
+    - table: aggregation_institutions
+      rows: 148
+      owned_by_agent: false
+      tracked: true
+    - table: alert_channel_preferences
+      rows: 9
+      owned_by_agent: true
+      tracked: true
+    - table: assistant_intents
+      rows: 38
+      owned_by_agent: false
+      tracked: true
+    - table: assistant_sessions
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: assistant_turns
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: beneficiary_profiles
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: bond_attributes
+      rows: 761
+      owned_by_agent: false
+      tracked: true
+    - table: bond_bid_requests
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: bond_descriptions
+      rows: 905
+      owned_by_agent: false
+      tracked: true
+    - table: bond_ladder_saved_ladders
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: bond_offerings
+      rows: 944
+      owned_by_agent: false
+      tracked: true
+    - table: bond_quotes
+      rows: 575
+      owned_by_agent: false
+      tracked: true
+    - table: bond_trades
+      rows: 26748
+      owned_by_agent: false
+      tracked: true
+    - table: bond_yield_cells
+      rows: 169
+      owned_by_agent: false
+      tracked: true
+    - table: cash_interest_rates
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: check_request_details
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: client_portfolio_accounts
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: client_portfolio_osh_accounts
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: client_portfolios
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: client_theme_holdings
+      rows: 32
+      owned_by_agent: false
+      tracked: true
+    - table: client_themes
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: clients
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: company_details
+      rows: 41
+      owned_by_agent: false
+      tracked: true
+    - table: company_executives
+      rows: 1757
+      owned_by_agent: false
+      tracked: true
+    - table: company_profiles
+      rows: 355
+      owned_by_agent: false
+      tracked: true
+    - table: external_banks
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: financial_plans
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: investing_themes
+      rows: 45
+      owned_by_agent: false
+      tracked: true
+    - table: ipo_agreement_acceptances
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: ipo_agreements
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: ipo_cotps
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: ipo_offerings
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: ipo_questionnaires
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_cfra_strategies
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_companies_in_news
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_earnings_surprises
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_etf_categories
+      rows: 15
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_etf_category_funds
+      rows: 67
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_etf_overview_tiles
+      rows: 62
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_faq_items
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_fund_category_leaders
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_holding_headlines
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_idea_etf_rows
+      rows: 15
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_ideas_reports
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_index_members
+      rows: 144
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_industries_rail_reports
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_countries
+      rows: 45
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_country_groups
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_country_profiles
+      rows: 45
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_cross_rates
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_currencies
+      rows: 30
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_currency_moves
+      rows: 145
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_currency_points
+      rows: 19025
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_holdings
+      rows: 1092
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_most_actives
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_report_links
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_sector_weights
+      rows: 495
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_seri_matches
+      rows: 135
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_intl_seri_stocks
+      rows: 3779
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_market_etfs
+      rows: 15
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_morningstar_categories
+      rows: 88
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_news_feed_items
+      rows: 88
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_news_mentions
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_news_report_slots
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_news_symbols
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_page_disclosures
+      rows: 469
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_pages
+      rows: 56
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_peer_companies
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: legacy_rating_change_listings
+      rows: 87
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_report_links
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_schwab_etf_groups
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_schwab_etfs
+      rows: 35
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_schwab_fund_pages
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_schwab_fund_rows
+      rows: 315
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_schwab_fund_tables
+      rows: 29
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_screener_criteria
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_sector_performance
+      rows: 30
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_ser_charts
+      rows: 1228
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_ser_period_options
+      rows: 1532
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_ser_returns
+      rows: 6140
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_ser_stock_returns
+      rows: 2750
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_list_rows
+      rows: 128
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_lists
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_peer_rows
+      rows: 14
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_picks
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_snapshot_news
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_snapshots
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_stock_tiles
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_video_slots
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: legacy_videos
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: market_indices
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: moodys_bond_reports
+      rows: 275
+      owned_by_agent: false
+      tracked: true
+    - table: mortality_rates
+      rows: 242
+      owned_by_agent: false
+      tracked: true
+    - table: muni_new_issue_securities
+      rows: 152
+      owned_by_agent: false
+      tracked: true
+    - table: muni_new_issues
+      rows: 29
+      owned_by_agent: false
+      tracked: true
+    - table: option_quotes
+      rows: 415032
+      owned_by_agent: false
+      tracked: true
+    - table: order_lots
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: orders
+      rows: 61
+      owned_by_agent: true
+      tracked: true
+    - table: paperless_preferences
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: payment_feature_orders
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_asset_classes
+      rows: 70
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_excluded_holdings
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_model_targets
+      rows: 341
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_osh_accounts
+      rows: 9
+      owned_by_agent: true
+      tracked: true
+    - table: pcu_osh_positions
+      rows: 27
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_sector_benchmarks
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: pcu_target_models
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: plan_colleges
+      rows: 5490
+      owned_by_agent: false
+      tracked: true
+    - table: plan_goal_images
+      rows: 177
+      owned_by_agent: false
+      tracked: false
+    - table: positions
+      rows: 54
+      owned_by_agent: false
+      tracked: true
+    - table: price_bar_packs
+      rows: 20722
+      owned_by_agent: false
+      tracked: false
+    - table: price_bars
+      rows: 2159333
+      owned_by_agent: false
+      tracked: true
+    - table: proxy_events
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: real_estate_assets
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: realized_lots
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: research_article_terms
+      rows: 80714
+      owned_by_agent: false
+      tracked: true
+    - table: research_articles
+      rows: 2696
+      owned_by_agent: false
+      tracked: true
+    - table: research_chart_trading_days
+      rows: 7809
+      owned_by_agent: false
+      tracked: true
+    - table: research_fund_holding_sorts
+      rows: 2656
+      owned_by_agent: false
+      tracked: true
+    - table: research_fund_holdings
+      rows: 6862
+      owned_by_agent: false
+      tracked: true
+    - table: research_fund_performance
+      rows: 293
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_breadth
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_calendar_days
+      rows: 598
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_calendar_events
+      rows: 1240
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_chart_indices
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_economic_events
+      rows: 221
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_future_bars
+      rows: 5754
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_future_quotes
+      rows: 25
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_futures
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_index_periods
+      rows: 44
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_index_rows
+      rows: 75
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_index_tabs
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_movers
+      rows: 2574
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_network_airings
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_news_mentions
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_news_top_searches
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_rating_changes
+      rows: 1067
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_sector_bars
+      rows: 64153
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_sector_companies
+      rows: 5456
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_sector_heatmap
+      rows: 44
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_sector_nodes
+      rows: 251
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_sector_stock_list_items
+      rows: 67
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_ser_scorecard_disclosures
+      rows: 1508
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_ser_scorecards
+      rows: 5485
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_volatility_bands
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_volatility_insights
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: research_markets_volatility_points
+      rows: 2297
+      owned_by_agent: false
+      tracked: true
+    - table: research_metrics
+      rows: 534102
+      owned_by_agent: false
+      tracked: true
+    - table: research_money_funds
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: research_option_chains
+      rows: 287
+      owned_by_agent: false
+      tracked: true
+    - table: research_option_expirations
+      rows: 3193
+      owned_by_agent: false
+      tracked: true
+    - table: research_option_strategy_feeds
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: research_option_strategy_groups
+      rows: 64
+      owned_by_agent: false
+      tracked: true
+    - table: research_option_strategy_rows
+      rows: 4032
+      owned_by_agent: false
+      tracked: true
+    - table: research_reports
+      rows: 4114
+      owned_by_agent: false
+      tracked: false
+    - table: research_security_grid_rows
+      rows: 156780
+      owned_by_agent: false
+      tracked: true
+    - table: research_security_grids
+      rows: 36604
+      owned_by_agent: false
+      tracked: true
+    - table: research_security_images
+      rows: 1202
+      owned_by_agent: false
+      tracked: false
+    - table: research_security_peers
+      rows: 1402
+      owned_by_agent: false
+      tracked: true
+    - table: research_security_profiles
+      rows: 7290
+      owned_by_agent: false
+      tracked: true
+    - table: research_security_series
+      rows: 83224
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_compare_indexes
+      rows: 30
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_compare_payloads
+      rows: 65
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_compare_rows
+      rows: 456
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_compare_sector_lists
+      rows: 289
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_fund_finder_criteria
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_fund_finder_funds
+      rows: 11181
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_fund_finder_options
+      rows: 1266
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_rating_change_reports
+      rows: 611
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_saved_comparisons
+      rows: 5
+      owned_by_agent: true
+      tracked: true
+    - table: research_tools_screener_fields
+      rows: 420
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_recent_criteria
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: research_tools_screener_screen_criteria
+      rows: 321
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_screens
+      rows: 56
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_securities
+      rows: 9269
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_tokens
+      rows: 102949
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_values
+      rows: 433673
+      owned_by_agent: false
+      tracked: true
+    - table: research_tools_screener_views
+      rows: 26
+      owned_by_agent: false
+      tracked: true
+    - table: search_answers
+      rows: 930
+      owned_by_agent: false
+      tracked: true
+    - table: search_documents
+      rows: 1728
+      owned_by_agent: false
+      tracked: true
+    - table: search_history
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: search_phrases
+      rows: 3392
+      owned_by_agent: false
+      tracked: true
+    - table: search_term_answers
+      rows: 1821
+      owned_by_agent: false
+      tracked: true
+    - table: search_term_results
+      rows: 5146
+      owned_by_agent: false
+      tracked: true
+    - table: search_terms
+      rows: 967
+      owned_by_agent: false
+      tracked: true
+    - table: secure_message_files
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: secure_messages
+      rows: 11
+      owned_by_agent: false
+      tracked: true
+    - table: securities
+      rows: 7301
+      owned_by_agent: false
+      tracked: true
+    - table: security_alert_rules
+      rows: 23
+      owned_by_agent: false
+      tracked: true
+    - table: security_alerts
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: security_disclosure_codes
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: security_disclosures
+      rows: 387
+      owned_by_agent: false
+      tracked: true
+    - table: security_events
+      rows: 9842
+      owned_by_agent: false
+      tracked: true
+    - table: specialist_contact_requests
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: stock_bond_alert_settings
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: tax_lots
+      rows: 56
+      owned_by_agent: false
+      tracked: true
+    - table: theme_constituents
+      rows: 1076
+      owned_by_agent: false
+      tracked: true
+    - table: theme_returns
+      rows: 76455
+      owned_by_agent: false
+      tracked: true
+    - table: theme_sector_groups
+      rows: 188
+      owned_by_agent: false
+      tracked: true
+    - table: transactions
+      rows: 279
+      owned_by_agent: false
+      tracked: true
+    - table: transfers
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: treasury_auctions
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: trusted_contacts
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: trusted_devices
+      rows: 8
+      owned_by_agent: true
+      tracked: true
+    - table: user_preferences
+      rows: 41
+      owned_by_agent: true
+      tracked: true
+    - table: watchlist_items
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: watchlists
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: wire_transfer_details
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: account_applications
+      column: status
+      values:
+      - draft
+      code_values:
+      - draft
+      - submitted
+    - table: account_transfer_requests
+      column: status
+      values:
+      - submitted
+      code_values:
+      - submitted
+    - table: accounts
+      column: account_state
+      values:
+      - OK
+      code_values: []
+    - table: aggregation_institutions
+      column: wire_state
+      values:
+      - AL
+      - AZ
+      - CA
+      - DE
+      - IL
+      - MN
+      - NC
+      - NY
+      - OH
+      - PA
+      - RI
+      - SD
+      - TX
+      - UT
+      - VA
+      code_values: []
+    - table: assistant_sessions
+      column: survey_status
+      values:
+      - declined
+      code_values: []
+    - table: bond_bid_requests
+      column: final_status
+      values: []
+      code_values: []
+    - table: client_themes
+      column: status
+      values:
+      - invested
+      code_values:
+      - customized
+      - invested
+    - table: clients
+      column: marital_status
+      values:
+      - Single
+      code_values: []
+    - table: clients
+      column: employment_status
+      values:
+      - Employed
+      code_values: []
+    - table: external_banks
+      column: status
+      values:
+      - linked
+      - pending
+      code_values:
+      - pending
+    - table: ipo_offerings
+      column: phase
+      values:
+      - AFFIRM_CLOSED
+      - ALLOCATED
+      - CLOSED
+      - OPEN
+      - PRICED
+      code_values:
+      - CLOSED
+      - OPEN
+    - table: orders
+      column: status
+      values:
+      - filled
+      - open
+      - saved
+      code_values:
+      - all
+      - canceled
+      - closed
+      - filled
+      - open
+      - saved
+    - table: payment_feature_orders
+      column: status
+      values:
+      - fulfilled
+      code_values:
+      - fulfilled
+    - table: proxy_events
+      column: status
+      values: []
+      code_values: []
+    - table: research_markets_index_periods
+      column: market_status
+      values:
+      - Closed
+      code_values: []
+    - table: research_markets_sector_stock_list_items
+      column: ser_rating_status
+      values:
+      - added
+      - nochange
+      code_values: []
+    - table: securities
+      column: security_status
+      values:
+      - Closed
+      code_values: []
+    - table: transfers
+      column: status
+      values:
+      - pending
+      code_values:
+      - cancelled
+      - pending
+      - submitted
+    quantity:
+    - table: account_beneficiaries
+      column: dollar_amount
+      counter: false
+    - table: account_documents
+      column: page_count
+      counter: true
+    - table: account_value_snapshots
+      column: total_value
+      counter: false
+    - table: accounts
+      column: cash_balance
+      counter: false
+    - table: assistant_sessions
+      column: survey_rating
+      counter: false
+    - table: bond_ladder_saved_ladders
+      column: min_price
+      counter: false
+    - table: bond_ladder_saved_ladders
+      column: max_price
+      counter: false
+    - table: bond_offerings
+      column: price
+      counter: false
+    - table: bond_quotes
+      column: price
+      counter: false
+    - table: bond_trades
+      column: price
+      counter: false
+    - table: bond_trades
+      column: yield_pct
+      counter: false
+    - table: bond_yield_cells
+      column: yield_pct
+      counter: false
+    - table: cash_interest_rates
+      column: minimum_balance
+      counter: false
+    - table: cash_interest_rates
+      column: interest_rate
+      counter: false
+    - table: check_request_details
+      column: fee
+      counter: false
+    - table: client_themes
+      column: invested_amount
+      counter: false
+    - table: investing_themes
+      column: day_change_pct
+      counter: false
+    - table: ipo_offerings
+      column: price_low
+      counter: false
+    - table: ipo_offerings
+      column: price_high
+      counter: false
+    - table: ipo_offerings
+      column: effective_price
+      counter: false
+    - table: legacy_companies_in_news
+      column: change_pct
+      counter: false
+    - table: legacy_companies_in_news
+      column: change_since_pct
+      counter: false
+    - table: legacy_etf_categories
+      column: ytd_pct
+      counter: false
+    - table: legacy_etf_categories
+      column: fund_count
+      counter: true
+    - table: legacy_etf_overview_tiles
+      column: return_pct
+      counter: false
+    - table: legacy_fund_category_leaders
+      column: return_pct
+      counter: false
+    - table: legacy_holding_headlines
+      column: change_pct
+      counter: false
+    - table: legacy_holding_headlines
+      column: change_since_pct
+      counter: false
+    - table: legacy_idea_etf_rows
+      column: ytd_pct
+      counter: false
+    - table: legacy_idea_etf_rows
+      column: change_pct
+      counter: false
+    - table: legacy_intl_country_profiles
+      column: price_sales
+      counter: false
+    - table: legacy_intl_country_profiles
+      column: price_cash_flow
+      counter: false
+    - table: legacy_intl_country_profiles
+      column: price_book
+      counter: false
+    - table: legacy_intl_country_profiles
+      column: return_on_equity_pct
+      counter: false
+    - table: legacy_intl_country_profiles
+      column: dividend_yield_pct
+      counter: false
+    - table: legacy_intl_cross_rates
+      column: rate
+      counter: false
+    - table: legacy_intl_currencies
+      column: usd_rate
+      counter: false
+    - table: legacy_intl_currency_moves
+      column: change_pct
+      counter: false
+    - table: legacy_intl_holdings
+      column: price
+      counter: false
+    - table: legacy_intl_holdings
+      column: exposure_pct
+      counter: false
+    - table: legacy_intl_holdings
+      column: index_weight_pct
+      counter: false
+    - table: legacy_intl_most_actives
+      column: change_pct
+      counter: false
+    - table: legacy_intl_sector_weights
+      column: weight_pct
+      counter: false
+    - table: legacy_intl_seri_matches
+      column: match_count
+      counter: true
+    - table: legacy_market_etfs
+      column: change_1m_pct
+      counter: false
+    - table: legacy_news_mentions
+      column: change_pct
+      counter: false
+    - table: legacy_news_symbols
+      column: change_pct
+      counter: false
+    - table: legacy_sector_performance
+      column: change_pct
+      counter: false
+    - table: legacy_ser_charts
+      column: avg_pct
+      counter: false
+    - table: legacy_ser_returns
+      column: return_pct
+      counter: false
+    - table: legacy_ser_stock_returns
+      column: price_start
+      counter: false
+    - table: legacy_ser_stock_returns
+      column: price_end
+      counter: false
+    - table: legacy_ser_stock_returns
+      column: return_pct
+      counter: false
+    - table: legacy_stock_list_rows
+      column: price_change_ytd
+      counter: false
+    - table: legacy_stock_list_rows
+      column: price_book
+      counter: false
+    - table: legacy_stock_list_rows
+      column: price_sales
+      counter: false
+    - table: legacy_stock_picks
+      column: change_pct
+      counter: false
+    - table: legacy_stock_snapshots
+      column: change_pct
+      counter: false
+    - table: muni_new_issue_securities
+      column: call_price
+      counter: false
+    - table: muni_new_issue_securities
+      column: price
+      counter: false
+    - table: option_quotes
+      column: open_price
+      counter: false
+    - table: option_quotes
+      column: change_pct
+      counter: false
+    - table: option_quotes
+      column: mark_change_pct
+      counter: false
+    - table: orders
+      column: dollar_amount
+      counter: false
+    - table: orders
+      column: limit_price
+      counter: false
+    - table: orders
+      column: stop_price
+      counter: false
+    - table: orders
+      column: trail_amount
+      counter: false
+    - table: orders
+      column: estimated_amount
+      counter: false
+    - table: orders
+      column: industry_fee
+      counter: false
+    - table: orders
+      column: fill_price
+      counter: false
+    - table: orders
+      column: trigger_price
+      counter: false
+    - table: orders
+      column: walk_start_price
+      counter: false
+    - table: orders
+      column: walk_end_price
+      counter: false
+    - table: orders
+      column: walk_price_increment
+      counter: false
+    - table: pcu_model_targets
+      column: percent
+      counter: false
+    - table: pcu_osh_accounts
+      column: total_value
+      counter: false
+    - table: pcu_osh_accounts
+      column: cost_basis
+      counter: false
+    - table: pcu_osh_positions
+      column: purchase_price
+      counter: false
+    - table: pcu_osh_positions
+      column: total_purchase_cost
+      counter: false
+    - table: pcu_osh_positions
+      column: percent
+      counter: false
+    - table: pcu_osh_positions
+      column: coupon_rate
+      counter: false
+    - table: plan_colleges
+      column: total_costs
+      counter: false
+    - table: positions
+      column: cost_basis
+      counter: false
+    - table: real_estate_assets
+      column: loan_balance
+      counter: false
+    - table: realized_lots
+      column: closing_price
+      counter: false
+    - table: realized_lots
+      column: cost_basis
+      counter: false
+    - table: research_markets_calendar_days
+      column: event_count
+      counter: true
+    - table: research_markets_calendar_events
+      column: amount
+      counter: false
+    - table: research_markets_calendar_events
+      column: revenue_pct
+      counter: false
+    - table: research_markets_future_quotes
+      column: last_price
+      counter: false
+    - table: research_markets_future_quotes
+      column: last_change_percent
+      counter: false
+    - table: research_markets_index_rows
+      column: change_pct
+      counter: false
+    - table: research_markets_movers
+      column: price_last
+      counter: false
+    - table: research_markets_movers
+      column: price_change
+      counter: false
+    - table: research_markets_movers
+      column: price_change_percent
+      counter: false
+    - table: research_markets_movers
+      column: price_low_52week
+      counter: false
+    - table: research_markets_movers
+      column: price_high_52week
+      counter: false
+    - table: research_markets_rating_changes
+      column: price_target
+      counter: false
+    - table: research_markets_sector_companies
+      column: price_book
+      counter: false
+    - table: research_markets_sector_companies
+      column: price_earnings_ttm
+      counter: false
+    - table: research_markets_sector_companies
+      column: price_sales_fy
+      counter: false
+    - table: research_markets_sector_companies
+      column: price_change_1day
+      counter: false
+    - table: research_markets_sector_companies
+      column: price_change_pct_1day
+      counter: false
+    - table: research_markets_sector_heatmap
+      column: change_pct
+      counter: false
+    - table: research_markets_sector_nodes
+      column: total_count
+      counter: true
+    - table: research_markets_sector_nodes
+      column: price_book
+      counter: false
+    - table: research_markets_sector_nodes
+      column: price_earnings_ttm
+      counter: false
+    - table: research_markets_sector_nodes
+      column: price_sales_fy
+      counter: false
+    - table: research_markets_ser_scorecards
+      column: important_disclosure_count
+      counter: true
+    - table: research_option_chains
+      column: underlying_price
+      counter: false
+    - table: research_option_strategy_feeds
+      column: underlying_price
+      counter: false
+    - table: research_option_strategy_feeds
+      column: interest_rate
+      counter: false
+    - table: research_reports
+      column: price_target
+      counter: false
+    - table: research_reports
+      column: weighted_average_score
+      counter: false
+    - table: research_security_profiles
+      column: iiv_price
+      counter: false
+    - table: research_security_profiles
+      column: iiv_change_pct
+      counter: false
+    - table: research_security_profiles
+      column: total_net_assets
+      counter: false
+    - table: research_security_profiles
+      column: total_holdings
+      counter: false
+    - table: research_security_profiles
+      column: total_assets
+      counter: false
+    - table: research_security_profiles
+      column: regular_last_price
+      counter: false
+    - table: research_security_profiles
+      column: regular_percent_change
+      counter: false
+    - table: research_tools_fund_finder_funds
+      column: rating
+      counter: false
+    - table: research_tools_fund_finder_funds
+      column: transaction_fee
+      counter: false
+    - table: secure_messages
+      column: severity_score
+      counter: false
+    - table: securities
+      column: last_price
+      counter: false
+    - table: securities
+      column: open_price
+      counter: false
+    - table: securities
+      column: morningstar_rating
+      counter: false
+    - table: security_events
+      column: annual_rate
+      counter: false
+    - table: security_events
+      column: beat_pct
+      counter: false
+    - table: tax_lots
+      column: cost_per_share
+      counter: false
+    - table: transactions
+      column: price
+      counter: false
+    - table: transactions
+      column: amount
+      counter: false
+    - table: transfers
+      column: amount
+      counter: false
+    - table: transfers
+      column: federal_percent
+      counter: false
+    - table: transfers
+      column: state_percent
+      counter: false
+    - table: watchlist_items
+      column: cost_per_share
+      counter: false
+    - table: wire_transfer_details
+      column: fee
+      counter: false
+    time_window:
+    - table: account_access_invitations
+      column: expires_at
+      end: true
+    - table: account_access_invitations
+      column: created_at
+      end: false
+    - table: account_access_invitations
+      column: updated_at
+      end: false
+    - table: account_access_roles
+      column: created_at
+      end: false
+    - table: account_access_roles
+      column: updated_at
+      end: false
+    - table: account_alert_preferences
+      column: created_at
+      end: false
+    - table: account_alert_preferences
+      column: updated_at
+      end: false
+    - table: account_applications
+      column: submitted_at
+      end: false
+    - table: account_applications
+      column: created_at
+      end: false
+    - table: account_applications
+      column: updated_at
+      end: false
+    - table: account_beneficiaries
+      column: created_at
+      end: false
+    - table: account_beneficiaries
+      column: updated_at
+      end: false
+    - table: account_documents
+      column: document_date
+      end: false
+    - table: account_groups
+      column: created_at
+      end: false
+    - table: account_groups
+      column: updated_at
+      end: false
+    - table: account_transfer_requests
+      column: estimated_completion
+      end: false
+    - table: account_transfer_requests
+      column: created_at
+      end: false
+    - table: account_transfer_requests
+      column: updated_at
+      end: false
+    - table: account_value_snapshots
+      column: as_of
+      end: false
+    - table: account_value_snapshots
+      column: created_at
+      end: false
+    - table: account_value_snapshots
+      column: updated_at
+      end: false
+    - table: accounts
+      column: opened_on
+      end: false
+    - table: accounts
+      column: created_at
+      end: false
+    - table: accounts
+      column: updated_at
+      end: false
+    - table: alert_channel_preferences
+      column: created_at
+      end: false
+    - table: alert_channel_preferences
+      column: updated_at
+      end: false
+    - table: assistant_sessions
+      column: created_at
+      end: false
+    - table: assistant_sessions
+      column: updated_at
+      end: false
+    - table: assistant_turns
+      column: created_at
+      end: false
+    - table: beneficiary_profiles
+      column: date_of_birth
+      end: false
+    - table: beneficiary_profiles
+      column: created_at
+      end: false
+    - table: beneficiary_profiles
+      column: updated_at
+      end: false
+    - table: bond_bid_requests
+      column: requested_at
+      end: false
+    - table: bond_bid_requests
+      column: ready_at
+      end: false
+    - table: bond_bid_requests
+      column: expires_at
+      end: true
+    - table: bond_bid_requests
+      column: created_at
+      end: false
+    - table: bond_bid_requests
+      column: updated_at
+      end: false
+    - table: bond_ladder_saved_ladders
+      column: saved_at
+      end: false
+    - table: bond_offerings
+      column: maturity_date
+      end: false
+    - table: bond_offerings
+      column: settlement_date
+      end: false
+    - table: bond_trades
+      column: traded_at
+      end: false
+    - table: bond_yield_cells
+      column: maturity_from
+      end: false
+    - table: bond_yield_cells
+      column: maturity_to
+      end: false
+    - table: cash_interest_rates
+      column: effective_on
+      end: false
+    - table: check_request_details
+      column: second_issue_date
+      end: false
+    - table: check_request_details
+      column: end_date
+      end: true
+    - table: client_portfolios
+      column: created_at
+      end: false
+    - table: client_themes
+      column: created_at
+      end: false
+    - table: client_themes
+      column: updated_at
+      end: false
+    - table: client_themes
+      column: purchased_on
+      end: false
+    - table: clients
+      column: date_of_birth
+      end: false
+    - table: clients
+      column: created_at
+      end: false
+    - table: clients
+      column: updated_at
+      end: false
+    - table: clients
+      column: password_updated_at
+      end: false
+    - table: company_profiles
+      column: rating_date
+      end: false
+    - table: external_banks
+      column: created_at
+      end: false
+    - table: external_banks
+      column: updated_at
+      end: false
+    - table: financial_plans
+      column: updated_at
+      end: false
+    - table: investing_themes
+      column: inception_date
+      end: false
+    - table: investing_themes
+      column: research_updated_on
+      end: false
+    - table: investing_themes
+      column: created_at
+      end: false
+    - table: investing_themes
+      column: updated_at
+      end: false
+    - table: ipo_agreement_acceptances
+      column: accepted_at
+      end: false
+    - table: ipo_agreements
+      column: effective_date
+      end: false
+    - table: ipo_cotps
+      column: affirmed_at
+      end: false
+    - table: ipo_cotps
+      column: canceled_at
+      end: false
+    - table: ipo_cotps
+      column: created_at
+      end: false
+    - table: ipo_cotps
+      column: updated_at
+      end: false
+    - table: ipo_offerings
+      column: expected_pricing_date
+      end: false
+    - table: ipo_offerings
+      column: created_at
+      end: false
+    - table: ipo_offerings
+      column: updated_at
+      end: false
+    - table: ipo_questionnaires
+      column: submitted_at
+      end: false
+    - table: legacy_companies_in_news
+      column: quoted_at
+      end: false
+    - table: legacy_companies_in_news
+      column: published_at
+      end: false
+    - table: legacy_etf_categories
+      column: as_of
+      end: false
+    - table: legacy_etf_overview_tiles
+      column: as_of
+      end: false
+    - table: legacy_fund_category_leaders
+      column: as_of
+      end: false
+    - table: legacy_holding_headlines
+      column: quoted_at
+      end: false
+    - table: legacy_holding_headlines
+      column: published_at
+      end: false
+    - table: legacy_intl_country_profiles
+      column: exposure_as_of
+      end: false
+    - table: legacy_intl_country_profiles
+      column: holdings_as_of
+      end: false
+    - table: legacy_intl_cross_rates
+      column: as_of
+      end: false
+    - table: legacy_intl_currency_moves
+      column: as_of
+      end: false
+    - table: legacy_intl_currency_points
+      column: t
+      end: false
+    - table: legacy_news_mentions
+      column: as_of
+      end: false
+    - table: legacy_news_mentions
+      column: quoted_at
+      end: false
+    - table: legacy_news_symbols
+      column: quoted_at
+      end: false
+    - table: legacy_pages
+      column: updated_at
+      end: false
+    - table: legacy_peer_companies
+      column: created_at
+      end: false
+    - table: legacy_schwab_fund_tables
+      column: as_of
+      end: false
+    - table: legacy_stock_lists
+      column: as_of
+      end: false
+    - table: legacy_stock_picks
+      column: quoted_at
+      end: false
+    - table: legacy_stock_snapshots
+      column: ser_as_of
+      end: false
+    - table: legacy_stock_snapshots
+      column: quote_as_of
+      end: false
+    - table: legacy_videos
+      column: published_on
+      end: false
+    - table: market_indices
+      column: created_at
+      end: false
+    - table: market_indices
+      column: updated_at
+      end: false
+    - table: muni_new_issue_securities
+      column: maturity_date
+      end: false
+    - table: muni_new_issue_securities
+      column: call_date
+      end: false
+    - table: muni_new_issues
+      column: open_date
+      end: false
+    - table: muni_new_issues
+      column: open_time
+      end: false
+    - table: muni_new_issues
+      column: close_date
+      end: false
+    - table: muni_new_issues
+      column: close_time
+      end: false
+    - table: option_quotes
+      column: expiration
+      end: true
+    - table: option_quotes
+      column: expiration_type
+      end: true
+    - table: option_quotes
+      column: last_trade_time
+      end: false
+    - table: order_lots
+      column: created_at
+      end: false
+    - table: order_lots
+      column: updated_at
+      end: false
+    - table: orders
+      column: filled_at
+      end: false
+    - table: orders
+      column: canceled_at
+      end: false
+    - table: orders
+      column: gtc_expiration
+      end: true
+    - table: orders
+      column: created_at
+      end: false
+    - table: orders
+      column: updated_at
+      end: false
+    - table: paperless_preferences
+      column: created_at
+      end: false
+    - table: paperless_preferences
+      column: updated_at
+      end: false
+    - table: payment_feature_orders
+      column: created_at
+      end: false
+    - table: pcu_osh_accounts
+      column: created_at
+      end: false
+    - table: pcu_osh_accounts
+      column: updated_at
+      end: false
+    - table: pcu_osh_positions
+      column: purchase_date
+      end: false
+    - table: pcu_osh_positions
+      column: maturity_date
+      end: false
+    - table: positions
+      column: created_at
+      end: false
+    - table: positions
+      column: updated_at
+      end: false
+    - table: price_bars
+      column: timestamp
+      end: false
+    - table: proxy_events
+      column: received_on
+      end: false
+    - table: proxy_events
+      column: due_date
+      end: false
+    - table: real_estate_assets
+      column: created_at
+      end: false
+    - table: real_estate_assets
+      column: updated_at
+      end: false
+    - table: realized_lots
+      column: opened_date
+      end: false
+    - table: realized_lots
+      column: closed_date
+      end: false
+    - table: realized_lots
+      column: created_at
+      end: false
+    - table: realized_lots
+      column: updated_at
+      end: false
+    - table: research_articles
+      column: published_at
+      end: false
+    - table: research_fund_holdings
+      column: as_of
+      end: false
+    - table: research_markets_calendar_days
+      column: day
+      end: false
+    - table: research_markets_calendar_days
+      column: as_of
+      end: false
+    - table: research_markets_calendar_days
+      column: preview_as_of
+      end: false
+    - table: research_markets_calendar_events
+      column: event_date
+      end: false
+    - table: research_markets_calendar_events
+      column: pay_date
+      end: false
+    - table: research_markets_calendar_events
+      column: announce_date
+      end: false
+    - table: research_markets_calendar_events
+      column: record_date
+      end: false
+    - table: research_markets_calendar_events
+      column: declaration_date
+      end: false
+    - table: research_markets_economic_events
+      column: event_date
+      end: false
+    - table: research_markets_economic_events
+      column: released_at
+      end: false
+    - table: research_markets_future_bars
+      column: observed_at
+      end: false
+    - table: research_markets_future_quotes
+      column: last_trade_time
+      end: false
+    - table: research_markets_index_rows
+      column: quote_date
+      end: false
+    - table: research_markets_index_rows
+      column: session_opens
+      end: false
+    - table: research_markets_index_rows
+      column: session_closes
+      end: false
+    - table: research_markets_index_tabs
+      column: as_of
+      end: false
+    - table: research_markets_network_airings
+      column: start_time
+      end: false
+    - table: research_markets_network_airings
+      column: end_time
+      end: true
+    - table: research_markets_network_airings
+      column: captured_at
+      end: false
+    - table: research_markets_news_mentions
+      column: as_of
+      end: false
+    - table: research_markets_rating_changes
+      column: rated_on
+      end: false
+    - table: research_markets_sector_bars
+      column: day
+      end: false
+    - table: research_markets_sector_companies
+      column: cons_update_date
+      end: false
+    - table: research_markets_sector_companies
+      column: ser_date
+      end: false
+    - table: research_markets_sector_heatmap
+      column: as_of
+      end: false
+    - table: research_markets_sector_nodes
+      column: perf_as_of
+      end: false
+    - table: research_markets_ser_scorecards
+      column: rating_date
+      end: false
+    - table: research_markets_ser_scorecards
+      column: previous_rating_date
+      end: false
+    - table: research_markets_ser_scorecards
+      column: report_date
+      end: false
+    - table: research_markets_ser_scorecards
+      column: not_rated_since
+      end: false
+    - table: research_markets_volatility_bands
+      column: horizon_on
+      end: false
+    - table: research_markets_volatility_bands
+      column: as_of
+      end: false
+    - table: research_markets_volatility_insights
+      column: as_of
+      end: false
+    - table: research_markets_volatility_points
+      column: observed_on
+      end: false
+    - table: research_money_funds
+      column: yield_as_of
+      end: false
+    - table: research_option_chains
+      column: captured_at
+      end: false
+    - table: research_option_expirations
+      column: expiration
+      end: true
+    - table: research_option_expirations
+      column: expiration_type
+      end: true
+    - table: research_option_strategy_feeds
+      column: current_date_time
+      end: false
+    - table: research_option_strategy_feeds
+      column: captured_at
+      end: false
+    - table: research_option_strategy_groups
+      column: first_expiration
+      end: true
+    - table: research_option_strategy_groups
+      column: second_expiration
+      end: true
+    - table: research_option_strategy_groups
+      column: expiration_type
+      end: true
+    - table: research_reports
+      column: document_date
+      end: false
+    - table: research_reports
+      column: document_time
+      end: false
+    - table: research_reports
+      column: rating_date
+      end: false
+    - table: research_security_profiles
+      column: ser_as_of
+      end: false
+    - table: research_security_profiles
+      column: ytd_return_as_of
+      end: false
+    - table: research_security_profiles
+      column: iiv_time
+      end: false
+    - table: research_security_profiles
+      column: manager_tenure_start
+      end: false
+    - table: research_security_profiles
+      column: inception_date
+      end: false
+    - table: research_security_profiles
+      column: total_net_assets_date
+      end: false
+    - table: research_security_profiles
+      column: captured_at
+      end: false
+    - table: research_security_profiles
+      column: regular_trade_time
+      end: false
+    - table: research_security_series
+      column: observed_on
+      end: false
+    - table: research_tools_compare_payloads
+      column: captured_at
+      end: false
+    - table: research_tools_fund_finder_funds
+      column: inception_date
+      end: false
+    - table: research_tools_saved_comparisons
+      column: created_at
+      end: false
+    - table: research_tools_saved_comparisons
+      column: updated_at
+      end: false
+    - table: research_tools_screener_recent_criteria
+      column: used_at
+      end: false
+    - table: research_tools_screener_screens
+      column: created_at
+      end: false
+    - table: research_tools_screener_screens
+      column: updated_at
+      end: false
+    - table: search_documents
+      column: display_date
+      end: false
+    - table: search_history
+      column: searched_at
+      end: false
+    - table: secure_message_files
+      column: uploaded_at
+      end: false
+    - table: secure_messages
+      column: created_at
+      end: false
+    - table: secure_messages
+      column: expires_at
+      end: true
+    - table: securities
+      column: quote_time
+      end: false
+    - table: securities
+      column: created_at
+      end: false
+    - table: securities
+      column: updated_at
+      end: false
+    - table: securities
+      column: trade_time
+      end: false
+    - table: security_alert_rules
+      column: created_at
+      end: false
+    - table: security_alert_rules
+      column: updated_at
+      end: false
+    - table: security_alerts
+      column: created_at
+      end: false
+    - table: security_alerts
+      column: updated_at
+      end: false
+    - table: security_events
+      column: event_date
+      end: false
+    - table: security_events
+      column: pay_date
+      end: false
+    - table: security_events
+      column: record_date
+      end: false
+    - table: security_events
+      column: declared_date
+      end: false
+    - table: security_events
+      column: release_time
+      end: false
+    - table: specialist_contact_requests
+      column: created_at
+      end: false
+    - table: stock_bond_alert_settings
+      column: notice_acknowledged_at
+      end: false
+    - table: stock_bond_alert_settings
+      column: vacation_start
+      end: false
+    - table: stock_bond_alert_settings
+      column: vacation_end
+      end: false
+    - table: stock_bond_alert_settings
+      column: created_at
+      end: false
+    - table: stock_bond_alert_settings
+      column: updated_at
+      end: false
+    - table: tax_lots
+      column: opened_on
+      end: false
+    - table: tax_lots
+      column: created_at
+      end: false
+    - table: tax_lots
+      column: updated_at
+      end: false
+    - table: theme_returns
+      column: return_date
+      end: false
+    - table: transactions
+      column: trade_date
+      end: false
+    - table: transactions
+      column: as_of_date
+      end: false
+    - table: transactions
+      column: settle_date
+      end: false
+    - table: transactions
+      column: created_at
+      end: false
+    - table: transactions
+      column: updated_at
+      end: false
+    - table: transfers
+      column: transfer_date
+      end: false
+    - table: transfers
+      column: created_at
+      end: false
+    - table: transfers
+      column: updated_at
+      end: false
+    - table: treasury_auctions
+      column: auction_date
+      end: false
+    - table: treasury_auctions
+      column: maturity_date
+      end: false
+    - table: trusted_contacts
+      column: created_at
+      end: false
+    - table: trusted_contacts
+      column: updated_at
+      end: false
+    - table: trusted_devices
+      column: trusted_at
+      end: false
+    - table: trusted_devices
+      column: last_login_at
+      end: false
+    - table: trusted_devices
+      column: created_at
+      end: false
+    - table: trusted_devices
+      column: updated_at
+      end: false
+    - table: user_preferences
+      column: created_at
+      end: false
+    - table: user_preferences
+      column: updated_at
+      end: false
+    - table: watchlist_items
+      column: purchase_date
+      end: false
+    - table: watchlist_items
+      column: created_at
+      end: false
+    - table: watchlist_items
+      column: updated_at
+      end: false
+    - table: watchlists
+      column: created_at
+      end: false
+    - table: watchlists
+      column: updated_at
+      end: false
+    actor:
+    - table: account_access_invitations
+      rows: 2
+    - table: beneficiary_profiles
+      rows: 4
+    - table: clients
+      rows: 1
+    - table: company_executives
+      rows: 1757
+    - table: legacy_index_members
+      rows: 144
+  processes:
+  - name: cancel:ipo_offerings.phase
+    kind: cancel
+    table: ipo_offerings
+    column: phase
+    actor:
+      synthetic: client
+    confidence: 0.5
+    reason: OPEN -> CLOSED
+    target:
+      where: '"phase" IN (''OPEN'')'
+      upcoming: expected_pricing_date
+      order:
+      - expected_pricing_date
+      - id
+    params:
+      set:
+        phase: CLOSED
+    enabled: false
+  - name: drift:bond_offerings.price
+    kind: drift
+    table: bond_offerings
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:bond_quotes.price
+    kind: drift
+    table: bond_quotes
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:bond_trades.price
+    kind: drift
+    table: bond_trades
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id001
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:bond_trades.yield_pct
+    kind: drift
+    table: bond_trades
+    column: yield_pct
+    confidence: 0.4
+    reason: yield_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id001
+    params:
+      integer: false
+    enabled: false
+  - name: drift:bond_yield_cells.yield_pct
+    kind: drift
+    table: bond_yield_cells
+    column: yield_pct
+    confidence: 0.4
+    reason: yield_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:cash_interest_rates.minimum_balance
+    kind: drift
+    table: cash_interest_rates
+    column: minimum_balance
+    confidence: 0.4
+    reason: minimum_balance is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_etf_categories.ytd_pct
+    kind: drift
+    table: legacy_etf_categories
+    column: ytd_pct
+    confidence: 0.4
+    reason: ytd_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_etf_overview_tiles.return_pct
+    kind: drift
+    table: legacy_etf_overview_tiles
+    column: return_pct
+    confidence: 0.4
+    reason: return_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_fund_category_leaders.return_pct
+    kind: drift
+    table: legacy_fund_category_leaders
+    column: return_pct
+    confidence: 0.4
+    reason: return_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_idea_etf_rows.ytd_pct
+    kind: drift
+    table: legacy_idea_etf_rows
+    column: ytd_pct
+    confidence: 0.4
+    reason: ytd_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id002
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_idea_etf_rows.change_pct
+    kind: drift
+    table: legacy_idea_etf_rows
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id002
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_country_profiles.price_sales
+    kind: drift
+    table: legacy_intl_country_profiles
+    column: price_sales
+    confidence: 0.55
+    reason: price_sales is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id003
+      - country_id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_country_profiles.price_cash_flow
+    kind: drift
+    table: legacy_intl_country_profiles
+    column: price_cash_flow
+    confidence: 0.55
+    reason: price_cash_flow is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id003
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_country_profiles.price_book
+    kind: drift
+    table: legacy_intl_country_profiles
+    column: price_book
+    confidence: 0.55
+    reason: price_book is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id003
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_country_profiles.return_on_equity_pct
+    kind: drift
+    table: legacy_intl_country_profiles
+    column: return_on_equity_pct
+    confidence: 0.4
+    reason: return_on_equity_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id003
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_country_profiles.dividend_yield_pct
+    kind: drift
+    table: legacy_intl_country_profiles
+    column: dividend_yield_pct
+    confidence: 0.4
+    reason: dividend_yield_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id003
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_cross_rates.rate
+    kind: drift
+    table: legacy_intl_cross_rates
+    column: rate
+    confidence: 0.55
+    reason: rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_currencies.usd_rate
+    kind: drift
+    table: legacy_intl_currencies
+    column: usd_rate
+    confidence: 0.55
+    reason: usd_rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_currency_moves.change_pct
+    kind: drift
+    table: legacy_intl_currency_moves
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_holdings.price
+    kind: drift
+    table: legacy_intl_holdings
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id004
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_holdings.exposure_pct
+    kind: drift
+    table: legacy_intl_holdings
+    column: exposure_pct
+    confidence: 0.4
+    reason: exposure_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id004
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_holdings.index_weight_pct
+    kind: drift
+    table: legacy_intl_holdings
+    column: index_weight_pct
+    confidence: 0.4
+    reason: index_weight_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id004
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_most_actives.change_pct
+    kind: drift
+    table: legacy_intl_most_actives
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_intl_sector_weights.weight_pct
+    kind: drift
+    table: legacy_intl_sector_weights
+    column: weight_pct
+    confidence: 0.4
+    reason: weight_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_market_etfs.change_1m_pct
+    kind: drift
+    table: legacy_market_etfs
+    column: change_1m_pct
+    confidence: 0.4
+    reason: change_1m_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_news_mentions.change_pct
+    kind: drift
+    table: legacy_news_mentions
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_news_symbols.change_pct
+    kind: drift
+    table: legacy_news_symbols
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_sector_performance.change_pct
+    kind: drift
+    table: legacy_sector_performance
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_ser_charts.avg_pct
+    kind: drift
+    table: legacy_ser_charts
+    column: avg_pct
+    confidence: 0.4
+    reason: avg_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_ser_returns.return_pct
+    kind: drift
+    table: legacy_ser_returns
+    column: return_pct
+    confidence: 0.4
+    reason: return_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_ser_stock_returns.price_start
+    kind: drift
+    table: legacy_ser_stock_returns
+    column: price_start
+    confidence: 0.55
+    reason: price_start is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id005
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_ser_stock_returns.price_end
+    kind: drift
+    table: legacy_ser_stock_returns
+    column: price_end
+    confidence: 0.55
+    reason: price_end is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id005
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_ser_stock_returns.return_pct
+    kind: drift
+    table: legacy_ser_stock_returns
+    column: return_pct
+    confidence: 0.4
+    reason: return_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id005
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_stock_list_rows.price_change_ytd
+    kind: drift
+    table: legacy_stock_list_rows
+    column: price_change_ytd
+    confidence: 0.55
+    reason: price_change_ytd is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id006
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_stock_list_rows.price_book
+    kind: drift
+    table: legacy_stock_list_rows
+    column: price_book
+    confidence: 0.55
+    reason: price_book is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id006
+    params:
+      integer: false
+    enabled: false
+  - name: drift:legacy_stock_list_rows.price_sales
+    kind: drift
+    table: legacy_stock_list_rows
+    column: price_sales
+    confidence: 0.55
+    reason: price_sales is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id006
+    params:
+      integer: false
+    enabled: false
+  - name: drift:muni_new_issue_securities.call_price
+    kind: drift
+    table: muni_new_issue_securities
+    column: call_price
+    confidence: 0.55
+    reason: call_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:option_quotes.open_price
+    kind: drift
+    table: option_quotes
+    column: open_price
+    confidence: 0.55
+    reason: open_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:pcu_model_targets.percent
+    kind: drift
+    table: pcu_model_targets
+    column: percent
+    confidence: 0.4
+    reason: percent is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:pcu_osh_positions.purchase_price
+    kind: drift
+    table: pcu_osh_positions
+    column: purchase_price
+    confidence: 0.55
+    reason: purchase_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id007
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:pcu_osh_positions.total_purchase_cost
+    kind: drift
+    table: pcu_osh_positions
+    column: total_purchase_cost
+    confidence: 0.4
+    reason: total_purchase_cost is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id007
+    params:
+      integer: false
+    enabled: false
+  - name: drift:pcu_osh_positions.percent
+    kind: drift
+    table: pcu_osh_positions
+    column: percent
+    confidence: 0.4
+    reason: percent is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id007
+    params:
+      integer: false
+    enabled: false
+  - name: drift:pcu_osh_positions.coupon_rate
+    kind: drift
+    table: pcu_osh_positions
+    column: coupon_rate
+    confidence: 0.55
+    reason: coupon_rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id007
+    params:
+      integer: false
+    enabled: false
+  - name: drift:plan_colleges.total_costs
+    kind: drift
+    table: plan_colleges
+    column: total_costs
+    confidence: 0.4
+    reason: total_costs is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:realized_lots.closing_price
+    kind: drift
+    table: realized_lots
+    column: closing_price
+    confidence: 0.55
+    reason: closing_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id008
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:realized_lots.cost_basis
+    kind: drift
+    table: realized_lots
+    column: cost_basis
+    confidence: 0.4
+    reason: cost_basis is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id008
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_calendar_events.amount
+    kind: drift
+    table: research_markets_calendar_events
+    column: amount
+    confidence: 0.4
+    reason: amount is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id009
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_calendar_events.revenue_pct
+    kind: drift
+    table: research_markets_calendar_events
+    column: revenue_pct
+    confidence: 0.4
+    reason: revenue_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id009
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_future_quotes.last_price
+    kind: drift
+    table: research_markets_future_quotes
+    column: last_price
+    confidence: 0.55
+    reason: last_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id010
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_future_quotes.last_change_percent
+    kind: drift
+    table: research_markets_future_quotes
+    column: last_change_percent
+    confidence: 0.4
+    reason: last_change_percent is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id010
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_index_rows.change_pct
+    kind: drift
+    table: research_markets_index_rows
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_movers.price_last
+    kind: drift
+    table: research_markets_movers
+    column: price_last
+    confidence: 0.55
+    reason: price_last is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id011
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_movers.price_change
+    kind: drift
+    table: research_markets_movers
+    column: price_change
+    confidence: 0.55
+    reason: price_change is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id011
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_movers.price_change_percent
+    kind: drift
+    table: research_markets_movers
+    column: price_change_percent
+    confidence: 0.55
+    reason: price_change_percent is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id011
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_movers.price_low_52week
+    kind: drift
+    table: research_markets_movers
+    column: price_low_52week
+    confidence: 0.55
+    reason: price_low_52week is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id011
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_movers.price_high_52week
+    kind: drift
+    table: research_markets_movers
+    column: price_high_52week
+    confidence: 0.55
+    reason: price_high_52week is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id011
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_rating_changes.price_target
+    kind: drift
+    table: research_markets_rating_changes
+    column: price_target
+    confidence: 0.55
+    reason: price_target is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_companies.price_book
+    kind: drift
+    table: research_markets_sector_companies
+    column: price_book
+    confidence: 0.55
+    reason: price_book is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id012
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_companies.price_earnings_ttm
+    kind: drift
+    table: research_markets_sector_companies
+    column: price_earnings_ttm
+    confidence: 0.55
+    reason: price_earnings_ttm is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id012
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_companies.price_sales_fy
+    kind: drift
+    table: research_markets_sector_companies
+    column: price_sales_fy
+    confidence: 0.55
+    reason: price_sales_fy is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id012
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_companies.price_change_1day
+    kind: drift
+    table: research_markets_sector_companies
+    column: price_change_1day
+    confidence: 0.55
+    reason: price_change_1day is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id012
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_companies.price_change_pct_1day
+    kind: drift
+    table: research_markets_sector_companies
+    column: price_change_pct_1day
+    confidence: 0.55
+    reason: price_change_pct_1day is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id012
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_heatmap.change_pct
+    kind: drift
+    table: research_markets_sector_heatmap
+    column: change_pct
+    confidence: 0.4
+    reason: change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_nodes.price_book
+    kind: drift
+    table: research_markets_sector_nodes
+    column: price_book
+    confidence: 0.55
+    reason: price_book is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id013
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_nodes.price_earnings_ttm
+    kind: drift
+    table: research_markets_sector_nodes
+    column: price_earnings_ttm
+    confidence: 0.55
+    reason: price_earnings_ttm is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id013
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_markets_sector_nodes.price_sales_fy
+    kind: drift
+    table: research_markets_sector_nodes
+    column: price_sales_fy
+    confidence: 0.55
+    reason: price_sales_fy is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id013
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_option_chains.underlying_price
+    kind: drift
+    table: research_option_chains
+    column: underlying_price
+    confidence: 0.55
+    reason: underlying_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - security_id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_option_strategy_feeds.underlying_price
+    kind: drift
+    table: research_option_strategy_feeds
+    column: underlying_price
+    confidence: 0.55
+    reason: underlying_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.iiv_price
+    kind: drift
+    table: research_security_profiles
+    column: iiv_price
+    confidence: 0.55
+    reason: iiv_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id014
+      - security_id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.iiv_change_pct
+    kind: drift
+    table: research_security_profiles
+    column: iiv_change_pct
+    confidence: 0.4
+    reason: iiv_change_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.total_net_assets
+    kind: drift
+    table: research_security_profiles
+    column: total_net_assets
+    confidence: 0.4
+    reason: total_net_assets is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.total_holdings
+    kind: drift
+    table: research_security_profiles
+    column: total_holdings
+    confidence: 0.4
+    reason: total_holdings is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.total_assets
+    kind: drift
+    table: research_security_profiles
+    column: total_assets
+    confidence: 0.4
+    reason: total_assets is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.regular_last_price
+    kind: drift
+    table: research_security_profiles
+    column: regular_last_price
+    confidence: 0.55
+    reason: regular_last_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_security_profiles.regular_percent_change
+    kind: drift
+    table: research_security_profiles
+    column: regular_percent_change
+    confidence: 0.4
+    reason: regular_percent_change is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id014
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_tools_fund_finder_funds.rating
+    kind: drift
+    table: research_tools_fund_finder_funds
+    column: rating
+    confidence: 0.4
+    reason: rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id015
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:research_tools_fund_finder_funds.transaction_fee
+    kind: drift
+    table: research_tools_fund_finder_funds
+    column: transaction_fee
+    confidence: 0.4
+    reason: transaction_fee is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id015
+    params:
+      integer: false
+    enabled: false
+  - name: drift:security_events.annual_rate
+    kind: drift
+    table: security_events
+    column: annual_rate
+    confidence: 0.55
+    reason: annual_rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id016
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:security_events.beat_pct
+    kind: drift
+    table: security_events
+    column: beat_pct
+    confidence: 0.4
+    reason: beat_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id016
+    params:
+      integer: false
+    enabled: false
+  - name: expire:account_access_invitations.expires_at
+    kind: expire
+    table: account_access_invitations
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: null
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:bond_bid_requests.expires_at
+    kind: expire
+    table: bond_bid_requests
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: null
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:check_request_details.end_date
+    kind: expire
+    table: check_request_details
+    column: end_date
+    confidence: 0.65
+    reason: end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: end_date
+      where: null
+      order:
+      - end_date
+      - transfer_id
+    params: {}
+    enabled: true
+  - name: expire:option_quotes.expiration
+    kind: expire
+    table: option_quotes
+    column: expiration
+    confidence: 0.65
+    reason: expiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration
+      where: null
+      order:
+      - expiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:option_quotes.expiration_type
+    kind: expire
+    table: option_quotes
+    column: expiration_type
+    confidence: 0.65
+    reason: expiration_type is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_type
+      where: null
+      order:
+      - expiration_type
+      - id
+    params: {}
+    enabled: true
+  - name: expire:orders.gtc_expiration
+    kind: expire
+    table: orders
+    column: gtc_expiration
+    confidence: 0.65
+    reason: gtc_expiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: gtc_expiration
+      where: ("client_id" IS NULL OR "client_id" NOT IN (1))
+      order:
+      - gtc_expiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_markets_network_airings.end_time
+    kind: expire
+    table: research_markets_network_airings
+    column: end_time
+    confidence: 0.65
+    reason: end_time is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: end_time
+      where: null
+      order:
+      - end_time
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_option_expirations.expiration
+    kind: expire
+    table: research_option_expirations
+    column: expiration
+    confidence: 0.65
+    reason: expiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration
+      where: null
+      order:
+      - expiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_option_expirations.expiration_type
+    kind: expire
+    table: research_option_expirations
+    column: expiration_type
+    confidence: 0.65
+    reason: expiration_type is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_type
+      where: null
+      order:
+      - expiration_type
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_option_strategy_groups.first_expiration
+    kind: expire
+    table: research_option_strategy_groups
+    column: first_expiration
+    confidence: 0.65
+    reason: first_expiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: first_expiration
+      where: null
+      order:
+      - first_expiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_option_strategy_groups.second_expiration
+    kind: expire
+    table: research_option_strategy_groups
+    column: second_expiration
+    confidence: 0.65
+    reason: second_expiration is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: second_expiration
+      where: null
+      order:
+      - second_expiration
+      - id
+    params: {}
+    enabled: true
+  - name: expire:research_option_strategy_groups.expiration_type
+    kind: expire
+    table: research_option_strategy_groups
+    column: expiration_type
+    confidence: 0.65
+    reason: expiration_type is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_type
+      where: null
+      order:
+      - expiration_type
+      - id
+    params: {}
+    enabled: true
+  - name: expire:secure_messages.expires_at
+    kind: expire
+    table: secure_messages
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: null
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:account_access_roles
+    kind: arrival
+    table: account_access_roles
+    confidence: 0.5
+    reason: growing table (6 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:account_alert_preferences
+    kind: arrival
+    table: account_alert_preferences
+    confidence: 0.5
+    reason: growing table (15 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:account_value_snapshots
+    kind: arrival
+    table: account_value_snapshots
+    confidence: 0.5
+    reason: growing table (3767 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:assistant_turns
+    kind: arrival
+    table: assistant_turns
+    confidence: 0.7
+    reason: growing table (6 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - unique_id
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:investing_themes
+    kind: arrival
+    table: investing_themes
+    confidence: 0.7
+    reason: growing table (45 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:ipo_cotps
+    kind: arrival
+    table: ipo_cotps
+    confidence: 0.5
+    reason: growing table (6 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:ipo_offerings
+    kind: arrival
+    table: ipo_offerings
+    confidence: 0.7
+    reason: growing table (7 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - offer
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:ipo_questionnaires
+    kind: arrival
+    table: ipo_questionnaires
+    confidence: 0.5
+    reason: growing table (6 rows, submitted_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - submitted_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: submitted_at
+    enabled: false
+  - name: arrival:legacy_companies_in_news
+    kind: arrival
+    table: legacy_companies_in_news
+    confidence: 0.7
+    reason: growing table (10 rows, published_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - headline
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  - name: arrival:legacy_holding_headlines
+    kind: arrival
+    table: legacy_holding_headlines
+    confidence: 0.7
+    reason: growing table (10 rows, published_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - fund_name
+      - headline
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  - name: arrival:paperless_preferences
+    kind: arrival
+    table: paperless_preferences
+    confidence: 0.5
+    reason: growing table (20 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:positions
+    kind: arrival
+    table: positions
+    confidence: 0.5
+    reason: growing table (54 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:research_articles
+    kind: arrival
+    table: research_articles
+    confidence: 0.7
+    reason: growing table (2696 rows, published_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - published_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - title
+      - body
+      - doc_key
+    params:
+      mode: sibling
+      created: published_at
+    enabled: true
+  - name: arrival:secure_messages
+    kind: arrival
+    table: secure_messages
+    confidence: 0.7
+    reason: growing table (11 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - subject
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:securities
+    kind: arrival
+    table: securities
+    confidence: 0.7
+    reason: growing table (7301 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - name
+      - short_name
+      - search_name
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:security_alert_rules
+    kind: arrival
+    table: security_alert_rules
+    confidence: 0.5
+    reason: 'growing table (23 rows, created_at); new rows come from other people; off: its rows are written together with
+      a parent row (copied with it)'
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:security_alerts
+    kind: arrival
+    table: security_alerts
+    confidence: 0.5
+    reason: growing table (5 rows, created_at); new rows come from other people; copies the security_alert_rules written with
+      it
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+      children:
+      - table: security_alert_rules
+        fk: security_alert_id
+        created: created_at
+    enabled: false
+  - name: arrival:tax_lots
+    kind: arrival
+    table: tax_lots
+    confidence: 0.5
+    reason: growing table (56 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:transactions
+    kind: arrival
+    table: transactions
+    confidence: 0.7
+    reason: growing table (279 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:watchlist_items
+    kind: arrival
+    table: watchlist_items
+    confidence: 0.5
+    reason: growing table (16 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  skipped:
+  - table: account_documents
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: plan_goal_images
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: price_bar_packs
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: research_reports
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: research_security_images
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: account_applications
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: account_transfer_requests
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: accounts
+    reason: account_state is the agent's own state and no one else is linked to the row
+  - table: assistant_sessions
+    reason: survey_status is the agent's own state and no one else is linked to the row
+  - table: client_themes
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: orders
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: transfers
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: research_tools_screener_screens
+    reason: new rows would need another person row in clients, and there is none
+  notes:
+  - 'clients holds only the agent: other clients exist only as labels (world:client-<n>), never as rows'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

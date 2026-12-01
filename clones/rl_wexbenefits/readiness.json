@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-01 19:37",
+  "results": [
+    {
+      "process": "expire:debit_cards.expires_on",
+      "kind": "expire",
+      "pass": false,
+      "actor": null,
+      "target": null,
+      "evidence": "the clone's own clock already covers this time",
+      "reason": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once rows exist, or widen its target in overrides.",
+      "setup": null,
+      "setup_endpoint": null,
+      "fire_at": "2026-12-01T14:07:40.902389+00:00",
+      "status": "no target"
+    }
+  ],
+  "drift": {
+    "openapi_changed": false,
+    "tables_changed": false,
+    "affected": []
+  },
+  "ui": null
+}

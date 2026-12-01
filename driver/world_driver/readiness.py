@@ -36,6 +36,22 @@ FIX = {
 }
 
 
+def _mask_now(value: Any, around: list[dt.datetime], window_s: float = 900) -> Any:
+    """Replace values that are timestamps within `window_s` of now (wall or clone) with a marker: endpoints that
+    stamp the current time would otherwise look like evidence."""
+    from .values import parse_time
+
+    if isinstance(value, dict):
+        return {k: _mask_now(v, around, window_s) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_mask_now(v, around, window_s) for v in value]
+    if isinstance(value, str) and len(value) >= 16:
+        when = parse_time(value)
+        if when and any(abs((when - t).total_seconds()) < window_s for t in around):
+            return "<now>"
+    return value
+
+
 def _json_diff(a: Any, b: Any, path: str = "") -> str | None:
     """First differing path between two JSON values, as a short human string."""
     if type(a) is not type(b):
@@ -65,8 +81,13 @@ class Checker:
 
     # ── which endpoints to read for a target ───────────────────────────────
     def bag(self, table: str, row: dict[str, Any]) -> dict[str, Any]:
-        """Values that can fill path params: the target's columns and its foreign-key parents' columns."""
+        """Values that can fill path params: the target's columns and its foreign-key parents' columns.
+        Keys are also stored normalised (workspace_id == workspaceId), and `<thing>_id` names the row's own key."""
         out = {k: v for k, v in row.items() if not k.startswith("__")}
+        pk = self.c.primary_key(table)
+        if len(pk) == 1 and row.get(pk[0]) is not None:
+            word = table.rstrip("s").split("_")[-1]
+            out.setdefault(f"{word}_id", row[pk[0]])
         for fk in self.c.foreign_keys(table):
             if row.get(fk.column) is None:
                 continue
@@ -77,6 +98,8 @@ class Checker:
                 for k, v in parent[0].items():
                     out.setdefault(k, v)
                     out[f"{word}_{k}"] = v
+        for k, v in list(out.items()):
+            out.setdefault(k.lower().replace("_", ""), v)
         return out
 
     def endpoints(self, table: str, row: dict[str, Any] | None) -> list[str]:
@@ -89,19 +112,23 @@ class Checker:
                               if p.get("in") == "query" and p.get("required")]
             if required_query:
                 continue
-            if all(p in bag and bag[p] is not None for p in params):
-                url = re.sub(r"\{(\w+)\}", lambda m: str(bag[m.group(1)]), path)
+            def val(name: str) -> Any:
+                return bag.get(name) if bag.get(name) is not None else bag.get(name.lower().replace("_", ""))
+
+            if all(val(p) is not None for p in params):
+                url = re.sub(r"\{(\w+)\}", lambda m: str(val(m.group(1))), path)
                 self.templates[url] = path
                 out.append(url)
         return out
 
     def read(self, urls: list[str]) -> dict[str, tuple[int, Any]]:
         out = {}
+        around = [dt.datetime.now(dt.timezone.utc), clone_now(self.w.clock, self.e)]
         for u in urls:
             try:
                 r = self.c.get(u)
                 body = r.json() if "json" in r.headers.get("content-type", "") else r.text
-                out[u] = (r.status_code, body)
+                out[u] = (r.status_code, _mask_now(body, around))
             except Exception as exc:  # an endpoint that cannot be read is just not evidence
                 out[u] = (0, str(exc))
         return out
@@ -282,40 +309,78 @@ def write_report(entry: CloneEntry, results: list[dict[str, Any]], drift: dict[s
 
 # ── pages that show an endpoint (for --ui) ─────────────────────────────────
 
+_METHOD = re.compile(r"^\s*(?:public\s+|private\s+|export\s+)?(?:async\s+)?(?:function\s+)?(\w+)\s*"
+                     r"(?:=\s*(?:async\s*)?\(|\(|:\s*(?:async\s*)?\()")
+
+
+def _enclosing_name(text: str, pos: int) -> str | None:
+    """The function or method a match sits in (nearest definition above it)."""
+    for line in reversed(text[:pos].splitlines()[-40:]):
+        m = _METHOD.match(line)
+        if m and m.group(1) not in ("if", "for", "while", "switch", "return", "catch", "function"):
+            return m.group(1)
+    return None
+
+
 def pages_for(entry: CloneEntry, api_path: str) -> list[str]:
-    """Frontend routes whose page (directly or through imported components, up to 4 levels) calls `api_path`."""
+    """Frontend routes whose page (directly or through what it imports or calls, up to 5 levels) reads `api_path`.
+
+    Clients often call `/messages` on a base URL of `/api`; when the path sits in a shared API client, the chain
+    follows the enclosing method's name (getMessages) to its callers instead of following the import."""
     root = entry.repo_path / "frontend"
     files = repo_mod.files(root, (".ts", ".tsx", ".js", ".jsx", ".vue"))
     texts = {f: f.read_text(errors="ignore") for f in files}
     parts = re.split(r"(\{\w+\})", api_path)
-    regex = re.compile("".join(r"(?:\$\{[^}]+\}|[^/\"'`?]+)" if re.fullmatch(r"\{\w+\}", p) else re.escape(p)
-                               for p in parts) + r"(?![\w/])")
-    hits = {f for f, t in texts.items() if regex.search(t)}
+
+    def pattern(prefix_optional: bool) -> re.Pattern[str]:
+        body = "".join(r"(?:\$\{[^}]+\}|[^/\"'`?]+)" if re.fullmatch(r"\{\w+\}", x) else re.escape(x) for x in parts)
+        if prefix_optional and body.startswith(re.escape("/api")):
+            body = r"(?:/api)?" + body[len(re.escape("/api")):]
+        return re.compile(r"[\"'`]" + body + r"(?:[\"'`?]|\$\{)")
+
+    exact, loose = pattern(False), pattern(True)
+    seeds: dict[Path, set[str] | None] = {}
+    for f, t in texts.items():
+        m = exact.search(t) or loose.search(t)
+        if not m:
+            continue
+        if len(re.findall(r"[\"'`]/(?:api/)?[a-z][\w-]*/", t)) > 15:  # a shared API client: follow the method
+            names = {n for mm in loose.finditer(t) if (n := _enclosing_name(t, mm.start()))}
+            for name in names:
+                call = re.compile(rf"\.{re.escape(name)}\s*\(|\b{re.escape(name)}\s*\(")
+                for g, u in texts.items():
+                    if g != f and call.search(u):
+                        seeds[g] = None
+        else:
+            seeds[f] = None
     routes: set[str] = set()
     seen: set[Path] = set()
-    frontier = set(hits)
-    for _ in range(5):
+    frontier = set(seeds)
+    for _ in range(6):
         nxt: set[Path] = set()
         for f in frontier - seen:
             seen.add(f)
             rel = f.relative_to(root).as_posix()
             if re.match(r"(src/)?app/.*(page|layout)\.(t|j)sx?$", rel):
-                route = "/" + "/".join(s for s in rel.split("/")[1 if rel.startswith("app/") else 2:-1]
-                                       if not s.startswith("("))
+                segs = rel.split("/")[1 if rel.startswith("app/") else 2:-1]
+                route = "/" + "/".join(x for x in segs if not x.startswith("("))
                 routes.add("/" if rel.rsplit("/", 1)[-1].startswith("layout") else (route.rstrip("/") or "/"))
                 continue
             stem = f.stem if f.stem != "index" else f.parent.name
-            pat = re.compile(rf"from\s+[\"'][^\"']*/{re.escape(stem)}(/index)?[\"']|import\s+{re.escape(stem)}\b")
-            nxt |= {g for g, t in texts.items() if g not in seen and pat.search(t)}
+            imp = re.compile(rf"from\s+[\"'][^\"']*/{re.escape(stem)}(/index)?[\"']|import\s+{re.escape(stem)}\b")
+            nxt |= {g for g, t in texts.items() if g not in seen and imp.search(t)}
         frontier = nxt
     return sorted(routes, key=lambda r: (r.count("["), len(r)))
 
 
 def fill_route(route: str, bag: dict[str, Any]) -> str | None:
+    def val(name: str) -> Any:
+        return bag.get(name) if bag.get(name) is not None else bag.get(name.lower().replace("_", ""))
+
     params = re.findall(r"\[\.{0,3}(\w+)\]", route)
-    if any(bag.get(p) is None for p in params):
+    if any(val(p) is None for p in params):
         return None
-    return re.sub(r"\[\.{0,3}(\w+)\]", lambda m: str(bag[m.group(1)]), route)
+    return re.sub(r"\[\.{0,3}(\w+)\]", lambda m: str(val(m.group(1))), route)
 
 
 def ui_routes(entry: CloneEntry, r: dict[str, Any], results: list[dict[str, Any]]) -> list[str]:
@@ -397,19 +462,31 @@ def ui_check(entry: CloneEntry, world: World, client: CloneClient, results: list
                     eng.fire(world.process(fire_name), dt.datetime.fromisoformat(fired["fire_at"]), f"{fire_name}#ui")
                     t0 = dt.datetime.now()
                     after = before
-                    while (dt.datetime.now() - t0).total_seconds() < 10 and after == before:
+                    reload_mode = world.refresh == "reload"  # the live script reloads by itself once idle
+                    limit = 20 if reload_mode else 10
+                    while (dt.datetime.now() - t0).total_seconds() < limit and (after == before or not after.strip()):
                         page.wait_for_timeout(250)
-                        after = page.evaluate(read_text)
+                        try:
+                            after = page.evaluate(read_text)
+                        except Exception:  # the page is mid-reload
+                            after = ""
                     secs = round((dt.datetime.now() - t0).total_seconds(), 1)
-                    same = page.evaluate("window.__wdCheckMark === 'same'")
+                    page.wait_for_load_state("networkidle")
+                    page.wait_for_timeout(1500)
+                    try:
+                        after = page.evaluate(read_text) or after
+                    except Exception:
+                        pass
+                    same = reload_mode or page.evaluate("window.__wdCheckMark === 'same'")
                     page.wait_for_timeout(500)
                     shot_a = shots_dir / f"{safe}-after.png"
                     page.screenshot(path=str(shot_a))
                     revert(client, client.since(marker))
                     changed = after != before
+                    how = "reloaded by the live script once idle (refresh: reload)" if reload_mode else "no reload"
                     item.update(page=route, screenshots=[str(shot_b), str(shot_a)], **{"pass": changed and same},
-                                detail=(f"changed after {secs}s, no reload" if changed and same else
-                                        "page reloaded" if changed else "no visible change within 10 s"))
+                                detail=(f"changed after {secs}s, {how}" if changed and same else
+                                        "page reloaded" if changed else f"no visible change within {limit} s"))
                     if item["pass"]:
                         break
                 out.append(item)

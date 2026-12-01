@@ -21,3 +21,53 @@ rl_slack:
   pack: chat
   auth: none
   agent_user_id: null
+
+# M8 generality pass: backend-only sandboxes (API_ONLY=1), so url is the API port.
+
+rl_bill:
+  url: http://127.0.0.1:8103
+  repo_path: ../dynamic-rl/rl_bill
+  auth: none
+  agent_user_id: null
+
+rl_booking_com:
+  url: http://127.0.0.1:8104
+  repo_path: ../dynamic-rl/rl_booking_com
+  auth: none
+  agent_user_id: null
+
+rl_charlesschwab:
+  url: http://127.0.0.1:8105
+  repo_path: ../dynamic-rl/rl_charlesschwab
+  auth: none
+  agent_user_id: null
+
+rl_fandango:
+  url: http://127.0.0.1:8106
+  repo_path: ../dynamic-rl/rl_fandango
+  auth: none
+  agent_user_id: null
+
+rl_rentcafe:
+  url: http://127.0.0.1:8107
+  repo_path: ../dynamic-rl/rl_rentcafe
+  auth: none
+  agent_user_id: null
+
+rl_uber:
+  url: http://127.0.0.1:8108
+  repo_path: ../dynamic-rl/rl_uber
+  auth: none
+  agent_user_id: null
+
+rl_unity:
+  url: http://127.0.0.1:8109
+  repo_path: ../dynamic-rl/rl_unity
+  auth: none
+  agent_user_id: null
+
+rl_wexbenefits:
+  url: http://127.0.0.1:8110
+  repo_path: ../dynamic-rl/rl_wexbenefits
+  auth: none
+  agent_user_id: null

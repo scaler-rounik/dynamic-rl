@@ -1,0 +1,1576 @@
+{
+  "templates": [
+    {
+      "endpoint": "POST /api/c360/v1/track",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "c360_event",
+          "values": {
+            "id": "{new_id}",
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"c360_event\" (\"id\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/c360/v1/track",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "c360_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/dml/graphql",
+      "inputs": {},
+      "literal_inputs": {
+        "operationName": "Thanks, see you then",
+        "query": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "dml_event",
+          "values": {
+            "id": "{new_id}",
+            "operation_name": "{input.operationName}",
+            "variables": "{}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"dml_event\" (\"id\", \"operation_name\", \"variables\", \"created_at\") VALUES ({new_id}, {input.operationName}, {}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/dml/graphql",
+        "body": {
+          "operationName": "Thanks, see you then",
+          "query": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "dml_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/dml/graphql.json",
+      "inputs": {},
+      "literal_inputs": {
+        "operationName": "Thanks, see you then",
+        "query": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "dml_event",
+          "values": {
+            "id": "{new_id}",
+            "operation_name": "{input.operationName}",
+            "variables": "{}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"dml_event\" (\"id\", \"operation_name\", \"variables\", \"created_at\") VALUES ({new_id}, {input.operationName}, {}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/dml/graphql.json",
+        "body": {
+          "operationName": "Thanks, see you then",
+          "query": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "dml_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/rooms",
+      "inputs": {
+        "room_type": {
+          "table": "admin_room_type",
+          "column": "room_type",
+          "example": "Twin"
+        },
+        "room_name": {
+          "table": "rooms",
+          "column": "name",
+          "example": "Family Room"
+        },
+        "unit_count": {
+          "table": "admin_room_type",
+          "column": "unit_count",
+          "example": 9
+        },
+        "max_guests": {
+          "table": "admin_room_type",
+          "column": "max_guests",
+          "example": 2
+        },
+        "max_adults": {
+          "table": "admin_room_type",
+          "column": "max_adults",
+          "example": 2
+        },
+        "max_children": {
+          "table": "admin_room_type",
+          "column": "max_children",
+          "example": 1
+        }
+      },
+      "literal_inputs": {
+        "hotel_id": 1
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "admin_room_type",
+          "values": {
+            "id": "{new_id}",
+            "property_id": 1,
+            "room_id": "1075460601",
+            "name": "{input.room_name}",
+            "photo_url": "",
+            "max_guests": 2,
+            "max_adults": 2,
+            "max_children": 1,
+            "unit_count": 9,
+            "sort_order": 0,
+            "room_type": "{input.room_type}"
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 5
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"admin_room_type\" (\"id\", \"property_id\", \"room_id\", \"name\", \"photo_url\", \"max_guests\", \"max_adults\", \"max_children\", \"unit_count\", \"sort_order\", \"room_type\") VALUES ({new_id}, 1, '1075460601', {input.room_name}, '', 2, 2, 1, 9, 0, {input.room_type})"
+      ],
+      "learned_from": {
+        "path": "/api/extranet/manage/rooms",
+        "body": {
+          "hotel_id": 1,
+          "room_type": "Twin",
+          "room_name": "Family Room",
+          "unit_count": 9,
+          "max_guests": 2,
+          "max_adults": 2,
+          "max_children": 1
+        },
+        "status": 200
+      },
+      "tables": [
+        "admin_room_type"
+      ]
+    },
+    {
+      "endpoint": "POST /api/flights/recent-searches",
+      "inputs": {
+        "trip_type": {
+          "table": "saved_flight",
+          "column": "trip_type",
+          "example": "ONEWAY"
+        },
+        "from_iata": {
+          "table": "saved_flight",
+          "column": "from_iata",
+          "example": "DEL"
+        },
+        "from_city": {
+          "table": "saved_flight",
+          "column": "from_city",
+          "example": "New Delhi"
+        },
+        "to_iata": {
+          "table": "saved_flight",
+          "column": "to_iata",
+          "example": "BOM"
+        },
+        "to_city": {
+          "table": "saved_flight",
+          "column": "to_city",
+          "example": "Mumbai"
+        },
+        "depart_date": {
+          "table": "saved_flight",
+          "column": "depart_date",
+          "example": "2026-12-23"
+        },
+        "return_date": {
+          "table": "saved_flight",
+          "column": "return_date",
+          "example": null
+        }
+      },
+      "literal_inputs": {
+        "from_name": "Thanks, see you then",
+        "to_name": "Thanks, see you then",
+        "resume_path": "Thanks, see you then",
+        "resume_query": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "recent_flight_search",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{unique}",
+            "signature": "ONEWAY|DEL>BOM@2026-12-23/|1a0c|ECONOMY",
+            "trip_type": "{input.trip_type}",
+            "from_iata": "{input.from_iata}",
+            "from_name": "{input.from_name}",
+            "from_city": "{input.from_city}",
+            "to_iata": "{input.to_iata}",
+            "to_name": "{input.from_name}",
+            "to_city": "{input.to_city}",
+            "depart_date": "{input.depart_date}",
+            "return_date": null,
+            "end_date": null,
+            "adults": 1,
+            "children": 0,
+            "cabin_class": "ECONOMY",
+            "legs_json": null,
+            "resume_path": "{input.from_name}",
+            "resume_query": "{input.from_name}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%dT%H:%M:%S"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"recent_flight_search\" (\"id\", \"user_id\", \"signature\", \"trip_type\", \"from_iata\", \"from_name\", \"from_city\", \"to_iata\", \"to_name\", \"to_city\", \"depart_date\", \"return_date\", \"end_date\", \"adults\", \"children\", \"cabin_class\", \"legs_json\", \"resume_path\", \"resume_query\", \"created_at\") VALUES ({new_id}, {unique}, 'ONEWAY|DEL>BOM@2026-12-23/|1a0c|ECONOMY', {input.trip_type}, {input.from_iata}, {input.from_name}, {input.from_city}, {input.to_iata}, {input.from_name}, {input.to_city}, {input.depart_date}, NULL, NULL, 1, 0, 'ECONOMY', NULL, {input.from_name}, {input.from_name}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/flights/recent-searches",
+        "body": {
+          "trip_type": "ONEWAY",
+          "from_iata": "DEL",
+          "from_name": "Thanks, see you then",
+          "from_city": "New Delhi",
+          "to_iata": "BOM",
+          "to_name": "Thanks, see you then",
+          "to_city": "Mumbai",
+          "depart_date": "2026-12-23",
+          "resume_path": "Thanks, see you then",
+          "resume_query": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "recent_flight_search"
+      ]
+    },
+    {
+      "endpoint": "POST /api/gm_send_events",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "gm_send_event",
+          "values": {
+            "id": "{new_id}",
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"gm_send_event\" (\"id\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/gm_send_events",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "gm_send_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/hc_events_all",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "hc_event",
+          "values": {
+            "id": "{new_id}",
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"hc_event\" (\"id\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/hc_events_all",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "hc_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/identity/credentials-api/v2.0/email/initiate-change",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "email_change_request",
+          "values": {
+            "id": "{new_id}",
+            "user_id": 1,
+            "next_step": "STEP_EMAIL_CHANGE__VERIFICATION_CODE_CURRENT_EMAIL",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"email_change_request\" (\"id\", \"user_id\", \"next_step\", \"created_at\") VALUES ({new_id}, 1, 'STEP_EMAIL_CHANGE__VERIFICATION_CODE_CURRENT_EMAIL', {now})"
+      ],
+      "learned_from": {
+        "path": "/api/identity/credentials-api/v2.0/email/initiate-change",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "email_change_request"
+      ]
+    },
+    {
+      "endpoint": "POST /api/ip-api-settings/settings/v2.0/payments/cards",
+      "inputs": {
+        "holder_name": {
+          "table": "payment_card",
+          "column": "holder_name",
+          "example": "John Carter"
+        },
+        "last_digits": {
+          "table": "payment_card",
+          "column": "last_digits",
+          "example": "4242"
+        },
+        "card_type": {
+          "table": "payment_card",
+          "column": "card_type",
+          "example": "Visa"
+        },
+        "expiry_month": {
+          "table": "payment_card",
+          "column": "expiry_month",
+          "example": 8
+        },
+        "expiry_year": {
+          "table": "payment_card",
+          "column": "expiry_year",
+          "example": 2028
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "payment_card",
+          "values": {
+            "id": "{new_id}",
+            "payment_id": "{unique}",
+            "card_type": "{input.card_type}",
+            "last_digits": "{input.last_digits}",
+            "expiry_month": 8,
+            "expiry_year": "{input.expiry_year}",
+            "holder_name": "{input.holder_name}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"payment_card\" (\"id\", \"payment_id\", \"card_type\", \"last_digits\", \"expiry_month\", \"expiry_year\", \"holder_name\", \"created_at\") VALUES ({new_id}, {unique}, {input.card_type}, {input.last_digits}, 8, {input.expiry_year}, {input.holder_name}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/ip-api-settings/settings/v2.0/payments/cards",
+        "body": {
+          "holder_name": "John Carter",
+          "last_digits": "4242",
+          "card_type": "Visa",
+          "expiry_month": 8,
+          "expiry_year": 2028
+        },
+        "status": 200
+      },
+      "tables": [
+        "payment_card"
+      ]
+    },
+    {
+      "endpoint": "POST /api/ip-api-settings/settings/v2.0/payments/create",
+      "inputs": {},
+      "literal_inputs": {
+        "payer_id": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "payment_session",
+          "values": {
+            "payment_id": "{new_id}",
+            "payer_id": "{input.payer_id}",
+            "product_code": "userprofile",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "payment_id": "e3a12a34-f709-4ecf-950e-c0c523bc83c3"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"payment_session\" (\"payment_id\", \"payer_id\", \"product_code\", \"created_at\") VALUES ({new_id}, {input.payer_id}, 'userprofile', {now})"
+      ],
+      "learned_from": {
+        "path": "/api/ip-api-settings/settings/v2.0/payments/create",
+        "body": {
+          "payer_id": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "payment_session"
+      ]
+    },
+    {
+      "endpoint": "POST /api/js-metric",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "js_metric_event",
+          "values": {
+            "id": "{new_id}",
+            "path": null,
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"js_metric_event\" (\"id\", \"path\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/js-metric",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "js_metric_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/js-track",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "js_track_event",
+          "values": {
+            "id": "{new_id}",
+            "event_type": null,
+            "event_id": null,
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"js_track_event\" (\"id\", \"event_type\", \"event_id\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, NULL, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/js-track",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "js_track_event"
+      ]
+    },
+    {
+      "endpoint": "POST /api/js_errors",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "js_error",
+          "values": {
+            "id": "{new_id}",
+            "payload": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"js_error\" (\"id\", \"payload\", \"created_at\") VALUES ({new_id}, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/js_errors",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "js_error"
+      ]
+    },
+    {
+      "endpoint": "POST /api/mysettings/preferences",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "preference",
+          "values": {
+            "user_id": "{new_id}",
+            "currency_code": "INR",
+            "language_label": "English (UK)",
+            "language_flag": "img/34f8985f04bc.png",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"preference\" (\"user_id\", \"currency_code\", \"language_label\", \"language_flag\", \"updated_at\") VALUES ({new_id}, 'INR', 'English (UK)', 'img/34f8985f04bc.png', {now})"
+      ],
+      "learned_from": {
+        "path": "/api/mysettings/preferences",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "preference"
+      ]
+    },
+    {
+      "endpoint": "POST /api/mytrips/trips/{trip_id}/name",
+      "inputs": {
+        "trip_id": {
+          "table": "trips",
+          "column": "id",
+          "example": "308412529452528"
+        },
+        "name": {
+          "table": "admin_acquisition_property",
+          "column": "name",
+          "example": "Unnamed property"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "trips",
+          "values": {
+            "destination": "{input.name}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.trip_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"trips\" SET \"destination\" = {input.name} WHERE \"id\" = {input.trip_id}"
+      ],
+      "learned_from": {
+        "path": "/api/mytrips/trips/308412529452528/name",
+        "body": {
+          "name": "Unnamed property"
+        },
+        "status": 200
+      },
+      "tables": [
+        "trips"
+      ]
+    },
+    {
+      "endpoint": "POST /api/other-travellers",
+      "inputs": {},
+      "literal_inputs": {
+        "first_name": "Thanks, see you then",
+        "last_name": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "other_traveller",
+          "values": {
+            "id": "{new_id}",
+            "user_id": 1,
+            "first_name": "{input.first_name}",
+            "last_name": "{input.first_name}",
+            "date_of_birth": null,
+            "gender": null,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"other_traveller\" (\"id\", \"user_id\", \"first_name\", \"last_name\", \"date_of_birth\", \"gender\", \"created_at\") VALUES ({new_id}, 1, {input.first_name}, {input.first_name}, NULL, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/other-travellers",
+        "body": {
+          "first_name": "Thanks, see you then",
+          "last_name": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "other_traveller"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/rate-plans/{plan_id}",
+      "inputs": {
+        "plan_id": {
+          "table": "rate_plans",
+          "column": "id",
+          "example": "52011984"
+        },
+        "name": {
+          "table": "rate_plans",
+          "column": "name",
+          "example": "Corporate Negotiated Rates for Experian"
+        }
+      },
+      "literal_inputs": {
+        "policy": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "rate_plans",
+          "values": {
+            "cancellation_policy": "{input.policy}",
+            "rooms_json": "[]",
+            "config_json": "{\"policy\":\"Thanks, see you then\",\"meals\":[],\"value_adds\":[],\"min_stay_nights\":null,\"book_days_before\":null,\"manage_mode\":\"new\",\"base_plan\":null,\"price_direction\":null,\"price_amount\":null,\"price_unit\":null,\"rooms\":[],\"name\":\"Corporate Negotiated Rates for Experian\"}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.plan_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"rate_plans\" SET \"cancellation_policy\" = {input.policy}, \"rooms_json\" = '[]', \"config_json\" = {\"policy\":\"Thanks, see you then\",\"meals\":[],\"value_adds\":[],\"min_stay_nights\":null,\"book_days_before\":null,\"manage_mode\":\"new\",\"base_plan\":null,\"price_direction\":null,\"price_amount\":null,\"price_unit\":null,\"rooms\":[],\"name\":\"Corporate Negotiated Rates for Experian\"} WHERE \"id\" = {input.plan_id}"
+      ],
+      "learned_from": {
+        "path": "/api/rate-plans/52011984",
+        "body": {
+          "policy": "Thanks, see you then",
+          "name": "Corporate Negotiated Rates for Experian"
+        },
+        "status": 200
+      },
+      "tables": [
+        "rate_plans"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/rate-plans/{plan_id}",
+      "inputs": {
+        "plan_id": {
+          "table": "rate_plans",
+          "column": "id",
+          "example": "52011984"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "rate_plans",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.plan_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"rate_plans\" WHERE \"id\" = {input.plan_id}"
+      ],
+      "learned_from": {
+        "path": "/api/rate-plans/52011984",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "rate_plans"
+      ]
+    },
+    {
+      "endpoint": "POST /api/saved/lists",
+      "inputs": {
+        "property_id": {
+          "table": "property_questions",
+          "column": "id",
+          "example": "prague-stay-12-oq-3"
+        },
+        "name": {
+          "table": "saved_list",
+          "column": "name",
+          "example": "My next trip"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "saved_list",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{input.name.user_id}",
+            "name": "{input.name}",
+            "is_default": 0,
+            "sort_order": 1,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%dT%H:%M:%S"
+          },
+          "id_examples": {
+            "id": 2
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"saved_list\" (\"id\", \"user_id\", \"name\", \"is_default\", \"sort_order\", \"created_at\") VALUES ({new_id}, {input.name.user_id}, {input.name}, 0, 1, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/saved/lists",
+        "body": {
+          "property_id": "prague-stay-12-oq-3",
+          "name": "My next trip"
+        },
+        "status": 200
+      },
+      "tables": [
+        "saved_list"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/value-adds/{va_id}",
+      "inputs": {
+        "va_id": {
+          "table": "value_adds",
+          "column": "id",
+          "example": "70012345"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "value_adds",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.va_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"value_adds\" WHERE \"id\" = {input.va_id}"
+      ],
+      "learned_from": {
+        "path": "/api/value-adds/70012345",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "value_adds"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/_frdtcr",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/acid_carousel",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/c360-api/v1/c360/multitrack",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PATCH /api/extranet/calendar",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/calendar",
+        "body": {
+          "hotel_id": 1,
+          "start": "Thanks, see you then",
+          "end": "Thanks, see you then",
+          "status": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/amenities",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"room_sizes\"],\"msg\":\"Input should be a valid list\",\"input\":\"[{\\\"name\\\": \\\"Two-Bedroom Apartment\\\", \\\"size\\\": \\\"90\\\"",
+      "request": {
+        "path": "/api/extranet/manage/amenities",
+        "body": {
+          "hotel_id": 1,
+          "preferred_unit": "sq_meters",
+          "room_sizes": "[{\"name\": \"Two-Bedroom Apartment\", \"size\": \"90\"}]",
+          "selections": "{\"balcony\": \"1\", \"cots\": \"0\"}"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/contacts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"list_type\",\"loc\":[\"body\",\"topics\"],\"msg\":\"Input should be ",
+      "request": {
+        "path": "/api/extranet/manage/contacts",
+        "body": {
+          "name": "Arpitha B S",
+          "position": "Unknown",
+          "email": "hotelztriloha@example.com",
+          "phone": "+91 91112 23344",
+          "language": "English",
+          "is_primary": 0,
+          "topics": "[\"Breakfast\", \"View\"]",
+          "country": "India",
+          "city": "Pune",
+          "address": "Plot 12, Lane 6, Meadow Greens"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/extranet/manage/contacts/{contact_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null},{\"type\":\"list_type\",\"loc\":[\"body\",\"topics\"],\"msg\":\"Input should be ",
+      "request": {
+        "path": "/api/extranet/manage/contacts/6",
+        "body": {
+          "name": "Arpitha B S",
+          "position": "Unknown",
+          "email": "hotelztriloha@example.com",
+          "phone": "+91 91112 23344",
+          "language": "English",
+          "is_primary": 0,
+          "topics": "[\"Breakfast\", \"View\"]",
+          "country": "India",
+          "city": "Pune",
+          "address": "Plot 12, Lane 6, Meadow Greens"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/contacts/{contact_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/contacts/6",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/content_score_signals",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"signals\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"phot",
+      "request": {
+        "path": "/api/extranet/manage/content_score_signals",
+        "body": {
+          "hotel_id": 1,
+          "signals": "{\"photo_count\": 5, \"low_quality_photos\": 5, \"exterior_photo\": false, \"rooms_missing_bathroom\": 1, \"key_collection\": false, \"bed_sizes\": true, \"bed_information\": true}"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/conversations/{conversation_id}/reply",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/conversations/2/reply",
+        "body": {
+          "text": "Group Opportunity Centre"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/conversations/{conversation_id}/resolve",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/conversations/2/resolve",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/descriptions_fine_print",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/descriptions_fine_print",
+        "body": {
+          "hotel_id": 1
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/descriptions_request_fix",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/descriptions_request_fix",
+        "body": {
+          "hotel_id": 1,
+          "section": "Thanks, see you then",
+          "text": "Group Opportunity Centre"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/facilities",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"dict_type\",\"loc\":[\"body\",\"selections\"],\"msg\":\"Input should be a valid dictionary\",\"input\":\"{\\\"meals__breakfast\\\": \\\"0\\\", \\\"meals__lunch\\\": \\",
+      "request": {
+        "path": "/api/extranet/manage/facilities",
+        "body": {
+          "hotel_id": 1,
+          "selections": "{\"meals__breakfast\": \"0\", \"meals__lunch\": \"0\", \"meals__dinner\": \"0\", \"transport__parking\": \"0\", \"miscellaneous__non_smoking_throughout\": \"1\"}",
+          "details": "{}",
+          "languages": "[\"English\", \"Hindi\"]",
+          "building_floors": "",
+          "closures": "[]"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/messaging_settings",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/messaging_settings",
+        "body": {
+          "hotel_id": 1,
+          "property_name": "Premium Executive Twin Room"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/partner_liability_insurance",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/partner_liability_insurance",
+        "body": {
+          "hotel_id": 1,
+          "opted_out": true
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/extranet/manage/personalisation",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/personalisation",
+        "body": {
+          "selected": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/phone-numbers",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/phone-numbers",
+        "body": {
+          "number": "+91 99999 88877",
+          "can_receive": "sms_calls",
+          "code": "USED20"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/phone-numbers/send-code",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/phone-numbers/send-code",
+        "body": {
+          "number": "+91 99999 88877"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/phone-numbers/{number_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/phone-numbers/1",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/extranet/manage/photos/{photo_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"tags\"],\"msg\":\"Input should be a valid list\",\"input\":\"[\\\"Garden\\\"]\"},{\"type\":\"list_type\",\"loc\":[\"body\",\"room_ids\"],",
+      "request": {
+        "path": "/api/extranet/manage/photos/42",
+        "body": {
+          "hotel_id": 1,
+          "in_gallery": 1,
+          "is_preferred": 0,
+          "low_quality": 0,
+          "tags": "[\"Garden\"]",
+          "room_ids": "[]"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/photos/{photo_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/photos/42",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/primary-accounts",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/primary-accounts",
+        "body": {
+          "name": "John Carter",
+          "email": "john.carter@example.com"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/property_policies",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/property_policies",
+        "body": {
+          "hotel_id": 1,
+          "guest_address": "45 Brigade Road, Bengaluru 560001",
+          "guest_phone": "+91 22 4227 2343"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/property_profile",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/property_profile",
+        "body": {
+          "hotel_id": 1
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/reservation/no_show",
+      "reason": "answered 404: {\"detail\":\"reservation not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/reservation/no_show",
+        "body": {
+          "hotel_id": 1,
+          "booking_number": "7000134623",
+          "waive_fee": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/reservation/notepad",
+      "reason": "answered 404: {\"detail\":\"reservation not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/reservation/notepad",
+        "body": {
+          "hotel_id": 1,
+          "booking_number": "7000134623",
+          "notepad": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/reservation/refund",
+      "reason": "answered 404: {\"detail\":\"reservation not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/reservation/refund",
+        "body": {
+          "hotel_id": 1,
+          "booking_number": "7000134623",
+          "amount_micros": 1,
+          "submitted_by": "Thanks, see you then",
+          "role": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/reservation_policies",
+      "reason": "answered 404: {\"detail\":\"Property not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/reservation_policies",
+        "body": {
+          "hotel_id": 1
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/reviews/{review_id}/reply",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"review_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"split-stay-12",
+      "request": {
+        "path": "/api/extranet/manage/reviews/split-stay-12-review-2/reply",
+        "body": {
+          "text": "Excellent value for the area. The room was compact but had everything we needed for a short stay."
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/reviews/{review_id}/reply",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"review_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"split-stay-12",
+      "request": {
+        "path": "/api/extranet/manage/reviews/split-stay-12-review-2/reply",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/extranet/manage/rooms/{room_id}",
+      "reason": "answered 404: {\"detail\":\"room not found\"}",
+      "request": {
+        "path": "/api/extranet/manage/rooms/split-stay-12-r2",
+        "body": {
+          "hotel_id": 1,
+          "room_type": "Twin",
+          "room_name": "Family Room",
+          "unit_count": 9,
+          "max_guests": 2,
+          "max_adults": 2,
+          "max_children": 1
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/rooms/{room_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/rooms/split-stay-12-r2",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/extranet/manage/users",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/users",
+        "body": {
+          "name": "John Carter",
+          "email": "john.carter@example.com",
+          "access": {}
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/extranet/manage/users/{user_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/users/5",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "DELETE /api/extranet/manage/users/{user_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"hotel_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/extranet/manage/users/5",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/flights/bookings",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"segments\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List\",",
+      "request": {
+        "path": "/api/flights/bookings",
+        "body": {
+          "segments": [],
+          "travellers": 1,
+          "total_label": "Thanks, see you then",
+          "contact": {},
+          "dest_city": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/fragment.en-gb.json",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/fresa/extranet/c360/track",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/fresa/extranet/group/reviews/search_reviews",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/hotel/{country_code}/{slug}/questions",
+      "reason": "answered 404: {\"detail\":\"property not found\"}",
+      "request": {
+        "path": "/api/hotel/In/prague-stay-12/questions",
+        "body": {
+          "question": "Are there rooms with a balcony?"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/ip-api-settings/settings/v2.0/payments/cards/{payment_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/join/photos/{photo_id}",
+      "reason": "answered 404: {\"detail\":\"Photo not found\"}",
+      "request": {
+        "path": "/api/join/photos/42",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/join/registrations/{reg_id}/photos",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"files\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/join/registrations/1/photos",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/join/registrations/{reg_id}/photos/order",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/log_rt_blocks_order",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/navigation_times",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/other-travellers/{traveller_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/promotions",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"value_error\",\"loc\":[\"body\",\"bookable_from\"],\"msg\":\"Value error, Invalid isoformat string: 'Thanks, see you then'\",\"input\":\"Thanks, see you t",
+      "request": {
+        "path": "/api/promotions",
+        "body": {
+          "product_code": "Thanks, see you then",
+          "section": "Thanks, see you then",
+          "name": "Thanks, see you then",
+          "discount_pct": 1,
+          "bookable_from": "Thanks, see you then",
+          "bookable_to": "Thanks, see you then",
+          "stay_from": "Thanks, see you then",
+          "stay_to": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/promotions/{promo_id}",
+      "reason": "answered 404: {\"detail\":\"promotion not found\"}",
+      "request": {
+        "path": "/api/promotions/Thanks, see you then",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/promotions/{promo_id}/deactivate",
+      "reason": "answered 404: {\"detail\":\"promotion not found\"}",
+      "request": {
+        "path": "/api/promotions/Thanks, see you then/deactivate",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/promotions/{promo_id}/reactivate",
+      "reason": "answered 404: {\"detail\":\"promotion not found\"}",
+      "request": {
+        "path": "/api/promotions/Thanks, see you then/reactivate",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/rate-plans",
+      "reason": "answered 422: {\"detail\":\"unknown rate plan type: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/rate-plans",
+        "body": {
+          "type": "Thanks, see you then",
+          "name": "Corporate Negotiated Rates for Experian"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/reservations",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"guest\",\"first_name\"],\"msg\":\"Field required\",\"input\":{}},{\"type\":\"missing\",\"loc\":[\"body\",\"guest\",\"last_name\"],\"msg\":\"",
+      "request": {
+        "path": "/api/reservations",
+        "body": {
+          "property_id": "prague-stay-12-oq-3",
+          "room_id": "split-stay-12-r2",
+          "checkin": "Thanks, see you then",
+          "checkout": "Thanks, see you then",
+          "guest": {}
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/reservations/{confirmation_number}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then",
+        "body": {
+          "checkin": "Thanks, see you then",
+          "checkout": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/reservations/{confirmation_number}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/reservations/{confirmation_number}/accommodations/{index}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then/accommodations/1",
+        "body": {
+          "guest_name": "Arjun Verma"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/reservations/{confirmation_number}/accommodations/{index}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then/accommodations/1",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/reservations/{confirmation_number}/add-room",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then/add-room",
+        "body": {
+          "room_id": "split-stay-12-r2"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/reservations/{confirmation_number}/cancel",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"pin\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/reservations/Thanks, see you then/cancel",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/rewards_and_wallet/coupon",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/saved/flights",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/saved/flights",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/saved/flights",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"flight_key\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/saved/flights",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/saved/items",
+      "reason": "answered 404: {\"detail\":\"property not found\"}",
+      "request": {
+        "path": "/api/saved/items",
+        "body": {
+          "property_id": "prague-stay-12-oq-3",
+          "list_id": 1
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/saved/items",
+      "reason": "answered 404: {\"detail\":\"property not found\"}",
+      "request": {
+        "path": "/api/saved/items",
+        "body": {
+          "property_id": "prague-stay-12-oq-3",
+          "list_id": 1
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/saved/items",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"property_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/saved/items",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PUT /api/saved/lists",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/saved/lists",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"list_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/saved/lists",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/search/previous-filters",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/stays/recent-searches",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"checkin\"],\"msg\":\"String should have at most 16 characters\",\"input\":\"Thanks, see you then\",\"ctx\":{\"max_length",
+      "request": {
+        "path": "/api/stays/recent-searches",
+        "body": {
+          "dest_id": "Thanks, see you then",
+          "ss": "Thanks, see you then",
+          "checkin": "Thanks, see you then",
+          "checkout": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/value-adds",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"rate_plan\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"EP, (",
+      "request": {
+        "path": "/api/value-adds",
+        "body": {
+          "name": "Value Added service",
+          "status": "not_live",
+          "rate_plan": "EP, (EP -60%)"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/value-adds/{va_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\",\"rate_plan\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"EP, (",
+      "request": {
+        "path": "/api/value-adds/70012345",
+        "body": {
+          "name": "Value Added service",
+          "status": "not_live",
+          "rate_plan": "EP, (EP -60%)"
+        }
+      }
+    }
+  ]
+}

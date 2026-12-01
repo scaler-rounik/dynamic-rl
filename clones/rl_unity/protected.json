@@ -1,0 +1,4178 @@
+{
+  "generated_at": "2026-12-01T14:07:12Z",
+  "branches": [
+    "refs/remotes/origin/atomic-feature-tasks/unity-20260926-7cb39a"
+  ],
+  "tasks": {
+    "003ce312-a2d3-43b4-b813-b31385fa6f69": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/003ce312-a2d3-43b4-b813-b31385fa6f69",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "03766580-5109-4291-a1a2-fb6de49403b4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/03766580-5109-4291-a1a2-fb6de49403b4",
+      "tables": [
+        "animation_curves",
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_curves": [
+          7
+        ],
+        "animation_keyframes": [
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      }
+    },
+    "042d470b-89e8-4a48-9eea-5738431a6e33": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/042d470b-89e8-4a48-9eea-5738431a6e33",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "05556d68-138d-4784-a2e9-7793fbeb74fb": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/05556d68-138d-4784-a2e9-7793fbeb74fb",
+      "tables": [
+        "animator_nodes",
+        "assets"
+      ],
+      "rows": {
+        "animator_nodes": [
+          12
+        ],
+        "assets": [
+          24310
+        ]
+      }
+    },
+    "058989c3-b230-4494-87d0-2aa36c519476": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/058989c3-b230-4494-87d0-2aa36c519476",
+      "tables": [
+        "cloud_projects",
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "0867d36b-cc6c-4192-86c6-ebb0dd45b8f1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0867d36b-cc6c-4192-86c6-ebb0dd45b8f1",
+      "tables": [
+        "scenes"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "0aae1815-b560-44c7-b7c9-2a8034b70301": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0aae1815-b560-44c7-b7c9-2a8034b70301",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "0c3a4d5c-b33a-485e-b0a5-c383b6c1ba11": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0c3a4d5c-b33a-485e-b0a5-c383b6c1ba11",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          223
+        ]
+      }
+    },
+    "0d029055-b417-4641-8e05-8d52a99f5cbc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0d029055-b417-4641-8e05-8d52a99f5cbc",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "0dfa0aae-57d7-4b9b-acb3-f0fa5dce7d4c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0dfa0aae-57d7-4b9b-acb3-f0fa5dce7d4c",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "0e420ff0-ac05-4b4a-8140-c817180bba6f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0e420ff0-ac05-4b4a-8140-c817180bba6f",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "0e6ed463-c10d-4548-96d8-a5a81443e213": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/0e6ed463-c10d-4548-96d8-a5a81443e213",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          3
+        ]
+      }
+    },
+    "1076a4ed-df78-4de7-9eb5-7aa86d5b841c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1076a4ed-df78-4de7-9eb5-7aa86d5b841c",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "11731a16-9914-41fa-bcfc-6cef718843da": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/11731a16-9914-41fa-bcfc-6cef718843da",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "1224c9d6-f215-43f9-a077-1e8af1af68ba": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1224c9d6-f215-43f9-a077-1e8af1af68ba",
+      "tables": [
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_keyframes": [
+          8
+        ]
+      }
+    },
+    "1241b51f-2386-433d-a489-089d58f278f3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1241b51f-2386-433d-a489-089d58f278f3",
+      "tables": [
+        "game_view_sizes"
+      ],
+      "rows": {}
+    },
+    "1318f2bc-1eb6-400c-8634-121710601265": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1318f2bc-1eb6-400c-8634-121710601265",
+      "tables": [
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_curves": [
+          3
+        ],
+        "animation_keyframes": [
+          6
+        ]
+      }
+    },
+    "13df5c96-9757-4743-a188-24cf995db3c4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/13df5c96-9757-4743-a188-24cf995db3c4",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "14c1ca97-bc5a-4744-86e8-6fc077adc54f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/14c1ca97-bc5a-4744-86e8-6fc077adc54f",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {
+        "animator_controllers": [
+          1
+        ],
+        "animator_layers": [
+          1
+        ]
+      }
+    },
+    "1688a92d-0cb1-4a4e-aff3-e73e00d8e271": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1688a92d-0cb1-4a4e-aff3-e73e00d8e271",
+      "tables": [
+        "game_objects",
+        "scenes"
+      ],
+      "rows": {
+        "game_objects": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "18366e33-360c-4d83-aba6-cd514832aa05": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/18366e33-360c-4d83-aba6-cd514832aa05",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "19be9265-98d1-4593-8a58-e9bfbdc549ad": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/19be9265-98d1-4593-8a58-e9bfbdc549ad",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "1bccb995-ffe3-47d1-a40f-abffd1e4305c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1bccb995-ffe3-47d1-a40f-abffd1e4305c",
+      "tables": [
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "component_instances": [
+          1,
+          2,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "game_objects": [
+          1,
+          2,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "1cb3d0d3-987b-4cdf-b6de-b219d871c1de": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1cb3d0d3-987b-4cdf-b6de-b219d871c1de",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "1e3637ad-0ed3-41ee-9081-f04604c296f3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/1e3637ad-0ed3-41ee-9081-f04604c296f3",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          1,
+          35,
+          96
+        ]
+      }
+    },
+    "22a6a999-b524-4c73-bedb-152c599974b4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/22a6a999-b524-4c73-bedb-152c599974b4",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {
+        "animator_layers": [
+          2
+        ]
+      }
+    },
+    "25f1c560-4185-4062-b3db-2f96f63acafd": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/25f1c560-4185-4062-b3db-2f96f63acafd",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "project_taxonomy": [
+          59
+        ]
+      }
+    },
+    "26eb1004-0a13-4931-ac23-b066861b79b3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/26eb1004-0a13-4931-ac23-b066861b79b3",
+      "tables": [
+        "component_instances"
+      ],
+      "rows": {
+        "component_instances": [
+          1,
+          35,
+          97
+        ]
+      }
+    },
+    "27cb425d-fff0-4c08-ac3a-a332969ea59b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/27cb425d-fff0-4c08-ac3a-a332969ea59b",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "assets": [
+          12108
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "2819ee9b-1a44-42c5-bd72-30e4f986e519": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2819ee9b-1a44-42c5-bd72-30e4f986e519",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "289d6dd7-b0ec-4e01-9275-ef655feab255": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/289d6dd7-b0ec-4e01-9275-ef655feab255",
+      "tables": [
+        "volume_profile_override_parameters",
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "assets": [
+          5
+        ],
+        "volume_profile_override_parameters": [
+          16,
+          5
+        ],
+        "volume_profile_overrides": [
+          16,
+          5
+        ]
+      }
+    },
+    "28a07d58-87d7-48d3-bec3-3c6edc38724e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/28a07d58-87d7-48d3-bec3-3c6edc38724e",
+      "tables": [
+        "animator_layers",
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_controllers": [
+          2
+        ],
+        "animator_layers": [
+          2
+        ],
+        "animator_nodes": [
+          5
+        ]
+      }
+    },
+    "29b15d00-1d1b-41db-aaf9-0f683ebcdcf1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/29b15d00-1d1b-41db-aaf9-0f683ebcdcf1",
+      "tables": [
+        "console_counters",
+        "console_messages"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "29c94a4f-cf30-4e29-872f-02ad97a66b6a": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/29c94a4f-cf30-4e29-872f-02ad97a66b6a",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {}
+    },
+    "2a117369-147b-48f3-904b-33e284dc2f6e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2a117369-147b-48f3-904b-33e284dc2f6e",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          12
+        ]
+      }
+    },
+    "2d0ff54e-a1f7-4b92-b607-a24415ccc472": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2d0ff54e-a1f7-4b92-b607-a24415ccc472",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          96
+        ]
+      }
+    },
+    "2d3bbe74-a70a-40da-ad0e-1cbaf7d7e2f7": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2d3bbe74-a70a-40da-ad0e-1cbaf7d7e2f7",
+      "tables": [
+        "animation_clips"
+      ],
+      "rows": {
+        "assets": [
+          24306
+        ]
+      }
+    },
+    "2d6cd36c-a710-48db-952b-ca099bbac8a1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2d6cd36c-a710-48db-952b-ca099bbac8a1",
+      "tables": [
+        "game_objects",
+        "scene_view_objects",
+        "scene_view_states"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          35,
+          45
+        ],
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "2f05ec99-f4db-490c-b494-178503104543": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/2f05ec99-f4db-490c-b494-178503104543",
+      "tables": [
+        "game_objects",
+        "scene_view_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "300bb204-6488-4306-a7d7-b470480a5832": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/300bb204-6488-4306-a7d7-b470480a5832",
+      "tables": [
+        "game_view_sizes"
+      ],
+      "rows": {}
+    },
+    "30f8c785-8f93-4d73-9062-f4ce897cfe60": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/30f8c785-8f93-4d73-9062-f4ce897cfe60",
+      "tables": [
+        "scenes"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "312cb22f-20e5-43e6-8258-06a703ad49cd": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/312cb22f-20e5-43e6-8258-06a703ad49cd",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "32779923-b845-43ae-8922-89f2e7ba2b26": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/32779923-b845-43ae-8922-89f2e7ba2b26",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          70
+        ]
+      }
+    },
+    "32b89b32-1dc8-4fd2-837f-7cd803c45ba8": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/32b89b32-1dc8-4fd2-837f-7cd803c45ba8",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "33ba17be-4c8e-4d01-9aca-6b61294bd069": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/33ba17be-4c8e-4d01-9aca-6b61294bd069",
+      "tables": [
+        "play_sessions"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "34e31a5b-eb10-42c2-be63-48eab5a0795f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/34e31a5b-eb10-42c2-be63-48eab5a0795f",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {
+        "animator_controllers": [
+          2
+        ]
+      }
+    },
+    "357f4509-cc79-430b-b933-1ee17e42f6f4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/357f4509-cc79-430b-b933-1ee17e42f6f4",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          12
+        ]
+      }
+    },
+    "36e3b7a7-b264-45d5-a6aa-cd53afb0ecd0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/36e3b7a7-b264-45d5-a6aa-cd53afb0ecd0",
+      "tables": [
+        "component_instances",
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          1,
+          2
+        ],
+        "component_property_values": [
+          1,
+          2
+        ]
+      }
+    },
+    "37156896-2800-4218-8d63-b04d1eab4707": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/37156896-2800-4218-8d63-b04d1eab4707",
+      "tables": [
+        "game_objects",
+        "play_sessions"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "37ce1c34-1247-4f79-9c97-1a82e5716e35": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/37ce1c34-1247-4f79-9c97-1a82e5716e35",
+      "tables": [
+        "animation_clips",
+        "animation_events"
+      ],
+      "rows": {
+        "animation_clips": [
+          7
+        ]
+      }
+    },
+    "38016bc7-d6e7-4968-9505-0f0f185a1a42": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/38016bc7-d6e7-4968-9505-0f0f185a1a42",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ]
+      }
+    },
+    "39c21037-effc-4096-a331-5454d00a917b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/39c21037-effc-4096-a331-5454d00a917b",
+      "tables": [
+        "animator_nodes",
+        "animator_transitions"
+      ],
+      "rows": {
+        "animator_layers": [
+          2
+        ],
+        "animator_nodes": [
+          12
+        ]
+      }
+    },
+    "3a0d29ec-41eb-4508-84b5-a1704924988a": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/3a0d29ec-41eb-4508-84b5-a1704924988a",
+      "tables": [
+        "animator_controllers",
+        "animator_layers",
+        "animator_nodes",
+        "assets"
+      ],
+      "rows": {
+        "animator_nodes": [
+          13
+        ],
+        "assets": [
+          13
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "3c590d7c-1498-4bbb-bb3d-9cf4d6c14042": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/3c590d7c-1498-4bbb-bb3d-9cf4d6c14042",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "3c5dc551-a244-4bce-8a9f-c28c40713624": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/3c5dc551-a244-4bce-8a9f-c28c40713624",
+      "tables": [
+        "assets",
+        "volume_profile_override_parameters",
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "3ded9656-e0e9-45a6-9887-b7345df154e9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/3ded9656-e0e9-45a6-9887-b7345df154e9",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12142
+        ]
+      }
+    },
+    "3f11d573-96e6-49e1-95f9-850927d266fa": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/3f11d573-96e6-49e1-95f9-850927d266fa",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "40c6e358-90b1-405d-8608-51e8ea2ea8c9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/40c6e358-90b1-405d-8608-51e8ea2ea8c9",
+      "tables": [
+        "component_instances"
+      ],
+      "rows": {
+        "component_instances": [
+          101,
+          323
+        ]
+      }
+    },
+    "40e223c2-d131-4800-9edc-8b4add12d68e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/40e223c2-d131-4800-9edc-8b4add12d68e",
+      "tables": [
+        "game_objects",
+        "scenes"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          35
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "41155554-fc01-4532-99a8-be56b1c37f1b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/41155554-fc01-4532-99a8-be56b1c37f1b",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "project_taxonomy": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "42eacf9b-09c4-4060-b4c9-49dfa5969bc4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/42eacf9b-09c4-4060-b4c9-49dfa5969bc4",
+      "tables": [
+        "animator_transitions"
+      ],
+      "rows": {
+        "animator_transitions": [
+          5
+        ]
+      }
+    },
+    "43ebc450-b1e5-41fa-aee2-1b9da803a187": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/43ebc450-b1e5-41fa-aee2-1b9da803a187",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          1
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "44df1fcd-a9af-45b3-bf7a-ecd0298555ca": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/44df1fcd-a9af-45b3-bf7a-ecd0298555ca",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ]
+      }
+    },
+    "464ff682-0557-4c2e-b445-5cd013419476": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/464ff682-0557-4c2e-b445-5cd013419476",
+      "tables": [
+        "animation_curves",
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_clips": [
+          1
+        ],
+        "animation_curves": [
+          1
+        ],
+        "animation_keyframes": [
+          1
+        ]
+      }
+    },
+    "485db255-bc20-4d16-b2ed-227c2bc6830b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/485db255-bc20-4d16-b2ed-227c2bc6830b",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "485f125b-0f1c-432c-8f12-128eba9f69d3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/485f125b-0f1c-432c-8f12-128eba9f69d3",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "component_property_definitions",
+        "component_property_values",
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ]
+      }
+    },
+    "4999d1b0-be54-4b29-8d18-99eb7117c992": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4999d1b0-be54-4b29-8d18-99eb7117c992",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          34,
+          94
+        ]
+      }
+    },
+    "4a3e2fae-625d-481d-8935-10af215732e3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4a3e2fae-625d-481d-8935-10af215732e3",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          35,
+          96
+        ]
+      }
+    },
+    "4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "component_property_values",
+        "game_objects"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "4b556bd5-dc74-41db-b68e-9d7d88f7e720": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4b556bd5-dc74-41db-b68e-9d7d88f7e720",
+      "tables": [
+        "component_instances",
+        "component_property_values",
+        "game_objects"
+      ],
+      "rows": {
+        "component_instances": [
+          71
+        ],
+        "component_property_values": [
+          71
+        ],
+        "game_objects": [
+          71
+        ]
+      }
+    },
+    "4b7cb67b-8a6d-450b-b001-55be089a630d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4b7cb67b-8a6d-450b-b001-55be089a630d",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          95
+        ],
+        "component_property_values": [
+          34,
+          95
+        ]
+      }
+    },
+    "4be76f20-74c8-4f2b-902e-dda32a5d94ff": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4be76f20-74c8-4f2b-902e-dda32a5d94ff",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          39,
+          41,
+          43
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "4bf2dcdf-0e72-4474-8c0b-45c0cbd990f0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4bf2dcdf-0e72-4474-8c0b-45c0cbd990f0",
+      "tables": [
+        "assets",
+        "game_objects",
+        "scenes"
+      ],
+      "rows": {
+        "assets": [
+          1,
+          12120,
+          3
+        ],
+        "game_objects": [
+          1,
+          3
+        ],
+        "scenes": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "4c10e96b-0b10-475d-a4a2-1ab61d3a7aad": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4c10e96b-0b10-475d-a4a2-1ab61d3a7aad",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_layers": [
+          2
+        ],
+        "animator_nodes": [
+          9
+        ]
+      }
+    },
+    "4c5ed09b-8e58-4879-b6c6-0dff1d7a3ec8": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4c5ed09b-8e58-4879-b6c6-0dff1d7a3ec8",
+      "tables": [
+        "game_objects",
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "game_objects": [
+          42
+        ],
+        "project_taxonomy": [
+          42
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "4d07daf6-f2e0-414e-b8ca-9e7e727eafbd": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4d07daf6-f2e0-414e-b8ca-9e7e727eafbd",
+      "tables": [
+        "animation_curves",
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_clips": [
+          1
+        ]
+      }
+    },
+    "4dfa5759-d231-4cb3-b15c-7604eeb15a09": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/4dfa5759-d231-4cb3-b15c-7604eeb15a09",
+      "tables": [
+        "game_objects",
+        "scene_view_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          35
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "52610b5f-7690-4868-a2c0-16b902a8f290": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/52610b5f-7690-4868-a2c0-16b902a8f290",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_layers": [
+          2
+        ]
+      }
+    },
+    "5262e9cc-6c00-4da1-8638-7d1e2f0ba7bc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/5262e9cc-6c00-4da1-8638-7d1e2f0ba7bc",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          24290
+        ]
+      }
+    },
+    "54e5ef55-85c7-4813-8556-3b97b0e81180": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/54e5ef55-85c7-4813-8556-3b97b0e81180",
+      "tables": [
+        "saved_search_filters"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ],
+        "saved_search_filters": [
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "58920284-0328-48c9-9153-8b9d57d33682": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/58920284-0328-48c9-9153-8b9d57d33682",
+      "tables": [
+        "gizmo_annotations"
+      ],
+      "rows": {
+        "gizmo_annotations": [
+          43
+        ]
+      }
+    },
+    "5918b860-ffb8-4271-8719-80b91947fc36": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/5918b860-ffb8-4271-8719-80b91947fc36",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "59b70045-2e3f-408e-9da6-ef2088b1a104": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/59b70045-2e3f-408e-9da6-ef2088b1a104",
+      "tables": [
+        "game_objects",
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "game_objects": [
+          34
+        ],
+        "project_taxonomy": [
+          34
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "5ac95140-8129-4012-b035-8936c5828242": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/5ac95140-8129-4012-b035-8936c5828242",
+      "tables": [
+        "animator_controllers",
+        "animator_layers"
+      ],
+      "rows": {
+        "assets": [
+          24237
+        ]
+      }
+    },
+    "5b73b79c-d09b-4240-8f8f-b5c855375851": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/5b73b79c-d09b-4240-8f8f-b5c855375851",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "component_definitions": [
+          2
+        ],
+        "component_instances": [
+          2
+        ],
+        "game_objects": [
+          2
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "5c81f458-eb56-4e67-b432-f29a16bc06de": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/5c81f458-eb56-4e67-b432-f29a16bc06de",
+      "tables": [
+        "animator_conditions",
+        "animator_nodes",
+        "animator_transitions"
+      ],
+      "rows": {
+        "animator_nodes": [
+          10,
+          11
+        ],
+        "animator_transitions": [
+          4
+        ]
+      }
+    },
+    "601f0357-a2bf-4765-a085-dc65292629f0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/601f0357-a2bf-4765-a085-dc65292629f0",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_layers": [
+          3
+        ]
+      }
+    },
+    "60922daa-153f-4a48-9e23-ea63b4308da2": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/60922daa-153f-4a48-9e23-ea63b4308da2",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          10,
+          3
+        ]
+      }
+    },
+    "621d12e7-17c6-4806-8054-6d6b8e1e784d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/621d12e7-17c6-4806-8054-6d6b8e1e784d",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "63b2d96a-01bb-4d53-a0d8-24c88e434447": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/63b2d96a-01bb-4d53-a0d8-24c88e434447",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "659fc825-19ff-41e5-b2c5-01afd1a48ac9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/659fc825-19ff-41e5-b2c5-01afd1a48ac9",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          1,
+          13
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "6643344a-d169-4273-8b1e-1f4ae7f7e93e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6643344a-d169-4273-8b1e-1f4ae7f7e93e",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12150
+        ]
+      }
+    },
+    "66b5f068-30d4-45bc-85e5-db987bc6a80e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/66b5f068-30d4-45bc-85e5-db987bc6a80e",
+      "tables": [
+        "volume_profile_override_parameters"
+      ],
+      "rows": {
+        "volume_profile_overrides": [
+          18
+        ]
+      }
+    },
+    "66e7f1eb-1148-49cf-95cf-8aadc706ea24": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/66e7f1eb-1148-49cf-95cf-8aadc706ea24",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "691444a0-9ada-46c1-8ba8-c64c95f98832": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/691444a0-9ada-46c1-8ba8-c64c95f98832",
+      "tables": [
+        "assets",
+        "game_objects",
+        "scenes"
+      ],
+      "rows": {
+        "assets": [
+          1
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "game_objects": [
+          1
+        ],
+        "projects": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "6ab6d9cd-9c54-47a2-bc71-9a567227a7a9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6ab6d9cd-9c54-47a2-bc71-9a567227a7a9",
+      "tables": [
+        "projects"
+      ],
+      "rows": {}
+    },
+    "6ad832a9-299f-4a8e-8b53-4b87a01774cc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6ad832a9-299f-4a8e-8b53-4b87a01774cc",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "project_taxonomy": [
+          40
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "6bd0334e-2381-4c8f-a47c-91b97684d5e8": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6bd0334e-2381-4c8f-a47c-91b97684d5e8",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12148
+        ]
+      }
+    },
+    "6ccc5b44-1dec-4226-871e-08f6dcc8d737": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6ccc5b44-1dec-4226-871e-08f6dcc8d737",
+      "tables": [
+        "assets",
+        "game_objects"
+      ],
+      "rows": {
+        "assets": [
+          12133
+        ],
+        "cloud_projects": [
+          2
+        ],
+        "game_objects": [
+          68
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "6ccf82ac-46a4-46f0-9d0c-02b08f58ffe0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6ccf82ac-46a4-46f0-9d0c-02b08f58ffe0",
+      "tables": [
+        "assets",
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "assets": [
+          24337
+        ],
+        "scenes": [
+          3
+        ]
+      }
+    },
+    "6e4ad0d3-483a-4a16-9a39-49a8d21d86a4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/6e4ad0d3-483a-4a16-9a39-49a8d21d86a4",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          57
+        ]
+      }
+    },
+    "7292f055-a1cf-4f3c-9bd9-ec59ce50ae3c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/7292f055-a1cf-4f3c-9bd9-ec59ce50ae3c",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "72d35182-9aca-45d3-a656-7960cacd0462": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/72d35182-9aca-45d3-a656-7960cacd0462",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          24321,
+          24336
+        ]
+      }
+    },
+    "7304d83b-c8f6-410e-92b1-f73f30131ebb": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/7304d83b-c8f6-410e-92b1-f73f30131ebb",
+      "tables": [
+        "gizmo_annotations"
+      ],
+      "rows": {
+        "gizmo_annotations": [
+          8
+        ]
+      }
+    },
+    "7311ed05-81b0-4740-bf89-032f9c633dfc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/7311ed05-81b0-4740-bf89-032f9c633dfc",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "74b98e8c-f00e-455c-ad51-1f62680dd1f6": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/74b98e8c-f00e-455c-ad51-1f62680dd1f6",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "751475f3-fea1-4348-b26a-bb38cb26f7b9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/751475f3-fea1-4348-b26a-bb38cb26f7b9",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "754d4795-e243-4bee-9e9e-fc821112190d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/754d4795-e243-4bee-9e9e-fc821112190d",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "75b117c2-0644-40d1-aa54-2226678aeefd": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/75b117c2-0644-40d1-aa54-2226678aeefd",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          6
+        ]
+      }
+    },
+    "76f5791c-4530-4fdf-89ee-a91e9b89b7d2": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/76f5791c-4530-4fdf-89ee-a91e9b89b7d2",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "78318cb4-269a-4ac4-8437-e41189159ca7": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/78318cb4-269a-4ac4-8437-e41189159ca7",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {
+        "animator_controllers": [
+          2
+        ],
+        "animator_layers": [
+          2
+        ]
+      }
+    },
+    "79733625-16a1-4177-9bac-dcbbe3d63733": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/79733625-16a1-4177-9bac-dcbbe3d63733",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          6007
+        ]
+      }
+    },
+    "7be1a780-bf6b-46c2-807f-95927e0d487d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/7be1a780-bf6b-46c2-807f-95927e0d487d",
+      "tables": [
+        "component_instances",
+        "component_property_values",
+        "game_objects"
+      ],
+      "rows": {
+        "component_instances": [
+          128,
+          34
+        ],
+        "component_property_values": [
+          128,
+          34
+        ],
+        "game_objects": [
+          128,
+          34
+        ]
+      }
+    },
+    "82a107b0-f6ee-4c1f-8413-51a899715dc3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/82a107b0-f6ee-4c1f-8413-51a899715dc3",
+      "tables": [
+        "volume_component_parameter_definitions",
+        "volume_profile_override_parameters"
+      ],
+      "rows": {
+        "volume_component_parameter_definitions": [
+          17,
+          18
+        ],
+        "volume_profile_override_parameters": [
+          17,
+          18
+        ],
+        "volume_profile_overrides": [
+          15
+        ]
+      }
+    },
+    "83b9143f-a2df-4acc-9df5-2dacc68a2366": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/83b9143f-a2df-4acc-9df5-2dacc68a2366",
+      "tables": [
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "component_instances": [
+          39,
+          40,
+          43
+        ],
+        "game_objects": [
+          39,
+          40,
+          43
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "84089c2d-e25a-4c98-9b1e-39f70ac822e9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/84089c2d-e25a-4c98-9b1e-39f70ac822e9",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {
+        "hub_preferences": [
+          1
+        ]
+      }
+    },
+    "84abc58e-2f76-4f3f-9ded-226093440a04": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/84abc58e-2f76-4f3f-9ded-226093440a04",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12124,
+          12128,
+          12148,
+          12149,
+          12150,
+          12151
+        ]
+      }
+    },
+    "8591981d-d7df-42a6-ba72-e39f3bd01c3d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8591981d-d7df-42a6-ba72-e39f3bd01c3d",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {
+        "hub_preferences": [
+          1
+        ]
+      }
+    },
+    "88eb44b5-c917-4635-92d8-778117865e26": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/88eb44b5-c917-4635-92d8-778117865e26",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12126
+        ],
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "8ad6e63f-61e5-4b1a-a6c5-d1b2416d44c5": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8ad6e63f-61e5-4b1a-a6c5-d1b2416d44c5",
+      "tables": [
+        "play_sessions"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "8aec9ee5-a0ca-4378-b7b9-0149ccd66821": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8aec9ee5-a0ca-4378-b7b9-0149ccd66821",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ]
+      }
+    },
+    "8d495865-6b68-4e0e-957f-f0ca6600f5ee": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8d495865-6b68-4e0e-957f-f0ca6600f5ee",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1,
+          3
+        ]
+      }
+    },
+    "8d550d25-264d-471c-b218-ce6c22c02a5b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8d550d25-264d-471c-b218-ce6c22c02a5b",
+      "tables": [
+        "project_templates",
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "8d915dfe-8006-4140-b33b-66f5045f8221": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/8d915dfe-8006-4140-b33b-66f5045f8221",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {}
+    },
+    "90aa890b-421d-47b6-b87c-46eab62a1d5a": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/90aa890b-421d-47b6-b87c-46eab62a1d5a",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "9175cb51-6553-4324-b1ca-80dd14190842": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9175cb51-6553-4324-b1ca-80dd14190842",
+      "tables": [
+        "animation_clips"
+      ],
+      "rows": {
+        "assets": [
+          24308
+        ]
+      }
+    },
+    "92e5158a-e3c3-4716-95a4-c0744af9f2dc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/92e5158a-e3c3-4716-95a4-c0744af9f2dc",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "92e89204-e32d-4529-948b-ccd4cf44cc7c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/92e89204-e32d-4529-948b-ccd4cf44cc7c",
+      "tables": [
+        "component_instances"
+      ],
+      "rows": {
+        "component_instances": [
+          35,
+          97
+        ]
+      }
+    },
+    "9427adbd-7b7f-47fc-af9c-11edb565364b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9427adbd-7b7f-47fc-af9c-11edb565364b",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "project_taxonomy": [
+          17
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "9759ae92-a73b-4e4d-bcb9-8ff92a57c871": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9759ae92-a73b-4e4d-bcb9-8ff92a57c871",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          107
+        ]
+      }
+    },
+    "983ba264-6d91-4629-b35a-635eb0750f4d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/983ba264-6d91-4629-b35a-635eb0750f4d",
+      "tables": [
+        "volume_profile_override_parameters"
+      ],
+      "rows": {
+        "volume_profile_override_parameters": [
+          15
+        ],
+        "volume_profile_overrides": [
+          15
+        ]
+      }
+    },
+    "98bfb51e-50fb-4594-b8ff-4fba541b293b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/98bfb51e-50fb-4594-b8ff-4fba541b293b",
+      "tables": [
+        "volume_profile_override_parameters",
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "volume_profile_overrides": [
+          15
+        ]
+      }
+    },
+    "98c28189-79ff-414f-bbd7-11e7737d665d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/98c28189-79ff-414f-bbd7-11e7737d665d",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          13
+        ]
+      }
+    },
+    "99a709ea-63ba-40da-a8ca-8a728247c506": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/99a709ea-63ba-40da-a8ca-8a728247c506",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          24301
+        ]
+      }
+    },
+    "9a42559c-c87a-45d4-b03f-823ce424cfac": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9a42559c-c87a-45d4-b03f-823ce424cfac",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          13
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "9a8cc91a-aefb-4954-a4b8-7d18d8621fd0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9a8cc91a-aefb-4954-a4b8-7d18d8621fd0",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "9aa97eab-1e33-49df-b66c-6df25eac7f85": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9aa97eab-1e33-49df-b66c-6df25eac7f85",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12138
+        ],
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "9acebbbe-195c-4465-8a44-bfc5b0eb35a4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9acebbbe-195c-4465-8a44-bfc5b0eb35a4",
+      "tables": [
+        "animation_keyframes",
+        "assets"
+      ],
+      "rows": {
+        "animation_curves": [
+          3
+        ],
+        "assets": [
+          24317
+        ]
+      }
+    },
+    "9b293fc7-7f52-4130-abc6-d0e8869240a1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9b293fc7-7f52-4130-abc6-d0e8869240a1",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_layers": [
+          2
+        ],
+        "animator_nodes": [
+          10
+        ]
+      }
+    },
+    "9d0f1b8a-9ebd-4a8a-87e2-4d086086929e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9d0f1b8a-9ebd-4a8a-87e2-4d086086929e",
+      "tables": [
+        "scenes"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ],
+        "scenes": [
+          3
+        ]
+      }
+    },
+    "9edc6de9-b672-4749-9c5f-d3b0f1a6afb2": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9edc6de9-b672-4749-9c5f-d3b0f1a6afb2",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "9efe70a5-e36a-4991-bb10-86f9f22dea4d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/9efe70a5-e36a-4991-bb10-86f9f22dea4d",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          36,
+          39,
+          41,
+          42
+        ]
+      }
+    },
+    "a05a6928-c729-4aa8-8407-91b7cd81b0c9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a05a6928-c729-4aa8-8407-91b7cd81b0c9",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "a0ce11e4-a995-48e2-8c58-d526f8af4f4d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a0ce11e4-a995-48e2-8c58-d526f8af4f4d",
+      "tables": [
+        "assets",
+        "volume_profile_override_parameters",
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "a11cd6ca-1946-4106-b390-a2c57056dbac": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a11cd6ca-1946-4106-b390-a2c57056dbac",
+      "tables": [
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "component_instances": [
+          101,
+          103,
+          141
+        ],
+        "game_objects": [
+          101,
+          103,
+          141
+        ]
+      }
+    },
+    "a264284b-582a-4940-9fc5-4fbde13ab5af": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a264284b-582a-4940-9fc5-4fbde13ab5af",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          68
+        ]
+      }
+    },
+    "a41ecbbd-0964-4542-aa0e-72123d46eede": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a41ecbbd-0964-4542-aa0e-72123d46eede",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "a57eba32-2c9a-4f14-8e3d-ba91cc1ce30c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a57eba32-2c9a-4f14-8e3d-ba91cc1ce30c",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "a9016123-9385-4b07-a72d-5771a04691e1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/a9016123-9385-4b07-a72d-5771a04691e1",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12107
+        ]
+      }
+    },
+    "aa1cc7d1-d2fc-4924-8ba4-6c6a411e7345": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/aa1cc7d1-d2fc-4924-8ba4-6c6a411e7345",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "aa650bca-55d5-4c29-8263-abcb191edb25": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/aa650bca-55d5-4c29-8263-abcb191edb25",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "project_taxonomy": [
+          82
+        ]
+      }
+    },
+    "abf2a6b4-d260-4fc1-abb9-645cd86507ce": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/abf2a6b4-d260-4fc1-abb9-645cd86507ce",
+      "tables": [
+        "assets",
+        "game_objects",
+        "scene_view_states",
+        "scenes"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "ad074864-efd1-495a-b891-2503a89d62ab": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ad074864-efd1-495a-b891-2503a89d62ab",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          13
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "adf1250c-b02b-433d-bd97-e09e9ca20c05": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/adf1250c-b02b-433d-bd97-e09e9ca20c05",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {}
+    },
+    "ae03483e-7fc5-4ee4-b9f8-712741d275c9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ae03483e-7fc5-4ee4-b9f8-712741d275c9",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "b03d58e4-72bc-4558-9b22-f47f62cc13fc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b03d58e4-72bc-4558-9b22-f47f62cc13fc",
+      "tables": [
+        "animation_clips",
+        "animation_curves",
+        "animation_keyframes",
+        "assets"
+      ],
+      "rows": {
+        "animation_clips": [
+          3
+        ],
+        "animation_curves": [
+          3
+        ],
+        "animation_keyframes": [
+          3
+        ],
+        "assets": [
+          24297,
+          24298,
+          24299,
+          3
+        ],
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "b0931a71-3b8e-4d8f-a527-53454592f0c7": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b0931a71-3b8e-4d8f-a527-53454592f0c7",
+      "tables": [
+        "game_view_sizes"
+      ],
+      "rows": {}
+    },
+    "b4519c86-e70d-4c55-9ec5-1ab978caa038": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b4519c86-e70d-4c55-9ec5-1ab978caa038",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          45
+        ]
+      }
+    },
+    "b516a5fa-b693-4213-b698-ff3b019d9f8b": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b516a5fa-b693-4213-b698-ff3b019d9f8b",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          1,
+          35,
+          96
+        ]
+      }
+    },
+    "b5f7cf0d-53f9-422d-bce6-e2b12879aba6": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b5f7cf0d-53f9-422d-bce6-e2b12879aba6",
+      "tables": [
+        "gizmo_annotations"
+      ],
+      "rows": {}
+    },
+    "b733ba5d-f0ad-4bf4-ae35-6710f88b1460": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b733ba5d-f0ad-4bf4-ae35-6710f88b1460",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "b765bd90-5628-434d-b647-34b1f70a9c30": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b765bd90-5628-434d-b647-34b1f70a9c30",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          12
+        ]
+      }
+    },
+    "b78ff1ae-7a52-4ec8-a9e1-7945985d7f72": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b78ff1ae-7a52-4ec8-a9e1-7945985d7f72",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "b8fa1437-7396-4b67-b59c-2fc477e5d9e6": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/b8fa1437-7396-4b67-b59c-2fc477e5d9e6",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "bb1a5ba7-8ef5-4c84-b1eb-7e7bdf5de2ed": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/bb1a5ba7-8ef5-4c84-b1eb-7e7bdf5de2ed",
+      "tables": [
+        "animator_nodes",
+        "animator_transitions"
+      ],
+      "rows": {
+        "animator_nodes": [
+          10,
+          2,
+          9
+        ],
+        "animator_transitions": [
+          2
+        ]
+      }
+    },
+    "bb8ab4c9-7f98-44fc-8082-782946ecafd9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/bb8ab4c9-7f98-44fc-8082-782946ecafd9",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "bc2db45e-41cd-4812-858d-7a38ee794791": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/bc2db45e-41cd-4812-858d-7a38ee794791",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "bdacf0fd-3a30-4380-a905-9151fe536ac7": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/bdacf0fd-3a30-4380-a905-9151fe536ac7",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12107,
+          12108,
+          12109,
+          12110,
+          12111,
+          12112,
+          13
+        ]
+      }
+    },
+    "be1e4441-e83d-4f1c-91d1-9ff836f13a14": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/be1e4441-e83d-4f1c-91d1-9ff836f13a14",
+      "tables": [
+        "assets",
+        "sprite_library_categories",
+        "sprite_library_entries"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "be8132c5-d38d-4335-bd7d-e9359e20aee7": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/be8132c5-d38d-4335-bd7d-e9359e20aee7",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "bf206f2b-9856-4732-99b6-f8bd1ec2ac15": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/bf206f2b-9856-4732-99b6-f8bd1ec2ac15",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          12,
+          2
+        ]
+      }
+    },
+    "c0626cc8-8efd-4266-8830-f083d1a916e8": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/c0626cc8-8efd-4266-8830-f083d1a916e8",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "c3e4bb53-9e10-4721-8a54-3c923c3d1a26": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/c3e4bb53-9e10-4721-8a54-3c923c3d1a26",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          13
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "c88f2b25-245c-4feb-91a0-2278b708f986": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/c88f2b25-245c-4feb-91a0-2278b708f986",
+      "tables": [
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "assets": [
+          5
+        ],
+        "volume_profile_overrides": [
+          1,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "cbc1cafc-9d46-4097-8391-286e6d782c22": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cbc1cafc-9d46-4097-8391-286e6d782c22",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {}
+    },
+    "cbd209e9-06f7-4cdb-a9a5-543a71dd7768": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cbd209e9-06f7-4cdb-a9a5-543a71dd7768",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          482
+        ],
+        "component_property_values": [
+          144,
+          145,
+          3,
+          479,
+          482
+        ]
+      }
+    },
+    "cc067c2a-4be3-46cc-a6cb-49605878a660": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cc067c2a-4be3-46cc-a6cb-49605878a660",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "cd4033c4-6a0b-4e1d-afaf-10e231e276c4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cd4033c4-6a0b-4e1d-afaf-10e231e276c4",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          101,
+          141,
+          144,
+          145
+        ]
+      }
+    },
+    "ce00c611-d1d2-44a3-9e13-3b9309cb12b4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ce00c611-d1d2-44a3-9e13-3b9309cb12b4",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12148
+        ]
+      }
+    },
+    "cebda087-ce08-4885-b341-a1ea7f3d0436": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cebda087-ce08-4885-b341-a1ea7f3d0436",
+      "tables": [
+        "animator_layers",
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_controllers": [
+          2
+        ]
+      }
+    },
+    "cf444ad2-b727-434b-a3bb-5841c5771729": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/cf444ad2-b727-434b-a3bb-5841c5771729",
+      "tables": [
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_keyframes": [
+          3
+        ]
+      }
+    },
+    "d00b038e-fb24-42d8-b283-fbc3aef597e4": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d00b038e-fb24-42d8-b283-fbc3aef597e4",
+      "tables": [
+        "play_sessions"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "d1f8cb62-a6da-4efd-b6de-d9579f2cd5b9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d1f8cb62-a6da-4efd-b6de-d9579f2cd5b9",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "d1feba25-f40c-4d79-a91b-9fe93348448e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d1feba25-f40c-4d79-a91b-9fe93348448e",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          2
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "d2345e50-ba42-4d4f-a111-668ede5b5263": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d2345e50-ba42-4d4f-a111-668ede5b5263",
+      "tables": [
+        "game_objects",
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "game_objects": [
+          35
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "d260d2d2-81f1-483c-bb15-9d365542c75f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d260d2d2-81f1-483c-bb15-9d365542c75f",
+      "tables": [
+        "assets",
+        "volume_profile_override_parameters",
+        "volume_profile_overrides"
+      ],
+      "rows": {
+        "assets": [
+          18,
+          5
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ],
+        "volume_profile_override_parameters": [
+          18,
+          5
+        ],
+        "volume_profile_overrides": [
+          18,
+          5
+        ]
+      }
+    },
+    "d2c70384-5118-4d92-a0c7-3ae0a1afe5ea": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d2c70384-5118-4d92-a0c7-3ae0a1afe5ea",
+      "tables": [
+        "animation_events"
+      ],
+      "rows": {
+        "animation_clips": [
+          3
+        ]
+      }
+    },
+    "d3361260-4589-4f39-864d-1d8ff9e8b576": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d3361260-4589-4f39-864d-1d8ff9e8b576",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "component_property_values"
+      ],
+      "rows": {
+        "component_definitions": [
+          155,
+          53,
+          68
+        ],
+        "component_instances": [
+          155,
+          53,
+          68
+        ],
+        "component_property_values": [
+          155,
+          53,
+          68
+        ]
+      }
+    },
+    "d39ccc2f-ec34-443d-9c88-0ec04f79e40f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d39ccc2f-ec34-443d-9c88-0ec04f79e40f",
+      "tables": [
+        "component_instances",
+        "component_property_values"
+      ],
+      "rows": {
+        "component_instances": [
+          155,
+          2,
+          53
+        ],
+        "component_property_values": [
+          155,
+          2,
+          53
+        ]
+      }
+    },
+    "d714ca2d-08bd-458a-8c52-dc354f554d19": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d714ca2d-08bd-458a-8c52-dc354f554d19",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "d778475d-f5a0-45d1-981b-8c552791c785": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d778475d-f5a0-45d1-981b-8c552791c785",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "project_taxonomy": [
+          40
+        ]
+      }
+    },
+    "d9b12ac2-d84a-459c-a6b9-0b27f541e7dc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/d9b12ac2-d84a-459c-a6b9-0b27f541e7dc",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          145
+        ]
+      }
+    },
+    "da8204a7-c1e3-4b23-8a4f-8e0e6ce5ce9c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/da8204a7-c1e3-4b23-8a4f-8e0e6ce5ce9c",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "dc3e3400-7fca-4712-aa68-d1f41a18854f": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/dc3e3400-7fca-4712-aa68-d1f41a18854f",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12107
+        ]
+      }
+    },
+    "dccb8316-32fa-43fd-b700-5ad747fe0f84": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/dccb8316-32fa-43fd-b700-5ad747fe0f84",
+      "tables": [
+        "animator_layers"
+      ],
+      "rows": {
+        "animator_layers": [
+          1
+        ]
+      }
+    },
+    "dcd89150-f35c-4699-a3d0-c69436bc5e7a": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/dcd89150-f35c-4699-a3d0-c69436bc5e7a",
+      "tables": [
+        "animation_clips"
+      ],
+      "rows": {
+        "assets": [
+          24328
+        ]
+      }
+    },
+    "e01526ed-debc-4ce9-b125-53157fa3e93a": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e01526ed-debc-4ce9-b125-53157fa3e93a",
+      "tables": [
+        "game_objects",
+        "scene_view_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          2,
+          70
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "e387c9fe-c1bd-44e3-8da7-f2dcf9c33bf6": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e387c9fe-c1bd-44e3-8da7-f2dcf9c33bf6",
+      "tables": [
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          2,
+          34,
+          35,
+          36,
+          37,
+          44,
+          45
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "e41fe92c-ba39-42c4-bf9e-74397e90ffc0": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e41fe92c-ba39-42c4-bf9e-74397e90ffc0",
+      "tables": [
+        "scene_view_objects",
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "e47ad87f-fbf3-423f-a365-0b0c6abc0cec": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e47ad87f-fbf3-423f-a365-0b0c6abc0cec",
+      "tables": [
+        "animation_clips"
+      ],
+      "rows": {
+        "assets": [
+          24328
+        ]
+      }
+    },
+    "e4f33d72-dbd6-4517-8fc8-e01140378218": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e4f33d72-dbd6-4517-8fc8-e01140378218",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "e6df0978-2f4b-42e9-a427-0b5caaf27494": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e6df0978-2f4b-42e9-a427-0b5caaf27494",
+      "tables": [
+        "play_sessions"
+      ],
+      "rows": {
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "e8309efd-5d84-4536-acc8-c7cc4bf2f6cc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e8309efd-5d84-4536-acc8-c7cc4bf2f6cc",
+      "tables": [
+        "game_objects",
+        "scene_view_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          1,
+          34,
+          35
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "e868c123-6a89-429e-8f01-b2221fa87c67": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e868c123-6a89-429e-8f01-b2221fa87c67",
+      "tables": [
+        "assets",
+        "scenes"
+      ],
+      "rows": {
+        "assets": [
+          12120,
+          2
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "e9548ed4-5d61-4fd8-8a5a-6aa0f16cf19c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e9548ed4-5d61-4fd8-8a5a-6aa0f16cf19c",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "e9c75e5d-016f-4766-a14b-a1d67e6076b2": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/e9c75e5d-016f-4766-a14b-a1d67e6076b2",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12142
+        ]
+      }
+    },
+    "ecf2fbb2-1474-44c8-b81e-01d6cdc5dec3": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ecf2fbb2-1474-44c8-b81e-01d6cdc5dec3",
+      "tables": [
+        "game_objects",
+        "scenes"
+      ],
+      "rows": {
+        "game_objects": [
+          69
+        ],
+        "scenes": [
+          2
+        ]
+      }
+    },
+    "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "tables": [
+        "animation_clips",
+        "assets",
+        "component_definitions",
+        "component_instances",
+        "component_property_values"
+      ],
+      "rows": {
+        "assets": [
+          12117,
+          36371
+        ],
+        "cloud_projects": [
+          1
+        ],
+        "game_objects": [
+          35
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "ed597da0-cc98-48ed-95a2-2e40399a9835": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ed597da0-cc98-48ed-95a2-2e40399a9835",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "edf6ce1d-2ed8-479f-a986-43b46c1a4d32": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/edf6ce1d-2ed8-479f-a986-43b46c1a4d32",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          10,
+          12,
+          2
+        ]
+      }
+    },
+    "ee7a7b80-b544-4edc-8a46-b9a8ee6e77f8": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ee7a7b80-b544-4edc-8a46-b9a8ee6e77f8",
+      "tables": [
+        "animation_clips",
+        "assets"
+      ],
+      "rows": {
+        "animation_clips": [
+          3
+        ],
+        "assets": [
+          24303,
+          3
+        ],
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "ee8b9505-1912-408e-a230-9cee7072d94e": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ee8b9505-1912-408e-a230-9cee7072d94e",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "ef78359e-c94f-4b73-9284-810e7c80d202": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ef78359e-c94f-4b73-9284-810e7c80d202",
+      "tables": [
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_nodes": [
+          9
+        ]
+      }
+    },
+    "f005b8ca-ed15-4419-8e81-fb88785834bb": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f005b8ca-ed15-4419-8e81-fb88785834bb",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          2
+        ],
+        "projects": [
+          2
+        ]
+      }
+    },
+    "f045cc41-6770-4a15-ad5f-5a52cd581a1c": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f045cc41-6770-4a15-ad5f-5a52cd581a1c",
+      "tables": [
+        "animator_controllers",
+        "animator_layers",
+        "animator_nodes"
+      ],
+      "rows": {
+        "animator_controllers": [
+          3
+        ],
+        "animator_layers": [
+          3
+        ],
+        "animator_nodes": [
+          10,
+          11,
+          12,
+          3,
+          8,
+          9
+        ],
+        "assets": [
+          24305
+        ]
+      }
+    },
+    "f0b5a423-74a8-4806-9d2f-d5546b8d60ae": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f0b5a423-74a8-4806-9d2f-d5546b8d60ae",
+      "tables": [
+        "component_definitions",
+        "component_instances",
+        "component_property_values",
+        "game_objects"
+      ],
+      "rows": {
+        "game_objects": [
+          35
+        ]
+      }
+    },
+    "f12b10d3-0059-4340-8be3-142e8bd9f2c1": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f12b10d3-0059-4340-8be3-142e8bd9f2c1",
+      "tables": [
+        "component_property_values"
+      ],
+      "rows": {
+        "component_property_values": [
+          436
+        ]
+      }
+    },
+    "f14ce977-b779-4dd1-aa63-6e52138635e9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f14ce977-b779-4dd1-aa63-6e52138635e9",
+      "tables": [
+        "project_taxonomy"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "project_taxonomy": [
+          125,
+          40
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "f16751d8-1cf3-4726-a863-b15905c3d9bc": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f16751d8-1cf3-4726-a863-b15905c3d9bc",
+      "tables": [
+        "hub_preferences"
+      ],
+      "rows": {}
+    },
+    "f538eb15-c8d9-4bea-a614-c14f13c755d9": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f538eb15-c8d9-4bea-a614-c14f13c755d9",
+      "tables": [
+        "projects"
+      ],
+      "rows": {
+        "cloud_projects": [
+          3
+        ],
+        "projects": [
+          3
+        ]
+      }
+    },
+    "f70da4d1-4708-43e9-902a-e3b0a8175c64": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f70da4d1-4708-43e9-902a-e3b0a8175c64",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12107
+        ]
+      }
+    },
+    "f88e7d8d-977d-4995-81a8-e24498f52f82": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f88e7d8d-977d-4995-81a8-e24498f52f82",
+      "tables": [
+        "animation_curves",
+        "animation_keyframes"
+      ],
+      "rows": {
+        "animation_clips": [
+          7
+        ],
+        "animation_curves": [
+          7
+        ]
+      }
+    },
+    "f9a2ca1e-6cdb-4b0a-a19c-7deec1899502": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/f9a2ca1e-6cdb-4b0a-a19c-7deec1899502",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12142
+        ]
+      }
+    },
+    "fb0c7e59-9443-40e8-8e04-0f7ec7442287": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fb0c7e59-9443-40e8-8e04-0f7ec7442287",
+      "tables": [
+        "game_objects",
+        "project_taxonomy",
+        "projects",
+        "saved_search_filters",
+        "scenes"
+      ],
+      "rows": {}
+    },
+    "fc202fb0-8d46-4f0d-970f-a860a058fb17": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fc202fb0-8d46-4f0d-970f-a860a058fb17",
+      "tables": [
+        "animator_transitions"
+      ],
+      "rows": {
+        "animator_transitions": [
+          1
+        ]
+      }
+    },
+    "fca25e53-e610-486a-9887-c12fdb87c510": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fca25e53-e610-486a-9887-c12fdb87c510",
+      "tables": [
+        "component_instances"
+      ],
+      "rows": {
+        "component_instances": [
+          164,
+          165,
+          166,
+          167,
+          2,
+          56
+        ],
+        "game_objects": [
+          56
+        ]
+      }
+    },
+    "fd23b8b5-c5c1-4b9e-b05f-df3435b9cf1d": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fd23b8b5-c5c1-4b9e-b05f-df3435b9cf1d",
+      "tables": [
+        "assets",
+        "shader_definitions"
+      ],
+      "rows": {
+        "assets": [
+          12131,
+          2
+        ],
+        "shader_definitions": [
+          2
+        ]
+      }
+    },
+    "fe727ed8-661c-4c9c-8b9b-bf8d07a2dc70": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fe727ed8-661c-4c9c-8b9b-bf8d07a2dc70",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "cloud_projects": [
+          1
+        ],
+        "projects": [
+          1
+        ]
+      }
+    },
+    "ff23b031-42dc-4e59-90b4-c2b800816cda": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/ff23b031-42dc-4e59-90b4-c2b800816cda",
+      "tables": [
+        "scene_view_states"
+      ],
+      "rows": {
+        "scene_view_states": [
+          1
+        ],
+        "scenes": [
+          1
+        ]
+      }
+    },
+    "fff982ca-cc9e-491d-9443-f0dfa40c0452": {
+      "branch": "atomic-feature-tasks/unity-20260926-7cb39a",
+      "dir": "grader/staging/fff982ca-cc9e-491d-9443-f0dfa40c0452",
+      "tables": [
+        "assets"
+      ],
+      "rows": {
+        "assets": [
+          12149
+        ]
+      }
+    }
+  },
+  "rows": {
+    "animation_clips": [
+      1,
+      3,
+      7
+    ],
+    "animation_curves": [
+      1,
+      3,
+      7
+    ],
+    "animation_keyframes": [
+      1,
+      12,
+      13,
+      14,
+      15,
+      16,
+      3,
+      6,
+      8
+    ],
+    "animator_controllers": [
+      1,
+      2,
+      3
+    ],
+    "animator_layers": [
+      1,
+      2,
+      3
+    ],
+    "animator_nodes": [
+      10,
+      11,
+      12,
+      13,
+      2,
+      3,
+      5,
+      8,
+      9
+    ],
+    "animator_transitions": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "assets": [
+      1,
+      12107,
+      12108,
+      12109,
+      12110,
+      12111,
+      12112,
+      12117,
+      12120,
+      12124,
+      12126,
+      12128,
+      12131,
+      12133,
+      12138,
+      12142,
+      12148,
+      12149,
+      12150,
+      12151,
+      13,
+      18,
+      2,
+      24237,
+      24290,
+      24297,
+      24298,
+      24299,
+      24301,
+      24303,
+      24305,
+      24306,
+      24308,
+      24310,
+      24317,
+      24321,
+      24328,
+      24336,
+      24337,
+      3,
+      36371,
+      45,
+      5,
+      57,
+      6007
+    ],
+    "cloud_projects": [
+      1,
+      2,
+      3
+    ],
+    "component_definitions": [
+      155,
+      2,
+      53,
+      68
+    ],
+    "component_instances": [
+      1,
+      101,
+      103,
+      128,
+      141,
+      155,
+      164,
+      165,
+      166,
+      167,
+      2,
+      223,
+      323,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      482,
+      53,
+      56,
+      6,
+      68,
+      71,
+      95,
+      97
+    ],
+    "component_property_values": [
+      1,
+      128,
+      144,
+      145,
+      155,
+      2,
+      3,
+      34,
+      35,
+      436,
+      479,
+      482,
+      53,
+      68,
+      71,
+      94,
+      95,
+      96
+    ],
+    "game_objects": [
+      1,
+      101,
+      103,
+      107,
+      128,
+      141,
+      144,
+      145,
+      2,
+      3,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      56,
+      68,
+      69,
+      70,
+      71
+    ],
+    "gizmo_annotations": [
+      43,
+      8
+    ],
+    "hub_preferences": [
+      1
+    ],
+    "project_taxonomy": [
+      1,
+      125,
+      17,
+      34,
+      40,
+      42,
+      59,
+      82
+    ],
+    "projects": [
+      1,
+      2,
+      3
+    ],
+    "saved_search_filters": [
+      7,
+      8,
+      9
+    ],
+    "scene_view_states": [
+      1,
+      2
+    ],
+    "scenes": [
+      1,
+      2,
+      3
+    ],
+    "shader_definitions": [
+      2
+    ],
+    "volume_component_parameter_definitions": [
+      17,
+      18
+    ],
+    "volume_profile_override_parameters": [
+      15,
+      16,
+      17,
+      18,
+      5
+    ],
+    "volume_profile_overrides": [
+      1,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "tables": {
+    "animation_clips": [
+      "2d3bbe74-a70a-40da-ad0e-1cbaf7d7e2f7",
+      "37ce1c34-1247-4f79-9c97-1a82e5716e35",
+      "9175cb51-6553-4324-b1ca-80dd14190842",
+      "b03d58e4-72bc-4558-9b22-f47f62cc13fc",
+      "dcd89150-f35c-4699-a3d0-c69436bc5e7a",
+      "e47ad87f-fbf3-423f-a365-0b0c6abc0cec",
+      "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "ee7a7b80-b544-4edc-8a46-b9a8ee6e77f8"
+    ],
+    "animation_curves": [
+      "03766580-5109-4291-a1a2-fb6de49403b4",
+      "464ff682-0557-4c2e-b445-5cd013419476",
+      "4d07daf6-f2e0-414e-b8ca-9e7e727eafbd",
+      "b03d58e4-72bc-4558-9b22-f47f62cc13fc",
+      "f88e7d8d-977d-4995-81a8-e24498f52f82"
+    ],
+    "animation_events": [
+      "37ce1c34-1247-4f79-9c97-1a82e5716e35",
+      "d2c70384-5118-4d92-a0c7-3ae0a1afe5ea"
+    ],
+    "animation_keyframes": [
+      "03766580-5109-4291-a1a2-fb6de49403b4",
+      "1224c9d6-f215-43f9-a077-1e8af1af68ba",
+      "1318f2bc-1eb6-400c-8634-121710601265",
+      "464ff682-0557-4c2e-b445-5cd013419476",
+      "4d07daf6-f2e0-414e-b8ca-9e7e727eafbd",
+      "9acebbbe-195c-4465-8a44-bfc5b0eb35a4",
+      "b03d58e4-72bc-4558-9b22-f47f62cc13fc",
+      "cf444ad2-b727-434b-a3bb-5841c5771729",
+      "f88e7d8d-977d-4995-81a8-e24498f52f82"
+    ],
+    "animator_conditions": [
+      "5c81f458-eb56-4e67-b432-f29a16bc06de"
+    ],
+    "animator_controllers": [
+      "3a0d29ec-41eb-4508-84b5-a1704924988a",
+      "5ac95140-8129-4012-b035-8936c5828242",
+      "f045cc41-6770-4a15-ad5f-5a52cd581a1c"
+    ],
+    "animator_layers": [
+      "14c1ca97-bc5a-4744-86e8-6fc077adc54f",
+      "22a6a999-b524-4c73-bedb-152c599974b4",
+      "28a07d58-87d7-48d3-bec3-3c6edc38724e",
+      "34e31a5b-eb10-42c2-be63-48eab5a0795f",
+      "3a0d29ec-41eb-4508-84b5-a1704924988a",
+      "5ac95140-8129-4012-b035-8936c5828242",
+      "78318cb4-269a-4ac4-8437-e41189159ca7",
+      "cbc1cafc-9d46-4097-8391-286e6d782c22",
+      "cebda087-ce08-4885-b341-a1ea7f3d0436",
+      "dccb8316-32fa-43fd-b700-5ad747fe0f84",
+      "f045cc41-6770-4a15-ad5f-5a52cd581a1c"
+    ],
+    "animator_nodes": [
+      "05556d68-138d-4784-a2e9-7793fbeb74fb",
+      "28a07d58-87d7-48d3-bec3-3c6edc38724e",
+      "2a117369-147b-48f3-904b-33e284dc2f6e",
+      "357f4509-cc79-430b-b933-1ee17e42f6f4",
+      "39c21037-effc-4096-a331-5454d00a917b",
+      "3a0d29ec-41eb-4508-84b5-a1704924988a",
+      "4c10e96b-0b10-475d-a4a2-1ab61d3a7aad",
+      "52610b5f-7690-4868-a2c0-16b902a8f290",
+      "5c81f458-eb56-4e67-b432-f29a16bc06de",
+      "601f0357-a2bf-4765-a085-dc65292629f0",
+      "60922daa-153f-4a48-9e23-ea63b4308da2",
+      "9b293fc7-7f52-4130-abc6-d0e8869240a1",
+      "b765bd90-5628-434d-b647-34b1f70a9c30",
+      "bb1a5ba7-8ef5-4c84-b1eb-7e7bdf5de2ed",
+      "bf206f2b-9856-4732-99b6-f8bd1ec2ac15",
+      "cebda087-ce08-4885-b341-a1ea7f3d0436",
+      "edf6ce1d-2ed8-479f-a986-43b46c1a4d32",
+      "ef78359e-c94f-4b73-9284-810e7c80d202",
+      "f045cc41-6770-4a15-ad5f-5a52cd581a1c"
+    ],
+    "animator_transitions": [
+      "39c21037-effc-4096-a331-5454d00a917b",
+      "42eacf9b-09c4-4060-b4c9-49dfa5969bc4",
+      "5c81f458-eb56-4e67-b432-f29a16bc06de",
+      "bb1a5ba7-8ef5-4c84-b1eb-7e7bdf5de2ed",
+      "fc202fb0-8d46-4f0d-970f-a860a058fb17"
+    ],
+    "assets": [
+      "05556d68-138d-4784-a2e9-7793fbeb74fb",
+      "27cb425d-fff0-4c08-ac3a-a332969ea59b",
+      "2819ee9b-1a44-42c5-bd72-30e4f986e519",
+      "312cb22f-20e5-43e6-8258-06a703ad49cd",
+      "3a0d29ec-41eb-4508-84b5-a1704924988a",
+      "3c5dc551-a244-4bce-8a9f-c28c40713624",
+      "3ded9656-e0e9-45a6-9887-b7345df154e9",
+      "3f11d573-96e6-49e1-95f9-850927d266fa",
+      "43ebc450-b1e5-41fa-aee2-1b9da803a187",
+      "4bf2dcdf-0e72-4474-8c0b-45c0cbd990f0",
+      "5262e9cc-6c00-4da1-8638-7d1e2f0ba7bc",
+      "63b2d96a-01bb-4d53-a0d8-24c88e434447",
+      "659fc825-19ff-41e5-b2c5-01afd1a48ac9",
+      "6643344a-d169-4273-8b1e-1f4ae7f7e93e",
+      "691444a0-9ada-46c1-8ba8-c64c95f98832",
+      "6bd0334e-2381-4c8f-a47c-91b97684d5e8",
+      "6ccc5b44-1dec-4226-871e-08f6dcc8d737",
+      "6ccf82ac-46a4-46f0-9d0c-02b08f58ffe0",
+      "6e4ad0d3-483a-4a16-9a39-49a8d21d86a4",
+      "72d35182-9aca-45d3-a656-7960cacd0462",
+      "74b98e8c-f00e-455c-ad51-1f62680dd1f6",
+      "76f5791c-4530-4fdf-89ee-a91e9b89b7d2",
+      "79733625-16a1-4177-9bac-dcbbe3d63733",
+      "84abc58e-2f76-4f3f-9ded-226093440a04",
+      "88eb44b5-c917-4635-92d8-778117865e26",
+      "98c28189-79ff-414f-bbd7-11e7737d665d",
+      "99a709ea-63ba-40da-a8ca-8a728247c506",
+      "9a42559c-c87a-45d4-b03f-823ce424cfac",
+      "9aa97eab-1e33-49df-b66c-6df25eac7f85",
+      "9acebbbe-195c-4465-8a44-bfc5b0eb35a4",
+      "a0ce11e4-a995-48e2-8c58-d526f8af4f4d",
+      "a9016123-9385-4b07-a72d-5771a04691e1",
+      "aa1cc7d1-d2fc-4924-8ba4-6c6a411e7345",
+      "abf2a6b4-d260-4fc1-abb9-645cd86507ce",
+      "ad074864-efd1-495a-b891-2503a89d62ab",
+      "b03d58e4-72bc-4558-9b22-f47f62cc13fc",
+      "b4519c86-e70d-4c55-9ec5-1ab978caa038",
+      "bdacf0fd-3a30-4380-a905-9151fe536ac7",
+      "be1e4441-e83d-4f1c-91d1-9ff836f13a14",
+      "c3e4bb53-9e10-4721-8a54-3c923c3d1a26",
+      "ce00c611-d1d2-44a3-9e13-3b9309cb12b4",
+      "d260d2d2-81f1-483c-bb15-9d365542c75f",
+      "dc3e3400-7fca-4712-aa68-d1f41a18854f",
+      "e868c123-6a89-429e-8f01-b2221fa87c67",
+      "e9c75e5d-016f-4766-a14b-a1d67e6076b2",
+      "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "ed597da0-cc98-48ed-95a2-2e40399a9835",
+      "ee7a7b80-b544-4edc-8a46-b9a8ee6e77f8",
+      "f70da4d1-4708-43e9-902a-e3b0a8175c64",
+      "f9a2ca1e-6cdb-4b0a-a19c-7deec1899502",
+      "fd23b8b5-c5c1-4b9e-b05f-df3435b9cf1d",
+      "fe727ed8-661c-4c9c-8b9b-bf8d07a2dc70",
+      "fff982ca-cc9e-491d-9443-f0dfa40c0452"
+    ],
+    "cloud_projects": [
+      "058989c3-b230-4494-87d0-2aa36c519476"
+    ],
+    "component_definitions": [
+      "485f125b-0f1c-432c-8f12-128eba9f69d3",
+      "4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f",
+      "5b73b79c-d09b-4240-8f8f-b5c855375851",
+      "a264284b-582a-4940-9fc5-4fbde13ab5af",
+      "d3361260-4589-4f39-864d-1d8ff9e8b576",
+      "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "f0b5a423-74a8-4806-9d2f-d5546b8d60ae"
+    ],
+    "component_instances": [
+      "1bccb995-ffe3-47d1-a40f-abffd1e4305c",
+      "26eb1004-0a13-4931-ac23-b066861b79b3",
+      "36e3b7a7-b264-45d5-a6aa-cd53afb0ecd0",
+      "40c6e358-90b1-405d-8608-51e8ea2ea8c9",
+      "485f125b-0f1c-432c-8f12-128eba9f69d3",
+      "4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f",
+      "4b556bd5-dc74-41db-b68e-9d7d88f7e720",
+      "5b73b79c-d09b-4240-8f8f-b5c855375851",
+      "6ccf82ac-46a4-46f0-9d0c-02b08f58ffe0",
+      "7be1a780-bf6b-46c2-807f-95927e0d487d",
+      "83b9143f-a2df-4acc-9df5-2dacc68a2366",
+      "92e89204-e32d-4529-948b-ccd4cf44cc7c",
+      "a11cd6ca-1946-4106-b390-a2c57056dbac",
+      "a264284b-582a-4940-9fc5-4fbde13ab5af",
+      "d3361260-4589-4f39-864d-1d8ff9e8b576",
+      "d39ccc2f-ec34-443d-9c88-0ec04f79e40f",
+      "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "f0b5a423-74a8-4806-9d2f-d5546b8d60ae",
+      "fca25e53-e610-486a-9887-c12fdb87c510"
+    ],
+    "component_property_definitions": [
+      "485f125b-0f1c-432c-8f12-128eba9f69d3"
+    ],
+    "component_property_values": [
+      "0c3a4d5c-b33a-485e-b0a5-c383b6c1ba11",
+      "1e3637ad-0ed3-41ee-9081-f04604c296f3",
+      "2d0ff54e-a1f7-4b92-b607-a24415ccc472",
+      "36e3b7a7-b264-45d5-a6aa-cd53afb0ecd0",
+      "485f125b-0f1c-432c-8f12-128eba9f69d3",
+      "4999d1b0-be54-4b29-8d18-99eb7117c992",
+      "4a3e2fae-625d-481d-8935-10af215732e3",
+      "4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f",
+      "4b556bd5-dc74-41db-b68e-9d7d88f7e720",
+      "4b7cb67b-8a6d-450b-b001-55be089a630d",
+      "75b117c2-0644-40d1-aa54-2226678aeefd",
+      "7be1a780-bf6b-46c2-807f-95927e0d487d",
+      "b516a5fa-b693-4213-b698-ff3b019d9f8b",
+      "cbd209e9-06f7-4cdb-a9a5-543a71dd7768",
+      "d3361260-4589-4f39-864d-1d8ff9e8b576",
+      "d39ccc2f-ec34-443d-9c88-0ec04f79e40f",
+      "ed1c54ee-a3b9-4dd9-8135-bf71b2a2cbe1",
+      "f0b5a423-74a8-4806-9d2f-d5546b8d60ae",
+      "f12b10d3-0059-4340-8be3-142e8bd9f2c1"
+    ],
+    "console_counters": [
+      "29b15d00-1d1b-41db-aaf9-0f683ebcdcf1"
+    ],
+    "console_messages": [
+      "29b15d00-1d1b-41db-aaf9-0f683ebcdcf1"
+    ],
+    "game_objects": [
+      "1688a92d-0cb1-4a4e-aff3-e73e00d8e271",
+      "1bccb995-ffe3-47d1-a40f-abffd1e4305c",
+      "2d6cd36c-a710-48db-952b-ca099bbac8a1",
+      "2f05ec99-f4db-490c-b494-178503104543",
+      "32779923-b845-43ae-8922-89f2e7ba2b26",
+      "37156896-2800-4218-8d63-b04d1eab4707",
+      "38016bc7-d6e7-4968-9505-0f0f185a1a42",
+      "40e223c2-d131-4800-9edc-8b4add12d68e",
+      "44df1fcd-a9af-45b3-bf7a-ecd0298555ca",
+      "485f125b-0f1c-432c-8f12-128eba9f69d3",
+      "4a9f8ac8-b444-4cb7-91ab-a6c1586bed3f",
+      "4b556bd5-dc74-41db-b68e-9d7d88f7e720",
+      "4be76f20-74c8-4f2b-902e-dda32a5d94ff",
+      "4bf2dcdf-0e72-4474-8c0b-45c0cbd990f0",
+      "4c5ed09b-8e58-4879-b6c6-0dff1d7a3ec8",
+      "4dfa5759-d231-4cb3-b15c-7604eeb15a09",
+      "59b70045-2e3f-408e-9da6-ef2088b1a104",
+      "5b73b79c-d09b-4240-8f8f-b5c855375851",
+      "691444a0-9ada-46c1-8ba8-c64c95f98832",
+      "6ccc5b44-1dec-4226-871e-08f6dcc8d737",
+      "6ccf82ac-46a4-46f0-9d0c-02b08f58ffe0",
+      "7be1a780-bf6b-46c2-807f-95927e0d487d",
+      "83b9143f-a2df-4acc-9df5-2dacc68a2366",
+      "8aec9ee5-a0ca-4378-b7b9-0149ccd66821",
+      "9759ae92-a73b-4e4d-bcb9-8ff92a57c871",
+      "9efe70a5-e36a-4991-bb10-86f9f22dea4d",
+      "a11cd6ca-1946-4106-b390-a2c57056dbac",
+      "a264284b-582a-4940-9fc5-4fbde13ab5af",
+      "abf2a6b4-d260-4fc1-abb9-645cd86507ce",
+      "cd4033c4-6a0b-4e1d-afaf-10e231e276c4",
+      "d2345e50-ba42-4d4f-a111-668ede5b5263",
+      "d9b12ac2-d84a-459c-a6b9-0b27f541e7dc",
+      "e01526ed-debc-4ce9-b125-53157fa3e93a",
+      "e387c9fe-c1bd-44e3-8da7-f2dcf9c33bf6",
+      "e8309efd-5d84-4536-acc8-c7cc4bf2f6cc",
+      "ecf2fbb2-1474-44c8-b81e-01d6cdc5dec3",
+      "f0b5a423-74a8-4806-9d2f-d5546b8d60ae",
+      "fb0c7e59-9443-40e8-8e04-0f7ec7442287"
+    ],
+    "game_view_sizes": [
+      "1241b51f-2386-433d-a489-089d58f278f3",
+      "300bb204-6488-4306-a7d7-b470480a5832",
+      "b0931a71-3b8e-4d8f-a527-53454592f0c7"
+    ],
+    "gizmo_annotations": [
+      "58920284-0328-48c9-9153-8b9d57d33682",
+      "7304d83b-c8f6-410e-92b1-f73f30131ebb",
+      "b5f7cf0d-53f9-422d-bce6-e2b12879aba6"
+    ],
+    "hub_preferences": [
+      "29c94a4f-cf30-4e29-872f-02ad97a66b6a",
+      "84089c2d-e25a-4c98-9b1e-39f70ac822e9",
+      "8591981d-d7df-42a6-ba72-e39f3bd01c3d",
+      "8d915dfe-8006-4140-b33b-66f5045f8221",
+      "adf1250c-b02b-433d-bd97-e09e9ca20c05",
+      "f16751d8-1cf3-4726-a863-b15905c3d9bc"
+    ],
+    "play_sessions": [
+      "33ba17be-4c8e-4d01-9aca-6b61294bd069",
+      "37156896-2800-4218-8d63-b04d1eab4707",
+      "8ad6e63f-61e5-4b1a-a6c5-d1b2416d44c5",
+      "d00b038e-fb24-42d8-b283-fbc3aef597e4",
+      "e6df0978-2f4b-42e9-a427-0b5caaf27494"
+    ],
+    "project_taxonomy": [
+      "1cb3d0d3-987b-4cdf-b6de-b219d871c1de",
+      "25f1c560-4185-4062-b3db-2f96f63acafd",
+      "41155554-fc01-4532-99a8-be56b1c37f1b",
+      "4c5ed09b-8e58-4879-b6c6-0dff1d7a3ec8",
+      "59b70045-2e3f-408e-9da6-ef2088b1a104",
+      "6ad832a9-299f-4a8e-8b53-4b87a01774cc",
+      "7311ed05-81b0-4740-bf89-032f9c633dfc",
+      "9427adbd-7b7f-47fc-af9c-11edb565364b",
+      "a41ecbbd-0964-4542-aa0e-72123d46eede",
+      "aa650bca-55d5-4c29-8263-abcb191edb25",
+      "b733ba5d-f0ad-4bf4-ae35-6710f88b1460",
+      "d2345e50-ba42-4d4f-a111-668ede5b5263",
+      "d778475d-f5a0-45d1-981b-8c552791c785",
+      "e4f33d72-dbd6-4517-8fc8-e01140378218",
+      "f14ce977-b779-4dd1-aa63-6e52138635e9",
+      "fb0c7e59-9443-40e8-8e04-0f7ec7442287"
+    ],
+    "project_templates": [
+      "8d550d25-264d-471c-b218-ce6c22c02a5b"
+    ],
+    "projects": [
+      "058989c3-b230-4494-87d0-2aa36c519476",
+      "0aae1815-b560-44c7-b7c9-2a8034b70301",
+      "0dfa0aae-57d7-4b9b-acb3-f0fa5dce7d4c",
+      "18366e33-360c-4d83-aba6-cd514832aa05",
+      "32b89b32-1dc8-4fd2-837f-7cd803c45ba8",
+      "485db255-bc20-4d16-b2ed-227c2bc6830b",
+      "5918b860-ffb8-4271-8719-80b91947fc36",
+      "66e7f1eb-1148-49cf-95cf-8aadc706ea24",
+      "6ab6d9cd-9c54-47a2-bc71-9a567227a7a9",
+      "7292f055-a1cf-4f3c-9bd9-ec59ce50ae3c",
+      "8d495865-6b68-4e0e-957f-f0ca6600f5ee",
+      "8d550d25-264d-471c-b218-ce6c22c02a5b",
+      "9a8cc91a-aefb-4954-a4b8-7d18d8621fd0",
+      "9edc6de9-b672-4749-9c5f-d3b0f1a6afb2",
+      "a05a6928-c729-4aa8-8407-91b7cd81b0c9",
+      "ae03483e-7fc5-4ee4-b9f8-712741d275c9",
+      "cc067c2a-4be3-46cc-a6cb-49605878a660",
+      "f005b8ca-ed15-4419-8e81-fb88785834bb",
+      "f538eb15-c8d9-4bea-a614-c14f13c755d9",
+      "fb0c7e59-9443-40e8-8e04-0f7ec7442287"
+    ],
+    "saved_search_filters": [
+      "54e5ef55-85c7-4813-8556-3b97b0e81180",
+      "fb0c7e59-9443-40e8-8e04-0f7ec7442287"
+    ],
+    "scene_view_objects": [
+      "2d6cd36c-a710-48db-952b-ca099bbac8a1",
+      "2f05ec99-f4db-490c-b494-178503104543",
+      "4dfa5759-d231-4cb3-b15c-7604eeb15a09",
+      "e01526ed-debc-4ce9-b125-53157fa3e93a",
+      "e41fe92c-ba39-42c4-bf9e-74397e90ffc0",
+      "e8309efd-5d84-4536-acc8-c7cc4bf2f6cc"
+    ],
+    "scene_view_states": [
+      "003ce312-a2d3-43b4-b813-b31385fa6f69",
+      "042d470b-89e8-4a48-9eea-5738431a6e33",
+      "0d029055-b417-4641-8e05-8d52a99f5cbc",
+      "0e420ff0-ac05-4b4a-8140-c817180bba6f",
+      "0e6ed463-c10d-4548-96d8-a5a81443e213",
+      "1076a4ed-df78-4de7-9eb5-7aa86d5b841c",
+      "11731a16-9914-41fa-bcfc-6cef718843da",
+      "13df5c96-9757-4743-a188-24cf995db3c4",
+      "19be9265-98d1-4593-8a58-e9bfbdc549ad",
+      "2d6cd36c-a710-48db-952b-ca099bbac8a1",
+      "3c590d7c-1498-4bbb-bb3d-9cf4d6c14042",
+      "621d12e7-17c6-4806-8054-6d6b8e1e784d",
+      "751475f3-fea1-4348-b26a-bb38cb26f7b9",
+      "754d4795-e243-4bee-9e9e-fc821112190d",
+      "90aa890b-421d-47b6-b87c-46eab62a1d5a",
+      "92e5158a-e3c3-4716-95a4-c0744af9f2dc",
+      "a57eba32-2c9a-4f14-8e3d-ba91cc1ce30c",
+      "abf2a6b4-d260-4fc1-abb9-645cd86507ce",
+      "b78ff1ae-7a52-4ec8-a9e1-7945985d7f72",
+      "b8fa1437-7396-4b67-b59c-2fc477e5d9e6",
+      "bb8ab4c9-7f98-44fc-8082-782946ecafd9",
+      "bc2db45e-41cd-4812-858d-7a38ee794791",
+      "be8132c5-d38d-4335-bd7d-e9359e20aee7",
+      "c0626cc8-8efd-4266-8830-f083d1a916e8",
+      "d1f8cb62-a6da-4efd-b6de-d9579f2cd5b9",
+      "d1feba25-f40c-4d79-a91b-9fe93348448e",
+      "d714ca2d-08bd-458a-8c52-dc354f554d19",
+      "da8204a7-c1e3-4b23-8a4f-8e0e6ce5ce9c",
+      "e41fe92c-ba39-42c4-bf9e-74397e90ffc0",
+      "e9548ed4-5d61-4fd8-8a5a-6aa0f16cf19c",
+      "ee8b9505-1912-408e-a230-9cee7072d94e",
+      "ff23b031-42dc-4e59-90b4-c2b800816cda"
+    ],
+    "scenes": [
+      "0867d36b-cc6c-4192-86c6-ebb0dd45b8f1",
+      "1688a92d-0cb1-4a4e-aff3-e73e00d8e271",
+      "30f8c785-8f93-4d73-9062-f4ce897cfe60",
+      "40e223c2-d131-4800-9edc-8b4add12d68e",
+      "4bf2dcdf-0e72-4474-8c0b-45c0cbd990f0",
+      "691444a0-9ada-46c1-8ba8-c64c95f98832",
+      "9d0f1b8a-9ebd-4a8a-87e2-4d086086929e",
+      "abf2a6b4-d260-4fc1-abb9-645cd86507ce",
+      "e868c123-6a89-429e-8f01-b2221fa87c67",
+      "ecf2fbb2-1474-44c8-b81e-01d6cdc5dec3",
+      "fb0c7e59-9443-40e8-8e04-0f7ec7442287"
+    ],
+    "shader_definitions": [
+      "fd23b8b5-c5c1-4b9e-b05f-df3435b9cf1d"
+    ],
+    "sprite_library_categories": [
+      "27cb425d-fff0-4c08-ac3a-a332969ea59b",
+      "3f11d573-96e6-49e1-95f9-850927d266fa",
+      "74b98e8c-f00e-455c-ad51-1f62680dd1f6",
+      "76f5791c-4530-4fdf-89ee-a91e9b89b7d2",
+      "aa1cc7d1-d2fc-4924-8ba4-6c6a411e7345",
+      "be1e4441-e83d-4f1c-91d1-9ff836f13a14"
+    ],
+    "sprite_library_entries": [
+      "27cb425d-fff0-4c08-ac3a-a332969ea59b",
+      "3f11d573-96e6-49e1-95f9-850927d266fa",
+      "74b98e8c-f00e-455c-ad51-1f62680dd1f6",
+      "76f5791c-4530-4fdf-89ee-a91e9b89b7d2",
+      "aa1cc7d1-d2fc-4924-8ba4-6c6a411e7345",
+      "be1e4441-e83d-4f1c-91d1-9ff836f13a14"
+    ],
+    "volume_component_parameter_definitions": [
+      "82a107b0-f6ee-4c1f-8413-51a899715dc3"
+    ],
+    "volume_profile_override_parameters": [
+      "289d6dd7-b0ec-4e01-9275-ef655feab255",
+      "3c5dc551-a244-4bce-8a9f-c28c40713624",
+      "66b5f068-30d4-45bc-85e5-db987bc6a80e",
+      "82a107b0-f6ee-4c1f-8413-51a899715dc3",
+      "983ba264-6d91-4629-b35a-635eb0750f4d",
+      "98bfb51e-50fb-4594-b8ff-4fba541b293b",
+      "a0ce11e4-a995-48e2-8c58-d526f8af4f4d",
+      "d260d2d2-81f1-483c-bb15-9d365542c75f"
+    ],
+    "volume_profile_overrides": [
+      "289d6dd7-b0ec-4e01-9275-ef655feab255",
+      "3c5dc551-a244-4bce-8a9f-c28c40713624",
+      "98bfb51e-50fb-4594-b8ff-4fba541b293b",
+      "a0ce11e4-a995-48e2-8c58-d526f8af4f4d",
+      "c88f2b25-245c-4feb-91a0-2278b708f986",
+      "d260d2d2-81f1-483c-bb15-9d365542c75f"
+    ]
+  }
+}

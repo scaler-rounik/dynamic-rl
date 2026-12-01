@@ -61,7 +61,7 @@ class LiveProxy:
         if time.monotonic() - stamp > VERSION_TTL:
             try:
                 s = await self._session()
-                async with s.post(self.upstream + "/api/sql", headers=self.auth_headers,
+                async with s.post(self.upstream + "/api/sql", headers={**self.auth_headers, "Accept-Encoding": "identity"},
                                   json={"sql": "SELECT COALESCE(MAX(id), 0) AS m FROM dbchangelog"}) as r:
                     body = json.loads(await r.read())
                 value = (body.get("data") or [{}])[0].get("m")

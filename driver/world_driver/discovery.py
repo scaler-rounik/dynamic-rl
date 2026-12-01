@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import hashlib
+from collections import Counter
 import json
 import re
 from dataclasses import dataclass, field
@@ -91,6 +92,7 @@ class TableFacts:
     fks: dict[str, str]  # column -> referenced table
     tracked: bool
     owner_cols: list[str] = field(default_factory=list)
+    owner_refs: dict[str, str] = field(default_factory=dict)  # owner column -> the people table it points at
     actor_cols: dict[str, str] = field(default_factory=dict)  # column -> actor table (not the agent's)
     time_cols: list[str] = field(default_factory=list)
     is_actor: bool = False
@@ -110,6 +112,7 @@ class Discovery:
         self.facts: dict[str, TableFacts] = {}
         self.notes: list[str] = []
         self.skipped: list[dict[str, str]] = []
+        self.agent_ids: dict[str, list[Any]] = {}  # people table -> the agent's row ids there
 
     # ── step 1: tables ─────────────────────────────────────────────────────
     def scan_tables(self) -> None:
@@ -126,6 +129,10 @@ class Discovery:
             self.facts[t] = facts
             if not facts.tracked:
                 self.skipped.append({"table": t, "reason": "no change-log triggers: driver writes could not be undone"})
+            elif any(c.type in ("BLOB", "BYTEA") or "BINARY" in c.type for c in cols):
+                facts.tracked = False
+                self.skipped.append({"table": t, "reason": "has BLOB columns: the change log cannot restore them and "
+                                                           "/api/sql cannot return them, so writes could not be undone"})
 
     # ── step 2: the agent and the other actors ─────────────────────────────
     def find_agent(self) -> dict[str, Any] | None:
@@ -146,16 +153,64 @@ class Discovery:
                 if rows:
                     return {"table": f.name, "key": f.pk[0], "id": rows[0]["k"],
                             "source": f"login user {uid!r} matched {f.name}.{col}"}
-        self.notes.append(f"login user {uid!r} not found in any people-like table")
+        self.notes.append(f"login user {uid!r} from config not found in any people-like table; "
+                          f"asking the clone's identity endpoint")
+        return self._agent_from_api(actor_tables)
+
+    def _agent_from_api(self, actor_tables: list[TableFacts]) -> dict[str, Any] | None:
+        """The signed-in user as the clone itself reports it (a GET .../me endpoint), matched to a people table."""
+        spec = self.c.get("/api/openapi.json").json()
+        paths = [p for p, ops in spec.get("paths", {}).items() if "get" in ops and "{" not in p
+                 and re.search(r"/(me|session|whoami|current[-_]?user)$", p)]
+        for path in sorted(paths, key=len):
+            try:
+                body = self.c.get(path).json()
+            except Exception:
+                continue
+            if not isinstance(body, dict):
+                continue
+            ident_value = body.get("id") or body.get("user_id") or body.get("userId") or (body.get("user") or {}).get("id")
+            for f in actor_tables:
+                if ident_value is None or len(f.pk) != 1:
+                    continue
+                rows = self.c.query(f"SELECT {ident(f.pk[0])} AS k FROM {ident(f.name)} "
+                                    f"WHERE CAST({ident(f.pk[0])} AS TEXT) = {lit(str(ident_value))} LIMIT 1")
+                if rows:
+                    return {"table": f.name, "key": f.pk[0], "id": rows[0]["k"],
+                            "source": f"GET {path} returned id {ident_value!r}, matched {f.name}.{f.pk[0]}"}
+        self.notes.append("no identity endpoint matched a people table: no agent identity")
         return None
 
+    def find_aliases(self, agent: dict[str, Any] | None) -> None:
+        """People tables keyed to the agent's row (members.userId -> users.id): those rows are the agent too."""
+        if not agent:
+            return
+        aliases = []
+        referenced = {ref for f in self.facts.values() for ref in f.fks.values()}
+        for f in self.facts.values():
+            # An alias table stands for people (other tables point at it: messages.memberId -> members);
+            # a membership link table (conversation_members) is pointed at by nothing.
+            if not f.is_actor or f.name == agent["table"] or len(f.pk) != 1 or f.name not in referenced:
+                continue
+            for col, ref in f.fks.items():
+                if ref == agent["table"]:
+                    ids = [r["k"] for r in self.c.query(f"SELECT {ident(f.pk[0])} AS k FROM {ident(f.name)} "
+                                                       f"WHERE {ident(col)} = {lit(agent['id'])} LIMIT 50")]
+                    if ids:
+                        aliases.append({"table": f.name, "key": f.pk[0], "ids": ids, "via": col})
+        agent["aliases"] = aliases
+        self.agent_ids = {agent["table"]: [agent["id"]], **{a["table"]: a["ids"] for a in aliases}}
+
     def link_owners(self, agent: dict[str, Any] | None) -> None:
+        """Owner columns point at the agent's row, or at one of its alias rows (members of a users row)."""
         agent_table = agent["table"] if agent else None
+        people = set(self.agent_ids) if agent else set()
         for f in self.facts.values():
             for c in f.columns:
                 ref = f.fks.get(c.name)
-                if ref and ref == agent_table:
+                if ref and ref in people and f.name not in people:
                     f.owner_cols.append(c.name)
+                    f.owner_refs[c.name] = ref
                 elif ref and ref in self.facts and self.facts[ref].is_actor:
                     f.actor_cols[c.name] = ref
                 elif agent and not ref and OWNER_NAMES.match(c.name) and f.name != agent_table:
@@ -163,9 +218,12 @@ class Discovery:
                                        f"{lit(agent['id'])} LIMIT 1")
                     if hit:
                         f.owner_cols.append(c.name)
+                        f.owner_refs[c.name] = agent_table
             if f.owner_cols and agent:
-                col = ident(f.owner_cols[0])
-                other = self.c.query(f"SELECT 1 AS x FROM {ident(f.name)} WHERE {col} IS NOT {lit(agent['id'])} LIMIT 1")
+                col = f.owner_cols[0]
+                ids = self.agent_ids.get(f.owner_refs.get(col), [agent["id"]])
+                other = self.c.query(f"SELECT 1 AS x FROM {ident(f.name)} WHERE {ident(col)} IS NULL OR "
+                                     f"{ident(col)} NOT IN ({', '.join(lit(i) for i in ids)}) LIMIT 1")
                 f.agent_only = not other
 
     def actor_sources(self, agent: dict[str, Any] | None) -> list[dict[str, Any]]:
@@ -175,8 +233,8 @@ class Discovery:
                 continue  # an agent-owned link table (saved_providers, care_team_members) is not people
             where = None
             count = f.rows
-            if agent and f.name == agent["table"]:
-                where = f"{ident(agent['key'])} != {lit(agent['id'])}"
+            if agent and f.name in self.agent_ids:
+                where = f"{ident(f.pk[0])} NOT IN ({', '.join(lit(i) for i in self.agent_ids[f.name])})"
                 count = int(self.c.scalar(f"SELECT count(*) FROM {ident(f.name)} WHERE {where}") or 0)
             if count == 0:
                 continue
@@ -244,6 +302,9 @@ class Discovery:
         inbox = self._inbox(agent)
         # "Someone else like the agent": another row of the agent's table, or a label when there is none.
         agent_table = (agent or {}).get("table")
+        refs = Counter(r for f in self.facts.values() for r in f.owner_refs.values())
+        if refs:
+            agent_table = refs.most_common(1)[0][0]  # e.g. members, when messages and mentions point there
         peers = next((a for a in actors if a["table"] == agent_table), None)
         default_actor = ({"synthetic": _singular(agent_table)} if peers and peers["synthetic"] else
                          {"table": agent_table, "others": True} if peers else {"synthetic": "person"})
@@ -359,7 +420,7 @@ class Discovery:
             name_col = next((c.name for c in f.columns
                              if c.name.lower() in ("author", "author_name", "reviewer", "user_name", "username")), None)
             if f.owner_cols and default_actor.get("others"):
-                actor = {"column": f.owner_cols[0], "table": agent_table, "others": True}
+                actor = {"column": f.owner_cols[0], "table": f.owner_refs[f.owner_cols[0]], "others": True}
             elif f.owner_cols:
                 self.skipped.append({"table": f.name, "reason": "new rows would need another person row in "
                                                                 f"{agent_table}, and there is none"})
@@ -369,18 +430,57 @@ class Discovery:
             else:
                 actor = {"synthetic": "person"}
             add({"name": f"arrival:{f.name}", "kind": "arrival", "table": f.name,
-                 "confidence": 0.7 if text_cols else 0.5,
+                 "confidence": 0.7 if text_cols or actor.get("others") else 0.5,
                  "reason": f"growing table ({f.rows} rows, {created}); new rows come from other people",
                  "actor": actor,
                  "target": {"order": [created] + f.pk},
                  "text": {"source": "seed_reuse", "columns": text_cols},
                  "params": {"mode": "sibling", "created": created}})
+        self._bundle_children(procs)
         procs.extend(self._talk(agent))
         return procs
 
+    def _bundle_children(self, procs: list[dict[str, Any]]) -> None:
+        """Rows written at the same moment as their parent (a message's mentions and activity notifications) are
+        side effects: an arrival copies them along with the new parent. A child table stops arriving on its own
+        only when most of its own rows are such side effects (mentions: yes; messages with a file: no)."""
+        arrivals = {p["table"]: p for p in procs if p["kind"] == "arrival"}
+        side: dict[str, set[Any]] = {}
+        sample: dict[str, int] = {}
+        for table, parent in arrivals.items():
+            pf = self.facts[table]
+            p_created = (parent.get("params") or {}).get("created")
+            if len(pf.pk) != 1 or not p_created:
+                continue
+            children = []
+            for cf in self.facts.values():
+                c_created = next((c for c in cf.time_cols if CREATED_COL.search(c)), None)
+                if cf.name == table or not cf.tracked or not c_created:
+                    continue
+                for col, ref in cf.fks.items():
+                    if ref != table:
+                        continue
+                    rows = self.c.query(
+                        f"SELECT c.rowid AS r, abs(strftime('%s', c.{ident(c_created)}) - strftime('%s', "
+                        f"p.{ident(p_created)})) <= 5 AS same FROM (SELECT rowid, * FROM {ident(cf.name)} "
+                        f"ORDER BY rowid DESC LIMIT 500) c JOIN {ident(table)} p ON p.{ident(pf.pk[0])} = c.{ident(col)}")
+                    same = [r["r"] for r in rows if r["same"]]
+                    if len(rows) >= 3 and len(same) >= 0.8 * len(rows):
+                        children.append({"table": cf.name, "fk": col, "created": c_created})
+                        side.setdefault(cf.name, set()).update(same)
+                        sample.setdefault(cf.name, min(cf.rows, 500))
+            if children:
+                parent.setdefault("params", {})["children"] = children
+                parent["reason"] += f"; copies the {', '.join(c['table'] for c in children)} written with it"
+        for name, rowids in side.items():
+            if name in arrivals and sample[name] and len(rowids) >= 0.8 * sample[name]:
+                arrivals[name]["enabled"] = False
+                arrivals[name]["reason"] += "; off: its rows are written together with a parent row (copied with it)"
+
     def _talk(self, agent: dict[str, Any] | None) -> list[dict[str, Any]]:
-        """talk: people answer the agent's messages. Needs a message table (author + free text) whose container has a
-        membership table; a mentions table is optional. Exists only when an LLM is configured."""
+        """talk: people answer the agent's messages. Needs a message table (author + free text) with one or more
+        containers (channel, conversation) that have a membership table; a mentions table is optional.
+        Exists only when an LLM is configured."""
         from .llm import load_config
 
         if not agent:
@@ -391,30 +491,39 @@ class Discovery:
             if not f.owner_cols or f.agent_only or not f.tracked:
                 continue
             text = next((c.name for c in f.columns if re.search(r"^(text|body|message|content)$", c.name, re.I)), None)
+            if not text:
+                continue
             created = next((c for c in f.time_cols if CREATED_COL.search(c)), None)
+            containers = []
             for col, ref in f.fks.items():
-                if col in f.owner_cols or ref == agent["table"] or (ref in self.facts and self.facts[ref].is_actor):
-                    continue  # the author link, not a conversation
-                member = next((m for m in self.facts.values() if m.name != f.name and m.owner_cols
+                if col in f.owner_cols or ref == f.name or (ref in self.facts and self.facts[ref].is_actor):
+                    continue  # the author link or a self reference, not a conversation
+                member = next((m for m in sorted(self.facts.values(), key=lambda m: m.name)
+                               if m.name != f.name and m.owner_cols
                                and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())), None)
-                if not text or not member:
-                    continue
-                mentions = next((n for n in self.facts.values() if f.name in n.fks.values() and n.owner_cols
-                                 and n.name not in (f.name, member.name)), None)
-                params = {"author": f.owner_cols[0], "text": text, "created": created, "container": col,
-                          "membership": {"table": member.name,
-                                         "container": next(c for c, r in member.fks.items() if r == ref),
-                                         "person": member.owner_cols[0]}}
-                if mentions:
-                    params["mentions"] = {"table": mentions.name,
-                                          "message": next(c for c, r in mentions.fks.items() if r == f.name),
-                                          "person": mentions.owner_cols[0]}
-                out.append({"name": f"talk:{f.name}", "kind": "talk", "table": f.name, "enabled": llm_on,
-                            "confidence": 0.6, "params": params, "actor": {"table": agent["table"], "others": True},
-                            "reason": ("people answer the agent's direct messages and mentions after a short delay"
-                                       + ("" if llm_on else "; off: no LLM configured (llm.yaml + key in .env)"))})
-                break
-        return out
+                if member:
+                    containers.append({"column": col, "membership": {
+                        "table": member.name, "container": next(c for c, r in member.fks.items() if r == ref),
+                        "person": member.owner_cols[0]}})
+            if not containers:
+                continue
+            mentions = next((n for n in sorted(self.facts.values(), key=lambda n: n.name)
+                             if f.name in n.fks.values() and n.owner_cols
+                             and n.name not in [f.name] + [c["membership"]["table"] for c in containers]), None)
+            params: dict[str, Any] = {"author": f.owner_cols[0], "author_table": f.owner_refs[f.owner_cols[0]],
+                                      "text": text, "created": created, "containers": containers}
+            if mentions:
+                params["mentions"] = {"table": mentions.name,
+                                      "message": next(c for c, r in mentions.fks.items() if r == f.name),
+                                      "person": mentions.owner_cols[0]}
+            out.append({"name": f"talk:{f.name}", "kind": "talk", "table": f.name, "enabled": llm_on,
+                        "_rank": (bool(mentions), f.rows),
+                        "confidence": 0.6, "params": params,
+                        "actor": {"table": params["author_table"], "others": True},
+                        "reason": ("people answer the agent's direct messages and mentions after a short delay"
+                                   + ("" if llm_on else "; off: no LLM configured (llm.yaml + key in .env)"))})
+        out.sort(key=lambda p: p.pop("_rank"), reverse=True)  # one talk process: the main message table
+        return out[:1]
 
     def _growing(self, f: TableFacts) -> str | None:
         """The created-at column of a table that grows with other people's posts, else None."""
@@ -449,7 +558,11 @@ class Discovery:
         """Leave the agent's own rows alone in a shared table."""
         if not agent or not f.owner_cols:
             return None
-        return " AND ".join(f"{ident(c)} IS NOT {lit(agent['id'])}" for c in f.owner_cols)
+        parts = []
+        for c in f.owner_cols:
+            ids = self.agent_ids.get(f.owner_refs.get(c), [agent["id"]])
+            parts.append(f"({ident(c)} IS NULL OR {ident(c)} NOT IN ({', '.join(lit(i) for i in ids)}))")
+        return " AND ".join(parts)
 
     @staticmethod
     def _and(*conds: str | None) -> str | None:
@@ -457,8 +570,8 @@ class Discovery:
         return " AND ".join(f"({c})" for c in parts) if parts else None
 
     def _not_agent(self, f: TableFacts, agent: dict[str, Any] | None) -> str | None:
-        if agent and f.name == agent["table"]:
-            return f"{ident(agent['key'])} != {lit(agent['id'])}"
+        if agent and f.name in self.agent_ids and len(f.pk) == 1:
+            return f"{ident(f.pk[0])} NOT IN ({', '.join(lit(i) for i in self.agent_ids[f.name])})"
         return None
 
     def _time_order(self, f: TableFacts) -> list[str]:
@@ -472,7 +585,8 @@ class Discovery:
                 continue
             avg = self.c.scalar(f"SELECT avg(length({ident(c.name)})) FROM (SELECT {ident(c.name)} FROM "
                                 f"{ident(f.name)} ORDER BY rowid DESC LIMIT 200)")
-            if avg and float(avg) >= min_len:
+            free_text = re.search(r"^(text|body|message|content|comment|description|note|review)$", c.name, re.I)
+            if avg and (float(avg) >= min_len or free_text):
                 out.append(c.name)
         return out
 
@@ -497,6 +611,7 @@ class Discovery:
     def run(self) -> dict[str, Any]:
         self.scan_tables()
         agent = self.find_agent()
+        self.find_aliases(agent)
         self.link_owners(agent)
         actors = self.actor_sources(agent)
         blocks = self.blocks()

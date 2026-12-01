@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-01 19:25",
+  "checked_at": "2026-12-01 19:33",
   "results": [
     {
       "process": "take:appointment_slots.is_booked",
@@ -153,7 +153,7 @@
       "endpoints_read": 34,
       "reflected_by": [
         "/api/patient/appointments",
-        "/api/patient/appointments/app_f68f7e0c-7a5b-4e14-b953-c9c8d8169825",
+        "/api/patient/appointments/app_b36b8cb7-e00f-4c51-8d1b-0b922619c892",
         "/api/patient/home",
         "/api/patient/notifications"
       ],
@@ -181,7 +181,7 @@
       ],
       "bag": {
         "id": 5,
-        "public_id": "app_f68f7e0c-7a5b-4e14-b953-c9c8d8169825",
+        "public_id": "app_b36b8cb7-e00f-4c51-8d1b-0b922619c892",
         "user_id": 1,
         "provider_id": 3098,
         "scheduled_at": "2026-08-09 09:30:00.000000",
@@ -322,7 +322,7 @@
       "endpoints_read": 34,
       "reflected_by": [
         "/api/patient/appointments",
-        "/api/patient/appointments/app_1ac39732-9e5b-4ff0-9a43-8bd67502dc54",
+        "/api/patient/appointments/app_35594cfd-fb17-4c97-a09f-5a1a45f77b79",
         "/api/patient/home"
       ],
       "reflected_templates": [
@@ -348,7 +348,7 @@
       ],
       "bag": {
         "id": 5,
-        "public_id": "app_1ac39732-9e5b-4ff0-9a43-8bd67502dc54",
+        "public_id": "app_35594cfd-fb17-4c97-a09f-5a1a45f77b79",
         "user_id": 1,
         "provider_id": 3098,
         "scheduled_at": "2026-08-09 09:30:00.000000",
@@ -617,56 +617,5 @@
     "tables_changed": false,
     "affected": []
   },
-  "ui": [
-    {
-      "process": "take:appointment_slots.is_booked",
-      "pass": true,
-      "detail": "changed after 2.0s, no reload",
-      "page": "/doctor/steven-tucker-do-635388",
-      "screenshots": [
-        "runs/check-ui-rl_zocdoc-20261201-192319/take_appointment_slots.is_booked-before.png",
-        "runs/check-ui-rl_zocdoc-20261201-192319/take_appointment_slots.is_booked-after.png"
-      ]
-    },
-    {
-      "process": "cancel:appointments.status",
-      "pass": true,
-      "detail": "changed after 2.0s, no reload",
-      "page": "/search",
-      "screenshots": [
-        "runs/check-ui-rl_zocdoc-20261201-192319/cancel_appointments.status-before.png",
-        "runs/check-ui-rl_zocdoc-20261201-192319/cancel_appointments.status-after.png"
-      ]
-    },
-    {
-      "process": "advance:appointments.status",
-      "pass": true,
-      "detail": "changed after 0.3s, no reload",
-      "page": "/patient",
-      "screenshots": [
-        "runs/check-ui-rl_zocdoc-20261201-192319/advance_appointments.status-before.png",
-        "runs/check-ui-rl_zocdoc-20261201-192319/advance_appointments.status-after.png"
-      ]
-    },
-    {
-      "process": "arrival:provider_reviews",
-      "pass": true,
-      "detail": "changed after 0.3s, no reload",
-      "page": "/doctor/jennifer-melendez-md-616584",
-      "screenshots": [
-        "runs/check-ui-rl_zocdoc-20261201-192319/arrival_provider_reviews-before.png",
-        "runs/check-ui-rl_zocdoc-20261201-192319/arrival_provider_reviews-after.png"
-      ]
-    },
-    {
-      "process": "cascade:notifications<-cancel:appointments.status",
-      "pass": true,
-      "detail": "changed after 2.0s, no reload",
-      "page": "/search",
-      "screenshots": [
-        "runs/check-ui-rl_zocdoc-20261201-192319/cascade_notifications_-cancel_appointments.status-before.png",
-        "runs/check-ui-rl_zocdoc-20261201-192319/cascade_notifications_-cancel_appointments.status-after.png"
-      ]
-    }
-  ]
+  "ui": null
 }

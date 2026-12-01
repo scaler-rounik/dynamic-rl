@@ -47,10 +47,14 @@ def rates(world: World) -> dict[str, float]:
     """Events per virtual hour for each scheduled process: an override `rate`, else the pack's rate for the kind
     shared between the enabled processes of that kind."""
     procs = [p for p in world.enabled() if p["kind"] not in ("cascade", "talk")]
-    per_kind = Counter(p["kind"] for p in procs)
     pack_rates = world.pack.get("rates") or {}
-    return {p["name"]: float(p["rate"]) if "rate" in p else float(pack_rates.get(p["kind"], 0)) / per_kind[p["kind"]]
-            for p in procs}
+    # A kind's pack rate is shared by its processes in proportion to their tables' sizes (bigger tables move more).
+    sizes = {e["table"]: max(int(e.get("rows") or 0), 1) for e in (world.generated.get("blocks") or {}).get("entity", [])}
+    totals: Counter[str] = Counter()
+    for p in procs:
+        totals[p["kind"]] += sizes.get(p["table"], 1)
+    return {p["name"]: float(p["rate"]) if "rate" in p else
+            float(pack_rates.get(p["kind"], 0)) * sizes.get(p["table"], 1) / totals[p["kind"]] for p in procs}
 
 
 def build_schedule(world: World, seed: int, start: dt.datetime, t0: float, t1: float,
@@ -235,7 +239,6 @@ class Engine:
         """Queue replies to new agent messages addressed to someone; fire the replies that are due."""
         if not self.talk_procs:
             return []
-        agent = (self.world.agent or {}).get("id")
         fresh = self.c.since(self.talk_marker)
         if fresh:
             self.talk_marker = fresh[-1].id
@@ -243,7 +246,8 @@ class Engine:
             if ch.op != "INSERT" or ch.author != TRIGGER_AUTHOR or not ch.new:
                 continue
             for proc in self.talk_procs:
-                if ch.table != proc["table"] or str(ch.new.get(proc["params"]["author"])) != str(agent):
+                mine = {str(i) for i in self.ctx.agent_ids(proc["params"].get("author_table"))}
+                if ch.table != proc["table"] or str(ch.new.get(proc["params"]["author"])) not in mine:
                     continue
                 for person in addressed(proc, self.ctx, ch.new):
                     delay = _talk_delay(self.world.pack, self.ctx.rng(f"talk-delay:{proc['name']}"))

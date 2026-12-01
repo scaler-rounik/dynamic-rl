@@ -2,9 +2,11 @@
 # Run a template clone from a disposable copy, never from its repo.
 #
 #   scripts/sandbox.sh <clone> <api_port> <web_port> [seed_db]
+#   API_ONLY=1 scripts/sandbox.sh ...   backend only (enough for wd init / wd check without --ui)
 #
 # 1. Clones ../dynamic-rl/<clone> into .sandboxes/<clone> (git clone --local --no-hardlinks), once.
-# 2. Optional seed_db: copied to the sandbox's backend/data/data.db (for clones whose DB is not in git).
+# 2. Optional seed_db: copied (with its -wal file) to the sandbox's backend/data/data.db. With no seed_db and no
+#    data.db in git, the clone's own `migrate.sh upgrade head` + `scripts/seed.py` build one inside the sandbox.
 # 3. Does what the clone's own `./run.sh --dev` does (deps, sync_state_and_triggers.py if present,
 #    the reference clock from config.yaml), then starts uvicorn on <api_port> and `next dev` on <web_port>,
 #    with the Next rewrite pointed at that backend. The clock-start file lives in the sandbox, so two
@@ -18,12 +20,28 @@ SRC="$ROOT/../dynamic-rl/$CLONE"
 BOX="$ROOT/.sandboxes/$CLONE"
 
 [ -d "$BOX/.git" ] || git clone -q --local --no-hardlinks "$SRC" "$BOX"
-if [ -n "$SEED_DB" ]; then cp "$SEED_DB" "$BOX/backend/data/data.db"; fi
+if [ -n "$SEED_DB" ] && [ ! -f "$BOX/.seeded" ]; then
+  cp "$SEED_DB" "$BOX/backend/data/data.db"
+  [ -f "$SEED_DB-wal" ] && cp "$SEED_DB-wal" "$BOX/backend/data/data.db-wal"
+  touch "$BOX/.seeded"
+fi
 
 export RL_ENV_CLOCK_FILE="$BOX/.clock-started-at"
 cd "$BOX/backend"
 uv sync --no-dev -q
-if [ -f scripts/sync_state_and_triggers.py ]; then uv run -q python scripts/sync_state_and_triggers.py >/dev/null || true; fi
+if [ ! -f data/data.db ]; then
+  echo "seeding $CLONE inside the sandbox (migrate + seed.py)..."
+  ./scripts/migrate.sh upgrade head >/dev/null 2>&1 || uv run -q alembic upgrade head
+  uv run -q python scripts/seed.py >"$BOX/.seed.log" 2>&1
+fi
+if [ -f scripts/sync_state_and_triggers.py ]; then
+  uv run -q python scripts/sync_state_and_triggers.py >/dev/null || true
+elif [ -f scripts/generate_dbchangelog_triggers.py ] && \
+     ! sqlite3 data/data.db "SELECT 1 FROM sqlite_master WHERE type='trigger' AND sql LIKE '%dbchangelog%' LIMIT 1" | grep -q 1; then
+  # This clone's start scripts never install the change-log triggers (template request); its own generator does.
+  echo "installing change-log triggers in the sandbox DB with the clone's own generate_dbchangelog_triggers.py"
+  uv run -q python scripts/generate_dbchangelog_triggers.py >"$BOX/.triggers.log" 2>&1 || true
+fi
 if [ -z "${RL_ENV_CURRENT_DATE+x}" ]; then
   RL_ENV_CURRENT_DATE=$(uv run -q python -c 'from app.runtime_config import cfg_reference_timestamp; print(cfg_reference_timestamp())' 2>/dev/null | tail -n 1 || true)
   export RL_ENV_CURRENT_DATE
@@ -36,10 +54,12 @@ trap cleanup INT TERM EXIT
 uv run -q uvicorn app.main:app --host 127.0.0.1 --port "$API" >"$BOX/.backend.log" 2>&1 &
 pids+=($!)
 
-cd "$BOX/frontend"
-[ -d node_modules ] || pnpm install --frozen-lockfile --reporter=silent
-NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:$API/api" pnpm exec next dev -p "$WEB" >"$BOX/.frontend.log" 2>&1 &
-pids+=($!)
+if [ -z "${API_ONLY:-}" ]; then
+  cd "$BOX/frontend"
+  [ -d node_modules ] || pnpm install --frozen-lockfile --reporter=silent
+  NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:$API/api" pnpm exec next dev -p "$WEB" >"$BOX/.frontend.log" 2>&1 &
+  pids+=($!)
+fi
 
 echo "sandbox $CLONE: api http://127.0.0.1:$API  web http://localhost:$WEB  (clock anchor: ${RL_ENV_CURRENT_DATE:-real time})"
 wait

@@ -1,0 +1,3099 @@
+# World for rl_bill. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/payables.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_bill
+extends: packs/payables.yaml
+generated:
+  generated_at: '2026-12-01T14:04:02Z'
+  fingerprint: f7cf3fd1d8673229a60ebfb1624c238e653f4d5cf085d575879d887bec43cd0d
+  category: payables
+  category_reason: 'vocabulary scores {''health'': 0, ''chat'': 0, ''ticketing'': 0, ''mobility'': 0, ''travel'': 0, ''finance'':
+    28, ''payables'': 338}'
+  agent:
+    table: users
+    key: id
+    id: 1
+    source: login user 1 matched users.id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 6 files (e.g. frontend/lib/hooks/useCreditMemos.ts,
+    frontend/lib/hooks/useEstimates.ts, frontend/lib/hooks/useInvoicePages.ts)
+  actors:
+  - table: approval_group_members
+    key: id
+    name: null
+    count: 9
+    where: null
+    synthetic: false
+  - table: bank_account_users
+    key: id
+    name: null
+    count: 16
+    where: null
+    synthetic: false
+  - table: network_businesses
+    key: id
+    name: display_name
+    count: 60
+    where: null
+    synthetic: false
+  - table: tax_payer_infos
+    key: id
+    name: first_name
+    count: 1
+    where: null
+    synthetic: false
+  - table: users
+    key: id
+    name: first_name
+    count: 8
+    where: '"id" != 1'
+    synthetic: false
+  - table: vendor_contacts
+    key: id
+    name: first_name
+    count: 144
+    where: null
+    synthetic: false
+  - table: vendor_recipient_infos
+    key: id
+    name: first_name
+    count: 10
+    where: null
+    synthetic: false
+  blocks:
+    entity:
+    - table: accounting_dimensions
+      rows: 26
+      owned_by_agent: false
+      tracked: true
+    - table: accounting_preferences
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: approval_group_members
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: approval_groups
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: approval_policies
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: approval_policy_approvers
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: approval_policy_rule_vendors
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: approval_policy_rules
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: bank_account_users
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: bill_approvals
+      rows: 978
+      owned_by_agent: false
+      tracked: true
+    - table: bill_credits
+      rows: 34
+      owned_by_agent: false
+      tracked: true
+    - table: bill_events
+      rows: 4073
+      owned_by_agent: false
+      tracked: true
+    - table: bill_line_items
+      rows: 919
+      owned_by_agent: false
+      tracked: true
+    - table: bill_notes
+      rows: 280
+      owned_by_agent: false
+      tracked: true
+    - table: bills
+      rows: 593
+      owned_by_agent: false
+      tracked: true
+    - table: cfi_import_reviews
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: cfi_jobs
+      rows: 192
+      owned_by_agent: false
+      tracked: true
+    - table: cfi_schedules
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: cfi_sftp_connections
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: cfi_templates
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: chart_of_accounts
+      rows: 31
+      owned_by_agent: false
+      tracked: true
+    - table: classifications
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: credit_applications
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: credit_events
+      rows: 498
+      owned_by_agent: false
+      tracked: true
+    - table: credit_line_items
+      rows: 237
+      owned_by_agent: false
+      tracked: true
+    - table: credit_memo_templates
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: credit_notes
+      rows: 90
+      owned_by_agent: false
+      tracked: true
+    - table: credits
+      rows: 174
+      owned_by_agent: false
+      tracked: true
+    - table: custom_fields
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: custom_roles
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: default_bill_approvers
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: document_folders
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: documents
+      rows: 304
+      owned_by_agent: false
+      tracked: true
+    - table: dual_control_approvers
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: dual_control_enabled_actions
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: dual_control_requests
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: estimate_line_items
+      rows: 501
+      owned_by_agent: false
+      tracked: true
+    - table: estimates
+      rows: 227
+      owned_by_agent: false
+      tracked: true
+    - table: export_jobs
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: export_profiles
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: external_refs
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: funding_accounts
+      rows: 20
+      owned_by_agent: false
+      tracked: true
+    - table: import_jobs
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: inbox_items
+      rows: 27
+      owned_by_agent: false
+      tracked: true
+    - table: inbox_notes
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: invoice_custom_fields
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: invoice_events
+      rows: 784
+      owned_by_agent: false
+      tracked: true
+    - table: invoice_late_fee_policies
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: invoice_line_items
+      rows: 259
+      owned_by_agent: false
+      tracked: true
+    - table: invoice_notes
+      rows: 116
+      owned_by_agent: false
+      tracked: true
+    - table: invoice_templates
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: invoices
+      rows: 142
+      owned_by_agent: false
+      tracked: true
+    - table: item_events
+      rows: 52
+      owned_by_agent: false
+      tracked: true
+    - table: items
+      rows: 38
+      owned_by_agent: false
+      tracked: true
+    - table: network_business_name_keys
+      rows: 1063
+      owned_by_agent: false
+      tracked: true
+    - table: network_businesses
+      rows: 60
+      owned_by_agent: false
+      tracked: true
+    - table: onboarding_steps
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: organization_events
+      rows: 44
+      owned_by_agent: false
+      tracked: true
+    - table: organizations
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: parties
+      rows: 169
+      owned_by_agent: false
+      tracked: true
+    - table: payment_events
+      rows: 913
+      owned_by_agent: false
+      tracked: true
+    - table: payment_link_custom_fields
+      rows: 53
+      owned_by_agent: false
+      tracked: true
+    - table: payment_links
+      rows: 58
+      owned_by_agent: true
+      tracked: true
+    - table: payment_terms
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: payments
+      rows: 743
+      owned_by_agent: false
+      tracked: true
+    - table: procurement_addresses
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_order_events
+      rows: 373
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_order_line_items
+      rows: 201
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_order_notes
+      rows: 74
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_orders
+      rows: 64
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_request_attachments
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_request_events
+      rows: 351
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_request_line_items
+      rows: 148
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_request_notes
+      rows: 47
+      owned_by_agent: false
+      tracked: true
+    - table: purchase_requests
+      rows: 55
+      owned_by_agent: false
+      tracked: true
+    - table: receivables_email_templates
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: recent_views
+      rows: 7
+      owned_by_agent: true
+      tracked: true
+    - table: recurring_schedule_events
+      rows: 80
+      owned_by_agent: true
+      tracked: true
+    - table: recurring_schedules
+      rows: 35
+      owned_by_agent: false
+      tracked: true
+    - table: settings_audit_events
+      rows: 118
+      owned_by_agent: false
+      tracked: true
+    - table: stored_files
+      rows: 558
+      owned_by_agent: false
+      tracked: false
+    - table: tasks
+      rows: 7
+      owned_by_agent: true
+      tracked: true
+    - table: tax_form_download_requests
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: tax_form_filings
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: tax_forms
+      rows: 13
+      owned_by_agent: false
+      tracked: true
+    - table: tax_payer_infos
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: user_events
+      rows: 26
+      owned_by_agent: true
+      tracked: true
+    - table: user_login_events
+      rows: 60
+      owned_by_agent: true
+      tracked: true
+    - table: user_preferences
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: user_trusted_devices
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: users
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_audit_events
+      rows: 470
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_contacts
+      rows: 144
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_notes
+      rows: 90
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_recipient_infos
+      rows: 10
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_tax_payments
+      rows: 21
+      owned_by_agent: false
+      tracked: true
+    - table: vendor_w9_requests
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: virtual_card_invites
+      rows: 13
+      owned_by_agent: false
+      tracked: true
+    - table: w9_agent_settings
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: w9_documents
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: bank_account_users
+      column: bill_payment_status
+      values:
+      - authorized
+      code_values: []
+    - table: bill_approvals
+      column: status
+      values:
+      - approved
+      - denied
+      - pending
+      code_values: []
+    - table: bills
+      column: payment_status
+      values:
+      - open
+      - paid_in_full
+      - partial_payment
+      - scheduled
+      code_values: []
+    - table: bills
+      column: approval_status
+      values:
+      - approved
+      - approving
+      - assigned
+      - denied
+      - unassigned
+      code_values: []
+    - table: cfi_import_reviews
+      column: status
+      values:
+      - DRY_RUN_SUCCESSFUL
+      code_values: []
+    - table: cfi_jobs
+      column: status
+      values:
+      - completed
+      - failed
+      code_values: []
+    - table: credits
+      column: status
+      values:
+      - fully_applied
+      - in_process
+      - partially_applied
+      - unapplied
+      code_values: []
+    - table: credits
+      column: approval_status
+      values:
+      - approved
+      - approving
+      - assigned
+      - denied
+      - unassigned
+      code_values: []
+    - table: custom_fields
+      column: status
+      values:
+      - active
+      - inactive
+      code_values: []
+    - table: dual_control_requests
+      column: status
+      values: []
+      code_values: []
+    - table: estimates
+      column: status
+      values:
+      - approved
+      - pending
+      - rejected
+      code_values: []
+    - table: export_jobs
+      column: status
+      values:
+      - success
+      code_values:
+      - success
+    - table: funding_accounts
+      column: billing_state
+      values:
+      - AZ
+      - CA
+      - DC
+      - LA
+      - MN
+      - NE
+      - NM
+      - NY
+      - OR
+      - PA
+      - RI
+      - TX
+      - VT
+      code_values: []
+    - table: funding_accounts
+      column: status
+      values:
+      - verified
+      code_values: []
+    - table: import_jobs
+      column: status
+      values:
+      - failed
+      - success
+      code_values:
+      - success
+    - table: inbox_items
+      column: status
+      values:
+      - dismissed
+      - processed
+      - unreviewed
+      code_values: []
+    - table: inbox_items
+      column: processing_status
+      values:
+      - ready
+      code_values: []
+    - table: inbox_items
+      column: vendor_state
+      values: []
+      code_values: []
+    - table: invoices
+      column: status
+      values:
+      - draft
+      - open
+      - overdue
+      - paid
+      - partially_paid
+      code_values:
+      - draft
+      - paid
+      - partially_paid
+    - table: invoices
+      column: sent_status
+      values:
+      - accepted
+      - send_later_email
+      - send_later_mail
+      - sent
+      - unsent
+      code_values:
+      - sent
+    - table: organizations
+      column: ar_card_enrollment_status
+      values: []
+      code_values: []
+    - table: parties
+      column: status
+      values:
+      - active
+      - inactive
+      code_values: []
+    - table: parties
+      column: w9_status
+      values:
+      - VERIFYING_TIN
+      - W9_AGENT_PAUSED
+      - W9_COLLECTING
+      - W9_ESCALATED
+      - W9_IN_BILL
+      - W9_IN_BILL_VERIFIED
+      - W9_MISSING
+      - W9_OFF_BILL
+      - W9_READY_FOR_REVIEW
+      code_values: []
+    - table: parties
+      column: network_status
+      values:
+      - CONNECTED
+      - NOT_CONNECTED
+      - PENDING
+      code_values: []
+    - table: payment_links
+      column: status
+      values:
+      - active
+      - disabled
+      - expired
+      - paid
+      code_values:
+      - archived
+    - table: payments
+      column: status
+      values:
+      - canceled
+      - failed
+      - paid
+      - processing
+      - scheduled
+      - void
+      code_values:
+      - paid
+      - partially_paid
+    - table: purchase_orders
+      column: billing_status
+      values:
+      - billed
+      - partially_billed
+      - unbilled
+      code_values: []
+    - table: purchase_orders
+      column: closure_status
+      values:
+      - closed
+      - open
+      code_values: []
+    - table: purchase_requests
+      column: approval_status
+      values:
+      - approved
+      - approving
+      - assigned
+      - denied
+      code_values: []
+    - table: tax_form_filings
+      column: filing_status
+      values:
+      - ACCEPTED
+      - PENDING
+      - REJECTED
+      - REQUESTED
+      code_values: []
+    - table: tax_form_filings
+      column: delivery_status
+      values:
+      - DELIVERED
+      - FAILED
+      - NOT_SENT
+      - SENT
+      code_values: []
+    - table: users
+      column: status
+      values:
+      - active
+      - invited
+      code_values:
+      - ACTIVE
+    - table: virtual_card_invites
+      column: status
+      values:
+      - Declined
+      - Enrolled
+      - Expired
+      - Invited
+      code_values: []
+    - table: w9_documents
+      column: status
+      values:
+      - ACTIVE
+      - INACTIVE
+      code_values: []
+    - table: w9_documents
+      column: tax_exempt_status
+      values:
+      - N/A
+      code_values: []
+    quantity:
+    - table: approval_policy_rules
+      column: amount_cents
+      counter: false
+    - table: bill_credits
+      column: amount_cents
+      counter: false
+    - table: bill_line_items
+      column: amount_cents
+      counter: false
+    - table: bill_line_items
+      column: unit_price_cents
+      counter: false
+    - table: bills
+      column: amount_cents
+      counter: false
+    - table: bills
+      column: amount_paid_cents
+      counter: false
+    - table: cfi_import_reviews
+      column: total_records
+      counter: false
+    - table: cfi_jobs
+      column: row_count
+      counter: true
+    - table: credit_applications
+      column: amount_cents
+      counter: false
+    - table: credit_line_items
+      column: unit_cost_cents
+      counter: false
+    - table: credit_line_items
+      column: amount_cents
+      counter: false
+    - table: credits
+      column: amount_cents
+      counter: false
+    - table: credits
+      column: sales_tax_rate_percent
+      counter: false
+    - table: estimate_line_items
+      column: unit_price_cents
+      counter: false
+    - table: estimate_line_items
+      column: amount_cents
+      counter: false
+    - table: estimates
+      column: amount_cents
+      counter: false
+    - table: estimates
+      column: sales_tax_rate_percent
+      counter: false
+    - table: export_jobs
+      column: row_count
+      counter: true
+    - table: import_jobs
+      column: row_count
+      counter: true
+    - table: inbox_items
+      column: page_count
+      counter: true
+    - table: inbox_items
+      column: amount_cents
+      counter: false
+    - table: invoice_late_fee_policies
+      column: fixed_amount
+      counter: false
+    - table: invoice_line_items
+      column: unit_price_cents
+      counter: false
+    - table: invoice_line_items
+      column: amount_cents
+      counter: false
+    - table: invoices
+      column: amount_cents
+      counter: false
+    - table: invoices
+      column: amount_paid_cents
+      counter: false
+    - table: invoices
+      column: sales_tax_rate_percent
+      counter: false
+    - table: items
+      column: unit_price_cents
+      counter: false
+    - table: items
+      column: rate_percent
+      counter: false
+    - table: organizations
+      column: price_tolerance_percentage
+      counter: false
+    - table: organizations
+      column: price_tolerance_amount
+      counter: false
+    - table: organizations
+      column: expense_tolerance_amount
+      counter: false
+    - table: organizations
+      column: quantity_tolerance_amount
+      counter: false
+    - table: organizations
+      column: unit_cost_tolerance_percentage
+      counter: false
+    - table: organizations
+      column: unit_cost_tolerance_amount
+      counter: false
+    - table: parties
+      column: balance_cents
+      counter: false
+    - table: payment_links
+      column: amount_cents
+      counter: false
+    - table: payments
+      column: amount_cents
+      counter: false
+    - table: payments
+      column: card_fee_cents
+      counter: false
+    - table: payments
+      column: receipt_amount_cents
+      counter: false
+    - table: purchase_order_line_items
+      column: unit_price_cents
+      counter: false
+    - table: purchase_order_line_items
+      column: amount_cents
+      counter: false
+    - table: purchase_orders
+      column: amount_cents
+      counter: false
+    - table: purchase_request_line_items
+      column: unit_price_cents
+      counter: false
+    - table: purchase_request_line_items
+      column: amount_cents
+      counter: false
+    - table: purchase_requests
+      column: amount_cents
+      counter: false
+    - table: recurring_schedules
+      column: amount_cents
+      counter: false
+    - table: recurring_schedules
+      column: sales_tax_rate_percent
+      counter: false
+    - table: stored_files
+      column: page_count
+      counter: true
+    - table: tax_form_download_requests
+      column: form_count
+      counter: true
+    - table: tax_form_filings
+      column: amount_cents
+      counter: false
+    time_window:
+    - table: accounting_dimensions
+      column: created_at
+      end: false
+    - table: accounting_dimensions
+      column: updated_at
+      end: false
+    - table: accounting_preferences
+      column: books_closed_date
+      end: false
+    - table: accounting_preferences
+      column: show_gl_posting_date
+      end: false
+    - table: accounting_preferences
+      column: created_at
+      end: false
+    - table: accounting_preferences
+      column: updated_at
+      end: false
+    - table: approval_group_members
+      column: created_at
+      end: false
+    - table: approval_groups
+      column: created_at
+      end: false
+    - table: approval_groups
+      column: updated_at
+      end: false
+    - table: approval_policies
+      column: created_at
+      end: false
+    - table: approval_policies
+      column: updated_at
+      end: false
+    - table: bank_account_users
+      column: created_at
+      end: false
+    - table: bank_account_users
+      column: updated_at
+      end: false
+    - table: bill_approvals
+      column: created_at
+      end: false
+    - table: bill_approvals
+      column: updated_at
+      end: false
+    - table: bill_approvals
+      column: decided_at
+      end: false
+    - table: bill_credits
+      column: created_at
+      end: false
+    - table: bill_credits
+      column: updated_at
+      end: false
+    - table: bill_events
+      column: created_at
+      end: false
+    - table: bill_line_items
+      column: created_at
+      end: false
+    - table: bill_line_items
+      column: updated_at
+      end: false
+    - table: bill_line_items
+      column: service_start
+      end: false
+    - table: bill_line_items
+      column: service_end
+      end: false
+    - table: bill_line_items
+      column: bill_date
+      end: false
+    - table: bill_notes
+      column: created_at
+      end: false
+    - table: bill_notes
+      column: updated_at
+      end: false
+    - table: bills
+      column: invoice_date
+      end: false
+    - table: bills
+      column: due_date
+      end: false
+    - table: bills
+      column: created_at
+      end: false
+    - table: bills
+      column: updated_at
+      end: false
+    - table: bills
+      column: gl_posting_date
+      end: false
+    - table: cfi_import_reviews
+      column: created_at
+      end: false
+    - table: cfi_import_reviews
+      column: updated_at
+      end: false
+    - table: cfi_jobs
+      column: created_at
+      end: false
+    - table: cfi_jobs
+      column: updated_at
+      end: false
+    - table: cfi_schedules
+      column: start_date
+      end: false
+    - table: cfi_schedules
+      column: end_date
+      end: true
+    - table: cfi_schedules
+      column: data_from
+      end: false
+    - table: cfi_schedules
+      column: data_to
+      end: false
+    - table: cfi_schedules
+      column: next_run_at
+      end: false
+    - table: cfi_schedules
+      column: created_at
+      end: false
+    - table: cfi_schedules
+      column: updated_at
+      end: false
+    - table: cfi_sftp_connections
+      column: created_at
+      end: false
+    - table: cfi_sftp_connections
+      column: updated_at
+      end: false
+    - table: cfi_templates
+      column: created_at
+      end: false
+    - table: cfi_templates
+      column: updated_at
+      end: false
+    - table: chart_of_accounts
+      column: created_at
+      end: false
+    - table: chart_of_accounts
+      column: updated_at
+      end: false
+    - table: classifications
+      column: created_at
+      end: false
+    - table: classifications
+      column: updated_at
+      end: false
+    - table: credit_applications
+      column: created_at
+      end: false
+    - table: credit_applications
+      column: updated_at
+      end: false
+    - table: credit_events
+      column: created_at
+      end: false
+    - table: credit_line_items
+      column: created_at
+      end: false
+    - table: credit_line_items
+      column: updated_at
+      end: false
+    - table: credit_memo_templates
+      column: show_invoice_date
+      end: false
+    - table: credit_memo_templates
+      column: created_at
+      end: false
+    - table: credit_memo_templates
+      column: updated_at
+      end: false
+    - table: credit_notes
+      column: created_at
+      end: false
+    - table: credit_notes
+      column: updated_at
+      end: false
+    - table: credits
+      column: credit_date
+      end: false
+    - table: credits
+      column: created_at
+      end: false
+    - table: credits
+      column: updated_at
+      end: false
+    - table: credits
+      column: gl_posting_date
+      end: false
+    - table: custom_fields
+      column: created_at
+      end: false
+    - table: custom_fields
+      column: updated_at
+      end: false
+    - table: custom_roles
+      column: created_at
+      end: false
+    - table: custom_roles
+      column: updated_at
+      end: false
+    - table: default_bill_approvers
+      column: created_at
+      end: false
+    - table: document_folders
+      column: deleted_at
+      end: false
+    - table: document_folders
+      column: created_at
+      end: false
+    - table: document_folders
+      column: updated_at
+      end: false
+    - table: documents
+      column: created_at
+      end: false
+    - table: documents
+      column: updated_at
+      end: false
+    - table: documents
+      column: deleted_at
+      end: false
+    - table: dual_control_approvers
+      column: created_at
+      end: false
+    - table: dual_control_enabled_actions
+      column: enabled_at
+      end: false
+    - table: dual_control_requests
+      column: created_at
+      end: false
+    - table: dual_control_requests
+      column: updated_at
+      end: false
+    - table: estimate_line_items
+      column: created_at
+      end: false
+    - table: estimate_line_items
+      column: updated_at
+      end: false
+    - table: estimates
+      column: estimate_date
+      end: false
+    - table: estimates
+      column: expiration_date
+      end: true
+    - table: estimates
+      column: created_at
+      end: false
+    - table: estimates
+      column: updated_at
+      end: false
+    - table: estimates
+      column: status_date
+      end: false
+    - table: estimates
+      column: sent_at
+      end: false
+    - table: export_jobs
+      column: created_at
+      end: false
+    - table: export_jobs
+      column: updated_at
+      end: false
+    - table: export_profiles
+      column: created_at
+      end: false
+    - table: export_profiles
+      column: updated_at
+      end: false
+    - table: external_refs
+      column: created_at
+      end: false
+    - table: external_refs
+      column: updated_at
+      end: false
+    - table: funding_accounts
+      column: created_at
+      end: false
+    - table: funding_accounts
+      column: updated_at
+      end: false
+    - table: import_jobs
+      column: created_at
+      end: false
+    - table: import_jobs
+      column: updated_at
+      end: false
+    - table: inbox_items
+      column: received_at
+      end: false
+    - table: inbox_items
+      column: created_at
+      end: false
+    - table: inbox_items
+      column: updated_at
+      end: false
+    - table: inbox_items
+      column: invoice_date
+      end: false
+    - table: inbox_items
+      column: due_date
+      end: false
+    - table: inbox_items
+      column: resolved_at
+      end: false
+    - table: inbox_notes
+      column: created_at
+      end: false
+    - table: inbox_notes
+      column: updated_at
+      end: false
+    - table: invoice_custom_fields
+      column: created_at
+      end: false
+    - table: invoice_custom_fields
+      column: updated_at
+      end: false
+    - table: invoice_events
+      column: created_at
+      end: false
+    - table: invoice_late_fee_policies
+      column: created_at
+      end: false
+    - table: invoice_late_fee_policies
+      column: updated_at
+      end: false
+    - table: invoice_line_items
+      column: created_at
+      end: false
+    - table: invoice_line_items
+      column: updated_at
+      end: false
+    - table: invoice_notes
+      column: created_at
+      end: false
+    - table: invoice_notes
+      column: updated_at
+      end: false
+    - table: invoice_templates
+      column: created_at
+      end: false
+    - table: invoice_templates
+      column: updated_at
+      end: false
+    - table: invoices
+      column: invoice_date
+      end: false
+    - table: invoices
+      column: due_date
+      end: false
+    - table: invoices
+      column: sent_at
+      end: false
+    - table: invoices
+      column: created_at
+      end: false
+    - table: invoices
+      column: updated_at
+      end: false
+    - table: invoices
+      column: scheduled_send_at
+      end: true
+    - table: invoices
+      column: gl_posting_date
+      end: false
+    - table: item_events
+      column: created_at
+      end: false
+    - table: items
+      column: created_at
+      end: false
+    - table: items
+      column: updated_at
+      end: false
+    - table: onboarding_steps
+      column: completed_at
+      end: false
+    - table: onboarding_steps
+      column: created_at
+      end: false
+    - table: onboarding_steps
+      column: updated_at
+      end: false
+    - table: organization_events
+      column: created_at
+      end: false
+    - table: organizations
+      column: created_at
+      end: false
+    - table: organizations
+      column: updated_at
+      end: false
+    - table: parties
+      column: created_at
+      end: false
+    - table: parties
+      column: updated_at
+      end: false
+    - table: parties
+      column: network_invited_at
+      end: false
+    - table: parties
+      column: w9_requested_at
+      end: false
+    - table: parties
+      column: w9_shared_at
+      end: false
+    - table: payment_events
+      column: created_at
+      end: false
+    - table: payment_link_custom_fields
+      column: created_at
+      end: false
+    - table: payment_link_custom_fields
+      column: updated_at
+      end: false
+    - table: payment_links
+      column: expires_on
+      end: true
+    - table: payment_links
+      column: last_paid_at
+      end: false
+    - table: payment_links
+      column: created_at
+      end: false
+    - table: payment_links
+      column: updated_at
+      end: false
+    - table: payment_terms
+      column: created_at
+      end: false
+    - table: payment_terms
+      column: updated_at
+      end: false
+    - table: payments
+      column: process_date
+      end: false
+    - table: payments
+      column: arrives_by_date
+      end: false
+    - table: payments
+      column: created_at
+      end: false
+    - table: payments
+      column: updated_at
+      end: false
+    - table: payments
+      column: expires_on
+      end: true
+    - table: payments
+      column: voided_at
+      end: false
+    - table: procurement_addresses
+      column: created_at
+      end: false
+    - table: procurement_addresses
+      column: updated_at
+      end: false
+    - table: purchase_order_events
+      column: created_at
+      end: false
+    - table: purchase_order_line_items
+      column: created_at
+      end: false
+    - table: purchase_order_line_items
+      column: updated_at
+      end: false
+    - table: purchase_order_notes
+      column: created_at
+      end: false
+    - table: purchase_order_notes
+      column: updated_at
+      end: false
+    - table: purchase_orders
+      column: service_start_date
+      end: false
+    - table: purchase_orders
+      column: service_end_date
+      end: true
+    - table: purchase_orders
+      column: required_date
+      end: false
+    - table: purchase_orders
+      column: sent_at
+      end: false
+    - table: purchase_orders
+      column: created_at
+      end: false
+    - table: purchase_orders
+      column: updated_at
+      end: false
+    - table: purchase_request_attachments
+      column: created_at
+      end: false
+    - table: purchase_request_attachments
+      column: updated_at
+      end: false
+    - table: purchase_request_events
+      column: created_at
+      end: false
+    - table: purchase_request_line_items
+      column: created_at
+      end: false
+    - table: purchase_request_line_items
+      column: updated_at
+      end: false
+    - table: purchase_request_notes
+      column: created_at
+      end: false
+    - table: purchase_request_notes
+      column: updated_at
+      end: false
+    - table: purchase_requests
+      column: service_start_date
+      end: false
+    - table: purchase_requests
+      column: service_end_date
+      end: true
+    - table: purchase_requests
+      column: required_date
+      end: false
+    - table: purchase_requests
+      column: created_at
+      end: false
+    - table: purchase_requests
+      column: updated_at
+      end: false
+    - table: purchase_requests
+      column: deleted_at
+      end: false
+    - table: receivables_email_templates
+      column: created_at
+      end: false
+    - table: receivables_email_templates
+      column: updated_at
+      end: false
+    - table: recent_views
+      column: viewed_at
+      end: false
+    - table: recurring_schedule_events
+      column: created_at
+      end: false
+    - table: recurring_schedules
+      column: next_run_date
+      end: false
+    - table: recurring_schedules
+      column: end_date
+      end: true
+    - table: recurring_schedules
+      column: created_at
+      end: false
+    - table: recurring_schedules
+      column: updated_at
+      end: false
+    - table: settings_audit_events
+      column: created_at
+      end: false
+    - table: stored_files
+      column: created_at
+      end: false
+    - table: tasks
+      column: completed_at
+      end: false
+    - table: tasks
+      column: created_at
+      end: false
+    - table: tasks
+      column: updated_at
+      end: false
+    - table: tax_form_download_requests
+      column: created_at
+      end: false
+    - table: tax_form_download_requests
+      column: updated_at
+      end: false
+    - table: tax_form_filings
+      column: created_at
+      end: false
+    - table: tax_form_filings
+      column: updated_at
+      end: false
+    - table: tax_form_filings
+      column: filing_status_updated_at
+      end: false
+    - table: tax_form_filings
+      column: delivery_status_updated_at
+      end: false
+    - table: tax_forms
+      column: created_at
+      end: false
+    - table: tax_forms
+      column: updated_at
+      end: false
+    - table: tax_payer_infos
+      column: created_at
+      end: false
+    - table: tax_payer_infos
+      column: updated_at
+      end: false
+    - table: user_events
+      column: created_at
+      end: false
+    - table: user_login_events
+      column: created_at
+      end: false
+    - table: user_preferences
+      column: created_at
+      end: false
+    - table: user_preferences
+      column: updated_at
+      end: false
+    - table: user_trusted_devices
+      column: trusted_at
+      end: false
+    - table: users
+      column: created_at
+      end: false
+    - table: users
+      column: updated_at
+      end: false
+    - table: users
+      column: password_changed_at
+      end: false
+    - table: vendor_audit_events
+      column: occurred_at
+      end: false
+    - table: vendor_contacts
+      column: created_at
+      end: false
+    - table: vendor_contacts
+      column: updated_at
+      end: false
+    - table: vendor_notes
+      column: created_at
+      end: false
+    - table: vendor_recipient_infos
+      column: created_at
+      end: false
+    - table: vendor_recipient_infos
+      column: updated_at
+      end: false
+    - table: vendor_recipient_infos
+      column: deactivated_at
+      end: false
+    - table: vendor_tax_payments
+      column: created_at
+      end: false
+    - table: vendor_tax_payments
+      column: updated_at
+      end: false
+    - table: vendor_w9_requests
+      column: requested_at
+      end: false
+    - table: virtual_card_invites
+      column: invited_at
+      end: false
+    - table: virtual_card_invites
+      column: status_updated_at
+      end: false
+    - table: w9_agent_settings
+      column: created_at
+      end: false
+    - table: w9_agent_settings
+      column: updated_at
+      end: false
+    - table: w9_documents
+      column: created_at
+      end: false
+    - table: w9_documents
+      column: updated_at
+      end: false
+    actor:
+    - table: approval_group_members
+      rows: 9
+    - table: approval_policy_rule_vendors
+      rows: 1
+    - table: bank_account_users
+      rows: 16
+    - table: network_businesses
+      rows: 60
+    - table: tax_payer_infos
+      rows: 1
+    - table: users
+      rows: 9
+    - table: vendor_contacts
+      rows: 144
+    - table: vendor_recipient_infos
+      rows: 10
+  processes:
+  - name: advance:bill_approvals.status
+    kind: advance
+    table: bill_approvals
+    column: status
+    actor: &id001
+      table: users
+      others: true
+    confidence: 0.6
+    reason: pending -> approved once updated_at has passed
+    target:
+      where: '"status" IN (''pending'')'
+      due: updated_at
+      order:
+      - updated_at
+      - id
+    params:
+      set:
+        status: approved
+    enabled: true
+  - name: cancel:estimates.status
+    kind: cancel
+    table: estimates
+    column: status
+    actor: *id001
+    confidence: 0.5
+    reason: pending -> rejected
+    target:
+      where: '"status" IN (''pending'')'
+      upcoming: estimate_date
+      order:
+      - estimate_date
+      - id
+    params:
+      set:
+        status: rejected
+    enabled: false
+  - name: advance:estimates.status
+    kind: advance
+    table: estimates
+    column: status
+    actor: *id001
+    confidence: 0.6
+    reason: pending -> approved once estimate_date has passed
+    target:
+      where: '"status" IN (''pending'')'
+      due: estimate_date
+      order:
+      - estimate_date
+      - id
+    params:
+      set:
+        status: approved
+    enabled: true
+  - name: advance:invoices.status
+    kind: advance
+    table: invoices
+    column: status
+    actor: *id001
+    confidence: 0.6
+    reason: draft, open -> paid once invoice_date has passed
+    target:
+      where: '"status" IN (''draft'', ''open'')'
+      due: invoice_date
+      order:
+      - invoice_date
+      - id
+    params:
+      set:
+        status: paid
+    enabled: true
+  - name: cancel:payments.status
+    kind: cancel
+    table: payments
+    column: status
+    actor: *id001
+    confidence: 0.5
+    reason: processing, scheduled -> canceled
+    target:
+      where: '"status" IN (''processing'', ''scheduled'')'
+      upcoming: process_date
+      order:
+      - process_date
+      - id
+    params:
+      set:
+        status: canceled
+    enabled: false
+  - name: advance:payments.status
+    kind: advance
+    table: payments
+    column: status
+    actor: *id001
+    confidence: 0.6
+    reason: processing, scheduled -> paid once process_date has passed
+    target:
+      where: '"status" IN (''processing'', ''scheduled'')'
+      due: process_date
+      order:
+      - process_date
+      - id
+    params:
+      set:
+        status: paid
+    enabled: true
+  - name: cancel:purchase_orders.closure_status
+    kind: cancel
+    table: purchase_orders
+    column: closure_status
+    actor: *id001
+    confidence: 0.5
+    reason: open -> closed
+    target:
+      where: '"closure_status" IN (''open'')'
+      upcoming: service_start_date
+      order:
+      - service_start_date
+      - id
+    params:
+      set:
+        closure_status: closed
+    enabled: false
+  - name: cancel:tax_form_filings.filing_status
+    kind: cancel
+    table: tax_form_filings
+    column: filing_status
+    actor: *id001
+    confidence: 0.5
+    reason: ACCEPTED, PENDING, REQUESTED -> REJECTED
+    target:
+      where: '"filing_status" IN (''ACCEPTED'', ''PENDING'', ''REQUESTED'')'
+      upcoming: updated_at
+      order:
+      - updated_at
+      - id
+    params:
+      set:
+        filing_status: REJECTED
+    enabled: false
+  - name: drift:approval_policy_rules.amount_cents
+    kind: drift
+    table: approval_policy_rules
+    column: amount_cents
+    confidence: 0.4
+    reason: amount_cents is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:cfi_import_reviews.total_records
+    kind: drift
+    table: cfi_import_reviews
+    column: total_records
+    confidence: 0.4
+    reason: total_records is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: '"user_id" IS NOT 1'
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: expire:cfi_schedules.end_date
+    kind: expire
+    table: cfi_schedules
+    column: end_date
+    confidence: 0.65
+    reason: end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: end_date
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - end_date
+      - id
+    params: {}
+    enabled: true
+  - name: expire:estimates.expiration_date
+    kind: expire
+    table: estimates
+    column: expiration_date
+    confidence: 0.65
+    reason: expiration_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_date
+      where: null
+      order:
+      - expiration_date
+      - id
+    params: {}
+    enabled: true
+  - name: expire:invoices.scheduled_send_at
+    kind: expire
+    table: invoices
+    column: scheduled_send_at
+    confidence: 0.65
+    reason: scheduled_send_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: scheduled_send_at
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - scheduled_send_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:payment_links.expires_on
+    kind: expire
+    table: payment_links
+    column: expires_on
+    confidence: 0.65
+    reason: expires_on is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_on
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - expires_on
+      - id
+    params: {}
+    enabled: true
+  - name: expire:payments.expires_on
+    kind: expire
+    table: payments
+    column: expires_on
+    confidence: 0.65
+    reason: expires_on is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_on
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - expires_on
+      - id
+    params: {}
+    enabled: true
+  - name: expire:purchase_orders.service_end_date
+    kind: expire
+    table: purchase_orders
+    column: service_end_date
+    confidence: 0.65
+    reason: service_end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: service_end_date
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - service_end_date
+      - id
+    params: {}
+    enabled: true
+  - name: expire:purchase_requests.service_end_date
+    kind: expire
+    table: purchase_requests
+    column: service_end_date
+    confidence: 0.65
+    reason: service_end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: service_end_date
+      where: '"created_by_id" IS NOT 1'
+      order:
+      - service_end_date
+      - id
+    params: {}
+    enabled: true
+  - name: expire:recurring_schedules.end_date
+    kind: expire
+    table: recurring_schedules
+    column: end_date
+    confidence: 0.65
+    reason: end_date is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: end_date
+      where: '"reply_to_user_id" IS NOT 1'
+      order:
+      - end_date
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:accounting_dimensions
+    kind: arrival
+    table: accounting_dimensions
+    confidence: 0.7
+    reason: growing table (26 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:bill_approvals
+    kind: arrival
+    table: bill_approvals
+    confidence: 0.5
+    reason: growing table (978 rows, created_at); new rows come from other people
+    actor:
+      column: approver_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:bill_credits
+    kind: arrival
+    table: bill_credits
+    confidence: 0.5
+    reason: growing table (34 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:bill_events
+    kind: arrival
+    table: bill_events
+    confidence: 0.5
+    reason: growing table (4073 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:bill_line_items
+    kind: arrival
+    table: bill_line_items
+    confidence: 0.5
+    reason: growing table (919 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:bill_notes
+    kind: arrival
+    table: bill_notes
+    confidence: 0.7
+    reason: growing table (280 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:bills
+    kind: arrival
+    table: bills
+    confidence: 0.5
+    reason: growing table (593 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:cfi_jobs
+    kind: arrival
+    table: cfi_jobs
+    confidence: 0.7
+    reason: growing table (192 rows, created_at); new rows come from other people
+    actor:
+      column: user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - template_name
+      - error_message
+      - delivery_target
+      - file_name
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:cfi_schedules
+    kind: arrival
+    table: cfi_schedules
+    confidence: 0.5
+    reason: growing table (10 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:cfi_templates
+    kind: arrival
+    table: cfi_templates
+    confidence: 0.5
+    reason: growing table (10 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:chart_of_accounts
+    kind: arrival
+    table: chart_of_accounts
+    confidence: 0.7
+    reason: growing table (31 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:classifications
+    kind: arrival
+    table: classifications
+    confidence: 0.7
+    reason: growing table (5 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:credit_applications
+    kind: arrival
+    table: credit_applications
+    confidence: 0.5
+    reason: growing table (7 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:credit_events
+    kind: arrival
+    table: credit_events
+    confidence: 0.5
+    reason: growing table (498 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:credit_line_items
+    kind: arrival
+    table: credit_line_items
+    confidence: 0.5
+    reason: growing table (237 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:credit_notes
+    kind: arrival
+    table: credit_notes
+    confidence: 0.7
+    reason: growing table (90 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:credits
+    kind: arrival
+    table: credits
+    confidence: 0.5
+    reason: growing table (174 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:custom_fields
+    kind: arrival
+    table: custom_fields
+    confidence: 0.5
+    reason: growing table (5 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:document_folders
+    kind: arrival
+    table: document_folders
+    confidence: 0.5
+    reason: growing table (8 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:documents
+    kind: arrival
+    table: documents
+    confidence: 0.7
+    reason: growing table (304 rows, created_at); new rows come from other people
+    actor:
+      column: uploaded_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - name
+      - name_normalized
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:estimate_line_items
+    kind: arrival
+    table: estimate_line_items
+    confidence: 0.7
+    reason: growing table (501 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:estimates
+    kind: arrival
+    table: estimates
+    confidence: 0.7
+    reason: growing table (227 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+      - customer_name_normalized
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:funding_accounts
+    kind: arrival
+    table: funding_accounts
+    confidence: 0.5
+    reason: growing table (20 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:inbox_items
+    kind: arrival
+    table: inbox_items
+    confidence: 0.7
+    reason: growing table (27 rows, created_at); new rows come from other people
+    actor:
+      column: uploaded_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - subject
+      - sender
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:invoice_events
+    kind: arrival
+    table: invoice_events
+    confidence: 0.5
+    reason: growing table (784 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:invoice_line_items
+    kind: arrival
+    table: invoice_line_items
+    confidence: 0.7
+    reason: growing table (259 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:invoice_notes
+    kind: arrival
+    table: invoice_notes
+    confidence: 0.7
+    reason: growing table (116 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:invoices
+    kind: arrival
+    table: invoices
+    confidence: 0.7
+    reason: growing table (142 rows, sent_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - sent_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: sent_at
+    enabled: true
+  - name: arrival:item_events
+    kind: arrival
+    table: item_events
+    confidence: 0.5
+    reason: growing table (52 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:items
+    kind: arrival
+    table: items
+    confidence: 0.7
+    reason: growing table (38 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:onboarding_steps
+    kind: arrival
+    table: onboarding_steps
+    confidence: 0.7
+    reason: growing table (9 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:organization_events
+    kind: arrival
+    table: organization_events
+    confidence: 0.5
+    reason: growing table (44 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:parties
+    kind: arrival
+    table: parties
+    confidence: 0.7
+    reason: growing table (169 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - email
+      - company_name
+      - legal_name
+      - description
+      - default_1099_tax_category
+      - network_invite_email
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:payment_events
+    kind: arrival
+    table: payment_events
+    confidence: 0.5
+    reason: growing table (913 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:payment_link_custom_fields
+    kind: arrival
+    table: payment_link_custom_fields
+    confidence: 0.5
+    reason: growing table (53 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:payment_terms
+    kind: arrival
+    table: payment_terms
+    confidence: 0.5
+    reason: growing table (7 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:payments
+    kind: arrival
+    table: payments
+    confidence: 0.7
+    reason: growing table (743 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - memo
+      - party_name_normalized
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:procurement_addresses
+    kind: arrival
+    table: procurement_addresses
+    confidence: 0.5
+    reason: growing table (5 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:purchase_order_events
+    kind: arrival
+    table: purchase_order_events
+    confidence: 0.7
+    reason: growing table (373 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - what
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:purchase_order_line_items
+    kind: arrival
+    table: purchase_order_line_items
+    confidence: 0.5
+    reason: growing table (201 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:purchase_order_notes
+    kind: arrival
+    table: purchase_order_notes
+    confidence: 0.7
+    reason: growing table (74 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:purchase_orders
+    kind: arrival
+    table: purchase_orders
+    confidence: 0.7
+    reason: growing table (64 rows, sent_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - sent_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - memo
+      - description
+    params:
+      mode: sibling
+      created: sent_at
+    enabled: true
+  - name: arrival:purchase_request_attachments
+    kind: arrival
+    table: purchase_request_attachments
+    confidence: 0.5
+    reason: growing table (16 rows, created_at); new rows come from other people
+    actor:
+      column: uploaded_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:purchase_request_events
+    kind: arrival
+    table: purchase_request_events
+    confidence: 0.7
+    reason: growing table (351 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - what
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:purchase_request_line_items
+    kind: arrival
+    table: purchase_request_line_items
+    confidence: 0.5
+    reason: growing table (148 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:purchase_request_notes
+    kind: arrival
+    table: purchase_request_notes
+    confidence: 0.7
+    reason: growing table (47 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:purchase_requests
+    kind: arrival
+    table: purchase_requests
+    confidence: 0.7
+    reason: growing table (55 rows, created_at); new rows come from other people
+    actor:
+      column: created_by_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - memo
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:recurring_schedules
+    kind: arrival
+    table: recurring_schedules
+    confidence: 0.7
+    reason: growing table (35 rows, created_at); new rows come from other people
+    actor:
+      column: reply_to_user_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - name
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:settings_audit_events
+    kind: arrival
+    table: settings_audit_events
+    confidence: 0.5
+    reason: growing table (118 rows, created_at); new rows come from other people
+    actor:
+      column: actor_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:tax_form_filings
+    kind: arrival
+    table: tax_form_filings
+    confidence: 0.7
+    reason: growing table (9 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - payee_name1
+      - delivery_email
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:tax_forms
+    kind: arrival
+    table: tax_forms
+    confidence: 0.5
+    reason: growing table (13 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:vendor_notes
+    kind: arrival
+    table: vendor_notes
+    confidence: 0.7
+    reason: growing table (90 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - message
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:vendor_tax_payments
+    kind: arrival
+    table: vendor_tax_payments
+    confidence: 0.7
+    reason: growing table (21 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - tax_category
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: talk:bill_notes
+    kind: talk
+    table: bill_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: body
+      created: created_at
+      container: bill_id
+      membership:
+        table: bill_approvals
+        container: bill_id
+        person: approver_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:credit_notes
+    kind: talk
+    table: credit_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: body
+      created: created_at
+      container: credit_id
+      membership:
+        table: bill_approvals
+        container: credit_id
+        person: approver_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:invoice_notes
+    kind: talk
+    table: invoice_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: body
+      created: created_at
+      container: invoice_id
+      membership:
+        table: credit_applications
+        container: invoice_id
+        person: created_by_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:purchase_order_notes
+    kind: talk
+    table: purchase_order_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: body
+      created: created_at
+      container: purchase_order_id
+      membership:
+        table: bills
+        container: purchase_order_id
+        person: created_by_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:purchase_request_notes
+    kind: talk
+    table: purchase_request_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: body
+      created: created_at
+      container: purchase_request_id
+      membership:
+        table: bill_approvals
+        container: purchase_request_id
+        person: approver_id
+      mentions:
+        table: purchase_requests
+        message: deny_note_id
+        person: created_by_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:vendor_notes
+    kind: talk
+    table: vendor_notes
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      text: message
+      created: created_at
+      container: vendor_id
+      membership:
+        table: bills
+        container: vendor_id
+        person: created_by_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  - name: talk:vendor_w9_requests
+    kind: talk
+    table: vendor_w9_requests
+    enabled: true
+    confidence: 0.6
+    params:
+      author: requested_by_id
+      text: message
+      created: null
+      container: vendor_id
+      membership:
+        table: bills
+        container: vendor_id
+        person: created_by_id
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  skipped:
+  - table: stored_files
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: dual_control_requests
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: export_jobs
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: import_jobs
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: payment_links
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: w9_documents
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: w9_documents
+    reason: tax_exempt_status is the agent's own state and no one else is linked to the row
+  notes: []
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

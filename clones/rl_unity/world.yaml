@@ -1,0 +1,558 @@
+# World for rl_unity. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/mobility.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_unity
+extends: packs/mobility.yaml
+generated:
+  generated_at: '2026-12-01T14:07:06Z'
+  fingerprint: ce9b3daff312fabf22be957eb9482a0fcf0159fbd1924db3e32adc6ae2da9c3a
+  category: mobility
+  category_reason: 'vocabulary scores {''health'': 0, ''chat'': 1, ''ticketing'': 0, ''mobility'': 11, ''travel'': 2, ''finance'':
+    2, ''payables'': 0}'
+  agent:
+    table: variable_type_namespaces
+    key: id
+    id: 1
+    source: login user 1 matched variable_type_namespaces.id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: reload
+  refresh_reason: focus re-fetch is off globally in frontend/lib/api/client.ts
+  actors:
+  - table: variable_type_enum_members
+    key: id
+    name: name
+    count: 6903
+    where: null
+    synthetic: false
+  - table: variable_type_namespaces
+    key: id
+    name: display_name
+    count: 113
+    where: '"id" != 1'
+    synthetic: false
+  blocks:
+    entity:
+    - table: animation_clips
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: animation_curves
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: animation_events
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: animation_keyframes
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: animator_conditions
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: animator_controllers
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: animator_layers
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: animator_nodes
+      rows: 16
+      owned_by_agent: false
+      tracked: true
+    - table: animator_parameters
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: animator_transitions
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: asset_platform_settings
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: asset_postprocessors
+      rows: 18
+      owned_by_agent: false
+      tracked: true
+    - table: assets
+      rows: 36371
+      owned_by_agent: false
+      tracked: true
+    - table: audio_reverb_preset_values
+      rows: 351
+      owned_by_agent: false
+      tracked: true
+    - table: cloud_projects
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: component_definitions
+      rows: 300
+      owned_by_agent: false
+      tracked: true
+    - table: component_inspector_rows
+      rows: 2191
+      owned_by_agent: false
+      tracked: true
+    - table: component_instances
+      rows: 482
+      owned_by_agent: false
+      tracked: true
+    - table: component_property_definitions
+      rows: 4073
+      owned_by_agent: false
+      tracked: true
+    - table: component_property_values
+      rows: 845
+      owned_by_agent: false
+      tracked: true
+    - table: console_counters
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: console_messages
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: editor_layouts
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: editor_versions
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: game_objects
+      rows: 145
+      owned_by_agent: false
+      tracked: true
+    - table: game_view_sizes
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: gizmo_annotations
+      rows: 106
+      owned_by_agent: false
+      tracked: true
+    - table: hub_preferences
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: menu_items
+      rows: 546
+      owned_by_agent: false
+      tracked: true
+    - table: play_sessions
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: project_taxonomy
+      rows: 125
+      owned_by_agent: false
+      tracked: true
+    - table: project_templates
+      rows: 19
+      owned_by_agent: false
+      tracked: true
+    - table: projects
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: saved_search_filters
+      rows: 9
+      owned_by_agent: false
+      tracked: true
+    - table: scene_view_guides
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: scene_view_objects
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: scene_view_states
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: scenes
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: shader_definitions
+      rows: 161
+      owned_by_agent: false
+      tracked: true
+    - table: shader_properties
+      rows: 1144
+      owned_by_agent: false
+      tracked: true
+    - table: sprite_library_categories
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: sprite_library_entries
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: template_packages
+      rows: 311
+      owned_by_agent: false
+      tracked: true
+    - table: unity_packages
+      rows: 65
+      owned_by_agent: false
+      tracked: true
+    - table: variable_type_enum_members
+      rows: 6903
+      owned_by_agent: false
+      tracked: true
+    - table: variable_type_namespaces
+      rows: 114
+      owned_by_agent: false
+      tracked: true
+    - table: variable_types
+      rows: 2725
+      owned_by_agent: false
+      tracked: true
+    - table: volume_component_definitions
+      rows: 19
+      owned_by_agent: false
+      tracked: true
+    - table: volume_component_parameter_definitions
+      rows: 119
+      owned_by_agent: false
+      tracked: true
+    - table: volume_profile_override_parameters
+      rows: 357
+      owned_by_agent: false
+      tracked: true
+    - table: volume_profile_overrides
+      rows: 57
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: play_sessions
+      column: game_state
+      values: []
+      code_values: []
+    - table: play_sessions
+      column: state
+      values: []
+      code_values: []
+    - table: projects
+      column: layout_state
+      values: []
+      code_values: []
+    - table: scene_view_states
+      column: overlay_state
+      values:
+      - '{"show.spriteSwap": false, "show.tools": true, "show.toolContexts": false, "show.toolSettings": true, "show.gridAndSnap":
+        true, "show.drawModes": true, "show.viewOptions": true, "show.search": false, "show.cameras": false}'
+      code_values: []
+    quantity:
+    - table: animation_clips
+      column: frame_rate
+      counter: false
+    - table: assets
+      column: video_source_audio_track_count
+      counter: true
+    - table: assets
+      column: audio_sample_rate_override
+      counter: false
+    - table: console_messages
+      column: occurrence_count
+      counter: true
+    - table: play_sessions
+      column: score
+      counter: false
+    - table: play_sessions
+      column: best_score
+      counter: false
+    - table: projects
+      column: custom_template_count
+      counter: true
+    - table: scene_view_states
+      column: grid_size_multiplier
+      counter: false
+    - table: shader_definitions
+      column: variant_count
+      counter: true
+    - table: shader_definitions
+      column: pass_count
+      counter: true
+    - table: shader_definitions
+      column: subshader_count
+      counter: true
+    time_window:
+    - table: animation_clips
+      column: loop_time
+      end: false
+    - table: animation_clips
+      column: deleted_at
+      end: false
+    - table: animation_curves
+      column: deleted_at
+      end: false
+    - table: animation_events
+      column: deleted_at
+      end: false
+    - table: animation_keyframes
+      column: deleted_at
+      end: false
+    - table: animator_conditions
+      column: deleted_at
+      end: false
+    - table: animator_controllers
+      column: deleted_at
+      end: false
+    - table: animator_layers
+      column: deleted_at
+      end: false
+    - table: animator_nodes
+      column: deleted_at
+      end: false
+    - table: animator_parameters
+      column: deleted_at
+      end: false
+    - table: animator_transitions
+      column: has_exit_time
+      end: false
+    - table: animator_transitions
+      column: exit_time
+      end: false
+    - table: animator_transitions
+      column: deleted_at
+      end: false
+    - table: assets
+      column: created_at
+      end: false
+    - table: assets
+      column: modified_at
+      end: false
+    - table: assets
+      column: deleted_at
+      end: false
+    - table: cloud_projects
+      column: created_at
+      end: false
+    - table: component_instances
+      column: created_at
+      end: false
+    - table: component_instances
+      column: deleted_at
+      end: false
+    - table: component_property_values
+      column: updated_at
+      end: false
+    - table: component_property_values
+      column: deleted_at
+      end: false
+    - table: console_counters
+      column: deleted_at
+      end: false
+    - table: console_messages
+      column: created_at
+      end: false
+    - table: console_messages
+      column: deleted_at
+      end: false
+    - table: game_objects
+      column: created_at
+      end: false
+    - table: game_objects
+      column: deleted_at
+      end: false
+    - table: game_view_sizes
+      column: deleted_at
+      end: false
+    - table: gizmo_annotations
+      column: gizmo_changed_at
+      end: false
+    - table: play_sessions
+      column: started_at
+      end: false
+    - table: play_sessions
+      column: stopped_at
+      end: false
+    - table: play_sessions
+      column: created_at
+      end: false
+    - table: play_sessions
+      column: updated_at
+      end: false
+    - table: play_sessions
+      column: deleted_at
+      end: false
+    - table: play_sessions
+      column: heartbeat_at
+      end: false
+    - table: projects
+      column: created_at
+      end: false
+    - table: projects
+      column: modified_at
+      end: false
+    - table: projects
+      column: removed_at
+      end: false
+    - table: saved_search_filters
+      column: deleted_at
+      end: false
+    - table: scene_view_guides
+      column: deleted_at
+      end: false
+    - table: scene_view_objects
+      column: deleted_at
+      end: false
+    - table: scene_view_states
+      column: deleted_at
+      end: false
+    - table: scenes
+      column: created_at
+      end: false
+    - table: scenes
+      column: modified_at
+      end: false
+    - table: scenes
+      column: opened_at
+      end: false
+    - table: scenes
+      column: deleted_at
+      end: false
+    - table: sprite_library_categories
+      column: deleted_at
+      end: false
+    - table: sprite_library_entries
+      column: deleted_at
+      end: false
+    - table: volume_profile_override_parameters
+      column: deleted_at
+      end: false
+    - table: volume_profile_overrides
+      column: deleted_at
+      end: false
+    actor:
+    - table: variable_type_enum_members
+      rows: 6903
+    - table: variable_type_namespaces
+      rows: 114
+  processes:
+  - name: drift:animation_clips.frame_rate
+    kind: drift
+    table: animation_clips
+    column: frame_rate
+    confidence: 0.55
+    reason: frame_rate is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: arrival:assets
+    kind: arrival
+    table: assets
+    confidence: 0.7
+    reason: growing table (36371 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - path
+      - guid
+      - content_path
+      - sprite_mesh_vertices
+      - sprite_mesh_triangles
+      - shader
+      - material_data
+      - material_properties
+      - preview_path
+      - mesh_info
+      - lightmap_parameters
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:cloud_projects
+    kind: arrival
+    table: cloud_projects
+    confidence: 0.7
+    reason: growing table (8 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - guid
+      - organization
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:component_instances
+    kind: arrival
+    table: component_instances
+    confidence: 0.5
+    reason: growing table (482 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  - name: arrival:game_objects
+    kind: arrival
+    table: game_objects
+    confidence: 0.5
+    reason: growing table (145 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: created_at
+    enabled: false
+  skipped: []
+  notes: []
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

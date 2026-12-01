@@ -1,0 +1,25 @@
+# What a person watching Slack through the proxy should see change on its own (scripts/ui_demo.py). Data only.
+# Slack turns focus re-fetch off, so the live script reloads the page once it is idle (refresh: reload).
+seed: 7
+steps:
+  - name: new-message
+    page: /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/channel/348b4619-566a-4aaa-a5c7-d378884d8889   # #security
+    watch: {css: "body"}                      # the page text; the new message's own text must appear
+    expect: event_text
+    fire:
+      process: arrival:messages
+      where: "channelId = '348b4619-566a-4aaa-a5c7-d378884d8889' AND parentMessageId IS NULL"
+
+  - name: unread-badge
+    page: /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/channel/348b4619-566a-4aaa-a5c7-d378884d8889
+    watch: {css: "a[href$='010b3b00-ade1-449a-8108-30280e11b5da']"}   # sidebar "# design 17"
+    fire:
+      process: arrival:messages
+      where: "channelId = '010b3b00-ade1-449a-8108-30280e11b5da' AND parentMessageId IS NULL"
+
+  - name: presence-change
+    page: /workspace/e467eabf-d3ed-4751-948f-7a724914cc09/channel/348b4619-566a-4aaa-a5c7-d378884d8889
+    watch: {text: "Kimberly Stout", up: 2, html: true}                 # the DM entry with its presence dot
+    fire:
+      process: advance:members.presenceStatus
+      where: "id = '2af36980-8262-4124-8ff3-01d6bd3e109c'"

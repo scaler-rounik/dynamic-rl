@@ -217,6 +217,15 @@ class CloneClient:
                 out.add(cols[0]["name"])
         return out
 
+    def unique_groups(self, table: str) -> list[list[str]]:
+        """Multi-column UNIQUE indexes, as column lists."""
+        out = []
+        for idx in self.query(f"SELECT name FROM pragma_index_list({lit(table)}) WHERE \"unique\" = 1"):
+            cols = [r["name"] for r in self.query(f"SELECT name FROM pragma_index_info({lit(idx['name'])}) ORDER BY seqno")]
+            if len(cols) > 1 and all(cols):
+                out.append(cols)
+        return out
+
     def row_count(self, table: str) -> int:
         return int(self.scalar(f"SELECT count(*) FROM {ident(table)}") or 0)
 

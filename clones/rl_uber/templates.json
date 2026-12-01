@@ -1,0 +1,1057 @@
+{
+  "templates": [
+    {
+      "endpoint": "POST /api/_p/api/addPaymentMethodV1",
+      "inputs": {
+        "brand": {
+          "table": "eats_payment_methods",
+          "column": "brand",
+          "example": "Mastercard"
+        },
+        "last4": {
+          "table": "eats_payment_methods",
+          "column": "last4",
+          "example": "5100"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "eats_payment_methods",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "profile_type": "PERSONAL",
+            "label": "Personal",
+            "kind": "{input.brand.kind}",
+            "brand": "{input.brand}",
+            "last4": "{input.last4}",
+            "credits_minor": 0,
+            "is_default": 0,
+            "sort_order": 4
+          },
+          "formats": {},
+          "id_examples": {
+            "id": "pm-a9a3d9f7eeb5"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"eats_payment_methods\" (\"id\", \"user_id\", \"profile_type\", \"label\", \"kind\", \"brand\", \"last4\", \"credits_minor\", \"is_default\", \"sort_order\") VALUES ({new_id}, {actor}, 'PERSONAL', 'Personal', {input.brand.kind}, {input.brand}, {input.last4}, 0, 0, 4)"
+      ],
+      "learned_from": {
+        "path": "/api/_p/api/addPaymentMethodV1",
+        "body": {
+          "brand": "Mastercard",
+          "last4": "5100"
+        },
+        "status": 200
+      },
+      "tables": [
+        "eats_payment_methods"
+      ]
+    },
+    {
+      "endpoint": "POST /api/_p/api/createEaterFavoritesV1",
+      "inputs": {},
+      "literal_inputs": {
+        "storeUuid": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "eats_favorites",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "store_id": "{input.storeUuid}"
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 5
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"eats_favorites\" (\"id\", \"user_id\", \"store_id\") VALUES ({new_id}, {actor}, {input.storeUuid})"
+      ],
+      "learned_from": {
+        "path": "/api/_p/api/createEaterFavoritesV1",
+        "body": {
+          "storeUuid": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "eats_favorites"
+      ]
+    },
+    {
+      "endpoint": "POST /api/_p/api/recordSearchV1",
+      "inputs": {},
+      "literal_inputs": {
+        "keyword": "Thanks, see you then"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "eats_search_history",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "term": "{input.keyword}",
+            "term_norm": "thanks, see you then",
+            "searched_at": "2026-12-01T14:07:27.159828+00:00"
+          },
+          "formats": {},
+          "id_examples": {
+            "id": 13
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"eats_search_history\" (\"id\", \"user_id\", \"term\", \"term_norm\", \"searched_at\") VALUES ({new_id}, {actor}, {input.keyword}, 'thanks, see you then', '2026-12-01T14:07:27.159828+00:00')"
+      ],
+      "learned_from": {
+        "path": "/api/_p/api/recordSearchV1",
+        "body": {
+          "keyword": "Thanks, see you then"
+        },
+        "status": 200
+      },
+      "tables": [
+        "eats_search_history"
+      ]
+    },
+    {
+      "endpoint": "POST /api/_p/api/setDeliveryTimeV1",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "eats_delivery_time",
+          "values": {
+            "user_id": "{new_id}",
+            "mode": "now",
+            "window_start": "",
+            "window_end": "",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%dT%H:%M:%S%z"
+          },
+          "id_examples": {
+            "user_id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"eats_delivery_time\" (\"user_id\", \"mode\", \"window_start\", \"window_end\", \"updated_at\") VALUES ({new_id}, 'now', '', '', {now})"
+      ],
+      "learned_from": {
+        "path": "/api/_p/api/setDeliveryTimeV1",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "eats_delivery_time"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/rider/booking-draft",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "ride_booking_drafts",
+          "values": {
+            "user_id": "{new_id}",
+            "scheduled_at": null,
+            "contact_id": null,
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"ride_booking_drafts\" (\"user_id\", \"scheduled_at\", \"contact_id\", \"updated_at\") VALUES ({new_id}, NULL, NULL, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/rider/booking-draft",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "ride_booking_drafts"
+      ]
+    },
+    {
+      "endpoint": "POST /api/rider/gift-card",
+      "inputs": {
+        "code": {
+          "table": "eats_dropoff_options",
+          "column": "code",
+          "example": "leave_at_door"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "updated_at": "{now}",
+            "uber_cash_balance": "$20.00"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "where": {
+            "id": 1
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"updated_at\" = {now}, \"uber_cash_balance\" = '$20.00' WHERE \"id\" = 1"
+      ],
+      "learned_from": {
+        "path": "/api/rider/gift-card",
+        "body": {
+          "code": "leave_at_door"
+        },
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "POST /api/rider/ride-contacts",
+      "inputs": {},
+      "literal_inputs": {
+        "firstName": "Morgan",
+        "phone": "+1 212 555 0100"
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "ride_contacts",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "first_name": "{input.firstName}",
+            "last_name": "",
+            "phone": "{input.phone}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 1
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "ride_booking_drafts",
+          "values": {
+            "user_id": "{new_id}",
+            "scheduled_at": null,
+            "contact_id": "{step0.id}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": 1
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"ride_contacts\" (\"id\", \"user_id\", \"first_name\", \"last_name\", \"phone\", \"created_at\") VALUES ({new_id}, {actor}, {input.firstName}, '', {input.phone}, {now})",
+        "INSERT INTO \"ride_booking_drafts\" (\"user_id\", \"scheduled_at\", \"contact_id\", \"updated_at\") VALUES ({new_id}, NULL, {step0.id}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/rider/ride-contacts",
+        "body": {
+          "firstName": "Morgan",
+          "phone": "+1 212 555 0100"
+        },
+        "status": 201
+      },
+      "tables": [
+        "ride_booking_drafts",
+        "ride_contacts"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/rider/saved-places/{saved_id}",
+      "inputs": {
+        "saved_id": {
+          "table": "saved_places",
+          "column": "id",
+          "example": 2
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "saved_places",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.saved_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"saved_places\" WHERE \"id\" = {input.saved_id}"
+      ],
+      "learned_from": {
+        "path": "/api/rider/saved-places/2",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "saved_places"
+      ]
+    },
+    {
+      "endpoint": "POST /api/rider/trips",
+      "inputs": {
+        "fare": {
+          "table": "trips",
+          "column": "fare",
+          "example": "$29.61"
+        },
+        "driver": {
+          "table": "trips",
+          "column": "driver",
+          "example": "Bory Y."
+        },
+        "rating": {
+          "table": "trips",
+          "column": "rating",
+          "example": "5"
+        },
+        "status": {
+          "table": "trips",
+          "column": "status",
+          "example": "COMPLETED"
+        },
+        "bucket": {
+          "table": "trips",
+          "column": "bucket",
+          "example": "past"
+        },
+        "title": {
+          "table": "trips",
+          "column": "title",
+          "example": "Union Station"
+        },
+        "subtitle": {
+          "table": "trips",
+          "column": "subtitle",
+          "example": "20 Nov \u2022 08:41"
+        },
+        "description": {
+          "table": "trips",
+          "column": "description",
+          "example": "$29.61"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "trips",
+          "values": {
+            "id": "{new_id}",
+            "uuid": "{unique}",
+            "user_id": "{actor}",
+            "city_id": "{input.rating}",
+            "product_id": null,
+            "bucket": "{input.bucket}",
+            "status": "{input.status}",
+            "title": "Trip",
+            "subtitle": "1 Dec \u2022 09:07",
+            "description": "{input.fare}",
+            "card_url": "",
+            "map_image_light": "{input.fare.map_image_light}",
+            "map_image_dark": "{input.fare.map_image_light}",
+            "buttons": "{input.fare.buttons}",
+            "fare": "{input.fare}",
+            "driver": "{input.driver}",
+            "vehicle_display_name": "UberX",
+            "vehicle_view_id": null,
+            "marketplace": "{input.fare.marketplace}",
+            "payment_profile_uuid": "",
+            "map_url": "",
+            "rating": "5",
+            "waypoints": "[\"\", \"\"]",
+            "begin_trip_time": "{now}",
+            "dropoff_time": "{now}",
+            "receipt_distance": "",
+            "receipt_distance_label": "",
+            "receipt_duration": "",
+            "receipt_vehicle_type": "UberX",
+            "receipt_car_year": "",
+            "is_scheduled_ride": 0,
+            "is_surge_trip": 0,
+            "is_uber_reserve": 0,
+            "is_connect_trip": 0,
+            "is_ridepool_trip": 0,
+            "disable_canceling": 1,
+            "disable_rating": 1,
+            "show_rating": 0,
+            "disable_resend_receipt": 0,
+            "extra": "",
+            "created_at": "{now}",
+            "phase_started_at": null,
+            "phase_ends_at": null,
+            "phase_schedule": "{input.fare.phase_schedule}",
+            "product_image": "",
+            "payments": "[{\"type\": \"cash\", \"label\": \"Cash\", \"detail\": \"\", \"amount\": \"$29.61\"}]",
+            "receipt_license_plate": "",
+            "passenger_contact_id": null,
+            "passenger_name": "",
+            "passenger_phone": ""
+          },
+          "formats": {
+            "begin_trip_time": "%Y-%m-%d %H:%M:%S.%f",
+            "dropoff_time": "%Y-%m-%d %H:%M:%S.%f",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 557
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"trips\" (\"id\", \"uuid\", \"user_id\", \"city_id\", \"product_id\", \"bucket\", \"status\", \"title\", \"subtitle\", \"description\", \"card_url\", \"map_image_light\", \"map_image_dark\", \"buttons\", \"fare\", \"driver\", \"vehicle_display_name\", \"vehicle_view_id\", \"marketplace\", \"payment_profile_uuid\", \"map_url\", \"rating\", \"waypoints\", \"begin_trip_time\", \"dropoff_time\", \"receipt_distance\", \"receipt_distance_label\", \"receipt_duration\", \"receipt_vehicle_type\", \"receipt_car_year\", \"is_scheduled_ride\", \"is_surge_trip\", \"is_uber_reserve\", \"is_connect_trip\", \"is_ridepool_trip\", \"disable_canceling\", \"disable_rating\", \"show_rating\", \"disable_resend_receipt\", \"extra\", \"created_at\", \"phase_started_at\", \"phase_ends_at\", \"phase_schedule\", \"product_image\", \"payments\", \"receipt_license_plate\", \"passenger_contact_id\", \"passenger_name\", \"passenger_phone\") VALUES ({new_id}, {unique}, {actor}, {input.rating}, NULL, {input.bucket}, {input.status}, 'Trip', '1 Dec \u2022 09:07', {input.fare}, '', {input.fare.map_image_light}, {input.fare.map_image_light}, {input.fare.buttons}, {input.fare}, {input.driver}, 'UberX', NULL, {input.fare.marketplace}, '', '', '5', '[\"\", \"\"]', {now}, {now}, '', '', '', 'UberX', '', 0, 0, 0, 0, 0, 1, 1, 0, 0, '', {now}, NULL, NULL, {input.fare.phase_schedule}, '', '[{\"type\": \"cash\", \"label\": \"Cash\", \"detail\": \"\", \"amount\": \"$29.61\"}]', '', NULL, '', '')"
+      ],
+      "learned_from": {
+        "path": "/api/rider/trips",
+        "body": {
+          "fare": "$29.61",
+          "driver": "Bory Y.",
+          "rating": "5",
+          "status": "COMPLETED",
+          "bucket": "past",
+          "title": "Union Station",
+          "subtitle": "20 Nov \u2022 08:41",
+          "description": "$29.61"
+        },
+        "status": 200
+      },
+      "tables": [
+        "trips"
+      ]
+    },
+    {
+      "endpoint": "POST /api/rider/trips/ongoing",
+      "inputs": {
+        "fare": {
+          "table": "trips",
+          "column": "fare",
+          "example": "$29.61"
+        },
+        "driver": {
+          "table": "trips",
+          "column": "driver",
+          "example": "Bory Y."
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "trips",
+          "values": {
+            "id": "{new_id}",
+            "uuid": "{unique}",
+            "user_id": "{actor}",
+            "city_id": "{input.fare.city_id}",
+            "product_id": null,
+            "bucket": "ongoing",
+            "status": "DISPATCHING",
+            "title": "Trip",
+            "subtitle": "UberX",
+            "description": "{input.fare}",
+            "card_url": "",
+            "map_image_light": "{input.fare.map_image_light}",
+            "map_image_dark": "{input.fare.map_image_light}",
+            "buttons": "{input.fare.buttons}",
+            "fare": "{input.fare}",
+            "driver": "{input.driver}",
+            "vehicle_display_name": "UberX",
+            "vehicle_view_id": null,
+            "marketplace": "{input.fare.marketplace}",
+            "payment_profile_uuid": "",
+            "map_url": "",
+            "rating": "",
+            "waypoints": "[\"\", \"\"]",
+            "begin_trip_time": "{now}",
+            "dropoff_time": null,
+            "receipt_distance": "",
+            "receipt_distance_label": "",
+            "receipt_duration": "",
+            "receipt_vehicle_type": "UberX",
+            "receipt_car_year": "",
+            "is_scheduled_ride": 0,
+            "is_surge_trip": 0,
+            "is_uber_reserve": 0,
+            "is_connect_trip": 0,
+            "is_ridepool_trip": 0,
+            "disable_canceling": 0,
+            "disable_rating": 1,
+            "show_rating": 0,
+            "disable_resend_receipt": 0,
+            "extra": "",
+            "created_at": "{now}",
+            "phase_started_at": "{now}",
+            "phase_ends_at": null,
+            "phase_schedule": "{input.fare.phase_schedule}",
+            "product_image": "",
+            "payments": "{input.fare.buttons}",
+            "receipt_license_plate": "",
+            "passenger_contact_id": null,
+            "passenger_name": "",
+            "passenger_phone": ""
+          },
+          "formats": {
+            "begin_trip_time": "%Y-%m-%d %H:%M:%S.%f",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f",
+            "phase_started_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": 557
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"trips\" (\"id\", \"uuid\", \"user_id\", \"city_id\", \"product_id\", \"bucket\", \"status\", \"title\", \"subtitle\", \"description\", \"card_url\", \"map_image_light\", \"map_image_dark\", \"buttons\", \"fare\", \"driver\", \"vehicle_display_name\", \"vehicle_view_id\", \"marketplace\", \"payment_profile_uuid\", \"map_url\", \"rating\", \"waypoints\", \"begin_trip_time\", \"dropoff_time\", \"receipt_distance\", \"receipt_distance_label\", \"receipt_duration\", \"receipt_vehicle_type\", \"receipt_car_year\", \"is_scheduled_ride\", \"is_surge_trip\", \"is_uber_reserve\", \"is_connect_trip\", \"is_ridepool_trip\", \"disable_canceling\", \"disable_rating\", \"show_rating\", \"disable_resend_receipt\", \"extra\", \"created_at\", \"phase_started_at\", \"phase_ends_at\", \"phase_schedule\", \"product_image\", \"payments\", \"receipt_license_plate\", \"passenger_contact_id\", \"passenger_name\", \"passenger_phone\") VALUES ({new_id}, {unique}, {actor}, {input.fare.city_id}, NULL, 'ongoing', 'DISPATCHING', 'Trip', 'UberX', {input.fare}, '', {input.fare.map_image_light}, {input.fare.map_image_light}, {input.fare.buttons}, {input.fare}, {input.driver}, 'UberX', NULL, {input.fare.marketplace}, '', '', '', '[\"\", \"\"]', {now}, NULL, '', '', '', 'UberX', '', 0, 0, 0, 0, 0, 0, 1, 0, 0, '', {now}, {now}, NULL, {input.fare.phase_schedule}, '', {input.fare.buttons}, '', NULL, '', '')"
+      ],
+      "learned_from": {
+        "path": "/api/rider/trips/ongoing",
+        "body": {
+          "fare": "$29.61",
+          "driver": "Bory Y."
+        },
+        "status": 200
+      },
+      "tables": [
+        "trips"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "POST /api/_p/api/allStoresV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/applyPromoCodeV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/applyPromoCodeV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then",
+          "code": "EXPIRED"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/cancelOrderV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/cancelOrderV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/clearDeliveryLocationV1",
+      "reason": "answered 404: {\"detail\":\"place not found\"}",
+      "request": {
+        "path": "/api/_p/api/clearDeliveryLocationV1",
+        "body": {
+          "placeId": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/createDraftOrderV2",
+      "reason": "answered 422: {\"detail\":\"shoppingCartItems is required\"}",
+      "request": {
+        "path": "/api/_p/api/createDraftOrderV2",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/deleteDraftOrderV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/deleteEaterFavoritesV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getActiveOrderV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/getActiveOrderV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getActiveOrdersV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getAddressDetailV1",
+      "reason": "answered 404: {\"detail\":\"place not found\"}",
+      "request": {
+        "path": "/api/_p/api/getAddressDetailV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getAddressEntryFormV2",
+      "reason": "answered 404: {\"detail\":\"place not found\"}",
+      "request": {
+        "path": "/api/_p/api/getAddressEntryFormV2",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getCancelOrderPromptV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/getCancelOrderPromptV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getCartsViewForEaterUuidV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getCatalogPresentationV2",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"storeFilters\",\"storeUuid\"],\"msg\":\"Field required\",\"input\":{}}]}",
+      "request": {
+        "path": "/api/_p/api/getCatalogPresentationV2",
+        "body": {
+          "storeFilters": {},
+          "source": "SEARCH"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getCheckoutPresentationV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/getCheckoutPresentationV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getDeliveryLocationsV2",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getDeliveryTimeV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getDraftOrderByUuidV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUuid is required\"}",
+      "request": {
+        "path": "/api/_p/api/getDraftOrderByUuidV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getDraftOrderByUuidV2",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/getDraftOrderByUuidV2",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getDraftOrdersByEaterUuidV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getFeedByIdV1",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"string_type\",\"loc\":[\"body\",\"id\"],\"msg\":\"Input should be a valid string\",\"input\":2}]}",
+      "request": {
+        "path": "/api/_p/api/getFeedByIdV1",
+        "body": {
+          "id": 2
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getFeedV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getInStoreSearchV1",
+      "reason": "answered 422: {\"detail\":\"storeUUIDs is required\"}",
+      "request": {
+        "path": "/api/_p/api/getInStoreSearchV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getInstructionForLocationV1",
+      "reason": "answered 404: {\"detail\":\"place not found\"}",
+      "request": {
+        "path": "/api/_p/api/getInstructionForLocationV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getMenuItemV1",
+      "reason": "answered 404: {\"detail\":\"Unknown store: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/getMenuItemV1",
+        "body": {
+          "storeUuid": "Thanks, see you then",
+          "menuItemUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getPastOrdersV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getPaymentMethodsV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getReceiptByWorkflowUuidV1",
+      "reason": "answered 422: {\"detail\":\"workflowUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/getReceiptByWorkflowUuidV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/getSearchSuggestionsV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/getStoreV1",
+      "reason": "answered 404: {\"detail\":\"Unknown store: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/getStoreV1",
+        "body": {
+          "storeUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/placeOrderV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/placeOrderV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/rateOrderV1",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"rating\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}",
+      "request": {
+        "path": "/api/_p/api/rateOrderV1",
+        "body": {
+          "orderUuid": "Thanks, see you then",
+          "rating": 0
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/reorderV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/reorderV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/searchDeliveryAddressesV1",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/_p/api/sendOrderMessageV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/sendOrderMessageV1",
+        "body": {
+          "orderUuid": "Thanks, see you then",
+          "text": "Great store in UWS."
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setCartGiftV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/setCartGiftV1",
+        "body": {
+          "isGift": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setCartItemQuantityV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/setCartItemQuantityV1",
+        "body": {
+          "shoppingCartItemUuid": "Thanks, see you then",
+          "quantity": 1
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setCartItemReplacementPreferenceV1",
+      "reason": "answered 422: {\"detail\":\"fulfillmentIssueType must be one of ['SUBSTITUTE_ITEM', 'STORE_REPLACE_ITEM', 'CONTACT_EATER', 'REMOVE_ITEM']\"}",
+      "request": {
+        "path": "/api/_p/api/setCartItemReplacementPreferenceV1",
+        "body": {
+          "shoppingCartItemUuid": "Thanks, see you then",
+          "fulfillmentIssueType": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setCartOrderNoteV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/setCartOrderNoteV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setDeliveryLocationV1",
+      "reason": "answered 422: {\"detail\":\"address could not be resolved\"}",
+      "request": {
+        "path": "/api/_p/api/setDeliveryLocationV1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setDeliveryOptionV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/setDeliveryOptionV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then",
+          "option": "PRIORITY"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setDropoffOptionV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/setDropoffOptionV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then",
+          "option": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setOrderCancelReasonV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/setOrderCancelReasonV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setPaymentMethodV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/setPaymentMethodV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then",
+          "paymentMethodId": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setRequestUtensilsV1",
+      "reason": "answered 422: {\"detail\":\"draftOrderUUID is required\"}",
+      "request": {
+        "path": "/api/_p/api/setRequestUtensilsV1",
+        "body": {
+          "requestUtensils": true
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/setTipV1",
+      "reason": "answered 404: {\"detail\":\"Unknown draft order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/setTipV1",
+        "body": {
+          "draftOrderUUID": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/updateDeliveryInstructionsV1",
+      "reason": "answered 404: {\"detail\":\"Unknown order: Thanks, see you then\"}",
+      "request": {
+        "path": "/api/_p/api/updateDeliveryInstructionsV1",
+        "body": {
+          "orderUuid": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/_p/api/upsertDeliveryLocationWithInstructionV1",
+      "reason": "answered 404: {\"detail\":\"place not found\"}",
+      "request": {
+        "path": "/api/_p/api/upsertDeliveryLocationWithInstructionV1",
+        "body": {
+          "placeId": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/eats/help/cases",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"payload\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/eats/help/cases",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/go/graphql",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/graphql",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/rider/booking-draft",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/rider/language",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PATCH /api/rider/me",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/rider/me/photo",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"file\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/rider/me/photo",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/rider/ride-contacts/{contact_id}",
+      "reason": "answered 404: {\"detail\":\"Passenger not found\"}",
+      "request": {
+        "path": "/api/rider/ride-contacts/1",
+        "body": {}
+      }
+    },
+    {
+      "endpoint": "DELETE /api/rider/ride-contacts/{contact_id}",
+      "reason": "answered 404: {\"detail\":\"Passenger not found\"}",
+      "request": {
+        "path": "/api/rider/ride-contacts/1",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/rider/saved-places",
+      "reason": "answered 400: {\"detail\":\"Unknown place\"}",
+      "request": {
+        "path": "/api/rider/saved-places",
+        "body": {
+          "label": "Work",
+          "placeId": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/rider/saved-places/{saved_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/rider/trips/{job_uuid}/cancel",
+      "reason": "answered 404: {\"detail\":\"Reservation not found\"}",
+      "request": {
+        "path": "/api/rider/trips/556/cancel",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/rider/trips/{job_uuid}/complete",
+      "reason": "answered 404: {\"detail\":\"Trip not found\"}",
+      "request": {
+        "path": "/api/rider/trips/556/complete",
+        "body": {
+          "status": "COMPLETED",
+          "fare": "$29.61",
+          "rating": "5"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/rider/trips/{job_uuid}/rating",
+      "reason": "answered 404: {\"detail\":\"Trip not found\"}",
+      "request": {
+        "path": "/api/rider/trips/556/rating",
+        "body": {
+          "rating": "5"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/rider/trips/{job_uuid}/reschedule",
+      "reason": "answered 404: {\"detail\":\"Reservation not found\"}",
+      "request": {
+        "path": "/api/rider/trips/556/reschedule",
+        "body": {
+          "scheduledAt": "Thanks, see you then"
+        }
+      }
+    }
+  ]
+}

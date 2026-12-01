@@ -1,0 +1,1427 @@
+{
+  "generated_at": "2026-12-01T14:17:31Z",
+  "branches": [
+    "refs/remotes/origin/atomic-feature-tasks/features-v1-20260713-2f6861",
+    "refs/remotes/origin/atomic-feature-tasks/partner-qc-20260728-dfdb00"
+  ],
+  "tasks": {
+    "0070ad39-8be5-45bd-ae07-04cb992d610a": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/0070ad39-8be5-45bd-ae07-04cb992d610a",
+      "tables": [
+        "admin_conversation"
+      ],
+      "rows": {
+        "admin_conversation": [
+          2
+        ]
+      }
+    },
+    "00a824a9-a366-4472-a46c-aa40b205cd1d": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/00a824a9-a366-4472-a46c-aa40b205cd1d",
+      "tables": [
+        "saved_list"
+      ],
+      "rows": {
+        "saved_list": [
+          1
+        ]
+      }
+    },
+    "023f23d7-595c-4357-936a-efd8527b4065": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/023f23d7-595c-4357-936a-efd8527b4065",
+      "tables": [
+        "admin_extranet_profile"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_profile": [
+          16824805
+        ]
+      }
+    },
+    "024cac25-70b1-4962-b585-1ba55ada80f3": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/024cac25-70b1-4962-b585-1ba55ada80f3",
+      "tables": [
+        "reservation",
+        "rooms"
+      ],
+      "rows": {}
+    },
+    "0267ca42-f98b-45f1-8949-274c26b1f6d9": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/0267ca42-f98b-45f1-8949-274c26b1f6d9",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {}
+    },
+    "03040454-4b24-4550-89bb-f02afccd48fa": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/03040454-4b24-4550-89bb-f02afccd48fa",
+      "tables": [
+        "admin_extranet_contacts"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "052e5b83-539a-48d6-9bf1-5a801def51c3": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/052e5b83-539a-48d6-9bf1-5a801def51c3",
+      "tables": [
+        "admin_extranet_users"
+      ],
+      "rows": {
+        "admin_extranet_users": [
+          3
+        ]
+      }
+    },
+    "05585305-9c17-4dd6-a90c-c86cbb108785": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/05585305-9c17-4dd6-a90c-c86cbb108785",
+      "tables": [
+        "admin_conversation_message"
+      ],
+      "rows": {
+        "admin_conversation": [
+          1
+        ],
+        "admin_conversation_message": [
+          1
+        ]
+      }
+    },
+    "0909fab4-3c80-4407-8799-60f3aeb98969": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/0909fab4-3c80-4407-8799-60f3aeb98969",
+      "tables": [
+        "admin_room_type"
+      ],
+      "rows": {}
+    },
+    "0aef07bd-3e70-48ee-a780-12901529148e": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/0aef07bd-3e70-48ee-a780-12901529148e",
+      "tables": [
+        "admin_extranet_amenities"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_amenities": [
+          16824805
+        ]
+      }
+    },
+    "0bac6d71-0a85-4a2c-b5e3-001aa084d428": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/0bac6d71-0a85-4a2c-b5e3-001aa084d428",
+      "tables": [
+        "reservation"
+      ],
+      "rows": {
+        "properties": [
+          "grand-de-france"
+        ]
+      }
+    },
+    "1366670a-7d0a-4900-aaa6-197bb370d9be": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/1366670a-7d0a-4900-aaa6-197bb370d9be",
+      "tables": [
+        "admin_extranet_users"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "1a592f95-885b-4fa1-83aa-262882b09a6d": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/1a592f95-885b-4fa1-83aa-262882b09a6d",
+      "tables": [
+        "admin_extranet_messaging"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_messaging": [
+          16824805
+        ]
+      }
+    },
+    "1e502e6f-8ed2-41b5-8259-26b60e36dd79": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/1e502e6f-8ed2-41b5-8259-26b60e36dd79",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {
+        "value_adds": [
+          "70012345"
+        ]
+      }
+    },
+    "20e87b3f-2d97-4af7-90b0-40fc848fadbb": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/20e87b3f-2d97-4af7-90b0-40fc848fadbb",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "223bf58e-ae29-44a2-a839-efb01d88d0c9": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/223bf58e-ae29-44a2-a839-efb01d88d0c9",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {
+        "value_adds": [
+          "70012345"
+        ]
+      }
+    },
+    "237e0e47-e26f-4167-a3ec-591521883600": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/237e0e47-e26f-4167-a3ec-591521883600",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "257829b6-5afd-4817-afdb-f56988d8d235": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/257829b6-5afd-4817-afdb-f56988d8d235",
+      "tables": [
+        "other_traveller"
+      ],
+      "rows": {}
+    },
+    "27e82ea5-87be-4de2-ba54-65a183d0a6b5": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/27e82ea5-87be-4de2-ba54-65a183d0a6b5",
+      "tables": [
+        "admin_acquisition_property"
+      ],
+      "rows": {
+        "admin_acquisition_property": [
+          1
+        ]
+      }
+    },
+    "2888cf43-3292-42b9-bd5d-6d4acc5fb8aa": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/2888cf43-3292-42b9-bd5d-6d4acc5fb8aa",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "29e1ad0b-42c0-4a1b-87d1-ea256508533d": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/29e1ad0b-42c0-4a1b-87d1-ea256508533d",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {
+        "rate_plans": [
+          "52011984"
+        ]
+      }
+    },
+    "2e5f90eb-7814-4ec7-bc72-0ccfddc86e62": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/2e5f90eb-7814-4ec7-bc72-0ccfddc86e62",
+      "tables": [
+        "admin_extranet_personalisation"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "2fcfcf4d-5c76-413b-9216-c62901563fd8": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/2fcfcf4d-5c76-413b-9216-c62901563fd8",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {
+        "rate_plans": [
+          "38688435"
+        ]
+      }
+    },
+    "313b5945-78aa-4f19-9b4c-d71e569c1a6a": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/313b5945-78aa-4f19-9b4c-d71e569c1a6a",
+      "tables": [
+        "admin_extranet_users"
+      ],
+      "rows": {
+        "admin_extranet_users": [
+          3
+        ]
+      }
+    },
+    "376a8a55-dd82-45e1-a2aa-f5a3363d0726": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/376a8a55-dd82-45e1-a2aa-f5a3363d0726",
+      "tables": [
+        "other_traveller"
+      ],
+      "rows": {}
+    },
+    "39a859dc-5675-4a46-8c4f-fa648f7cd5dd": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/39a859dc-5675-4a46-8c4f-fa648f7cd5dd",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "3ec061ab-2686-46c2-85af-94890f6bd4c8": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/3ec061ab-2686-46c2-85af-94890f6bd4c8",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {}
+    },
+    "40d3d9d4-1369-42a5-a2a1-cf3639f05b2b": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/40d3d9d4-1369-42a5-a2a1-cf3639f05b2b",
+      "tables": [
+        "travel_document"
+      ],
+      "rows": {}
+    },
+    "42788af1-37e6-4328-b61b-4c060444583c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/42788af1-37e6-4328-b61b-4c060444583c",
+      "tables": [
+        "admin_extranet_general_info"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_general_info": [
+          16824805
+        ]
+      }
+    },
+    "43e8f139-3b6a-4b8b-b99a-f616ac756243": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/43e8f139-3b6a-4b8b-b99a-f616ac756243",
+      "tables": [
+        "admin_data_feedback"
+      ],
+      "rows": {
+        "admin_partner_account": [
+          26062907
+        ]
+      }
+    },
+    "487cfc2d-18da-48b3-858a-a8e36409f6bf": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/487cfc2d-18da-48b3-858a-a8e36409f6bf",
+      "tables": [
+        "admin_extranet_descriptions"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_descriptions": [
+          16824805
+        ]
+      }
+    },
+    "4c9edc19-485b-40a4-b9e5-80622fbb30a2": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/4c9edc19-485b-40a4-b9e5-80622fbb30a2",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {}
+    },
+    "4eda89b5-1022-4587-9c13-94e0939bd9ef": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/4eda89b5-1022-4587-9c13-94e0939bd9ef",
+      "tables": [
+        "saved_flight"
+      ],
+      "rows": {}
+    },
+    "52defe1f-23b0-47c0-8a7b-4ecbb3597dea": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/52defe1f-23b0-47c0-8a7b-4ecbb3597dea",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "548d45a0-ff2a-4a51-8947-ce7645969024": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/548d45a0-ff2a-4a51-8947-ce7645969024",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {}
+    },
+    "5a8a4f14-a107-4ae2-8356-3645c7c8ae58": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/5a8a4f14-a107-4ae2-8356-3645c7c8ae58",
+      "tables": [
+        "admin_room_type"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "5bc3f410-982c-4a13-8d51-8c4b1afec4eb": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/5bc3f410-982c-4a13-8d51-8c4b1afec4eb",
+      "tables": [
+        "payment_card"
+      ],
+      "rows": {}
+    },
+    "5c799e14-2cbc-4aa9-a34a-f17ca4994306": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/5c799e14-2cbc-4aa9-a34a-f17ca4994306",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "5e26efe4-133a-4069-b65e-a39421cb1d09": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/5e26efe4-133a-4069-b65e-a39421cb1d09",
+      "tables": [
+        "admin_property_photo"
+      ],
+      "rows": {
+        "admin_property_photo": [
+          1,
+          2
+        ]
+      }
+    },
+    "5febed7b-5f45-42d7-affd-d261d9b1a10c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/5febed7b-5f45-42d7-affd-d261d9b1a10c",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "6014625b-ae78-4a41-9023-f3cfc6f45483": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/6014625b-ae78-4a41-9023-f3cfc6f45483",
+      "tables": [
+        "admin_extranet_phone_numbers"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "610c50c2-b86a-4f1a-b325-392b559033b1": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/610c50c2-b86a-4f1a-b325-392b559033b1",
+      "tables": [
+        "admin_conversation_message"
+      ],
+      "rows": {
+        "admin_conversation": [
+          1
+        ]
+      }
+    },
+    "62e467a0-1cf7-4bca-a25b-73d9c7ee6f1c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/62e467a0-1cf7-4bca-a25b-73d9c7ee6f1c",
+      "tables": [
+        "admin_acquisition_property"
+      ],
+      "rows": {
+        "admin_acquisition_property": [
+          1
+        ]
+      }
+    },
+    "6576d549-800e-4808-9a3e-522670d5b8b8": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/6576d549-800e-4808-9a3e-522670d5b8b8",
+      "tables": [
+        "admin_room_type"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "65acf2ec-0775-40eb-974e-046d9295fc9c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/65acf2ec-0775-40eb-974e-046d9295fc9c",
+      "tables": [
+        "admin_extranet_contacts"
+      ],
+      "rows": {
+        "admin_extranet_contacts": [
+          2
+        ]
+      }
+    },
+    "6c6e56c0-49a9-4a05-b3fc-c69a6841e0bf": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/6c6e56c0-49a9-4a05-b3fc-c69a6841e0bf",
+      "tables": [
+        "admin_extranet_property_policies"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_property_policies": [
+          16824805
+        ]
+      }
+    },
+    "6e637970-e35b-43b4-bbb8-db4ae991e290": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/6e637970-e35b-43b4-bbb8-db4ae991e290",
+      "tables": [
+        "admin_extranet_contacts"
+      ],
+      "rows": {
+        "admin_extranet_contacts": [
+          2
+        ]
+      }
+    },
+    "6fe174bf-570e-4bf8-ac00-bdb5c4a1c5c9": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/6fe174bf-570e-4bf8-ac00-bdb5c4a1c5c9",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "75f41da1-b96b-4b0e-87a2-908b33626d5b": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/75f41da1-b96b-4b0e-87a2-908b33626d5b",
+      "tables": [
+        "coupons"
+      ],
+      "rows": {
+        "coupons": [
+          "SUMMER25"
+        ]
+      }
+    },
+    "7643eee2-dbcc-4716-8d55-dcf475110391": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/7643eee2-dbcc-4716-8d55-dcf475110391",
+      "tables": [
+        "saved_item"
+      ],
+      "rows": {
+        "properties": [
+          "terminus-montparnasse"
+        ]
+      }
+    },
+    "76bdec3d-7997-4b4d-813b-5504073e9714": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/76bdec3d-7997-4b4d-813b-5504073e9714",
+      "tables": [
+        "saved_item"
+      ],
+      "rows": {
+        "properties": [
+          "grand-de-france"
+        ]
+      }
+    },
+    "7a2ccbdf-3cfc-44f2-9cb4-4ce6945b1384": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/7a2ccbdf-3cfc-44f2-9cb4-4ce6945b1384",
+      "tables": [
+        "saved_list"
+      ],
+      "rows": {
+        "saved_list": [
+          1
+        ]
+      }
+    },
+    "7d32f08c-6834-436c-a750-5115f710aca4": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/7d32f08c-6834-436c-a750-5115f710aca4",
+      "tables": [
+        "admin_extranet_phone_numbers"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_phone_numbers": [
+          1
+        ]
+      }
+    },
+    "7d67378a-eebd-402b-bf42-2fef3bb35f71": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/7d67378a-eebd-402b-bf42-2fef3bb35f71",
+      "tables": [
+        "admin_extranet_facilities"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_facilities": [
+          16824805
+        ]
+      }
+    },
+    "7f35957c-5320-4e63-8978-b3e7e2706421": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/7f35957c-5320-4e63-8978-b3e7e2706421",
+      "tables": [
+        "saved_flight",
+        "saved_list"
+      ],
+      "rows": {
+        "saved_flight": [
+          1
+        ],
+        "saved_list": [
+          1
+        ]
+      }
+    },
+    "81528b8d-7393-4259-89c3-4f42fb7fbce1": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/81528b8d-7393-4259-89c3-4f42fb7fbce1",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "819c7e27-9e4f-44b8-8db2-efc50bced5ef": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/819c7e27-9e4f-44b8-8db2-efc50bced5ef",
+      "tables": [
+        "admin_table_column_order"
+      ],
+      "rows": {
+        "admin_partner_account": [
+          26062907
+        ]
+      }
+    },
+    "81de3b32-976e-4059-a7ce-5d5a8a0823fe": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/81de3b32-976e-4059-a7ce-5d5a8a0823fe",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "82346fbc-b3e3-429b-9971-876feedb82da": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/82346fbc-b3e3-429b-9971-876feedb82da",
+      "tables": [
+        "flight_bookings"
+      ],
+      "rows": {}
+    },
+    "851aadeb-40cf-4df1-b606-cd50ddf3ec7f": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/851aadeb-40cf-4df1-b606-cd50ddf3ec7f",
+      "tables": [
+        "payment_card"
+      ],
+      "rows": {}
+    },
+    "86acb2bd-54c7-41a0-9f88-b20aae2b54ca": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/86acb2bd-54c7-41a0-9f88-b20aae2b54ca",
+      "tables": [
+        "admin_extranet_facilities"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_facilities": [
+          16824805
+        ]
+      }
+    },
+    "8f31c63f-bc89-4bcf-b6af-16d0f5df0c4b": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/8f31c63f-bc89-4bcf-b6af-16d0f5df0c4b",
+      "tables": [
+        "admin_extranet_messaging"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_messaging": [
+          16824805
+        ]
+      }
+    },
+    "902f8664-8f03-4a66-9c0f-60e5c47d13bc": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/902f8664-8f03-4a66-9c0f-60e5c47d13bc",
+      "tables": [
+        "admin_property_review"
+      ],
+      "rows": {
+        "admin_property_review": [
+          1
+        ]
+      }
+    },
+    "90357935-405e-490b-8fcb-8afeb02c3c64": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/90357935-405e-490b-8fcb-8afeb02c3c64",
+      "tables": [
+        "saved_flight"
+      ],
+      "rows": {}
+    },
+    "924ac224-9d73-4f48-a9ce-2d4421714b4b": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/924ac224-9d73-4f48-a9ce-2d4421714b4b",
+      "tables": [
+        "admin_extranet_users"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "953b2faf-9450-4614-bed8-0229a6d971b5": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/953b2faf-9450-4614-bed8-0229a6d971b5",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "964da8ff-7af9-4884-8dce-c3a423092966": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/964da8ff-7af9-4884-8dce-c3a423092966",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "9b573819-5dac-466f-b4b0-b833524a66fa": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/9b573819-5dac-466f-b4b0-b833524a66fa",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "9bbe2505-3fe5-4df1-b321-ea90c93656c3": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/9bbe2505-3fe5-4df1-b321-ea90c93656c3",
+      "tables": [
+        "saved_item",
+        "saved_list"
+      ],
+      "rows": {
+        "properties": [
+          "grand-de-france"
+        ]
+      }
+    },
+    "9cd41308-7ca6-4381-8dd8-e441588954f6": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/9cd41308-7ca6-4381-8dd8-e441588954f6",
+      "tables": [
+        "admin_reservation"
+      ],
+      "rows": {}
+    },
+    "9e8ec892-1404-49dc-aeaa-b9c824187b48": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/9e8ec892-1404-49dc-aeaa-b9c824187b48",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "9ff6d97c-fc48-4142-89fb-77f876ecc158": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/9ff6d97c-fc48-4142-89fb-77f876ecc158",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "a155586d-4452-4a4f-8542-0f97df18421f": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/a155586d-4452-4a4f-8542-0f97df18421f",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "a1b9ffc0-5d95-4081-b720-c54f36f367cb": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/a1b9ffc0-5d95-4081-b720-c54f36f367cb",
+      "tables": [
+        "admin_acquisition_property"
+      ],
+      "rows": {}
+    },
+    "a4be132b-16f1-4339-81d2-7910fc20a52c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/a4be132b-16f1-4339-81d2-7910fc20a52c",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {
+        "rate_plans": [
+          "52011984"
+        ]
+      }
+    },
+    "aacb487c-b2e5-4a8e-a769-0e65eb4a3fbe": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/aacb487c-b2e5-4a8e-a769-0e65eb4a3fbe",
+      "tables": [
+        "admin_reservation"
+      ],
+      "rows": {}
+    },
+    "ab1d0dd0-80ba-4969-b5c1-8fefb6382661": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/ab1d0dd0-80ba-4969-b5c1-8fefb6382661",
+      "tables": [
+        "admin_property_review"
+      ],
+      "rows": {
+        "admin_property_review": [
+          2
+        ]
+      }
+    },
+    "b2bd2cc0-3d75-4bce-936a-adcdabe72a0c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b2bd2cc0-3d75-4bce-936a-adcdabe72a0c",
+      "tables": [
+        "recent_stay_search"
+      ],
+      "rows": {
+        "destinations": [
+          -1456928
+        ]
+      }
+    },
+    "b45783f7-f50e-49eb-b6df-70204ca1459d": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b45783f7-f50e-49eb-b6df-70204ca1459d",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {
+        "value_adds": [
+          "70012345"
+        ]
+      }
+    },
+    "b48c0c80-3181-4658-aead-df5a88308879": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/b48c0c80-3181-4658-aead-df5a88308879",
+      "tables": [
+        "property_questions"
+      ],
+      "rows": {
+        "properties": [
+          "grand-de-france"
+        ]
+      }
+    },
+    "b6ef5c78-51a8-4d6c-978f-4a8fc7a723a1": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b6ef5c78-51a8-4d6c-978f-4a8fc7a723a1",
+      "tables": [
+        "coupons"
+      ],
+      "rows": {
+        "coupons": [
+          "WELCOME10"
+        ]
+      }
+    },
+    "b71e1f41-9710-4b83-8335-1a0537653cc3": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b71e1f41-9710-4b83-8335-1a0537653cc3",
+      "tables": [
+        "admin_room_type"
+      ],
+      "rows": {}
+    },
+    "b751fe42-7a7c-48bb-8111-7107d328121e": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b751fe42-7a7c-48bb-8111-7107d328121e",
+      "tables": [
+        "admin_calendar_day"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ]
+      }
+    },
+    "b95b6fa1-b770-4a96-a88a-3999def48557": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/b95b6fa1-b770-4a96-a88a-3999def48557",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {}
+    },
+    "bb5d0536-676f-4d20-864a-934f647f4604": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/bb5d0536-676f-4d20-864a-934f647f4604",
+      "tables": [
+        "saved_list"
+      ],
+      "rows": {}
+    },
+    "c4af8c0f-7897-4a00-8c02-995cfc12dca6": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/c4af8c0f-7897-4a00-8c02-995cfc12dca6",
+      "tables": [
+        "admin_reservation"
+      ],
+      "rows": {}
+    },
+    "cd84078f-4234-4e31-97bb-e692a954c2f4": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/cd84078f-4234-4e31-97bb-e692a954c2f4",
+      "tables": [
+        "reservation"
+      ],
+      "rows": {
+        "properties": [
+          "grand-de-france"
+        ]
+      }
+    },
+    "d006f17b-9d6e-44ec-be89-e26d6cfd260e": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/d006f17b-9d6e-44ec-be89-e26d6cfd260e",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "d1158a20-e5fe-45fa-b9dd-354afbac25f1": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/d1158a20-e5fe-45fa-b9dd-354afbac25f1",
+      "tables": [
+        "personal_profile"
+      ],
+      "rows": {
+        "personal_profile": [
+          1
+        ]
+      }
+    },
+    "d9529f6c-ef15-4112-bac7-aeb0cc8d8f77": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/d9529f6c-ef15-4112-bac7-aeb0cc8d8f77",
+      "tables": [
+        "reservation"
+      ],
+      "rows": {}
+    },
+    "dcca3633-1514-4716-97ab-2442d77fd85b": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/dcca3633-1514-4716-97ab-2442d77fd85b",
+      "tables": [
+        "reservation"
+      ],
+      "rows": {
+        "properties": [
+          "25hours-dubai-one-central"
+        ]
+      }
+    },
+    "e180cb2c-4f2c-4b05-a417-4e4cac7826cf": {
+      "branch": "atomic-feature-tasks/features-v1-20260713-2f6861",
+      "dir": "grader/staging/e180cb2c-4f2c-4b05-a417-4e4cac7826cf",
+      "tables": [
+        "reservation"
+      ],
+      "rows": {
+        "properties": [
+          "25hours-dubai-one-central"
+        ]
+      }
+    },
+    "e38b84c8-7374-4e3c-806a-08f5cad9d41f": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/e38b84c8-7374-4e3c-806a-08f5cad9d41f",
+      "tables": [
+        "rate_plans"
+      ],
+      "rows": {
+        "rate_plans": [
+          "38688435"
+        ]
+      }
+    },
+    "e39c0e9d-23dd-42cc-8cfd-4997d51e8341": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/e39c0e9d-23dd-42cc-8cfd-4997d51e8341",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    },
+    "ea1d6e84-fee9-4bba-a2b1-ddf68b9994da": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/ea1d6e84-fee9-4bba-a2b1-ddf68b9994da",
+      "tables": [
+        "previous_filter"
+      ],
+      "rows": {
+        "destinations": [
+          -1456928
+        ]
+      }
+    },
+    "ea589ef0-c552-48f7-b8c6-a1d15299d386": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/ea589ef0-c552-48f7-b8c6-a1d15299d386",
+      "tables": [
+        "value_adds"
+      ],
+      "rows": {
+        "value_adds": [
+          "70012345"
+        ]
+      }
+    },
+    "f8bad829-4d7f-4791-93c6-3b4342b85da9": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/f8bad829-4d7f-4791-93c6-3b4342b85da9",
+      "tables": [
+        "admin_room_type"
+      ],
+      "rows": {}
+    },
+    "f9aad4d5-75d6-47b3-9057-dcb0512223d0": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/f9aad4d5-75d6-47b3-9057-dcb0512223d0",
+      "tables": [
+        "admin_property_photo"
+      ],
+      "rows": {
+        "admin_property_photo": [
+          2
+        ]
+      }
+    },
+    "fb544fef-00ca-43e2-bcd2-df8945bde4dd": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/fb544fef-00ca-43e2-bcd2-df8945bde4dd",
+      "tables": [
+        "admin_extranet_reservation_policies"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_reservation_policies": [
+          16824805
+        ]
+      }
+    },
+    "fc5bbf33-74de-4233-ae62-d585ecad474a": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/fc5bbf33-74de-4233-ae62-d585ecad474a",
+      "tables": [
+        "admin_extranet_descriptions"
+      ],
+      "rows": {
+        "admin_active_property": [
+          16824805
+        ],
+        "admin_extranet_descriptions": [
+          16824805
+        ]
+      }
+    },
+    "fca70f59-1a55-4cab-a698-4d975045d89c": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/fca70f59-1a55-4cab-a698-4d975045d89c",
+      "tables": [
+        "admin_extranet_contacts"
+      ],
+      "rows": {
+        "admin_extranet_contacts": [
+          2
+        ]
+      }
+    },
+    "ff9b8685-f2f3-40d0-85c8-34a934cccc3a": {
+      "branch": "atomic-feature-tasks/partner-qc-20260728-dfdb00",
+      "dir": "grader/staging/ff9b8685-f2f3-40d0-85c8-34a934cccc3a",
+      "tables": [
+        "promotions"
+      ],
+      "rows": {}
+    }
+  },
+  "rows": {
+    "admin_acquisition_property": [
+      1
+    ],
+    "admin_active_property": [
+      16824805
+    ],
+    "admin_conversation": [
+      1,
+      2
+    ],
+    "admin_conversation_message": [
+      1
+    ],
+    "admin_extranet_amenities": [
+      16824805
+    ],
+    "admin_extranet_contacts": [
+      2
+    ],
+    "admin_extranet_descriptions": [
+      16824805
+    ],
+    "admin_extranet_facilities": [
+      16824805
+    ],
+    "admin_extranet_general_info": [
+      16824805
+    ],
+    "admin_extranet_messaging": [
+      16824805
+    ],
+    "admin_extranet_phone_numbers": [
+      1
+    ],
+    "admin_extranet_profile": [
+      16824805
+    ],
+    "admin_extranet_property_policies": [
+      16824805
+    ],
+    "admin_extranet_reservation_policies": [
+      16824805
+    ],
+    "admin_extranet_users": [
+      3
+    ],
+    "admin_partner_account": [
+      26062907
+    ],
+    "admin_property_photo": [
+      1,
+      2
+    ],
+    "admin_property_review": [
+      1,
+      2
+    ],
+    "coupons": [
+      "SUMMER25",
+      "WELCOME10"
+    ],
+    "destinations": [
+      -1456928
+    ],
+    "personal_profile": [
+      1
+    ],
+    "properties": [
+      "25hours-dubai-one-central",
+      "grand-de-france",
+      "terminus-montparnasse"
+    ],
+    "rate_plans": [
+      "38688435",
+      "52011984"
+    ],
+    "saved_flight": [
+      1
+    ],
+    "saved_list": [
+      1
+    ],
+    "value_adds": [
+      "70012345"
+    ]
+  },
+  "tables": {
+    "admin_acquisition_property": [
+      "27e82ea5-87be-4de2-ba54-65a183d0a6b5",
+      "62e467a0-1cf7-4bca-a25b-73d9c7ee6f1c",
+      "a1b9ffc0-5d95-4081-b720-c54f36f367cb"
+    ],
+    "admin_calendar_day": [
+      "b751fe42-7a7c-48bb-8111-7107d328121e"
+    ],
+    "admin_conversation": [
+      "0070ad39-8be5-45bd-ae07-04cb992d610a"
+    ],
+    "admin_conversation_message": [
+      "05585305-9c17-4dd6-a90c-c86cbb108785",
+      "610c50c2-b86a-4f1a-b325-392b559033b1"
+    ],
+    "admin_data_feedback": [
+      "43e8f139-3b6a-4b8b-b99a-f616ac756243"
+    ],
+    "admin_extranet_amenities": [
+      "0aef07bd-3e70-48ee-a780-12901529148e"
+    ],
+    "admin_extranet_contacts": [
+      "03040454-4b24-4550-89bb-f02afccd48fa",
+      "65acf2ec-0775-40eb-974e-046d9295fc9c",
+      "6e637970-e35b-43b4-bbb8-db4ae991e290",
+      "fca70f59-1a55-4cab-a698-4d975045d89c"
+    ],
+    "admin_extranet_descriptions": [
+      "487cfc2d-18da-48b3-858a-a8e36409f6bf",
+      "fc5bbf33-74de-4233-ae62-d585ecad474a"
+    ],
+    "admin_extranet_facilities": [
+      "7d67378a-eebd-402b-bf42-2fef3bb35f71",
+      "86acb2bd-54c7-41a0-9f88-b20aae2b54ca"
+    ],
+    "admin_extranet_general_info": [
+      "42788af1-37e6-4328-b61b-4c060444583c"
+    ],
+    "admin_extranet_messaging": [
+      "1a592f95-885b-4fa1-83aa-262882b09a6d",
+      "8f31c63f-bc89-4bcf-b6af-16d0f5df0c4b"
+    ],
+    "admin_extranet_personalisation": [
+      "2e5f90eb-7814-4ec7-bc72-0ccfddc86e62"
+    ],
+    "admin_extranet_phone_numbers": [
+      "6014625b-ae78-4a41-9023-f3cfc6f45483",
+      "7d32f08c-6834-436c-a750-5115f710aca4"
+    ],
+    "admin_extranet_profile": [
+      "023f23d7-595c-4357-936a-efd8527b4065"
+    ],
+    "admin_extranet_property_policies": [
+      "6c6e56c0-49a9-4a05-b3fc-c69a6841e0bf"
+    ],
+    "admin_extranet_reservation_policies": [
+      "fb544fef-00ca-43e2-bcd2-df8945bde4dd"
+    ],
+    "admin_extranet_users": [
+      "052e5b83-539a-48d6-9bf1-5a801def51c3",
+      "1366670a-7d0a-4900-aaa6-197bb370d9be",
+      "313b5945-78aa-4f19-9b4c-d71e569c1a6a",
+      "924ac224-9d73-4f48-a9ce-2d4421714b4b"
+    ],
+    "admin_property_photo": [
+      "5e26efe4-133a-4069-b65e-a39421cb1d09",
+      "f9aad4d5-75d6-47b3-9057-dcb0512223d0"
+    ],
+    "admin_property_review": [
+      "902f8664-8f03-4a66-9c0f-60e5c47d13bc",
+      "ab1d0dd0-80ba-4969-b5c1-8fefb6382661"
+    ],
+    "admin_reservation": [
+      "9cd41308-7ca6-4381-8dd8-e441588954f6",
+      "aacb487c-b2e5-4a8e-a769-0e65eb4a3fbe",
+      "c4af8c0f-7897-4a00-8c02-995cfc12dca6"
+    ],
+    "admin_room_type": [
+      "0909fab4-3c80-4407-8799-60f3aeb98969",
+      "5a8a4f14-a107-4ae2-8356-3645c7c8ae58",
+      "6576d549-800e-4808-9a3e-522670d5b8b8",
+      "b71e1f41-9710-4b83-8335-1a0537653cc3",
+      "f8bad829-4d7f-4791-93c6-3b4342b85da9"
+    ],
+    "admin_table_column_order": [
+      "819c7e27-9e4f-44b8-8db2-efc50bced5ef"
+    ],
+    "coupons": [
+      "75f41da1-b96b-4b0e-87a2-908b33626d5b",
+      "b6ef5c78-51a8-4d6c-978f-4a8fc7a723a1"
+    ],
+    "flight_bookings": [
+      "82346fbc-b3e3-429b-9971-876feedb82da"
+    ],
+    "other_traveller": [
+      "257829b6-5afd-4817-afdb-f56988d8d235",
+      "376a8a55-dd82-45e1-a2aa-f5a3363d0726"
+    ],
+    "payment_card": [
+      "5bc3f410-982c-4a13-8d51-8c4b1afec4eb",
+      "851aadeb-40cf-4df1-b606-cd50ddf3ec7f"
+    ],
+    "personal_profile": [
+      "20e87b3f-2d97-4af7-90b0-40fc848fadbb",
+      "39a859dc-5675-4a46-8c4f-fa648f7cd5dd",
+      "4c9edc19-485b-40a4-b9e5-80622fbb30a2",
+      "5c799e14-2cbc-4aa9-a34a-f17ca4994306",
+      "5febed7b-5f45-42d7-affd-d261d9b1a10c",
+      "6fe174bf-570e-4bf8-ac00-bdb5c4a1c5c9",
+      "953b2faf-9450-4614-bed8-0229a6d971b5",
+      "964da8ff-7af9-4884-8dce-c3a423092966",
+      "9b573819-5dac-466f-b4b0-b833524a66fa",
+      "9e8ec892-1404-49dc-aeaa-b9c824187b48",
+      "9ff6d97c-fc48-4142-89fb-77f876ecc158",
+      "d006f17b-9d6e-44ec-be89-e26d6cfd260e",
+      "d1158a20-e5fe-45fa-b9dd-354afbac25f1"
+    ],
+    "previous_filter": [
+      "ea1d6e84-fee9-4bba-a2b1-ddf68b9994da"
+    ],
+    "promotions": [
+      "237e0e47-e26f-4167-a3ec-591521883600",
+      "2888cf43-3292-42b9-bd5d-6d4acc5fb8aa",
+      "52defe1f-23b0-47c0-8a7b-4ecbb3597dea",
+      "81528b8d-7393-4259-89c3-4f42fb7fbce1",
+      "81de3b32-976e-4059-a7ce-5d5a8a0823fe",
+      "a155586d-4452-4a4f-8542-0f97df18421f",
+      "e39c0e9d-23dd-42cc-8cfd-4997d51e8341",
+      "ff9b8685-f2f3-40d0-85c8-34a934cccc3a"
+    ],
+    "property_questions": [
+      "b48c0c80-3181-4658-aead-df5a88308879"
+    ],
+    "rate_plans": [
+      "0267ca42-f98b-45f1-8949-274c26b1f6d9",
+      "29e1ad0b-42c0-4a1b-87d1-ea256508533d",
+      "2fcfcf4d-5c76-413b-9216-c62901563fd8",
+      "548d45a0-ff2a-4a51-8947-ce7645969024",
+      "a4be132b-16f1-4339-81d2-7910fc20a52c",
+      "e38b84c8-7374-4e3c-806a-08f5cad9d41f"
+    ],
+    "recent_stay_search": [
+      "b2bd2cc0-3d75-4bce-936a-adcdabe72a0c"
+    ],
+    "reservation": [
+      "024cac25-70b1-4962-b585-1ba55ada80f3",
+      "0bac6d71-0a85-4a2c-b5e3-001aa084d428",
+      "cd84078f-4234-4e31-97bb-e692a954c2f4",
+      "d9529f6c-ef15-4112-bac7-aeb0cc8d8f77",
+      "dcca3633-1514-4716-97ab-2442d77fd85b",
+      "e180cb2c-4f2c-4b05-a417-4e4cac7826cf"
+    ],
+    "rooms": [
+      "024cac25-70b1-4962-b585-1ba55ada80f3"
+    ],
+    "saved_flight": [
+      "4eda89b5-1022-4587-9c13-94e0939bd9ef",
+      "7f35957c-5320-4e63-8978-b3e7e2706421",
+      "90357935-405e-490b-8fcb-8afeb02c3c64"
+    ],
+    "saved_item": [
+      "7643eee2-dbcc-4716-8d55-dcf475110391",
+      "76bdec3d-7997-4b4d-813b-5504073e9714",
+      "9bbe2505-3fe5-4df1-b321-ea90c93656c3"
+    ],
+    "saved_list": [
+      "00a824a9-a366-4472-a46c-aa40b205cd1d",
+      "7a2ccbdf-3cfc-44f2-9cb4-4ce6945b1384",
+      "7f35957c-5320-4e63-8978-b3e7e2706421",
+      "9bbe2505-3fe5-4df1-b321-ea90c93656c3",
+      "bb5d0536-676f-4d20-864a-934f647f4604"
+    ],
+    "travel_document": [
+      "40d3d9d4-1369-42a5-a2a1-cf3639f05b2b"
+    ],
+    "value_adds": [
+      "1e502e6f-8ed2-41b5-8259-26b60e36dd79",
+      "223bf58e-ae29-44a2-a839-efb01d88d0c9",
+      "3ec061ab-2686-46c2-85af-94890f6bd4c8",
+      "b45783f7-f50e-49eb-b6df-70204ca1459d",
+      "b95b6fa1-b770-4a96-a88a-3999def48557",
+      "ea589ef0-c552-48f7-b8c6-a1d15299d386"
+    ]
+  }
+}

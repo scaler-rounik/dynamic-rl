@@ -1,0 +1,566 @@
+# World for rl_uber. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/mobility.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_uber
+extends: packs/mobility.yaml
+generated:
+  generated_at: '2026-12-01T14:07:26Z'
+  fingerprint: a928a3f7cd53e2cc44afb55e07218de174465e396efc68cc86a5e6cf7feca1ef
+  category: mobility
+  category_reason: 'vocabulary scores {''health'': 0, ''chat'': 1, ''ticketing'': 0, ''mobility'': 93, ''travel'': 2, ''finance'':
+    21, ''payables'': 5}'
+  agent:
+    table: users
+    key: id
+    id: 1
+    source: login user 1 matched users.id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 18 files (e.g. frontend/lib/currentCity.ts, frontend/lib/eats.ts,
+    frontend/lib/eatsAddressEntry.ts)
+  actors:
+  - table: users
+    key: id
+    name: null
+    count: 0
+    where: null
+    synthetic: true
+  blocks:
+    entity:
+    - table: cities
+      rows: 25
+      owned_by_agent: false
+      tracked: true
+    - table: eats_active_location
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_cancel_reasons
+      rows: 6
+      owned_by_agent: false
+      tracked: true
+    - table: eats_catalog_items
+      rows: 1062
+      owned_by_agent: false
+      tracked: true
+    - table: eats_categories
+      rows: 63
+      owned_by_agent: false
+      tracked: true
+    - table: eats_customization_options
+      rows: 408694
+      owned_by_agent: false
+      tracked: true
+    - table: eats_delivery_time
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_draft_order_items
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_draft_orders
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_dropoff_options
+      rows: 4
+      owned_by_agent: false
+      tracked: true
+    - table: eats_favorites
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: eats_feed_billboards
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: eats_feed_items
+      rows: 1159
+      owned_by_agent: false
+      tracked: true
+    - table: eats_feed_sections
+      rows: 53
+      owned_by_agent: false
+      tracked: true
+    - table: eats_feeds
+      rows: 15
+      owned_by_agent: false
+      tracked: true
+    - table: eats_help_cases
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: eats_help_photos
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_item_customizations
+      rows: 66340
+      owned_by_agent: false
+      tracked: true
+    - table: eats_item_details
+      rows: 13800
+      owned_by_agent: false
+      tracked: true
+    - table: eats_menu_items
+      rows: 50798
+      owned_by_agent: false
+      tracked: true
+    - table: eats_menu_sections
+      rows: 4385
+      owned_by_agent: false
+      tracked: true
+    - table: eats_order_items
+      rows: 394
+      owned_by_agent: false
+      tracked: true
+    - table: eats_order_tracking
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_orders
+      rows: 136
+      owned_by_agent: true
+      tracked: true
+    - table: eats_payment_methods
+      rows: 4
+      owned_by_agent: true
+      tracked: true
+    - table: eats_place_details
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: eats_promo_codes
+      rows: 5
+      owned_by_agent: false
+      tracked: true
+    - table: eats_search_history
+      rows: 12
+      owned_by_agent: true
+      tracked: true
+    - table: eats_section_items
+      rows: 998
+      owned_by_agent: false
+      tracked: true
+    - table: eats_store_cuisines
+      rows: 2072
+      owned_by_agent: false
+      tracked: true
+    - table: eats_store_details
+      rows: 421
+      owned_by_agent: false
+      tracked: true
+    - table: eats_store_reviews
+      rows: 791
+      owned_by_agent: false
+      tracked: true
+    - table: eats_stores
+      rows: 421
+      owned_by_agent: false
+      tracked: true
+    - table: eats_ui_copy
+      rows: 7
+      owned_by_agent: false
+      tracked: true
+    - table: fares
+      rows: 18
+      owned_by_agent: false
+      tracked: true
+    - table: places
+      rows: 6657
+      owned_by_agent: false
+      tracked: true
+    - table: ride_booking_drafts
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: ride_contacts
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: ride_products
+      rows: 18
+      owned_by_agent: false
+      tracked: true
+    - table: saved_places
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: trips
+      rows: 556
+      owned_by_agent: true
+      tracked: true
+    - table: users
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    resource:
+    - table: eats_menu_items
+      column: is_available
+      kind: flag
+      free: 1
+      taken: 0
+    - table: fares
+      column: capacity
+      kind: count
+    - table: ride_products
+      column: capacity
+      kind: count
+    - table: ride_products
+      column: is_available
+      kind: flag
+      free: 1
+      taken: 0
+    lifecycle:
+    - table: eats_help_cases
+      column: status
+      values: []
+      code_values:
+      - pending_review
+    - table: eats_item_customizations
+      column: display_state
+      values:
+      - COLLAPSED
+      - DEFAULT
+      code_values: []
+    - table: eats_menu_items
+      column: availability_state
+      values:
+      - ''
+      - AVAILABLE
+      - UNKNOWN
+      code_values: []
+    - table: trips
+      column: status
+      values:
+      - CANCELED
+      - COMPLETED
+      code_values:
+      - CANCELED
+      - COMPLETED
+      - SCHEDULED
+    quantity:
+    - table: eats_catalog_items
+      column: price
+      counter: false
+    - table: eats_catalog_items
+      column: span_count
+      counter: true
+    - table: eats_customization_options
+      column: price
+      counter: false
+    - table: eats_draft_order_items
+      column: price
+      counter: false
+    - table: eats_help_photos
+      column: byte_count
+      counter: true
+    - table: eats_menu_items
+      column: price
+      counter: false
+    - table: eats_menu_items
+      column: span_count
+      counter: true
+    - table: eats_order_items
+      column: price
+      counter: false
+    - table: eats_orders
+      column: total_price
+      counter: false
+    - table: eats_orders
+      column: store_rating
+      counter: false
+    - table: fares
+      column: fare_amount_e5
+      counter: false
+    time_window:
+    - table: eats_active_location
+      column: updated_at
+      end: false
+    - table: eats_delivery_time
+      column: updated_at
+      end: false
+    - table: eats_help_cases
+      column: submitted_at
+      end: false
+    - table: eats_orders
+      column: completed_at
+      end: false
+    - table: eats_place_details
+      column: updated_at
+      end: false
+    - table: eats_search_history
+      column: searched_at
+      end: false
+    - table: eats_store_reviews
+      column: formatted_date
+      end: false
+    - table: eats_store_reviews
+      column: created_at
+      end: false
+    - table: ride_booking_drafts
+      column: scheduled_at
+      end: false
+    - table: ride_booking_drafts
+      column: updated_at
+      end: false
+    - table: ride_contacts
+      column: created_at
+      end: false
+    - table: ride_products
+      column: estimated_trip_time
+      end: false
+    - table: trips
+      column: begin_trip_time
+      end: false
+    - table: trips
+      column: dropoff_time
+      end: false
+    - table: trips
+      column: created_at
+      end: false
+    - table: trips
+      column: phase_started_at
+      end: false
+    - table: trips
+      column: phase_ends_at
+      end: true
+    - table: users
+      column: created_at
+      end: false
+    - table: users
+      column: updated_at
+      end: false
+    actor:
+    - table: users
+      rows: 1
+  processes:
+  - name: take:eats_menu_items.is_available
+    kind: take
+    table: eats_menu_items
+    column: is_available
+    confidence: 0.85
+    reason: is_available marks a limited thing; someone else uses one up
+    actor: &id001
+      synthetic: user
+    target:
+      where: ("is_available" = 1)
+      upcoming: id
+      order:
+      - id
+    params:
+      set:
+        is_available: 0
+    enabled: true
+  - name: take:fares.capacity
+    kind: take
+    table: fares
+    column: capacity
+    confidence: 0.7
+    reason: capacity marks a limited thing; someone else uses one up
+    actor: *id001
+    target:
+      where: ("capacity" > 0)
+      upcoming: id
+      order:
+      - id
+    params:
+      decrement: capacity
+    enabled: true
+  - name: take:ride_products.capacity
+    kind: take
+    table: ride_products
+    column: capacity
+    confidence: 0.7
+    reason: capacity marks a limited thing; someone else uses one up
+    actor: *id001
+    target:
+      where: ("capacity" > 0)
+      upcoming: estimated_trip_time
+      order:
+      - estimated_trip_time
+      - id
+    params:
+      decrement: capacity
+    enabled: true
+  - name: take:ride_products.is_available
+    kind: take
+    table: ride_products
+    column: is_available
+    confidence: 0.85
+    reason: is_available marks a limited thing; someone else uses one up
+    actor: *id001
+    target:
+      where: ("is_available" = 1)
+      upcoming: estimated_trip_time
+      order:
+      - estimated_trip_time
+      - id
+    params:
+      set:
+        is_available: 0
+    enabled: true
+  - name: cancel:trips.status
+    kind: cancel
+    table: trips
+    column: status
+    actor: &id002
+      column: passenger_contact_id
+      table: ride_contacts
+    confidence: 0.7
+    reason: SCHEDULED -> CANCELED, done by the linked ride_contacts
+    target:
+      where: '"status" IN (''SCHEDULED'')'
+      upcoming: begin_trip_time
+      order:
+      - begin_trip_time
+      - id
+    params:
+      set:
+        status: CANCELED
+    enabled: true
+  - name: advance:trips.status
+    kind: advance
+    table: trips
+    column: status
+    actor: *id002
+    confidence: 0.6
+    reason: SCHEDULED -> COMPLETED once begin_trip_time has passed
+    target:
+      where: '"status" IN (''SCHEDULED'')'
+      due: begin_trip_time
+      order:
+      - begin_trip_time
+      - id
+    params:
+      set:
+        status: COMPLETED
+    enabled: true
+  - name: drift:eats_catalog_items.price
+    kind: drift
+    table: eats_catalog_items
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:eats_customization_options.price
+    kind: drift
+    table: eats_customization_options
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:eats_menu_items.price
+    kind: drift
+    table: eats_menu_items
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:eats_order_items.price
+    kind: drift
+    table: eats_order_items
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:fares.fare_amount_e5
+    kind: drift
+    table: fares
+    column: fare_amount_e5
+    confidence: 0.55
+    reason: fare_amount_e5 is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: expire:trips.phase_ends_at
+    kind: expire
+    table: trips
+    column: phase_ends_at
+    confidence: 0.65
+    reason: phase_ends_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: phase_ends_at
+      where: '"user_id" IS NOT 1'
+      order:
+      - phase_ends_at
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:eats_store_reviews
+    kind: arrival
+    table: eats_store_reviews
+    confidence: 0.7
+    reason: growing table (791 rows, created_at); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - content_uuid
+      - text
+      - avatar_url
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  skipped:
+  - table: eats_help_cases
+    reason: status is the agent's own state and no one else is linked to the row
+  notes:
+  - 'users holds only the agent: other users exist only as labels (world:user-<n>), never as rows'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

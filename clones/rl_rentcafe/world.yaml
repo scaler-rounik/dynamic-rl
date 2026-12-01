@@ -1,0 +1,551 @@
+# World for rl_rentcafe. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/travel.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_rentcafe
+extends: packs/travel.yaml
+generated:
+  generated_at: '2026-12-01T14:06:54Z'
+  fingerprint: f79dbe04aec4faeec839b36e3028947f1f06ba0517fb9e80098cc1cb325dcdf8
+  category: travel
+  category_reason: 'vocabulary scores {''health'': 5, ''chat'': 0, ''ticketing'': 0, ''mobility'': 4, ''travel'': 13, ''finance'':
+    1, ''payables'': 5}'
+  agent:
+    table: renter_profiles
+    key: id
+    id: '1'
+    source: login user 1 matched renter_profiles.id
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 1 files (e.g. frontend/components/StorageDetail/DetailUnits.tsx)
+  actors:
+  - table: resident_emergency_contacts
+    key: id
+    name: name
+    count: 1
+    where: null
+    synthetic: false
+  - table: renter_profiles
+    key: id
+    name: null
+    count: 0
+    where: null
+    synthetic: true
+  blocks:
+    entity:
+    - table: amenities
+      rows: 26
+      owned_by_agent: false
+      tracked: true
+    - table: lease_applications
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: lease_documents
+      rows: 4
+      owned_by_agent: false
+      tracked: false
+    - table: leasing_workflows
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: location_boundaries
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: locations
+      rows: 80638
+      owned_by_agent: false
+      tracked: true
+    - table: map_pois
+      rows: 44161
+      owned_by_agent: false
+      tracked: true
+    - table: property_amenities
+      rows: 854
+      owned_by_agent: false
+      tracked: true
+    - table: rental_favorites
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: rental_inquiries
+      rows: 2
+      owned_by_agent: true
+      tracked: true
+    - table: rental_inventory
+      rows: 2024
+      owned_by_agent: false
+      tracked: true
+    - table: rental_price_alerts
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: rental_properties
+      rows: 258
+      owned_by_agent: false
+      tracked: true
+    - table: rental_property_search
+      rows: 258
+      owned_by_agent: false
+      tracked: false
+    - table: rental_property_search_config
+      rows: 1
+      owned_by_agent: false
+      tracked: false
+    - table: rental_property_search_data
+      rows: 13
+      owned_by_agent: false
+      tracked: false
+    - table: rental_property_search_docsize
+      rows: 258
+      owned_by_agent: false
+      tracked: false
+    - table: rental_property_search_idx
+      rows: 11
+      owned_by_agent: false
+      tracked: false
+    - table: rental_reviews
+      rows: 1765
+      owned_by_agent: false
+      tracked: true
+    - table: rental_saved_searches
+      rows: 3
+      owned_by_agent: true
+      tracked: true
+    - table: rental_units
+      rows: 4015
+      owned_by_agent: false
+      tracked: true
+    - table: renter_profiles
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: resident_autopay_schedules
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: resident_documents
+      rows: 4
+      owned_by_agent: false
+      tracked: false
+    - table: resident_emergency_contacts
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: resident_insurance_plans
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: resident_insurance_policies
+      rows: 0
+      owned_by_agent: false
+      tracked: true
+    - table: resident_leases
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: resident_ledger_entries
+      rows: 90
+      owned_by_agent: false
+      tracked: true
+    - table: resident_maintenance_attachments
+      rows: 0
+      owned_by_agent: false
+      tracked: false
+    - table: resident_maintenance_categories
+      rows: 80
+      owned_by_agent: false
+      tracked: true
+    - table: resident_maintenance_requests
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: resident_payment_accounts
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: resident_recurring_charges
+      rows: 2
+      owned_by_agent: false
+      tracked: true
+    - table: resident_vehicles
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: site_content
+      rows: 214
+      owned_by_agent: false
+      tracked: true
+    - table: storage_facilities
+      rows: 168
+      owned_by_agent: false
+      tracked: true
+    - table: storage_facility_amenities
+      rows: 1859
+      owned_by_agent: false
+      tracked: true
+    - table: storage_facility_faqs
+      rows: 996
+      owned_by_agent: false
+      tracked: true
+    - table: storage_facility_photos
+      rows: 486
+      owned_by_agent: false
+      tracked: true
+    - table: storage_inquiries
+      rows: 0
+      owned_by_agent: true
+      tracked: true
+    - table: storage_markets
+      rows: 24
+      owned_by_agent: false
+      tracked: true
+    - table: storage_reviews
+      rows: 1901
+      owned_by_agent: false
+      tracked: true
+    - table: storage_units
+      rows: 2768
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: lease_applications
+      column: status
+      values:
+      - draft
+      code_values: []
+    - table: resident_insurance_policies
+      column: status
+      values: []
+      code_values:
+      - active
+    - table: resident_leases
+      column: autopay_status
+      values:
+      - scheduled
+      code_values:
+      - scheduled
+    - table: resident_maintenance_requests
+      column: status
+      values:
+      - In Progress
+      - Submitted
+      - Work Completed
+      code_values:
+      - Submitted
+    quantity:
+    - table: rental_properties
+      column: rating
+      counter: false
+    - table: rental_properties
+      column: review_count
+      counter: true
+    - table: rental_reviews
+      column: rating
+      counter: false
+    - table: resident_autopay_schedules
+      column: amount_cents
+      counter: false
+    - table: resident_ledger_entries
+      column: amount_cents
+      counter: false
+    - table: resident_recurring_charges
+      column: amount_cents
+      counter: false
+    - table: storage_facilities
+      column: rating
+      counter: false
+    - table: storage_facilities
+      column: review_count
+      counter: true
+    - table: storage_markets
+      column: average_price
+      counter: false
+    - table: storage_markets
+      column: below_average_pct
+      counter: false
+    - table: storage_reviews
+      column: rating
+      counter: false
+    - table: storage_units
+      column: price
+      counter: false
+    time_window:
+    - table: lease_applications
+      column: verification_started_at
+      end: false
+    - table: lease_applications
+      column: verified_at
+      end: false
+    - table: lease_applications
+      column: created_at
+      end: false
+    - table: lease_applications
+      column: updated_at
+      end: false
+    - table: rental_inquiries
+      column: move_in
+      end: false
+    - table: rental_inquiries
+      column: tour_date
+      end: false
+    - table: rental_inquiries
+      column: tour_time
+      end: false
+    - table: rental_inquiries
+      column: created_at
+      end: false
+    - table: rental_inventory
+      column: available_on
+      end: false
+    - table: rental_properties
+      column: listed_on
+      end: false
+    - table: rental_reviews
+      column: posted_on
+      end: false
+    - table: rental_saved_searches
+      column: created_at
+      end: false
+    - table: rental_units
+      column: available_on
+      end: false
+    - table: resident_autopay_schedules
+      column: start_on
+      end: false
+    - table: resident_autopay_schedules
+      column: end_on
+      end: false
+    - table: resident_autopay_schedules
+      column: created_at
+      end: false
+    - table: resident_documents
+      column: uploaded_at
+      end: false
+    - table: resident_insurance_policies
+      column: start_on
+      end: false
+    - table: resident_insurance_policies
+      column: purchased_at
+      end: false
+    - table: resident_insurance_policies
+      column: canceled_at
+      end: false
+    - table: resident_leases
+      column: move_in_on
+      end: false
+    - table: resident_leases
+      column: lease_end_on
+      end: false
+    - table: resident_leases
+      column: lease_start_on
+      end: false
+    - table: resident_leases
+      column: password_updated_on
+      end: false
+    - table: resident_ledger_entries
+      column: posted_on
+      end: false
+    - table: resident_maintenance_attachments
+      column: uploaded_at
+      end: false
+    - table: resident_maintenance_requests
+      column: requested_at
+      end: false
+    - table: resident_maintenance_requests
+      column: completed_on
+      end: false
+    - table: storage_inquiries
+      column: move_in
+      end: false
+    - table: storage_inquiries
+      column: created_at
+      end: false
+    - table: storage_reviews
+      column: reviewed_on
+      end: false
+    actor:
+    - table: renter_profiles
+      rows: 1
+    - table: resident_emergency_contacts
+      rows: 1
+  processes:
+  - name: drift:rental_properties.rating
+    kind: drift
+    table: rental_properties
+    column: rating
+    confidence: 0.4
+    reason: rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:resident_recurring_charges.amount_cents
+    kind: drift
+    table: resident_recurring_charges
+    column: amount_cents
+    confidence: 0.4
+    reason: amount_cents is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: drift:storage_facilities.rating
+    kind: drift
+    table: storage_facilities
+    column: rating
+    confidence: 0.4
+    reason: rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:storage_markets.average_price
+    kind: drift
+    table: storage_markets
+    column: average_price
+    confidence: 0.55
+    reason: average_price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: &id001
+      - location_id
+    params:
+      integer: true
+    enabled: false
+  - name: drift:storage_markets.below_average_pct
+    kind: drift
+    table: storage_markets
+    column: below_average_pct
+    confidence: 0.4
+    reason: below_average_pct is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order: *id001
+    params:
+      integer: true
+    enabled: false
+  - name: drift:storage_reviews.rating
+    kind: drift
+    table: storage_reviews
+    column: rating
+    confidence: 0.4
+    reason: rating is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: false
+    enabled: false
+  - name: drift:storage_units.price
+    kind: drift
+    table: storage_units
+    column: price
+    confidence: 0.55
+    reason: price is a number that moves over time
+    actor:
+      synthetic: market
+    target:
+      where: null
+      order:
+      - id
+    params:
+      integer: true
+    enabled: false
+  - name: arrival:resident_ledger_entries
+    kind: arrival
+    table: resident_ledger_entries
+    confidence: 0.5
+    reason: growing table (90 rows, posted_on); new rows come from other people
+    actor:
+      synthetic: person
+    target:
+      order:
+      - posted_on
+      - id
+    text:
+      source: seed_reuse
+      columns: []
+    params:
+      mode: sibling
+      created: posted_on
+    enabled: false
+  - name: talk:rental_reviews
+    kind: talk
+    table: rental_reviews
+    enabled: true
+    confidence: 0.6
+    params:
+      author: user_id
+      text: body
+      created: posted_on
+      container: property_id
+      membership:
+        table: lease_applications
+        container: property_id
+        person: user_id
+    actor:
+      table: renter_profiles
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  skipped:
+  - table: lease_documents
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: rental_property_search
+    reason: 'no change-log triggers: driver writes could not be undone'
+  - table: rental_property_search_config
+    reason: 'no change-log triggers: driver writes could not be undone'
+  - table: rental_property_search_data
+    reason: 'no change-log triggers: driver writes could not be undone'
+  - table: rental_property_search_docsize
+    reason: 'no change-log triggers: driver writes could not be undone'
+  - table: rental_property_search_idx
+    reason: 'no change-log triggers: driver writes could not be undone'
+  - table: resident_documents
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: resident_maintenance_attachments
+    reason: 'has BLOB columns: the change log cannot restore them and /api/sql cannot return them, so writes could not be
+      undone'
+  - table: lease_applications
+    reason: status is the agent's own state and no one else is linked to the row
+  - table: resident_leases
+    reason: autopay_status is the agent's own state and no one else is linked to the row
+  - table: rental_reviews
+    reason: new rows would need another person row in renter_profiles, and there is none
+  notes:
+  - 'renter_profiles holds only the agent: other renter_profiles exist only as labels (world:renter-<n>), never as rows'
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

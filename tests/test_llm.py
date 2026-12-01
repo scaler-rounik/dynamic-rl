@@ -104,7 +104,8 @@ def test_talk_is_discovered_but_off_without_key(chat, monkeypatch: pytest.Monkey
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     talk = next(p for p in Discovery(entry, client).run()["processes"] if p["kind"] == "talk")
     assert talk["name"] == "talk:chat_messages" and talk["enabled"] is False
-    assert talk["params"]["membership"] == {"table": "conv_members", "container": "conv_id", "person": "user_id"}
+    assert talk["params"]["containers"] == [{"column": "conv_id", "membership": {
+        "table": "conv_members", "container": "conv_id", "person": "user_id"}}]
     assert talk["params"]["mentions"] == {"table": "chat_mentions", "message": "message_id", "person": "user_id"}
 
 

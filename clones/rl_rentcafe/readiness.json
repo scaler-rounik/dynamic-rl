@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-01 19:36",
+  "results": [],
+  "drift": {
+    "openapi_changed": false,
+    "tables_changed": false,
+    "affected": []
+  },
+  "ui": null
+}
