@@ -70,7 +70,7 @@ def test_episode_is_deterministic_replayable_and_resettable(setup):
     authors = {c.author for c in client.since(first.start_marker)}
     assert authors and all(a.startswith("world:") for a in authors)  # every driver row labelled
     after_first = snapshot(db, TABLES[:-1])
-    runs.reset_run(first.run_id, client)
+    runs.reset_run(first.run_id, client, everything=True)
     assert snapshot(db, TABLES) == before
 
     second = episode()
@@ -79,7 +79,7 @@ def test_episode_is_deterministic_replayable_and_resettable(setup):
 
     result = runs.replay(second.run_id, client)
     assert result["mismatched_events"] == 0 and result["matches_recorded_checksums"] is True
-    runs.reset_run(second.run_id, client)
+    runs.reset_run(second.run_id, client, everything=True)
     assert snapshot(db, TABLES) == before
 
     meta = json.loads((Path(second.run_dir) / "meta.json").read_text())

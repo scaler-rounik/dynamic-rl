@@ -34,8 +34,8 @@ def upstream_app() -> web.Application:
 
     async def sql(request: web.Request) -> web.Response:
         body = await request.json()
-        assert "dbchangelog" in body["sql"]
-        return web.json_response({"success": True, "data": [{"m": 7}]})
+        assert "dbchangelog" in body["sql"] and "world:" in body["sql"]  # only the world's changes count
+        return web.json_response({"success": True, "data": [{"m": 7, "n": 3}]})
 
     async def echo(request: web.Request) -> web.WebSocketResponse:
         ws = web.WebSocketResponse()
@@ -85,11 +85,11 @@ def test_proxy_passes_everything_and_injects_only_html():
             async with s.post(base + "/api/things", json={"x": 1}) as r:
                 assert r.status == 201 and await r.json() == {"got": {"x": 1}}
             async with s.get(base + "/__wd/version") as r:
-                assert await r.json() == {"version": 7, "mode": "reload"}
+                assert await r.json() == {"version": "7:3", "mode": "reload"}
                 assert r.headers["Cache-Control"] == "no-store"
             async with s.get(base + "/__wd/live.js") as r:
                 js = await r.text()
-                assert "visibilitychange" in js and "location.reload" in js and "\"online\"" in js
+                assert "visibilitychange" in js and "invalidateQueries" in js and "\"online\"" in js
             async with s.ws_connect(base + "/ws") as ws:
                 await ws.send_str("ping")
                 assert (await ws.receive()).data == "echo:ping"

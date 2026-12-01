@@ -43,7 +43,7 @@ def parse_duration(text: str | None) -> float | None:
     return float(m.group(1)) * {"": 1, "s": 1, "m": 60, "h": 3600, "d": 86400}[m.group(2)]
 
 
-def rates(world: World) -> dict[str, float]:
+def rates(world: World, busy: float = 1.0) -> dict[str, float]:
     """Events per virtual hour for each scheduled process: an override `rate`, else the pack's rate for the kind
     shared between the enabled processes of that kind."""
     procs = [p for p in world.enabled() if p["kind"] not in ("cascade", "talk")]
@@ -53,18 +53,19 @@ def rates(world: World) -> dict[str, float]:
     totals: Counter[str] = Counter()
     for p in procs:
         totals[p["kind"]] += sizes.get(p["table"], 1)
-    return {p["name"]: float(p["rate"]) if "rate" in p else
-            float(pack_rates.get(p["kind"], 0)) * sizes.get(p["table"], 1) / totals[p["kind"]] for p in procs}
+    return {p["name"]: busy * (float(p["rate"]) if "rate" in p else
+                               float(pack_rates.get(p["kind"], 0)) * sizes.get(p["table"], 1) / totals[p["kind"]])
+            for p in procs}
 
 
 def build_schedule(world: World, seed: int, start: dt.datetime, t0: float, t1: float,
-                   window: int = 0) -> list[dict[str, Any]]:
+                   window: int = 0, busy: float = 1.0) -> list[dict[str, Any]]:
     """Seeded Poisson stream per process between virtual seconds t0..t1, thinned by the activity curve."""
     curve = [float(x) for x in (world.pack.get("activity") or [0.5] * 24)]
     peak, mean = max(curve) or 1.0, (sum(curve) / len(curve)) or 1.0
     tz = int(world.pack.get("timezone_offset_hours", 0))
     events = []
-    for name, rate in sorted(rates(world).items()):
+    for name, rate in sorted(rates(world, busy).items()):
         if rate <= 0:
             continue
         lam = rate * peak / mean / 3600.0
@@ -94,13 +95,15 @@ class Engine:
     def __init__(self, entry: CloneEntry, world: World, client: CloneClient, *, mode: str = "live",
                  seed: int | None = None, speed: float = 1.0, duration: float | None = None,
                  start: dt.datetime | None = None, instant: bool = False, record: bool = True,
-                 llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print):
+                 llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
+                 busy: float = 1.0):
         self.entry, self.world, self.c = entry, world, client
         self.mode = mode
         self.seed = seed if seed is not None else (42 if mode == "episode" else int(time.time()))
         self.speed = speed
         self.duration = duration if duration is not None else (600.0 if mode == "episode" else None)
         self.instant = instant
+        self.busy = busy  # demo knob: multiplies every rate (the pack's realistic numbers stay as they are)
         self.log = log
         self.start = start or clone_now(world.clock, entry)
         self.clock = VirtualClock(self.start, speed, manual=instant)
@@ -149,7 +152,7 @@ class Engine:
             "clock": self.world.clock, "world_sha256": self.world.sha256,
             "fingerprint": json.loads(fp_path.read_text()) if fp_path.exists() else None,
             "baselines_sha256": hashlib.sha256(b"".join(p.read_bytes() for p in baselines)).hexdigest(),
-            "processes": {n: r for n, r in rates(self.world).items()},
+            "processes": {n: r for n, r in rates(self.world, self.busy).items()}, "busy": self.busy,
             "followers": {k: [p["name"] for p in v] for k, v in self.followers.items()},
             "started_wall": dt.datetime.now(UTC).isoformat(),
             **extra,
@@ -270,7 +273,7 @@ class Engine:
                 except Exception as exc:
                     self.log(f"(event display failed: {type(exc).__name__}: {exc})")
         horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
-        schedule = build_schedule(self.world, self.seed, self.start, 0.0, horizon, window=0)
+        schedule = build_schedule(self.world, self.seed, self.start, 0.0, horizon, window=0, busy=self.busy)
         window = 0
         for e in schedule:
             self._append("schedule.jsonl", e)
@@ -303,7 +306,8 @@ class Engine:
                 break
             if self.duration is None and elapsed > horizon - 60:  # live: schedule the next window
                 window += 1
-                nxt = build_schedule(self.world, self.seed, self.start, horizon, horizon + LIVE_WINDOW_S, window)
+                nxt = build_schedule(self.world, self.seed, self.start, horizon, horizon + LIVE_WINDOW_S, window,
+                                     busy=self.busy)
                 schedule.extend(nxt)
                 for e in nxt:
                     self._append("schedule.jsonl", e)

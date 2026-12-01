@@ -72,6 +72,7 @@ class RevertResult:
     skipped: int = 0
     errors: list[str] = field(default_factory=list)
     purged: int = 0
+    people: int = 0  # agent/human changes among those undone
 
 
 def revert(client: CloneClient, changes: list[Change], purge: bool = True) -> RevertResult:

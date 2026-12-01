@@ -61,10 +61,16 @@ class LiveProxy:
         if time.monotonic() - stamp > VERSION_TTL:
             try:
                 s = await self._session()
+                # Only the world's own changes count: the person's clicks and reads (mark-read, drafts) already show
+                # on their page, and counting them would reload it after everything they do. Max id plus count, so
+                # a reset (rows removed) is a change too.
+                sql = ("SELECT COALESCE(MAX(id), 0) AS m, COUNT(*) AS n FROM dbchangelog "
+                       "WHERE author LIKE 'world:%'")
                 async with s.post(self.upstream + "/api/sql", headers={**self.auth_headers, "Accept-Encoding": "identity"},
-                                  json={"sql": "SELECT COALESCE(MAX(id), 0) AS m FROM dbchangelog"}) as r:
+                                  json={"sql": sql}) as r:
                     body = json.loads(await r.read())
-                value = (body.get("data") or [{}])[0].get("m")
+                row = (body.get("data") or [{}])[0]
+                value = f"{row.get('m')}:{row.get('n')}" if row else None
             except (aiohttp.ClientError, ValueError, asyncio.TimeoutError):
                 value = None
             self._version = (time.monotonic(), value)

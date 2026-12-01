@@ -3,7 +3,7 @@
 clone: rl_slack
 extends: packs/chat.yaml
 generated:
-  generated_at: '2026-12-01T14:55:59Z'
+  generated_at: '2026-12-01T15:23:28Z'
   fingerprint: 561551978443ff854b453fdb0293ec2b7840d5f85872135a6ef2750310c7c89a
   category: chat
   category_reason: set in clones.yaml
@@ -161,7 +161,7 @@ generated:
       owned_by_agent: true
       tracked: true
     - table: messages
-      rows: 577
+      rows: 580
       owned_by_agent: false
       tracked: true
     - table: pinned_items
@@ -745,6 +745,19 @@ generated:
     params:
       mode: sibling
       created: createdAt
+      containers:
+      - column: conversationId
+        membership:
+          table: conversation_members
+          container: conversationId
+          person: memberId
+          person_table: members
+      - column: channelId
+        membership:
+          table: channel_members
+          container: channelId
+          person: memberId
+          person_table: members
     enabled: true
   - name: arrival:channels
     kind: arrival
@@ -811,6 +824,19 @@ generated:
       - table: messages
         fk: fileId
         created: createdAt
+      containers:
+      - column: conversationId
+        membership:
+          table: conversation_members
+          container: conversationId
+          person: memberId
+          person_table: members
+      - column: channelId
+        membership:
+          table: channel_members
+          container: channelId
+          person: memberId
+          person_table: members
     enabled: true
   - name: arrival:mentions
     kind: arrival
@@ -832,12 +858,25 @@ generated:
     params:
       mode: sibling
       created: createdAt
+      containers:
+      - column: conversationId
+        membership:
+          table: conversation_members
+          container: conversationId
+          person: memberId
+          person_table: members
+      - column: channelId
+        membership:
+          table: channel_members
+          container: channelId
+          person: memberId
+          person_table: members
     enabled: false
   - name: arrival:messages
     kind: arrival
     table: messages
     confidence: 0.7
-    reason: growing table (577 rows, createdAt); new rows come from other people; copies the mentions written with it
+    reason: growing table (580 rows, createdAt); new rows come from other people; copies the mentions written with it
     actor:
       column: memberId
       table: members
@@ -857,6 +896,25 @@ generated:
       - table: mentions
         fk: messageId
         created: createdAt
+      containers:
+      - column: conversationId
+        membership:
+          table: conversation_members
+          container: conversationId
+          person: memberId
+          person_table: members
+      - column: channelId
+        membership:
+          table: channel_members
+          container: channelId
+          person: memberId
+          person_table: members
+      - column: fileId
+        membership:
+          table: file_stars
+          container: fileId
+          person: memberId
+          person_table: members
     enabled: true
   - name: arrival:reactions
     kind: arrival
@@ -882,6 +940,13 @@ generated:
       - table: activity_notifications
         fk: reactionId
         created: createdAt
+      containers:
+      - column: fileId
+        membership:
+          table: file_stars
+          container: fileId
+          person: memberId
+          person_table: members
     enabled: true
   - name: talk:messages
     kind: talk
@@ -899,16 +964,19 @@ generated:
           table: conversation_members
           container: conversationId
           person: memberId
+          person_table: members
       - column: channelId
         membership:
           table: channel_members
           container: channelId
           person: memberId
+          person_table: members
       - column: fileId
         membership:
           table: file_stars
           container: fileId
           person: memberId
+          person_table: members
       mentions:
         table: activity_notifications
         message: parentMessageId

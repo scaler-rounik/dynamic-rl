@@ -62,9 +62,9 @@ counts as someone using it).
 | `wd init <clone>` | Discovers the six building blocks and maps them to processes; writes `world.yaml` (the `generated:` section only; `overrides:` is kept). Also learns write templates (each write endpoint is called once as the agent and undone), and builds the protected set from grader tasks (read-only git). `--no-learn`, `--no-protect` skip those two steps. |
 | `wd check <clone> [--ui]` | Readiness check. Each process fires one real event, is read back through the clone's own GET endpoints, is checked for invariants, and is undone. `--ui` also checks it on screen through the proxy (no manual reload). Writes `readiness.md`/`.json`; failing processes are disabled. |
 | `wd run <clone> --mode live\|episode [--seed N] [--duration 10m] [--speed N] [--port 9080] [--start ISO] [--instant]` | Live: always on. Episode: seeded, scheduled up front, recorded. `--port` also serves the proxy. `--instant` fires an episode's schedule back to back. |
-| `wd replay <run-id>` | Reverts to the run's start and re-applies its recorded operations; compares every change. |
+| `wd replay <run-id>` | Reverts to the run's exact start (agent and human changes since then included) and re-applies its recorded operations; compares every change. |
 | `wd fire <clone> <process> [--where SQL]` | One event now, optionally aimed at specific rows. |
-| `wd reset <run-id>` | Back to the run's start: undoes every change since then (world, agent and human). |
+| `wd reset <run-id> [--all]` | Undoes the run's world changes; people's own changes stay. `--all`: back to the run's exact start, undoing agent and human changes too (an episode reset). |
 | `wd reset <clone>` | Undoes every change the driver made (`world:*` rows); agent and human changes stay. |
 | `wd proxy <clone> [--port 9080]` | Live-update proxy. Open the clone through it to see changes without refreshing. |
 | `wd status` | Registered clones, whether they are up, their world files. |

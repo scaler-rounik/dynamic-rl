@@ -444,7 +444,33 @@ class Discovery:
                  "params": {"mode": "sibling", "created": created}})
         self._bundle_children(procs)
         procs.extend(self._talk(agent))
+        for proc in procs:  # where the agent can see a new row: containers they are a member of
+            if proc["kind"] == "arrival":
+                conts = self._containers(self.facts[proc["table"]]) if agent else []
+                if conts:
+                    proc.setdefault("params", {})["containers"] = conts
         return procs
+
+    def _containers(self, f: TableFacts) -> list[dict[str, Any]]:
+        """Foreign keys of `f` to a conversation-like table that has a membership table (channel -> channel_members)."""
+        out = []
+        for col, ref in f.fks.items():
+            if col in f.owner_cols or ref == f.name or (ref in self.facts and self.facts[ref].is_actor):
+                continue
+
+            def score(m: TableFacts) -> float:
+                word = _singular(ref).lower()
+                return ((2 if m.name.lower().startswith(word) else 0)
+                        + (1 if re.search(r"member|participant", m.name, re.I) else 0) - len(m.columns) / 100)
+
+            cands = [m for m in self.facts.values() if m.name not in (f.name, ref) and m.owner_cols
+                     and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())]
+            member = max(cands, key=score) if cands else None
+            if member and score(member) >= 1:
+                out.append({"column": col, "membership": {
+                    "table": member.name, "container": next(c for c, r in member.fks.items() if r == ref),
+                    "person": member.owner_cols[0], "person_table": member.owner_refs[member.owner_cols[0]]}})
+        return out
 
     def _bundle_children(self, procs: list[dict[str, Any]]) -> None:
         """Rows written at the same moment as their parent (a message's mentions and activity notifications) are
@@ -500,24 +526,7 @@ class Discovery:
             if not text:
                 continue
             created = next((c for c in f.time_cols if CREATED_COL.search(c)), None)
-            containers = []
-            for col, ref in f.fks.items():
-                if col in f.owner_cols or ref == f.name or (ref in self.facts and self.facts[ref].is_actor):
-                    continue  # the author link or a self reference, not a conversation
-                def score(m: TableFacts) -> float:
-                    """A membership table pairs a container with a person: named after the container
-                    (conversation_members for conversations) or clearly about members/participants."""
-                    word = _singular(ref).lower()
-                    return ((2 if m.name.lower().startswith(word) else 0)
-                            + (1 if re.search(r"member|participant", m.name, re.I) else 0) - len(m.columns) / 100)
-
-                cands = [m for m in self.facts.values() if m.name != f.name and m.owner_cols
-                         and any(r == ref and c not in m.owner_cols for c, r in m.fks.items())]
-                member = max(cands, key=score) if cands else None
-                if member and score(member) >= 1:
-                    containers.append({"column": col, "membership": {
-                        "table": member.name, "container": next(c for c, r in member.fks.items() if r == ref),
-                        "person": member.owner_cols[0]}})
+            containers = self._containers(f)
             if not containers:
                 continue
             mentions = next((n for n in sorted(self.facts.values(), key=lambda n: n.name)

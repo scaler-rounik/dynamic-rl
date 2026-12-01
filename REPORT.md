@@ -65,6 +65,29 @@
 - **Protected set:** 3,116 tasks → 0 rows. That is correct for this DB: the tasks name ids from the Drive DB, which
   this seeded DB does not have. With the real DB, re-run `wd init rl_slack`.
 
+## Update after the first live try (2026-12-01, evening)
+
+The user opened Slack through the proxy, texted Jennifer and saw no reply, no activity and visible page reloads.
+What was wrong, and what changed:
+- **No reply, nothing popping up:** the world engine (`wd run`) was not running; the proxy alone only refreshes
+  pages. Now: `wd run rl_slack --mode live --busy 6` is running. `--busy` multiplies rates for demos; the packs
+  keep realistic numbers.
+- **Activity in the right place:** arrivals now land mostly where the agent can see them (pack `visible_share`;
+  chat 0.85), using the conversation membership tables.
+- **Visible reloads:** pages now refresh their data **in place, like HMR**. live.js finds the app's own React Query
+  client in the running React tree and calls `invalidateQueries()`; SWR apps re-fetch on online/focus events.
+  A full reload is only a last resort for an app where neither exists. The version the page polls counts only the
+  world's changes, so the person's own clicks never trigger anything.
+- **Verified live in the browser pane:** the agent DMs Jennifer, and her LLM reply ("Hi! Yes, 4 PM still works for
+  me. See you then.") appears in place about 30 s later. The DM badge and `random` unread 17→18 update on the open
+  page; the page never reloaded (a marker set on the page survived, and navigation type stayed `navigate`).
+- **"1 Issue" in the Next.js dev overlay:** a pre-existing bug in Slack's own `components/reactions.tsx` ("Each
+  child in a list should have a unique key prop"). It appears identically on `localhost:3102` without the proxy and
+  with no driver rows in the DB. Not the driver's; not changed (clone repos stay untouched).
+- **Lost DM:** the user's earlier DM was most likely undone by one of my test resets, which rolled back every change
+  since a run began. Now `wd reset <run>` undoes only the world's changes by default; `--all` (an episode reset)
+  also undoes people's changes and reports how many.
+
 ## No-key runs
 
 With the key blanked (`OPENAI_API_KEY=`, which the driver treats exactly like no key), via `scripts/nokey_check.sh`:

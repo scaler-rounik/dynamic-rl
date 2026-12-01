@@ -23,11 +23,17 @@ def load_meta(run_id: str) -> dict[str, Any]:
     return json.loads((run_dir(run_id) / "meta.json").read_text())
 
 
-def reset_run(run_id: str, client: CloneClient | None = None) -> RevertResult:
-    """Return the clone to the run's start: undo every change since its start marker (world, agent and human)."""
+def reset_run(run_id: str, client: CloneClient | None = None, everything: bool = False) -> RevertResult:
+    """Undo the run's world changes. With `everything`, also undo every agent and human change since the run
+    started (a training episode back to its exact start); the count of those is reported in `people`."""
     meta = load_meta(run_id)
     client = client or client_for(meta["clone"])
-    return revert(client, client.since(int(meta["start_marker"])))
+    changes = client.since(int(meta["start_marker"]))
+    if not everything:
+        changes = [c for c in changes if c.author.startswith("world:")]
+    result = revert(client, changes)
+    result.people = sum(1 for c in changes if not c.author.startswith("world:"))
+    return result
 
 
 def world_changes(client: CloneClient) -> list[Change]:
@@ -46,7 +52,7 @@ def replay(run_id: str, client: CloneClient | None = None) -> dict[str, Any]:
     path = run_dir(run_id)
     meta = load_meta(run_id)
     client = client or client_for(meta["clone"])
-    undone = reset_run(run_id, client)
+    undone = reset_run(run_id, client, everything=True)  # replay needs the exact start state
     if undone.errors:
         raise RuntimeError(f"could not return to the run's start: {undone.errors[:3]}")
     start = client.marker()

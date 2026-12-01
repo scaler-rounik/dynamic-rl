@@ -15,7 +15,7 @@ $WD check "$CLONE" | tail -1
 $WD run "$CLONE" --mode live --speed 60 --duration 2m --seed 3 --quiet | grep -E '"ok"|world_changes|recorded' | tr -s ' '
 LIVE=$(ls -td runs/"$CLONE"-live-s3-* | head -1); $WD reset "$(basename "$LIVE")" | cut -c1-120
 $WD run "$CLONE" --mode episode --seed 42 --duration 1h --instant $S --quiet >/dev/null
-A=$(ls -td runs/"$CLONE"-episode-s42-* | head -1); $WD reset "$(basename "$A")" >/dev/null
+A=$(ls -td runs/"$CLONE"-episode-s42-* | head -1); $WD reset --all "$(basename "$A")" >/dev/null
 $WD run "$CLONE" --mode episode --seed 42 --duration 1h --instant $S --quiet >/dev/null
 B=$(ls -td runs/"$CLONE"-episode-s42-* | head -1)
 if cmp -s "$A/checksums.json" "$B/checksums.json"; then echo "episode seed 42 twice: IDENTICAL changes"; else echo "episode seed 42 twice: DIFFERENT"; fi

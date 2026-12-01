@@ -164,8 +164,10 @@ def _event_line(rec: dict) -> str:
 @click.option("--start", default=None, help="Virtual start (ISO). Default: the clone's own now.")
 @click.option("--instant", is_flag=True, help="Episode only: fire the schedule back to back, no waiting.")
 @click.option("--quiet", is_flag=True, help="Do not print each event.")
+@click.option("--busy", type=float, default=1.0, show_default=True,
+              help="Multiply every rate (for demos); the pack's realistic numbers stay as they are.")
 def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None,
-        start: str | None, instant: bool, quiet: bool) -> None:
+        start: str | None, instant: bool, quiet: bool, busy: float) -> None:
     """Run the world: live (always on) or episode (seeded, recorded, replayable)."""
     import json
     import threading
@@ -181,7 +183,7 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
     world = load_world(e)
     eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed,
                  duration=parse_duration(duration), start=parse_anchor(start), instant=instant,
-                 llm=_llm_writer(world), log=click.echo)
+                 llm=_llm_writer(world), log=click.echo, busy=busy)
     stop = threading.Event()
     if port:
         from .proxy import serve_in_thread
@@ -202,7 +204,8 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
 @main.command()
 @click.argument("run_id")
 def replay(run_id: str) -> None:
-    """Revert to a recorded run's start and re-apply its recorded operations."""
+    """Revert to a recorded run's start (including agent and human changes since then) and re-apply its recorded
+    operations."""
     import json
 
     from .runs import replay as do_replay
@@ -246,13 +249,18 @@ def fire(clone: str, process: str, pin: str | None, seed: int | None) -> None:
 
 @main.command()
 @click.argument("target")
-def reset(target: str) -> None:
-    """Undo everything since a run started (TARGET = run id), or every driver change (TARGET = clone)."""
+@click.option("--all", "everything", is_flag=True,
+              help="Run id only: also undo every agent and human change since the run started (episode reset).")
+def reset(target: str, everything: bool) -> None:
+    """Undo a run's world changes (TARGET = run id; --all: back to its exact start), or every driver change
+    (TARGET = clone). People's own changes are kept unless --all."""
     from .registry import RUNS_DIR, load_registry
     from .runs import reset_clone, reset_run
 
     if (RUNS_DIR / target / "meta.json").exists():
-        result, what = reset_run(target), f"back to the start of run {target}"
+        result = reset_run(target, everything=everything)
+        what = (f"back to the exact start of run {target} ({result.people} agent/human changes undone too)"
+                if everything else f"world changes of run {target} undone (people's changes kept)")
     elif target in load_registry():
         result, what = reset_clone(target), f"every world:* change undone in {target}"
     else:

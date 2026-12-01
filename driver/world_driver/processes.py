@@ -353,7 +353,22 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
     rng = ctx.rng(f"row:{proc['name']}")
     order = f"{ident(created)} DESC, rowid DESC" if created else "rowid DESC"
     where = (proc.get("target") or {}).get("where") or "1"  # pins (wd fire --where) aim where the row lands
+    share = float(ctx.world.pack.get("visible_share", 0))
+    conts = params.get("containers") or []
+    if conts and ctx.rng(f"visible:{proc['name']}").random() < share:  # mostly where the agent can see it
+        seen = []
+        for cont in conts:
+            mem = cont["membership"]
+            mine = ctx.agent_ids(mem.get("person_table"))
+            if mine:
+                seen.append(f"{ident(cont['column'])} IN (SELECT {ident(mem['container'])} FROM {ident(mem['table'])} "
+                            f"WHERE {ident(mem['person'])} IN ({', '.join(lit(i) for i in mine)}))")
+        if seen:
+            where = f"({where}) AND ({' OR '.join(seen)})"
+    plain = (proc.get("target") or {}).get("where") or "1"
     recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {where} ORDER BY {order} LIMIT 100")
+    if not recent and where != plain:  # nothing visible to model on: anywhere will do
+        recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {plain} ORDER BY {order} LIMIT 100")
     if not recent:
         raise NoOp("no row to model a new one on")
     sib = rng.choice(recent)
