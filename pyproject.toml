@@ -13,7 +13,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3"]
-ui = ["playwright>=1.47"]
+ui = ["playwright==1.64.0"]  # dev/test only; 1.64.0 reuses the cached chromium-1248
 
 [project.scripts]
 wd = "world_driver.cli:main"

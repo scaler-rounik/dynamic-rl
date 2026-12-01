@@ -22,6 +22,10 @@
   - Zocdoc episode seed 42 ×2 gives identical per-table checksums; replay gives 0 mismatches
   - live mode at speed 60 works; reset brings the change log back to 0
 - [ ] M5 live-update proxy + human demo on both clones
+  - proxy done (`wd proxy`, `wd run --port`); pytest covers pass-through and injection
+  - Zocdoc demo (`scripts/ui_demo.py rl_zocdoc`, `clones/rl_zocdoc/demo.yaml`):
+    - slots tile 5→3 in 1.3 s; bell 2→3 in 1.8 s; no reload; screenshots in `runs/demo-rl_zocdoc-*`
+  - Slack: blocked on its DB
 - [ ] M6 readiness check + `readiness.md` (+ `--ui`)
 - [ ] M7 LLM layer + talk
 - [ ] M8 generality pass + `REPORT.md`
@@ -30,7 +34,7 @@
 
 | clone | api | web | how |
 |---|---|---|---|
-| rl_zocdoc | 8101 | 3101 | `scripts/sandbox.sh rl_zocdoc 8101 3101` |
+| rl_zocdoc | 8101 | 3101 | `scripts/sandbox.sh rl_zocdoc 8101 3101`; proxy `wd proxy rl_zocdoc --port 9080` |
 
 ## Open questions to the user
 - **Slack DB** (asked 2026-12-01): the DB comes from a Google Drive zip (~84 MB, link in `rl_slack/README.md`) and is not in the repo. Options:
@@ -40,6 +44,9 @@
   Also check whether that DB contains the `dbchangelog` triggers; Slack never installs them itself.
 
 ## Decisions
+- live.js fires `online` + `focus` + `visibilitychange`. SWR skips focus revalidation while it thinks it is offline (a
+  background tab can leave it there), and `online` also triggers SWR / React Query reconnect re-fetches.
+- Protection by parent row (a protected provider's slots) applies only to `take`, and never through the agent's own row.
 - Events fire at their *scheduled* virtual time. Values written never depend on wall time or tick jitter.
 - The activity curve thins each process's Poisson stream. Picking an awake person only decides *who* acts.
 - Running-clock clones (Slack): an episode's virtual start defaults to the clone's now. For byte-identical

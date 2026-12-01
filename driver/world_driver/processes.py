@@ -59,14 +59,18 @@ class Protected:
             for table, keys in t.get("rows", {}).items():
                 self.rows.setdefault(table, set()).update(keys)
 
-    def exclusion(self, client: CloneClient, table: str) -> str | None:
+    def exclusion(self, client: CloneClient, table: str, parents: bool = False,
+                  skip_parents: tuple[str, ...] = ()) -> str | None:
+        """SQL keeping protected rows out of a candidate list. With `parents` (take), also rows whose foreign-key
+        parent is protected (a protected provider's slots), except through `skip_parents` (the agent's own row:
+        tasks naming the agent must not freeze everything the agent owns)."""
         conds = []
         pk = client.primary_key(table)
         if len(pk) == 1 and self.rows.get(table):
             conds.append(f"{ident(pk[0])} NOT IN {in_list(sorted(self.rows[table], key=str))}")
-        for fk in client.foreign_keys(table):
+        for fk in client.foreign_keys(table) if parents else []:
             keys = self.rows.get(fk.ref_table)
-            if keys:
+            if keys and fk.ref_table not in skip_parents:
                 conds.append(f"({ident(fk.column)} IS NULL OR {ident(fk.column)} NOT IN {in_list(sorted(keys, key=str))})")
         return " AND ".join(conds) or None
 
@@ -173,7 +177,10 @@ def _when_label(value: Any) -> str | None:
 def candidates(proc: dict[str, Any], ctx: Context, now: dt.datetime, extra: str | None = None) -> list[dict[str, Any]]:
     table = proc["table"]
     target = proc.get("target") or {}
-    conds = [target.get("where"), ctx.protected.exclusion(ctx.c, table), extra]
+    agent_table = (ctx.world.agent or {}).get("table")
+    conds = [target.get("where"), extra,
+             ctx.protected.exclusion(ctx.c, table, parents=proc["kind"] == "take",
+                                     skip_parents=(agent_table,) if agent_table else ())]
     if target.get("upcoming"):
         conds.append(f"{ident(target['upcoming'])} >= {lit(ctx.fmt(table, target['upcoming'], now))}")
     if target.get("due"):

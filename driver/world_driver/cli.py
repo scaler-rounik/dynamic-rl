@@ -214,7 +214,17 @@ def reset(target: str) -> None:
 @click.option("--port", type=int, default=9080, show_default=True)
 def proxy(clone: str, port: int) -> None:
     """Serve the clone through a live-update proxy (pages refresh when the world changes)."""
-    _todo("proxy")
+    from .proxy import serve
+    from .registry import entry
+    from .world import load_world
+
+    e = entry(clone)
+    try:
+        refresh = load_world(e).refresh
+    except FileNotFoundError:
+        refresh = "focus"
+    click.echo(f"live-update proxy for {clone}: http://localhost:{port}/ -> {e.url} (refresh: {refresh}); Ctrl-C stops")
+    serve(e, refresh, port)
 
 
 @main.command()

@@ -1,0 +1,28 @@
+# What a person watching Zocdoc through the proxy should see change on its own (scripts/ui_demo.py). Data only.
+seed: 7
+steps:
+  - name: slots-disappear
+    page: /doctor/brittany-gonzalez-dds-689777
+    watch: {text: "Thu Jul 23"}             # the day tile: "Thu Jul 23 5 appts"
+    fire:
+      process: take:appointment_slots.is_booked
+      where: "provider_id = 3511 AND slot_date = '2026-07-23' AND is_video = 0"
+      times: 2
+
+  - name: notification-appears
+    # The agent books first (its own action, through the clone's API), so the clinic has something to cancel.
+    before_api:
+      - method: POST
+        path: /api/booking/drafts
+        json:
+          provider_slug: christopher-moore-md-mrcp-fasn-433686
+          slot_id: "{sql: SELECT id FROM appointment_slots WHERE provider_id = 3486 AND slot_date = '2026-07-24' AND is_booked = 0 AND is_video = 0 ORDER BY slot_time LIMIT 1}"
+        save: draft
+      - method: POST
+        path: "/api/booking/reviewandbook/{draft.public_id}/confirm"
+        json: {}
+    page: /patient
+    watch: {css: "[aria-label^='Notifications']", attr: aria-label}   # the bell's unread count
+    fire:
+      process: cancel:appointments.status
+      where: "provider_id = 3486"
