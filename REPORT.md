@@ -81,9 +81,15 @@ What was wrong, and what changed:
 - **Verified live in the browser pane:** the agent DMs Jennifer, and her LLM reply ("Hi! Yes, 4 PM still works for
   me. See you then.") appears in place about 30 s later. The DM badge and `random` unread 17→18 update on the open
   page; the page never reloaded (a marker set on the page survived, and navigation type stayed `navigate`).
-- **"1 Issue" in the Next.js dev overlay:** a pre-existing bug in Slack's own `components/reactions.tsx` ("Each
-  child in a list should have a unique key prop"). It appears identically on `localhost:3102` without the proxy and
-  with no driver rows in the DB. Not the driver's; not changed (clone repos stay untouched).
+- **"1 Issue" in the Next.js dev overlay:** a pre-existing bug in Slack itself, not the driver's. It appears
+  identically on `localhost:3102` without the proxy and with no driver rows in the DB.
+  - Root cause: the backend (`app/api/messages.py`, `format_reactions`) groups reactions by emoji and returns
+    `{value, count, memberIds, memberNames}` with no `id`, while `frontend/components/reactions.tsx` renders each
+    group with `key={reaction.id}`. So every key is `undefined`.
+  - Fix: one line, `key={reaction.value}` (unique per group). The API's shape stays as it is.
+  - Patch: `patches/rl_slack-reaction-keys.patch`. Verified in the sandbox copy with a fresh browser: 1 warning
+    without it, 0 console errors with it. `git apply --check` passes against `rl_slack`. Not applied to the repo:
+    the user applies it.
 - **Lost DM:** the user's earlier DM was most likely undone by one of my test resets, which rolled back every change
   since a run began. Now `wd reset <run>` undoes only the world's changes by default; `--all` (an episode reset)
   also undoes people's changes and reports how many.
@@ -195,7 +201,8 @@ Reading this table:
    photos/flights/telemetry): such writes are stamped as the agent's own.
 9. **Seed consistency:** Zocdoc stores both `canceled` and `cancelled`. Booking.com's browser clock is frozen at
    2026-07-01 while its backend runs on real time.
-10. **Slack:** ship the seed DB (or the `real_data.json` its deterministic seeder needs); the configured persona
+10. **Slack: fix reaction keys** (`patches/rl_slack-reaction-keys.patch`).
+11. **Slack:** ship the seed DB (or the `real_data.json` its deterministic seeder needs); the configured persona
     exists only in the Drive DB.
 
 ## Not done / limits

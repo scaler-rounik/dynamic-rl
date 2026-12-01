@@ -1,0 +1,13 @@
+diff --git a/frontend/components/reactions.tsx b/frontend/components/reactions.tsx
+index 063ebd3d7..83367d075 100644
+--- a/frontend/components/reactions.tsx
++++ b/frontend/components/reactions.tsx
+@@ -71,7 +71,7 @@ export const Reactions = memo(function Reactions({ data, onChange }: ReactionsPr
+     <div className="flex flex-wrap items-center gap-1 mt-1 mb-1">
+       {data.map((reaction) => (
+         <Hint
+-          key={reaction.id}
++          key={reaction.value}
+           label={reactorLabel(
+             reaction.memberNames,
+             reaction.count,
