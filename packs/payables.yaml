@@ -1,0 +1,4 @@
+# Stub pack: generic defaults until this category is tuned.
+name: payables
+extends: generic
+description: payables (stub; uses generic rates)

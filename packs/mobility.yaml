@@ -1,0 +1,4 @@
+# Stub pack: generic defaults until this category is tuned.
+name: mobility
+extends: generic
+description: mobility (stub; uses generic rates)

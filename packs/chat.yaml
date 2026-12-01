@@ -1,0 +1,15 @@
+# Chat pack (Slack-like): busy working hours, quick replies, frequent small changes.
+name: chat
+extends: generic
+description: Team chat. Messages and reactions arrive often in working hours; people reply within minutes.
+activity: [0.02, 0.01, 0.01, 0.01, 0.02, 0.04, 0.1, 0.3, 0.6, 0.8, 0.85, 0.8,
+           0.6, 0.75, 0.85, 0.8, 0.75, 0.6, 0.35, 0.2, 0.15, 0.1, 0.06, 0.03]
+rates: {arrival: 30, take: 0, advance: 6, drift: 12, expire: 4, cancel: 2, cascade: 0, talk: 0}
+delays:
+  advance: {min: 120, max: 1800}  # presence changes after a few minutes
+  talk: {min: 15, max: 120}       # a person answers a DM or mention within two minutes
+text:
+  source: seed_reuse
+  templates:
+    message: ["Quick update: {topic} is done.", "Can someone take a look at {topic}?",
+              "Thanks, that works for me.", "Heads up, {topic} moved to tomorrow.", "Sounds good 👍"]

@@ -1,0 +1,33 @@
+[project]
+name = "world-driver"
+version = "0.1.0"
+description = "Makes RL clone apps dynamic from the outside: simulated people and time change the app's stored state."
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "jsonschema>=4.22",
+    "click>=8.1",
+    "aiohttp>=3.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+ui = ["playwright>=1.47"]
+
+[project.scripts]
+wd = "world_driver.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["driver/world_driver"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120

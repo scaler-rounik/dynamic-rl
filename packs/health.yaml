@@ -1,0 +1,17 @@
+# Health pack (Zocdoc-like): clinic hours, slots get booked steadily, occasional reschedules.
+name: health
+extends: generic
+description: Healthcare booking. Other patients book open slots; clinics sometimes cancel or reschedule; reviews trickle in.
+activity: [0.02, 0.01, 0.01, 0.01, 0.02, 0.05, 0.2, 0.5, 0.75, 0.85, 0.85, 0.8,
+           0.7, 0.8, 0.85, 0.8, 0.7, 0.5, 0.3, 0.2, 0.12, 0.08, 0.05, 0.03]
+rates: {arrival: 2, take: 40, advance: 1, drift: 1, expire: 2, cancel: 1, cascade: 0, talk: 0}
+delays:
+  advance: {min: 1800, max: 14400}
+  talk: {min: 60, max: 600}
+text:
+  source: seed_reuse
+  templates:
+    notification:
+      - "Your appointment with {provider} was cancelled by the office."
+      - "Your appointment with {provider} has been rescheduled to {when}."
+      - "Reminder: your appointment with {provider} is coming up on {when}."

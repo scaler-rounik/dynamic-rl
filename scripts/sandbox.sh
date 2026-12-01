@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Run a template clone from a disposable copy, never from its repo.
+#
+#   scripts/sandbox.sh <clone> <api_port> <web_port> [seed_db]
+#
+# 1. Clones ../dynamic-rl/<clone> into .sandboxes/<clone> (git clone --local --no-hardlinks), once.
+# 2. Optional seed_db: copied to the sandbox's backend/data/data.db (for clones whose DB is not in git).
+# 3. Does what the clone's own `./run.sh --dev` does (deps, sync_state_and_triggers.py if present,
+#    the reference clock from config.yaml), then starts uvicorn on <api_port> and `next dev` on <web_port>,
+#    with the Next rewrite pointed at that backend. The clock-start file lives in the sandbox, so two
+#    clones never share /tmp/rl-env-clock-started-at.
+# Logs: .sandboxes/<clone>/.backend.log and .frontend.log. Stop with Ctrl-C (or kill the process group).
+set -euo pipefail
+
+CLONE=${1:?clone name}; API=${2:?api port}; WEB=${3:?web port}; SEED_DB=${4:-}
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+SRC="$ROOT/../dynamic-rl/$CLONE"
+BOX="$ROOT/.sandboxes/$CLONE"
+
+[ -d "$BOX/.git" ] || git clone -q --local --no-hardlinks "$SRC" "$BOX"
+if [ -n "$SEED_DB" ]; then cp "$SEED_DB" "$BOX/backend/data/data.db"; fi
+
+export RL_ENV_CLOCK_FILE="$BOX/.clock-started-at"
+cd "$BOX/backend"
+uv sync --no-dev -q
+if [ -f scripts/sync_state_and_triggers.py ]; then uv run -q python scripts/sync_state_and_triggers.py >/dev/null || true; fi
+if [ -z "${RL_ENV_CURRENT_DATE+x}" ]; then
+  RL_ENV_CURRENT_DATE=$(uv run -q python -c 'from app.runtime_config import cfg_reference_timestamp; print(cfg_reference_timestamp())' 2>/dev/null | tail -n 1 || true)
+  export RL_ENV_CURRENT_DATE
+fi
+
+pids=()
+cleanup() { for p in "${pids[@]}"; do kill "$p" 2>/dev/null || true; done; }
+trap cleanup INT TERM EXIT
+
+uv run -q uvicorn app.main:app --host 127.0.0.1 --port "$API" >"$BOX/.backend.log" 2>&1 &
+pids+=($!)
+
+cd "$BOX/frontend"
+[ -d node_modules ] || pnpm install --frozen-lockfile --reporter=silent
+NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:$API/api" pnpm exec next dev -p "$WEB" >"$BOX/.frontend.log" 2>&1 &
+pids+=($!)
+
+echo "sandbox $CLONE: api http://127.0.0.1:$API  web http://localhost:$WEB  (clock anchor: ${RL_ENV_CURRENT_DATE:-real time})"
+wait

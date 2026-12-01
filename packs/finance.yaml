@@ -1,0 +1,4 @@
+# Stub pack: generic defaults until this category is tuned.
+name: finance
+extends: generic
+description: finance (stub; uses generic rates)

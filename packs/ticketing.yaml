@@ -1,0 +1,4 @@
+# Stub pack: generic defaults until this category is tuned.
+name: ticketing
+extends: generic
+description: ticketing (stub; uses generic rates)

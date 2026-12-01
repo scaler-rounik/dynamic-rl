@@ -1,0 +1,4 @@
+# Stub pack: generic defaults until this category is tuned.
+name: travel
+extends: generic
+description: travel (stub; uses generic rates)

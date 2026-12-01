@@ -1,0 +1,23 @@
+# Clone registry. Adding a clone needs only an entry here; everything else is generated.
+#
+#   url            where the clone runs locally (its web port; /api is proxied there)
+#   repo_path      the clone's repo, read-only (relative to this file)
+#   pack           category pack (optional; guessed by `wd init` when missing)
+#   auth           none, or env var names: {user: VAR, password: VAR} or {key: VAR} (base64 user:pass)
+#   agent_user_id  optional override; normally discovered from the clone's config
+#
+# Local sandboxes (scripts/sandbox.sh <clone> <api_port> <web_port>) use api 81xx / web 31xx.
+
+rl_zocdoc:
+  url: http://localhost:3101
+  repo_path: ../dynamic-rl/rl_zocdoc
+  pack: health
+  auth: none
+  agent_user_id: null
+
+rl_slack:
+  url: http://localhost:3102
+  repo_path: ../dynamic-rl/rl_slack
+  pack: chat
+  auth: none
+  agent_user_id: null

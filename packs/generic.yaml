@@ -1,0 +1,22 @@
+# Generic pack: realistic defaults for any app. Packs hold numbers only, never code.
+#   activity  chance (0..1) that a simulated person is active, per local hour 0..23
+#   rates     events per virtual hour, per process kind (each process is a seeded Poisson stream)
+#   delays    virtual seconds before a delayed process acts (uniform min..max)
+#   noise     how much generated values wobble
+name: generic
+description: Defaults for any app.
+timezone_offset_hours: 0          # local hour = virtual UTC hour + offset
+activity: [0.04, 0.03, 0.02, 0.02, 0.03, 0.06, 0.15, 0.35, 0.55, 0.65, 0.7, 0.7,
+           0.65, 0.7, 0.7, 0.65, 0.6, 0.5, 0.4, 0.35, 0.3, 0.2, 0.12, 0.07]
+rates: {arrival: 6, take: 6, advance: 3, drift: 2, expire: 4, cancel: 1, cascade: 0, talk: 0}
+delays:
+  advance: {min: 300, max: 7200}
+  talk: {min: 20, max: 180}
+noise:
+  drift_pct: 0.05                 # a drifting number moves by up to ±5% per event
+  time_jitter_s: 30               # written timestamps wobble by up to ±30 s
+text:
+  source: seed_reuse              # seed_reuse | template | llm
+  templates: {}
+failures:
+  pause_after: 3                  # a process that fails this many times in a row is paused
