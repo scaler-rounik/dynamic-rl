@@ -61,7 +61,9 @@ counts as someone using it).
 |---|---|
 | `wd init <clone>` | Discovers the six building blocks and maps them to processes; writes `world.yaml` (the `generated:` section only; `overrides:` is kept). Also learns write templates (each write endpoint is called once as the agent and undone), and builds the protected set from grader tasks (read-only git). `--no-learn`, `--no-protect` skip those two steps. |
 | `wd check <clone> [--ui]` | Readiness check. Each process fires one real event, is read back through the clone's own GET endpoints, is checked for invariants, and is undone. `--ui` also checks it on screen through the proxy (no manual reload). Writes `readiness.md`/`.json`; failing processes are disabled. |
-| `wd run <clone> --mode live\|episode [--seed N] [--duration 10m] [--speed N] [--port 9080] [--start ISO] [--instant] [--busy N] [--reply-in MIN-MAX]` | Live: always on. Episode: seeded, scheduled up front, recorded. `--port` also serves the proxy. `--instant` fires an episode's schedule back to back. `--busy` multiplies every rate (demos). `--reply-in 3-8` makes people answer within 3–8 s instead of the pack's realistic minutes (seeded, so episodes still replay). |
+| `wd run <clone> --mode live\|episode [--seed N] [--duration 10m] [--speed N] [--port 9080] [--start ISO] [--instant] [--busy N] [--reply-in MIN-MAX]` | Live: always on. Episode: seeded, scheduled up front, recorded. `--port` also serves the proxy. `--instant` fires an episode's schedule back to back. `--busy` multiplies every rate (demos). `--reply-in 3-8` makes people answer within 3–8 s instead of the pack's realistic minutes (seeded, so episodes still replay). `--unprotected`: fully dynamic, see below. |
+| `wd impact <run-id>` | Which grader tasks a run's world changes touched: target / related / context (writes the run's `impact.json`). |
+| `wd dashboard [--port 8700]` | The local web dashboard (below). |
 | `wd replay <run-id>` | Reverts to the run's exact start (agent and human changes since then included) and re-applies its recorded operations; compares every change. |
 | `wd fire <clone> <process> [--where SQL]` | One event now, optionally aimed at specific rows. |
 | `wd reset <run-id> [--all]` | Undoes the run's world changes; people's own changes stay. `--all`: back to the run's exact start, undoing agent and human changes too (an episode reset). |
@@ -85,9 +87,54 @@ clones/<clone>/
   fingerprint.json          sha256 of openapi.json and of the table/column list at init (drift detection)
   readiness.md / .json      the readiness check
   demo.yaml                 optional: what scripts/ui_demo.py shows a person
-runs/<run-id>/              meta.json, schedule.jsonl, events.jsonl, llm.jsonl, checksums.json, replay.json
-.sandboxes/ .baselines/ .env runs/    local only (gitignored)
+runs/<run-id>/              meta.json, schedule.jsonl, events.jsonl, llm.jsonl, checksums.json, replay.json,
+                            status.json (live, every second), impact.json (unprotected runs)
+runs/tasks/<task-run-id>/   run.json, llm.jsonl, changes-*.jsonl, FEATURES.suggested.md
+tasks/<repo>/branches/      mirror of each atomic-feature-tasks branch's grader/ folder (read-only git)
+tasks/<repo>/generated/     tasks generated from a FEATURES.md (task.json, grader.py, auxiliary_data.json, check.json)
+uploads/<repo>/             uploaded FEATURES.md files
+state/                      the dashboard's processes, logs
+.sandboxes/ .baselines/ .env runs/ tasks/ uploads/ state/    local only (gitignored)
 ```
+
+## Fully dynamic runs, tasks and the dashboard
+
+**Protection is a choice.** By default the world never changes rows that existing grader tasks name
+(`protected.json`). `wd run --unprotected` turns that off: the world may change anything, and the run's
+`impact.json` lists, for every task in `protected.json`, how close the world came:
+`target` (changed a row the task names) > `related` (changed a row pointing at one, e.g. that doctor's slot) >
+`context` (changed a table the task reads) > untouched.
+
+**Task sandboxes.** Branch tasks were written for the data on their `atomic-feature-tasks` branch, which can differ
+from `main`'s (Zocdoc's `main` renamed every provider; Slack's tasks use ids its seed no longer makes). A registry
+entry `<repo>@tasks` with `sandbox_ref: <branch>` runs the repo's current code on that branch's `data.db` (read
+with `git show`, never written). `protected.json` marks tasks whose target ids or page slugs are missing from a
+sandbox's data (`partial`, `data-mismatch`).
+
+**A task run** (dashboard, or `TaskRun` in `taskrun.py`):
+1. grade the start state (a task that already passes cannot measure anything);
+2. start the world, fully dynamic, optionally *aimed* at the task: the world's own processes restricted to the
+   task's rows and rows pointing at them, fired early (`light` 3, `heavy` 60, `all` until nothing is left);
+3. the task is done by the API agent (an LLM using the clone's own endpoints from OpenAPI, never SQL, state or
+   grading endpoints) or by a person in the browser;
+4. grade the end state, record every agent and world change and the impact on this task;
+5. optional baseline: the same agent on the same start state with the world off;
+6. a verdict (`passed`, `passed-despite-world`, `failed-because-of-world`, `failed-even-without-world`, ...) and an
+   LLM explanation: why the grader failed, and how the feature's FEATURES.md section could change (a diff, and the
+   suggested file);
+7. undo everything, so the next task starts from the same state.
+
+**FEATURES.md.** Upload one (or use the branch's); tasks are matched to features by `task_core_feature`. "Generate"
+writes one task per feature in the clones' format; each is checked: the grader compiles, does not already pass,
+and the rows and pages it names exist.
+
+**`wd dashboard`** (http://127.0.0.1:8700, local only) does all of this without a terminal: register a repo,
+start its sandbox, init, check, start a (fully dynamic) world, open the live app; sync tasks from branches
+(and see whether a branch exists); queue task runs for the agent or do them by hand; read each run's timeline,
+grades, impact, explanation and FEATURES.md diff; upload FEATURES.md and generate tasks; and metrics: world events,
+LLM calls/tokens/estimated cost by purpose, model and clone, live queues (world events coming up, replies people
+will send), task runs queued, and tasks not queued with the reason. It only stops processes it started.
+Everything it saves stays under this folder.
 
 ### world.yaml
 

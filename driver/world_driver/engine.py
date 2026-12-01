@@ -108,6 +108,8 @@ class Engine:
         self.protect = protect
         self.extra_procs = {e["proc"]["name"]: e["proc"] for e in (extra or [])}
         self.extra = [{"t": e["t"], "process": e["proc"]["name"], "id": e["id"]} for e in (extra or [])]
+        self.extra_ids = {e["id"] for e in self.extra}
+        self.extra_done = 0  # aimed events fired so far (a task run waits for them before the doer starts)
         self.status: dict[str, Any] = {}
         self._status_at = 0.0
         self.mode = mode
@@ -366,9 +368,12 @@ class Engine:
                 e = schedule[i]
                 i += 1
                 if e["process"] in self.paused:
+                    self.extra_done += e["id"] in self.extra_ids
                     continue
                 proc = self._proc(e["process"])
                 rec = self.fire(proc, self.start + dt.timedelta(seconds=e["t"]), e["id"], e["t"])
+                if e["id"] in self.extra_ids:
+                    self.extra_done += 1
                 fired[rec["status"]] += 1
                 by_process[f"{rec['process']}|{rec['status']}"] += 1
                 if on_event:

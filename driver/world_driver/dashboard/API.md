@@ -1,0 +1,109 @@
+# World Driver dashboard API
+
+Local only: `wd dashboard` serves http://127.0.0.1:8700. JSON in, JSON out. Errors: HTTP 400/500 with
+`{"error": "...", "traceback"?: "..."}`. The page is `static/index.html` (+ `app.js`, `style.css`), served at `/`
+and `/static/...`. No external assets.
+
+## Words
+
+- **clone**: a registry entry (`clones.yaml`). Names may be `<repo>@<variant>`; `rl_zocdoc@tasks` is a *task
+  sandbox*: the repo's current code with its atomic-feature-tasks branch's data, so branch tasks run on the data
+  they were written for.
+- **sandbox**: a disposable running copy of a clone (`.sandboxes/<name>`); api port = web port + 5000.
+- **world**: the simulated other people and time (`wd run`). **Unprotected** = fully dynamic (may change rows
+  grader tasks use; the impact is tracked).
+- **proxy**: `http://localhost:<port>` in front of a clone; pages opened through it update live, in place.
+- **task**: a grader task (task.json + grader.py + auxiliary_data.json) from a branch or generated from a FEATURES.md.
+  `runnable.status`: `ok` | `partial` (some target ids/slugs missing in this DB) | `data-mismatch` (none found:
+  written for other data) | `passes-at-start` | `grader-error` | `unknown`.
+- **task run**: grade before → world (aimed at the task's rows) + doer (`agent` = API agent, `human` = you in the
+  browser) → grade after → optional static baseline (same agent, world off) → explanation → undo everything.
+  `aim`: `none` | `light` | `heavy` | `all`.
+- **impact level** (how close the world came to a task): `target` (changed a row the task names) > `related`
+  (changed a row pointing at one, e.g. that doctor's slot) > `context` (changed a table the task reads) > `untouched`.
+- **verdict** (computed): `passed`, `passed-despite-world`, `failed-because-of-world` (static passed, dynamic failed,
+  world touched the task), `failed-only-with-world`, `failed-even-without-world`, `failed`,
+  `failed-world-touched-task`, `passes-before-acting`, `data-mismatch`.
+- **explanation** (LLM): `{verdict, why, evidence[], features_md: {feature, source, problem, change, new_section,
+  diff}}`. `diff` is a unified diff of FEATURES.md; the full suggested file is downloadable.
+
+## Endpoints
+
+### Clones, sandboxes, worlds
+- `GET /api/clones` → `{clones: [Clone], repos: [{repo, registered, has_frontend}]}` (repos = every repo in
+  ../dynamic-rl, registered or not: "make a new app dynamic" starts here).
+  Clone = `{name, repo, url, api_port, web_port, sandbox_ref, pack, reachable, sandbox, world_proc, proxy,
+  engine, world, branches, tasks}`:
+  - `sandbox` / `world_proc` / `proxy`: a managed process `{id, kind, pid, cmd, log, started, ports, alive}` or null
+    (null does not mean "not running": `reachable` says whether the clone answers; it may have been started
+    elsewhere, and the dashboard never stops what it did not start);
+  - `engine`: live world status (see Live engine) or null;
+  - `world`: `{initialised, generated_at, category, clock, agent, processes: [{name, kind, enabled, reason}],
+    overrides, readiness: {passed, total} | null}`;
+  - `branches`: `{present: bool, branches: [{ref, commit, date, subject, synced}]}` (atomic-feature-tasks);
+  - `tasks`: `{total, by_status: {ok: n, partial: n, ...}}`.
+- `POST /api/clones/register {repo, variant?, ref?, pack?}` → `{registered, url}` (appends to clones.yaml, picks free
+  ports). `ref` = a git ref whose data the sandbox uses (a task branch, e.g. one from `branches`).
+- `POST /api/clones/{name}/sandbox/start {api_only?}` → `{started: Process}` or `{already_running: true, note}`.
+  Takes 10 s to a few minutes (dependency install on first start); poll `GET /api/clones`.
+- `POST /api/clones/{name}/world/start {unprotected=true, busy=1, reply_in?: "3-8", seed?}` → `{started}`.
+- `POST /api/clones/{name}/proxy/start` → `{started, url}` (the live page link to open).
+- `POST /api/clones/{name}/{sandbox|world|proxy}/stop` → `{stopped}` (only processes started here).
+- `GET /api/clones/{name}/{sandbox|world|proxy}/log` → `{process, log: [lines]}`.
+- `POST /api/clones/{name}/do/{init|check|reset} {ui?}` → Job (`init` = discover the world; `check` = prove each
+  process changes the app; `reset` = undo all world changes).
+
+### Tasks and runs
+- `POST /api/clones/{name}/tasks/sync` → Job (mirror the atomic branches' grader folders; re-check targets).
+- `GET /api/clones/{name}/tasks` → `{clone, tasks: [Task], branches}`. Task = `{id, source ("branch:<b>" |
+  "generated:<set>"), kind, feature, instructions, starting_url, category, criteria: [name], runnable: {status,
+  missing, why?}, tables, rows: {table: [ids]}, last_run: {id, status, verdict, after, static, impact, finished_at} |
+  null}`.
+- `GET /api/clones/{name}/tasks/{task_id}` → `{task, files: {"task.json", "grader.py", "auxiliary_data.json",
+  "check.json"?}, runs: [{id, status, verdict, finished_at}]}`.
+- `POST /api/runs {clone, task_ids: [], doer: "agent"|"human", world: true, aim: "light", busy: 6,
+  static_baseline: true, seed?: int, explain: true}` → `{queued: [run ids]}`. Runs go one at a time per clone.
+  Refused while a live world from the dashboard runs on that clone.
+- `GET /api/runs` → `{runs: [RunSummary], queue: {current: {clone: run id}, queued: {clone: [run ids]}}}`.
+  RunSummary = `{id, clone, doer, world, aim, status, phase, verdict, queued_at, started_at, finished_at, error, task:
+  {id, feature, source}, before, after, static (rewards 0..1 or null), impact (level), changes: {agent, world}}`.
+  `status`: queued | running | waiting-for-person | grading | done | failed | stopped.
+- `GET /api/runs/{id}` → the full run (see sample `run_detail.json`): `task`, `before`/`after` = `{reward,
+  criteria: [{name, eval_function, score, passed, error?}], error, seconds}`, `static: {grade, agent, changes}`,
+  `agent: {status, answer, steps, seconds}`, `steps: [{attempt: dynamic|static, n, at, tool, call, status, detail,
+  result}]`, `events: [{at, wall, process, status, actor, target, note, attempt}]` (the world's events during the
+  run), `changes: {agent, world, by_table: [{who, table, op, n}]}`, `impact: {level, count, hits: [{table, op, key,
+  actor, at, event, changed, level, via?}]}`, `verdict`, `explanation`, `world_run_id`, `aimed_events`, `undo`,
+  `phase` (a sentence saying what is happening now).
+- `POST /api/runs/{id}/grade` (a human run: "I am done, grade it now"), `POST /api/runs/{id}/cancel`.
+- `GET /api/runs/{id}/features.md` → the suggested FEATURES.md (download).
+
+### FEATURES.md
+- `GET /api/clones/{name}/features` → `{source ("upload <file>" | "branch <b>" | null), uploads: [names],
+  unmatched_tasks, features: [{uuid, group, title, tables, apis, tasks: [task ids], suggestions: [{run_id, verdict,
+  problem, change, diff, finished_at}], text}]}`.
+- `POST /api/clones/{name}/features {text, filename}` → `{saved, features}` (upload; becomes the current source).
+- `POST /api/clones/{name}/features/generate {titles?: [feature titles]}` → Job (LLM writes one task per feature,
+  each checked: compiles, does not already pass, targets exist).
+- `GET /api/clones/{name}/features/suggested` → `{source, applied: [{feature, run_id}], diff, text}`: the current
+  FEATURES.md with the newest suggestion applied per feature. `?download=1` → the file.
+
+### Metrics, jobs, world runs
+- `GET /api/metrics` →
+  - `llm: {total: {calls, errors, input, output, cost_usd_estimate, estimated_tokens, latency_p50, latency_p95},
+    by_purpose|by_model|by_clone: {key: {calls, errors, input, output, cost}}, by_day, recent: [{at, purpose, model,
+    clone, run, run_kind, latency_s, input, output, estimated, cost, error}], prices_per_mtok}`
+    (purposes: talk, text, agent, explain, taskgen; cost is an estimate);
+  - `world: {runs: [{run_id, clone, mode, protect, seed, busy, started, events: {ok, noop, failed}, world_changes,
+    impact, ended, task_run}], status, by_kind, by_process: {process: {status: n}}, by_clone, recent: [event]}`;
+  - `live: [LiveEngine]`; LiveEngine = `{run_id, clone, mode, pid, protect, busy, seed, updated_wall, elapsed_s,
+    virtual_now, fired, by_process, paused, scheduled_total, scheduled_left, upcoming: [{in_s, process, id}],
+    talk_queue: [{in_s, person, process, id, message}], talk_waiting, impact: {target, related, context, untouched}}`
+    (upcoming = queued world events; talk_queue = replies people will send);
+  - `queue: {snapshot, active: [{id, clone, status, phase, task, doer}], queued_ids}` (task runs for agents);
+  - `tasks: {by_clone: {clone: {"never-run": n, "run-before": n, "not-runnable:<status>": n}}, verdicts, runs}`
+    (what is not queued, and why);
+  - `processes: [Process]`, `jobs: [Job summary]`.
+- `GET /api/jobs` → `{jobs: [{id, title, clone, status (running|done|failed), started, finished?, result, last}]}`;
+  `GET /api/jobs/{id}` → the job with `log: [lines]`.
+- `GET /api/world-runs/{run_id}` → `{meta, status?, impact?, events: [last 300]}`.

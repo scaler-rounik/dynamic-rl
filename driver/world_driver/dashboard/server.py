@@ -1,0 +1,704 @@
+"""`wd dashboard`: a local web dashboard for everything the World Driver does. Everything stays on this machine.
+
+Serves a single-page app (static/) and a JSON API (see API.md). It manages, as child processes it can stop:
+sandboxes (scripts/sandbox.sh), live worlds (`wd run`), and live-update proxies (`wd proxy`); runs jobs (wd init,
+wd check, task sync, task generation) with their logs; and queues task runs (one at a time per clone).
+It never stops a process it did not start.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import functools
+import json
+import os
+import re
+import signal
+import socket
+import subprocess
+import sys
+import threading
+import time
+import traceback
+import uuid
+from pathlib import Path
+from typing import Any, Callable
+
+import httpx
+import yaml
+from aiohttp import web
+
+from .. import features as feats
+from .. import metrics as metrics_mod
+from .. import tasks as tasks_mod
+from ..registry import CLONES_DIR, ROOT, RUNS_DIR, CloneEntry, client_for, load_env, load_registry
+from ..taskrun import TaskQueue, TaskRun, load_runs, TASKRUNS
+
+STATIC = Path(__file__).parent / "static"
+STATE = ROOT / "state"
+REPOS = (ROOT / ".." / "dynamic-rl").resolve()
+WD = str(ROOT / ".venv" / "bin" / "wd")
+
+
+def _now() -> str:
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def port_free(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.settimeout(0.2)
+        return s.connect_ex(("127.0.0.1", port)) != 0
+
+
+# ── managed child processes ─────────────────────────────────────────────────
+
+class Procs:
+    """Sandboxes, worlds and proxies started from the dashboard (state/procs.json survives a restart)."""
+
+    def __init__(self) -> None:
+        self.path = STATE / "procs.json"
+        self.lock = threading.Lock()
+        self.items: dict[str, dict[str, Any]] = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+    def _save(self) -> None:
+        STATE.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(self.items, indent=1))
+
+    @staticmethod
+    def alive(p: dict[str, Any]) -> bool:
+        try:
+            pid = int(p["pid"])
+        except (ValueError, KeyError):
+            return False
+        try:  # reap our own exited children (else they linger as zombies and look alive)
+            if os.waitpid(pid, os.WNOHANG)[0] == pid:
+                return False
+        except ChildProcessError:
+            pass
+        except OSError:
+            pass
+        try:
+            os.kill(pid, 0)
+            return True
+        except OSError:
+            return False
+
+    def start(self, kind: str, clone: str, cmd: list[str], env: dict[str, str] | None = None,
+              ports: dict[str, int] | None = None) -> dict[str, Any]:
+        pid_id = f"{kind}:{clone}"
+        with self.lock:
+            cur = self.items.get(pid_id)
+            if cur and self.alive(cur):
+                return cur
+            log = STATE / "logs" / f"{kind}-{clone}-{dt.datetime.now().strftime('%Y%m%d-%H%M%S')}.log"
+            log.parent.mkdir(parents=True, exist_ok=True)
+            fh = log.open("w")
+            proc = subprocess.Popen(cmd, cwd=str(ROOT), env={**os.environ, **(env or {})}, stdout=fh,
+                                    stderr=subprocess.STDOUT, start_new_session=True)
+            item = {"id": pid_id, "kind": kind, "clone": clone, "pid": proc.pid, "pgid": os.getpgid(proc.pid),
+                    "cmd": cmd, "log": str(log), "started": _now(), "ports": ports or {}}
+            self.items[pid_id] = item
+            self._save()
+            return item
+
+    def stop(self, pid_id: str) -> bool:
+        with self.lock:
+            item = self.items.get(pid_id)
+        if not item or not self.alive(item):
+            return False
+        try:
+            os.killpg(int(item["pgid"]), signal.SIGTERM)
+        except OSError:
+            pass
+        for _ in range(40):
+            if not self.alive(item):
+                break
+            time.sleep(0.25)
+        if self.alive(item):
+            try:
+                os.killpg(int(item["pgid"]), signal.SIGKILL)
+            except OSError:
+                pass
+        return True
+
+    def get(self, kind: str, clone: str) -> dict[str, Any] | None:
+        item = self.items.get(f"{kind}:{clone}")
+        if item:
+            item = {**item, "alive": self.alive(item)}
+        return item
+
+    def snapshot(self) -> list[dict[str, Any]]:
+        return [{**v, "alive": self.alive(v)} for v in self.items.values()]
+
+
+# ── background jobs with logs ────────────────────────────────────────────────
+
+class Jobs:
+    def __init__(self) -> None:
+        self.items: dict[str, dict[str, Any]] = {}
+        self.lock = threading.Lock()
+
+    def start(self, title: str, clone: str | None, fn: Callable[[Callable[[str], None]], Any]) -> dict[str, Any]:
+        job_id = dt.datetime.now().strftime("%H%M%S") + "-" + uuid.uuid4().hex[:6]
+        job = {"id": job_id, "title": title, "clone": clone, "status": "running", "started": _now(), "log": [],
+               "result": None}
+        with self.lock:
+            self.items[job_id] = job
+
+        def log(line: str) -> None:
+            job["log"].append(line.rstrip()[:2000])
+            del job["log"][:-800]
+
+        def main() -> None:
+            try:
+                job["result"] = fn(log)
+                job["status"] = "done"
+            except Exception as exc:
+                job["status"] = "failed"
+                log(f"{type(exc).__name__}: {exc}")
+                log(traceback.format_exc(limit=4))
+            job["finished"] = _now()
+        threading.Thread(target=main, daemon=True, name=f"job-{job_id}").start()
+        return job
+
+    def run_cmd(self, cmd: list[str], log: Callable[[str], None], env: dict[str, str] | None = None) -> int:
+        log("$ " + " ".join(cmd))
+        proc = subprocess.Popen(cmd, cwd=str(ROOT), env={**os.environ, **(env or {})}, stdout=subprocess.PIPE,
+                                stderr=subprocess.STDOUT, text=True)
+        for line in proc.stdout:  # type: ignore[union-attr]
+            log(line)
+        code = proc.wait()
+        if code != 0:
+            raise RuntimeError(f"{cmd[1] if len(cmd) > 1 else cmd[0]} exited with {code}")
+        return code
+
+    def list(self) -> list[dict[str, Any]]:
+        with self.lock:
+            return [{k: v for k, v in j.items() if k != "log"} | {"last": (j["log"] or [""])[-1]}
+                    for j in sorted(self.items.values(), key=lambda j: j["started"], reverse=True)]
+
+
+# ── the app ─────────────────────────────────────────────────────────────────
+
+def blocking(fn: Callable[..., Any]) -> Callable[..., Any]:
+    """Run a sync handler in a thread; JSON-encode its result; errors become {"error": ...} with status 400/500."""
+
+    @functools.wraps(fn)
+    async def handler(self: "Dashboard", request: web.Request) -> web.StreamResponse:
+        body = None
+        if request.can_read_body:
+            try:
+                body = await request.json()
+            except (json.JSONDecodeError, ValueError):
+                body = None
+        try:
+            result = await asyncio.get_running_loop().run_in_executor(None, lambda: fn(self, request, body or {}))
+        except (KeyError, ValueError, FileNotFoundError) as exc:
+            return web.json_response({"error": str(exc)}, status=400)
+        except Exception as exc:
+            return web.json_response({"error": f"{type(exc).__name__}: {exc}",
+                                      "traceback": traceback.format_exc(limit=5)}, status=500)
+        if isinstance(result, web.StreamResponse):
+            return result
+        return web.Response(text=json.dumps(result, default=str), content_type="application/json",
+                            headers={"Cache-Control": "no-store"})
+    return handler
+
+
+class Dashboard:
+    def __init__(self) -> None:
+        load_env()
+        self.procs = Procs()
+        self.jobs = Jobs()
+        self.queue = TaskQueue()
+        self._reach: dict[str, tuple[float, bool]] = {}
+
+    # helpers
+    def registry(self) -> dict[str, CloneEntry]:
+        return load_registry()
+
+    def entry(self, name: str) -> CloneEntry:
+        reg = self.registry()
+        if name not in reg:
+            raise KeyError(f"{name} is not registered")
+        return reg[name]
+
+    def reachable(self, url: str) -> bool:
+        hit = self._reach.get(url)
+        if hit and time.monotonic() - hit[0] < 5:
+            return hit[1]
+        try:
+            ok = httpx.get(url.rstrip("/") + "/api/openapi.json", timeout=1.5).status_code == 200
+        except httpx.HTTPError:
+            ok = False
+        self._reach[url] = (time.monotonic(), ok)
+        return ok
+
+    @staticmethod
+    def ports(entry: CloneEntry) -> tuple[int, int | None]:
+        """(api port, web port). An entry whose url is an 8xxx port is a backend-only sandbox (no web)."""
+        port = int(re.search(r":(\d+)", entry.url).group(1))  # type: ignore[union-attr]
+        if 8000 <= port < 9000:
+            return port, None
+        return port + 5000, port
+
+    def world_info(self, entry: CloneEntry) -> dict[str, Any]:
+        path = CLONES_DIR / entry.name / "world.yaml"
+        if not path.exists():
+            return {"initialised": False}
+        raw = yaml.safe_load(path.read_text()) or {}
+        gen = raw.get("generated") or {}
+        procs = gen.get("processes") or []
+        ready = CLONES_DIR / entry.name / "readiness.json"
+        rd = json.loads(ready.read_text()) if ready.exists() else None
+        checks = rd.get("results") if isinstance(rd, dict) else None
+        return {"initialised": True, "generated_at": gen.get("generated_at"), "category": gen.get("category"),
+                "clock": (gen.get("clock") or {}).get("mode"), "agent": gen.get("agent"),
+                "processes": [{"name": p["name"], "kind": p["kind"], "enabled": p.get("enabled"),
+                               "reason": p.get("reason")} for p in procs],
+                "overrides": raw.get("overrides"),
+                "readiness": {"passed": sum(1 for r in checks if r.get("status") == "pass"),
+                              "total": len(checks)} if isinstance(checks, list) else None}
+
+    def clone_row(self, entry: CloneEntry, live: list[dict[str, Any]]) -> dict[str, Any]:
+        api, web_port = self.ports(entry)
+        try:
+            branches = tasks_mod.branch_info(entry)
+        except Exception as exc:
+            branches = {"present": False, "branches": [], "error": str(exc)}
+        try:
+            tlist = tasks_mod.list_tasks(entry)
+        except Exception:
+            tlist = []
+        counts: dict[str, int] = {}
+        for t in tlist:
+            counts[t["runnable"]["status"]] = counts.get(t["runnable"]["status"], 0) + 1
+        sandbox = self.procs.get("sandbox", entry.name)
+        world = self.procs.get("world", entry.name)
+        proxy = self.procs.get("proxy", entry.name)
+        engine = next((s for s in live if s.get("clone") == entry.name), None)
+        return {"name": entry.name, "repo": entry.repo, "url": entry.url, "api_port": api, "web_port": web_port,
+                "sandbox_ref": entry.sandbox_ref, "pack": entry.pack, "reachable": self.reachable(entry.url),
+                "sandbox": sandbox, "world_proc": world, "proxy": proxy, "engine": engine,
+                "world": self.world_info(entry), "branches": branches,
+                "tasks": {"total": len(tlist), "by_status": counts}}
+
+    # ── clones ─────────────────────────────────────────────────────────────
+    @blocking
+    def get_clones(self, request: web.Request, body: dict[str, Any]) -> Any:
+        live = metrics_mod.live_engines()
+        reg = self.registry()
+        rows = [self.clone_row(e, live) for e in reg.values()]
+        registered = {e.repo for e in reg.values()}
+        repos = []
+        for d in sorted(REPOS.iterdir()):
+            if (d / ".git").exists() and (d / "backend").is_dir():
+                repos.append({"repo": d.name, "registered": d.name in registered,
+                              "has_frontend": (d / "frontend").is_dir()})
+        return {"clones": rows, "repos": repos}
+
+    @blocking
+    def register(self, request: web.Request, body: dict[str, Any]) -> Any:
+        repo = body["repo"]
+        if not (REPOS / repo / ".git").exists():
+            raise ValueError(f"no repo {repo} in {REPOS}")
+        variant = (body.get("variant") or "").strip()
+        name = f"{repo}@{variant}" if variant else repo
+        if name in self.registry():
+            raise ValueError(f"{name} is already registered")
+        used = {p for e in self.registry().values() for p in self.ports(e) if p}
+        web_port = next(p for p in range(3101, 3200) if p not in used and p + 5000 not in used
+                        and port_free(p) and port_free(p + 5000))
+        lines = [f"\n{name}:", f"  url: http://localhost:{web_port}", f"  repo_path: ../dynamic-rl/{repo}"]
+        if body.get("pack"):
+            lines.append(f"  pack: {body['pack']}")
+        lines += ["  auth: none", "  agent_user_id: null"]
+        if body.get("ref"):
+            lines.append(f"  sandbox_ref: {body['ref']}")
+        with (ROOT / "clones.yaml").open("a") as fh:
+            fh.write("\n".join(lines) + "\n")
+        return {"registered": name, "url": f"http://localhost:{web_port}"}
+
+    @blocking
+    def sandbox_start(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        api, web_port = self.ports(e)
+        if self.reachable(e.url):
+            return {"already_running": True, "note": "the clone already answers on its port (started elsewhere)"}
+        busy = [p for p in (api, web_port) if p and not port_free(p)]
+        if busy:
+            raise ValueError(f"port(s) {busy} are in use by another process; stop it there first")
+        env = {"SANDBOX_REF": e.sandbox_ref} if e.sandbox_ref else {}
+        if body.get("api_only") or web_port is None:
+            env["API_ONLY"] = "1"
+        item = self.procs.start("sandbox", e.name, ["bash", "scripts/sandbox.sh", e.name, str(api),
+                                                    str(web_port or api - 5000)], env, {"api": api, "web": web_port})
+        return {"started": item}
+
+    @blocking
+    def proc_stop(self, request: web.Request, body: dict[str, Any]) -> Any:
+        kind, name = request.match_info["kind"], request.match_info["name"]
+        if kind not in ("sandbox", "world", "proxy"):
+            raise ValueError("kind must be sandbox, world or proxy")
+        ok = self.procs.stop(f"{kind}:{name}")
+        if not ok:
+            raise ValueError(f"no running {kind} for {name} started from the dashboard (processes started elsewhere "
+                             "are never stopped from here)")
+        return {"stopped": f"{kind}:{name}"}
+
+    @blocking
+    def job_cmd(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        what = request.match_info["what"]
+        cmds = {"init": [WD, "init", e.name], "check": [WD, "check", e.name] + (["--ui"] if body.get("ui") else []),
+                "reset": [WD, "reset", e.name]}
+        if what not in cmds:
+            raise ValueError(f"unknown action {what}")
+        if what in ("init", "check") and not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running at {e.url}; start its sandbox first")
+        return self.jobs.start(f"wd {what} {e.name}", e.name, lambda log: self.jobs.run_cmd(cmds[what], log))
+
+    @blocking
+    def world_start(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        if not (CLONES_DIR / e.name / "world.yaml").exists():
+            raise ValueError(f"{e.name} has no world yet; run init first")
+        if self.queue.current.get(e.name):
+            raise ValueError("a task run is using this clone's world right now")
+        cmd = [WD, "run", e.name, "--mode", "live", "--quiet", "--busy", str(float(body.get("busy") or 1))]
+        if body.get("unprotected", True):
+            cmd.append("--unprotected")
+        if body.get("reply_in"):
+            cmd += ["--reply-in", str(body["reply_in"])]
+        if body.get("seed") not in (None, ""):
+            cmd += ["--seed", str(int(body["seed"]))]
+        item = self.procs.start("world", e.name, cmd)
+        return {"started": item}
+
+    @blocking
+    def proxy_start(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        cur = self.procs.get("proxy", e.name)
+        if cur and cur.get("alive"):
+            return {"started": cur, "url": f"http://localhost:{cur['ports']['proxy']}"}
+        port = next(p for p in range(9100, 9200) if port_free(p))
+        item = self.procs.start("proxy", e.name, [WD, "proxy", e.name, "--port", str(port)], ports={"proxy": port})
+        return {"started": item, "url": f"http://localhost:{port}"}
+
+    @blocking
+    def proc_log(self, request: web.Request, body: dict[str, Any]) -> Any:
+        item = self.procs.get(request.match_info["kind"], request.match_info["name"])
+        if not item:
+            raise KeyError("no such process")
+        lines = Path(item["log"]).read_text(errors="replace").splitlines()[-200:] if Path(item["log"]).exists() else []
+        return {"process": item, "log": lines}
+
+    # ── tasks ──────────────────────────────────────────────────────────────
+    @blocking
+    def tasks_sync(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+
+        def work(log: Callable[[str], None]) -> Any:
+            info = tasks_mod.sync(e)
+            for b in info["branches"]:
+                log(f"{b['ref']}: {b['commit'][:10]} {b['date'][:10]} {'synced' if b['synced'] else 'not synced'}")
+            if not info["present"]:
+                log("no atomic-feature-tasks branch in this repo")
+            if self.reachable(e.url):
+                from ..protected import build_protected
+
+                prot = build_protected(e, client_for(e.name))
+                (CLONES_DIR / e.name).mkdir(parents=True, exist_ok=True)
+                (CLONES_DIR / e.name / "protected.json").write_text(json.dumps(prot, indent=1) + "\n")
+                log(f"protected.json: {len(prot['tasks'])} tasks, missing target ids checked against the database")
+            else:
+                log("clone not running: task targets were not checked against its database")
+            return info
+        return self.jobs.start(f"sync tasks {e.name}", e.name, work)
+
+    @blocking
+    def get_tasks(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        last: dict[str, dict[str, Any]] = {}
+        for r in load_runs(500):
+            if r.get("clone") == e.name and r["task"]["id"] not in last:
+                last[r["task"]["id"]] = {"id": r["id"], "status": r.get("status"), "verdict": r.get("verdict"),
+                                         "after": (r.get("after") or {}).get("reward"),
+                                         "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
+                                         "impact": (r.get("impact") or {}).get("level"),
+                                         "finished_at": r.get("finished_at")}
+        out = []
+        for t in tasks_mod.list_tasks(e):
+            out.append({k: t[k] for k in ("id", "source", "kind", "feature", "instructions", "starting_url", "category",
+                                          "criteria", "runnable", "tables", "rows")} | {"last_run": last.get(t["id"])})
+        return {"clone": e.name, "tasks": out, "branches": tasks_mod.branch_info(e)}
+
+    @blocking
+    def get_task(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        t = tasks_mod.get_task(e, request.match_info["task"])
+        d = Path(t["dir"])
+        files = {n: (d / n).read_text() for n in ("task.json", "grader.py", "auxiliary_data.json", "check.json")
+                 if (d / n).exists()}
+        runs = [r for r in load_runs(500) if r.get("clone") == e.name and r["task"]["id"] == t["id"]]
+        return {"task": t, "files": files, "runs": [{k: r.get(k) for k in ("id", "status", "verdict", "finished_at")}
+                                                    for r in runs]}
+
+    @blocking
+    def post_runs(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(body["clone"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
+            raise ValueError(f"{e.name} has a live world running; stop it first (a task run starts its own world)")
+        doer = body.get("doer", "agent")
+        started = []
+        for task_id in body.get("task_ids") or []:
+            t = tasks_mod.get_task(e, task_id)
+            run = TaskRun(e, t, doer=doer, world_on=bool(body.get("world", True)), aim=body.get("aim", "light"),
+                          busy=float(body.get("busy") or 6), seed=body.get("seed"),
+                          static_baseline=bool(body.get("static_baseline", True)),
+                          explain=bool(body.get("explain", True)))
+            self.queue.submit(run)
+            started.append(run.id)
+        return {"queued": started}
+
+    @blocking
+    def get_runs(self, request: web.Request, body: dict[str, Any]) -> Any:
+        out = []
+        for r in load_runs(300):
+            out.append({k: r.get(k) for k in ("id", "clone", "doer", "world", "aim", "status", "phase", "verdict",
+                                              "queued_at", "started_at", "finished_at", "error")}
+                       | {"task": {k: r["task"].get(k) for k in ("id", "feature", "source")},
+                          "before": (r.get("before") or {}).get("reward"), "after": (r.get("after") or {}).get("reward"),
+                          "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
+                          "impact": (r.get("impact") or {}).get("level"), "changes": {
+                              k: v for k, v in (r.get("changes") or {}).items() if k != "by_table"}})
+        return {"runs": out, "queue": self.queue.snapshot()}
+
+    @blocking
+    def get_run(self, request: web.Request, body: dict[str, Any]) -> Any:
+        rid = request.match_info["id"]
+        live = self.queue.runs.get(rid)
+        if live:
+            return live.state
+        p = TASKRUNS / rid / "run.json"
+        if not p.exists():
+            raise KeyError(f"no run {rid}")
+        return json.loads(p.read_text())
+
+    @blocking
+    def run_action(self, request: web.Request, body: dict[str, Any]) -> Any:
+        rid, action = request.match_info["id"], request.match_info["action"]
+        run = self.queue.runs.get(rid)
+        if not run:
+            raise KeyError(f"run {rid} is not active in this dashboard")
+        if action == "grade":
+            run.grade_now.set()
+        elif action == "cancel":
+            self.queue.cancel(rid)
+        else:
+            raise ValueError(f"unknown action {action}")
+        return {"ok": True}
+
+    async def run_features_md(self, request: web.Request) -> web.StreamResponse:
+        p = TASKRUNS / request.match_info["id"] / "FEATURES.suggested.md"
+        if not p.exists():
+            raise web.HTTPNotFound(text="this run has no FEATURES.md suggestion")
+        return web.Response(text=p.read_text(), content_type="text/markdown",
+                            headers={"Content-Disposition": f'attachment; filename="FEATURES.suggested.md"'})
+
+    # ── FEATURES.md ────────────────────────────────────────────────────────
+    def _suggestions(self, e: CloneEntry) -> dict[str, list[dict[str, Any]]]:
+        out: dict[str, list[dict[str, Any]]] = {}
+        for r in load_runs(500):
+            if r.get("clone") != e.name:
+                continue
+            fm = (r.get("explanation") or {}).get("features_md") or {}
+            if fm.get("feature"):
+                out.setdefault(feats.norm(fm["feature"]), []).append(
+                    {"run_id": r["id"], "verdict": r.get("verdict"), "problem": fm.get("problem"),
+                     "change": fm.get("change"), "diff": fm.get("diff"), "has_file": True,
+                     "finished_at": r.get("finished_at")})
+        return out
+
+    @blocking
+    def get_features(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        cur = feats.current(e)
+        tlist = tasks_mod.list_tasks(e)
+        sugg = self._suggestions(e)
+        if not cur:
+            return {"source": None, "features": [], "uploads": [p.name for p in feats.uploads(e)],
+                    "unmatched_tasks": len(tlist)}
+        parsed = feats.parse(cur[1])
+        by_feature: dict[str, list[str]] = {}
+        for t in tlist:
+            by_feature.setdefault(feats.norm(t.get("feature")), []).append(t["id"])
+        rows = []
+        matched = set()
+        for f in parsed["features"]:
+            ids = by_feature.get(feats.norm(f["title"]), [])
+            matched.update(ids)
+            rows.append({k: f[k] for k in ("uuid", "group", "title", "tables", "apis")}
+                        | {"tasks": ids, "suggestions": sugg.get(feats.norm(f["title"]), []), "text": f["text"]})
+        return {"source": cur[0], "features": rows, "uploads": [p.name for p in feats.uploads(e)],
+                "unmatched_tasks": len([t for t in tlist if t["id"] not in matched])}
+
+    @blocking
+    def upload_features(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        text = body.get("text") or ""
+        if "### " not in text:
+            raise ValueError("this does not look like a FEATURES.md (no '### ' feature sections)")
+        path = feats.save_upload(e, text, body.get("filename") or "FEATURES.md")
+        return {"saved": path.name, "features": len(feats.parse(text)["features"])}
+
+    @blocking
+    def generate_tasks(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; generation reads real rows and checks each grader")
+        cur = feats.current(e)
+        if not cur:
+            raise ValueError("no FEATURES.md: upload one, or sync a task branch that has one")
+        titles = body.get("titles") or None
+        set_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+
+        def work(log: Callable[[str], None]) -> Any:
+            from ..taskgen import generate
+
+            return generate(e, client_for(e.name), cur[1], titles, set_id, log=log)
+        return self.jobs.start(f"generate tasks {e.name} ({len(titles) if titles else 'all'} features)", e.name, work)
+
+    @blocking
+    def suggested_features(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """The current FEATURES.md with the newest suggestion applied to each feature that has one, and its diff."""
+        e = self.entry(request.match_info["name"])
+        cur = feats.current(e)
+        if not cur:
+            raise ValueError("no FEATURES.md")
+        md = cur[1]
+        applied = []
+        for r in load_runs(500):
+            if r.get("clone") != e.name:
+                continue
+            fm = (r.get("explanation") or {}).get("features_md") or {}
+            p = TASKRUNS / r["id"] / "FEATURES.suggested.md"
+            if not fm.get("feature") or not p.exists() or fm["feature"] in [a["feature"] for a in applied]:
+                continue
+            f_new = feats.find(p.read_text(), fm["feature"])
+            f_cur = feats.find(md, fm["feature"])
+            if f_new and f_cur:
+                md = feats.replace_section(md, f_cur, f_new["text"])
+                applied.append({"feature": fm["feature"], "run_id": r["id"]})
+        if request.query.get("download"):
+            return web.Response(text=md, content_type="text/markdown",
+                                headers={"Content-Disposition": 'attachment; filename="FEATURES.md"'})
+        return {"source": cur[0], "applied": applied, "diff": feats.diff(cur[1], md), "text": md}
+
+    # ── metrics, jobs, world runs ──────────────────────────────────────────
+    @blocking
+    def get_metrics(self, request: web.Request, body: dict[str, Any]) -> Any:
+        reg = self.registry()
+        not_queued: dict[str, dict[str, int]] = {}
+        queued_ids = {rid for ids in self.queue.snapshot()["queued"].values() for rid in ids}
+        for e in reg.values():
+            try:
+                tl = tasks_mod.list_tasks(e)
+            except Exception:
+                continue
+            ran = {r["task"]["id"] for r in load_runs(500) if r.get("clone") == e.name}
+            c: dict[str, int] = {}
+            for t in tl:
+                st = t["runnable"]["status"]
+                key = "never-run" if st in ("ok", "partial") and t["id"] not in ran else (
+                    "run-before" if t["id"] in ran else f"not-runnable:{st}")
+                c[key] = c.get(key, 0) + 1
+            if tl:
+                not_queued[e.name] = c
+        runs = load_runs(300)
+        verdicts: dict[str, int] = {}
+        for r in runs:
+            if r.get("verdict"):
+                verdicts[r["verdict"]] = verdicts.get(r["verdict"], 0) + 1
+        return {"llm": metrics_mod.llm_usage(), "world": metrics_mod.world_events(),
+                "live": metrics_mod.live_engines(),
+                "queue": {"snapshot": self.queue.snapshot(), "active": [
+                    {"id": r.id, "clone": r.entry.name, "status": r.state.get("status"), "phase": r.state.get("phase"),
+                     "task": r.task.get("feature"), "doer": r.doer} for r in self.queue.runs.values()
+                    if r.state.get("status") in ("queued", "running", "waiting-for-person", "grading")],
+                    "queued_ids": sorted(queued_ids)},
+                "tasks": {"by_clone": not_queued, "verdicts": verdicts, "runs": len(runs)},
+                "processes": self.procs.snapshot(), "jobs": self.jobs.list()[:30]}
+
+    @blocking
+    def get_jobs(self, request: web.Request, body: dict[str, Any]) -> Any:
+        return {"jobs": self.jobs.list()}
+
+    @blocking
+    def get_job(self, request: web.Request, body: dict[str, Any]) -> Any:
+        job = self.jobs.items.get(request.match_info["id"])
+        if not job:
+            raise KeyError("no such job")
+        return job
+
+    @blocking
+    def world_run(self, request: web.Request, body: dict[str, Any]) -> Any:
+        rid = request.match_info["id"]
+        d = RUNS_DIR / rid
+        if not (d / "meta.json").exists():
+            raise KeyError(f"no world run {rid}")
+        out: dict[str, Any] = {"meta": json.loads((d / "meta.json").read_text())}
+        for name in ("status.json", "impact.json"):
+            if (d / name).exists():
+                out[name.split(".")[0]] = json.loads((d / name).read_text())
+        ev = d / "events.jsonl"
+        out["events"] = [json.loads(x) for x in ev.read_text().splitlines()[-300:]] if ev.exists() else []
+        for e in out["events"]:
+            e.pop("ops", None)
+        return out
+
+    # ── wiring ─────────────────────────────────────────────────────────────
+    def app(self) -> web.Application:
+        app = web.Application(client_max_size=50 * 1024 ** 2)
+        r = app.router
+        r.add_get("/api/clones", self.get_clones)
+        r.add_post("/api/clones/register", self.register)
+        r.add_post("/api/clones/{name}/sandbox/start", self.sandbox_start)
+        r.add_post("/api/clones/{name}/world/start", self.world_start)
+        r.add_post("/api/clones/{name}/proxy/start", self.proxy_start)
+        r.add_post("/api/clones/{name}/{kind}/stop", self.proc_stop)
+        r.add_get("/api/clones/{name}/{kind}/log", self.proc_log)
+        r.add_post("/api/clones/{name}/do/{what}", self.job_cmd)
+        r.add_post("/api/clones/{name}/tasks/sync", self.tasks_sync)
+        r.add_get("/api/clones/{name}/tasks", self.get_tasks)
+        r.add_get("/api/clones/{name}/tasks/{task}", self.get_task)
+        r.add_get("/api/clones/{name}/features", self.get_features)
+        r.add_post("/api/clones/{name}/features", self.upload_features)
+        r.add_post("/api/clones/{name}/features/generate", self.generate_tasks)
+        r.add_get("/api/clones/{name}/features/suggested", self.suggested_features)
+        r.add_post("/api/runs", self.post_runs)
+        r.add_get("/api/runs", self.get_runs)
+        r.add_get("/api/runs/{id}", self.get_run)
+        r.add_post("/api/runs/{id}/{action}", self.run_action)
+        r.add_get("/api/runs/{id}/features.md", self.run_features_md)
+        r.add_get("/api/metrics", self.get_metrics)
+        r.add_get("/api/jobs", self.get_jobs)
+        r.add_get("/api/jobs/{id}", self.get_job)
+        r.add_get("/api/world-runs/{id}", self.world_run)
+
+        async def index(_request: web.Request) -> web.StreamResponse:
+            return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
+        r.add_get("/", index)
+        r.add_static("/static/", STATIC, show_index=False)
+        return app
+
+
+def serve(port: int = 8700) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    print(f"World Driver dashboard: http://localhost:{port}/  (local only; Ctrl-C to stop)", flush=True)
+    web.run_app(Dashboard().app(), host="127.0.0.1", port=port, print=None)

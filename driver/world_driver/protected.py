@@ -105,6 +105,7 @@ def build_protected(entry: CloneEntry, client: CloneClient) -> dict[str, Any]:
                     text = " ".join(str(v) for v in json.loads(text).values())
                 except json.JSONDecodeError:
                     pass
+                t["consts"].update((None, s) for s in SLUG.findall(text))  # pages it names must exist too
             t["tables"].update(table_re.findall(text))
             ints, strs = _literals_from(text)
             for word, value in ints:

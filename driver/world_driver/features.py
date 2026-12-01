@@ -76,8 +76,13 @@ def find(md: str, title: str | None) -> dict[str, Any] | None:
 
 
 def replace_section(md: str, feature: dict[str, Any], new_text: str) -> str:
+    """Swap one feature's lines, keeping the blank lines that separated it from the next and the file's ending."""
     lines = md.splitlines()
-    return "\n".join(lines[:feature["start"]] + new_text.rstrip("\n").splitlines() + lines[feature["end"]:]) + "\n"
+    old = lines[feature["start"]:feature["end"]]
+    trailing = len(old) - len("\n".join(old).rstrip().splitlines()) if old else 0
+    body = new_text.rstrip().splitlines() + [""] * trailing
+    out = "\n".join(lines[:feature["start"]] + body + lines[feature["end"]:])
+    return out + ("\n" if md.endswith("\n") else "")
 
 
 def diff(old: str, new: str, name: str = "FEATURES.md") -> str:

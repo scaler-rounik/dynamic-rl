@@ -80,3 +80,10 @@ rl_zocdoc@tasks:
   auth: none
   agent_user_id: null
   sandbox_ref: refs/remotes/origin/atomic-feature-tasks/zocdoc-run1-20260727-acdc50
+
+rl_signal:
+  url: http://localhost:3120
+  repo_path: ../dynamic-rl/rl_signal
+  pack: chat
+  auth: none
+  agent_user_id: null

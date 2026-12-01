@@ -1,0 +1,338 @@
+# World for rl_signal. `generated:` is rewritten by `wd init`; edit `overrides:` instead (it is always kept).
+# Effective world = packs/chat.yaml (+ the packs it extends) + generated + overrides.
+clone: rl_signal
+extends: packs/chat.yaml
+generated:
+  generated_at: '2026-12-01T17:04:47Z'
+  fingerprint: 19c27a75df11f795577d8c28b894ed802d8ef4b322b07e60c435d48c93b55c27
+  category: chat
+  category_reason: set in clones.yaml
+  agent:
+    table: users
+    key: id
+    id: me-0001
+    source: login user 'me-0001' matched users.id
+    aliases: []
+  clock:
+    mode: real
+    anchor: null
+    source: 'config.yaml + backend/app/datetime_override.py: config reference_current_timestamp is empty: real system time'
+  refresh: focus
+  refresh_reason: focus re-fetch on by default; off for some hooks in 1 files (e.g. frontend/components/CompositionInput/useLinkPreview.ts)
+  actors:
+  - table: conversation_members
+    key: id
+    name: null
+    count: 26
+    where: null
+    synthetic: false
+  - table: story_distribution_list_members
+    key: id
+    name: null
+    count: 3
+    where: null
+    synthetic: false
+  - table: users
+    key: id
+    name: name
+    count: 31
+    where: '"id" NOT IN (''me-0001'')'
+    synthetic: false
+  blocks:
+    entity:
+    - table: call_history
+      rows: 5
+      owned_by_agent: true
+      tracked: true
+    - table: call_links
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: conversation_members
+      rows: 26
+      owned_by_agent: false
+      tracked: true
+    - table: conversations
+      rows: 17
+      owned_by_agent: false
+      tracked: true
+    - table: messages
+      rows: 51787
+      owned_by_agent: false
+      tracked: true
+    - table: notification_profiles
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: reactions
+      rows: 48
+      owned_by_agent: false
+      tracked: true
+    - table: settings
+      rows: 1
+      owned_by_agent: true
+      tracked: true
+    - table: stories
+      rows: 8
+      owned_by_agent: false
+      tracked: true
+    - table: story_distribution_list_members
+      rows: 3
+      owned_by_agent: false
+      tracked: true
+    - table: story_distribution_lists
+      rows: 1
+      owned_by_agent: false
+      tracked: true
+    - table: users
+      rows: 32
+      owned_by_agent: false
+      tracked: true
+    resource: []
+    lifecycle:
+    - table: conversations
+      column: last_message_status
+      values:
+      - read
+      code_values: []
+    - table: conversations
+      column: removal_stage
+      values: []
+      code_values: []
+    - table: messages
+      column: read_status
+      values:
+      - read
+      code_values:
+      - unread
+    - table: messages
+      column: send_state
+      values:
+      - read
+      code_values:
+      - read
+    quantity:
+    - table: conversations
+      column: unread_count
+      counter: true
+    time_window:
+    - table: call_history
+      column: created_at
+      end: false
+    - table: call_links
+      column: created_at
+      end: false
+    - table: conversations
+      column: mute_expires_at
+      end: true
+    - table: conversations
+      column: created_at
+      end: false
+    - table: conversations
+      column: expiration_seconds
+      end: true
+    - table: messages
+      column: sent_at
+      end: false
+    - table: messages
+      column: received_at
+      end: false
+    - table: messages
+      column: created_at
+      end: false
+    - table: messages
+      column: pinned_at
+      end: false
+    - table: messages
+      column: edited_at
+      end: false
+    - table: messages
+      column: expires_at
+      end: true
+    - table: notification_profiles
+      column: created_at
+      end: false
+    - table: settings
+      column: updated_at
+      end: false
+    - table: stories
+      column: created_at
+      end: false
+    - table: story_distribution_lists
+      column: created_at
+      end: false
+    - table: users
+      column: created_at
+      end: false
+    actor:
+    - table: conversation_members
+      rows: 26
+    - table: story_distribution_list_members
+      rows: 3
+    - table: users
+      rows: 32
+  processes:
+  - name: expire:conversations.mute_expires_at
+    kind: expire
+    table: conversations
+    column: mute_expires_at
+    confidence: 0.65
+    reason: mute_expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: mute_expires_at
+      where: ("contact_id" IS NULL OR "contact_id" NOT IN ('me-0001'))
+      order:
+      - mute_expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: expire:conversations.expiration_seconds
+    kind: expire
+    table: conversations
+    column: expiration_seconds
+    confidence: 0.65
+    reason: expiration_seconds is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expiration_seconds
+      where: ("contact_id" IS NULL OR "contact_id" NOT IN ('me-0001'))
+      order:
+      - expiration_seconds
+      - id
+    params: {}
+    enabled: true
+  - name: expire:messages.expires_at
+    kind: expire
+    table: messages
+    column: expires_at
+    confidence: 0.65
+    reason: expires_at is a stored end time; when the world's clock passes it, the row must read as expired
+    actor:
+      synthetic: clock
+    target:
+      due: expires_at
+      where: ("author_id" IS NULL OR "author_id" NOT IN ('me-0001'))
+      order:
+      - expires_at
+      - id
+    params: {}
+    enabled: true
+  - name: arrival:conversations
+    kind: arrival
+    table: conversations
+    confidence: 0.7
+    reason: growing table (17 rows, created_at); new rows come from other people
+    actor:
+      column: contact_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - description
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: arrival:messages
+    kind: arrival
+    table: messages
+    confidence: 0.7
+    reason: growing table (51787 rows, sent_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - sent_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+    params:
+      mode: sibling
+      created: sent_at
+      containers:
+      - column: conversation_id
+        membership:
+          table: conversation_members
+          container: conversation_id
+          person: user_id
+          person_table: users
+    enabled: true
+  - name: arrival:stories
+    kind: arrival
+    table: stories
+    confidence: 0.7
+    reason: growing table (8 rows, created_at); new rows come from other people
+    actor:
+      column: author_id
+      table: users
+      others: true
+    target:
+      order:
+      - created_at
+      - id
+    text:
+      source: seed_reuse
+      columns:
+      - body
+      - background_color
+    params:
+      mode: sibling
+      created: created_at
+    enabled: true
+  - name: talk:messages
+    kind: talk
+    table: messages
+    enabled: true
+    confidence: 0.6
+    params:
+      author: author_id
+      author_table: users
+      text: body
+      created: sent_at
+      containers:
+      - column: conversation_id
+        membership:
+          table: conversation_members
+          container: conversation_id
+          person: user_id
+          person_table: users
+      reactions:
+        table: reactions
+        message: message_id
+        person: from_id
+        value: emoji
+        values:
+        - 😂
+        - ❤️
+        - 👏
+        - 🔥
+        - 🙏
+        - 😮
+        - 👍
+        - 💯
+    actor:
+      table: users
+      others: true
+    reason: people answer the agent's direct messages and mentions after a short delay
+  skipped: []
+  notes: []
+
+overrides:
+  # processes:                 # patch a generated process by name
+  #   take:appointment_slots.is_booked: {rate: 20}
+  #   drift:providers.rating: {enabled: true}
+  # add: []                    # extra processes, same shape as generated ones
+  # dynamic_tasks: []          # task ids whose protected rows may change
+  processes: {}

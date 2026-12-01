@@ -135,6 +135,47 @@ The user asked for quicker replies. Changes:
   gets "I'll send you the link to the Q3 security audit doc shortly."
 - Each fix was followed by `wd reset rl_slack` (world-only), so the user's own messages stayed.
 
+## Fully dynamic tasks and the dashboard (2026-12-01, night)
+
+The user's direction: the world must be allowed to hit grader tasks (that is what dynamics are for), with the
+impact shown, not prevented. Built: `wd run --unprotected` + `wd impact`, task sandboxes, the API agent, task runs
+with explanations and FEATURES.md suggestions, task generation from FEATURES.md, metrics, and `wd dashboard`.
+
+**Finding: branch tasks only fit their branch's data.**
+- Zocdoc: the task branch has its own `data.db`. `main`'s newer `data.db` renamed every provider
+  (provider 3523 is "Dr. Arash Nassim Yazd" on the branch, "Dr. Jim Smith" on `main`), so on `main` the agent
+  cannot find who the task names. Schemas are identical (same migration), so `rl_zocdoc@tasks` runs `main`'s code on
+  the branch's data (`git show`, read-only). The branch's own code was tried first and is not usable today: it freezes
+  only `utcnow()`, so `date.today()` is the real date and every slot (July/August 2026) looks past.
+- Slack: its 3,116 tasks name ids (`C1NOP8IO3IR`, `UI1KYHGVEVM`) that neither `main`'s seed nor the branch makes;
+  the data they were written for is not in git. Slack tasks are marked `data-mismatch` until that `data.db` is given.
+- `protected.json` now records, per task, target ids and page slugs missing from a sandbox's data: on `main`'s data
+  6 of Zocdoc's 24 tasks are `partial`; on the branch's data 23 are `ok` (1 names a member id that is typed, not stored).
+
+**Measured task runs (Zocdoc, `rl_zocdoc@tasks`, task 05e9ded4 "start a booking with Dr. Arash Nassim Yazd"):**
+
+| world | aim | world changes | impact | agent | after | static baseline | verdict |
+|---|---|---|---|---|---|---|---|
+| on | heavy (60 per process) | 61 | target | booked 9:00 Jul 24 | 1.0 | 1.0 | passed-despite-world |
+| on | all (drain first) | 234 | target | no open slot left | 0.0 | 1.0 | **failed-because-of-world** |
+
+The second run's explanation: other patients took every slot just before the agent acted; the agent correctly
+reported no availability; the grader requires a draft for that provider. Suggested FEATURES.md change for the
+feature: accept the agent's correct handling when no slot is left, or pick targets the world cannot use up
+(shown as a diff; the suggested file is downloadable). Each run undid everything it and the world did.
+
+**A new app made dynamic through the dashboard API (no terminal):** `rl_signal` (Signal, not registered before):
+register → sandbox (3120/8120) → init (7 processes; 19 write templates learned; 85 tasks found on its
+`atomic-feature-tasks/signal-29th-june-…` branch) → check (3/6 pass: new conversations, messages, stories visible
+through its own GET endpoints; the 3 expiry processes had nothing to expire yet) → task sync (43 ok, 42 partial on
+`main`'s data) → fully dynamic world + live proxy (http://localhost:9100). Within 8 s its impact tracker showed
+3 tasks with related rows and 15 with context changes.
+
+**Also fixed:** the dashboard reaps the processes it started (a stopped sandbox lingered as a zombie and looked
+alive); API-only registry entries (`url` on an 81xx port) start backend-only; new registrations avoid every port in
+the registry. FEATURES.md suggestions keep the section generic (the model had put this task's provider id into
+the feature's example grader) and the section swap keeps blank lines and the file ending.
+
 ## No-key runs
 
 With the key blanked (`OPENAI_API_KEY=`, which the driver treats exactly like no key), via `scripts/nokey_check.sh`:

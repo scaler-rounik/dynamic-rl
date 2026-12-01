@@ -39,7 +39,10 @@ from .undo import revert
 from .world import load_world
 
 TASKRUNS = RUNS_DIR / "tasks"
-AIM = {"none": 0, "light": 3, "heavy": 60, "all": 400}  # events per aimed process ("all" drains every related row)
+# Aimed events per process: (for processes that use something up: take/cancel, for the others, gap in seconds).
+# "all" fires the taking processes until nothing related is left, before the doer starts.
+AIM = {"none": (0, 0, 0.0), "light": (3, 3, 3.0), "heavy": (60, 10, 0.2), "all": (400, 5, 0.01)}
+TAKING = ("take", "cancel")
 EXPLAIN_SYSTEM = """\
 You review a grader task that was run in a *dynamic* copy of a web app: while the agent worked, simulated other
 people and the passage of time also changed the app's data. Decide why the result is what it is, from the evidence
@@ -48,7 +51,8 @@ only. `computed_verdict` compares the runs and is reliable: if the same agent al
 FEATURES.md section (from which tasks and graders are generated) should change so
 tasks generated from it stay fair in a dynamic world: for example grade the agent's own outcome instead of a fixed
 row, accept equivalent outcomes, pick targets the world cannot take away, or tell the agent what to do when the
-target is gone. Keep the section's existing format.
+target is gone. The section is a template for many tasks, not this one: change only what is needed, keep its
+format, wording and example ids/placeholders (never put this task's ids into it); prefer adding a short note or rule.
 Answer with one JSON object only:
 {"verdict": "world-caused" | "agent-error" | "grader-too-strict" | "task-impossible" | "data-mismatch" | "passed",
  "why": "<2-4 plain sentences>",
@@ -62,10 +66,12 @@ def _now() -> str:
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], per_proc: int) -> list[dict[str, Any]]:
-    """The world's processes, each restricted to the task's rows (or rows pointing at them), fired early."""
+def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], aim: str | int) -> list[dict[str, Any]]:
+    """The world's processes, each restricted to the task's rows (or rows pointing at them), fired early.
+    `aim` is a level from AIM, or a number of events per process."""
     out: list[dict[str, Any]] = []
-    if per_proc <= 0 or not rows:
+    n_take, n_other, gap = (aim, aim, 3.0) if isinstance(aim, int) else AIM.get(aim, AIM["none"])
+    if max(n_take, n_other) <= 0 or not rows:
         return out
     for proc in world.enabled():
         if proc["kind"] in ("talk", "cascade"):
@@ -84,9 +90,9 @@ def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], pe
         p["name"] = proc["name"] + "@task"
         target = p.setdefault("target", {})
         target["where"] = f"({' OR '.join(conds)})" + (f" AND ({target['where']})" if target.get("where") else "")
-        gap = 0.5 if per_proc > 10 else 3.0
-        out += [{"t": round(1.0 + k * gap + 0.01 * len(out), 3), "id": f"{p['name']}#{k}", "proc": p}
-                for k in range(per_proc)]
+        n = n_take if proc["kind"] in TAKING else n_other
+        out += [{"t": round(1.0 + k * gap + 0.001 * len(out), 3), "id": f"{p['name']}#{k}", "proc": p}
+                for k in range(n)]
     return out
 
 
@@ -188,7 +194,7 @@ class TaskRun:
             self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
             world = load_world(self.entry)
             rows = self.task.get("rows") or {}
-            extra = aimed_events(world, client, rows, AIM.get(self.aim, 0))
+            extra = aimed_events(world, client, rows, self.aim)
             cfg = load_config()
             writer = LLMWriter(world, LLMClient(cfg)) if cfg else None
             self.engine = Engine(self.entry, world, client_for(self.entry.name), mode="live", seed=self.seed,
@@ -207,7 +213,13 @@ class TaskRun:
                 "should_stop": lambda: world_stop.is_set() or self.stop.is_set(), "on_event": on_event},
                 name=f"world-{self.id}", daemon=True)
             thread.start()
-            time.sleep(2.0)  # the aimed events fire from t=1s: the world moves first, like a busy app would
+            # The aimed events fire from t=1s: the world moves first, like a busy app would. With heavy/all, wait
+            # until they have all fired, so the doer meets the changed world.
+            deadline = time.monotonic() + (240 if self.aim in ("heavy", "all") else 2.0)
+            time.sleep(2.0)
+            while self.aim in ("heavy", "all") and time.monotonic() < deadline and not self.stop.is_set() \
+                    and self.engine.extra_done < len(extra):
+                time.sleep(0.5)
         try:
             if self.doer == "agent":
                 out["agent"] = self._agent(client, label)

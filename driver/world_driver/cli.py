@@ -315,6 +315,15 @@ def reset(target: str, everything: bool) -> None:
 
 
 @main.command()
+@click.option("--port", type=int, default=8700, show_default=True)
+def dashboard(port: int) -> None:
+    """The local web dashboard: clones, sandboxes, worlds, tasks, FEATURES.md, runs and metrics (127.0.0.1 only)."""
+    from .dashboard.server import serve
+
+    serve(port)
+
+
+@main.command()
 @click.argument("clone")
 @click.option("--port", type=int, default=9080, show_default=True)
 def proxy(clone: str, port: int) -> None:
