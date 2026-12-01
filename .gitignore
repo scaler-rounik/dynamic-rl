@@ -1,0 +1,10 @@
+# Local state: never committed
+.env
+.venv/
+.sandboxes/
+.baselines/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
