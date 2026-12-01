@@ -40,7 +40,16 @@ def lit(value: Any) -> str:
         return "X'" + bytes(value).hex() + "'"
     if isinstance(value, (dict, list)):
         value = json.dumps(value, separators=(",", ":"), sort_keys=True)
-    return "'" + str(value).replace("'", "''") + "'"
+    text = str(value)
+    # SQLAlchemy text() reads ":word" as a bind parameter even inside a string, and its "\:" escape cannot express
+    # ":star:" (a colon right after the word). So such colons never appear in the SQL: char(58) joins them back.
+    parts = _BINDABLE.split(text)
+    if len(parts) == 1:
+        return "'" + text.replace("'", "''") + "'"
+    return "(" + " || char(58) || ".join("'" + x.replace("'", "''") + "'" for x in parts) + ")"
+
+
+_BINDABLE = re.compile(r"(?<![:\w]):(?=\w)")  # also after a backslash: "\\:x" must not become an escape
 
 
 def where(conditions: Mapping[str, Any]) -> str:

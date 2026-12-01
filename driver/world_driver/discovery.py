@@ -529,15 +529,28 @@ class Discovery:
             containers = self._containers(f)
             if not containers:
                 continue
-            mentions = next((n for n in sorted(self.facts.values(), key=lambda n: n.name)
-                             if f.name in n.fks.values() and n.owner_cols
-                             and n.name not in [f.name] + [c["membership"]["table"] for c in containers]), None)
+            def mention_score(n: TableFacts) -> float:
+                """A mentions table is named for mentions; otherwise the slimmest table that points at a message
+                and a person (activity feeds also point at messages, but are not who a message addresses)."""
+                return (3 if re.search(r"mention", n.name, re.I) else 0) - len(n.columns) / 100
+
+            mcands = [n for n in self.facts.values() if f.name in n.fks.values() and n.owner_cols
+                      and n.name not in [f.name] + [c["membership"]["table"] for c in containers]]
+            mentions = max(mcands, key=mention_score) if mcands else None
+            if mentions and mention_score(mentions) < 2:
+                mentions = None  # no table clearly about mentions: address by DM only
             params: dict[str, Any] = {"author": f.owner_cols[0], "author_table": f.owner_refs[f.owner_cols[0]],
                                       "text": text, "created": created, "containers": containers}
+            reacts = self._reactions(f)
+            if reacts:
+                params["reactions"] = reacts
             if mentions:
-                params["mentions"] = {"table": mentions.name,
-                                      "message": next(c for c, r in mentions.fks.items() if r == f.name),
-                                      "person": mentions.owner_cols[0]}
+                links = [c for c, r in mentions.fks.items() if r == f.name]
+                direct = [c for c in links if not re.search(r"parent|thread|root", c, re.I)]  # messageId, not parentMessageId
+                people = [c for c in mentions.owner_cols if re.search(r"mention|target|recipient|user|member", c, re.I)
+                          and not re.search(r"_by$|By$|author|actor|sender", c)]
+                params["mentions"] = {"table": mentions.name, "message": (direct or links)[0],
+                                      "person": (people or mentions.owner_cols)[0]}
             out.append({"name": f"talk:{f.name}", "kind": "talk", "table": f.name, "enabled": llm_on,
                         "_rank": (bool(mentions), f.rows),
                         "confidence": 0.6, "params": params,
@@ -546,6 +559,24 @@ class Discovery:
                                    + ("" if llm_on else "; off: no LLM configured (llm.yaml + key in .env)"))})
         out.sort(key=lambda p: p.pop("_rank"), reverse=True)  # one talk process: the main message table
         return out[:1]
+
+    def _reactions(self, f: TableFacts) -> dict[str, Any] | None:
+        """A table of short markers people put on a message (emoji reactions): FK to the message table, a person,
+        and a short low-variety value column. The values people use most become the choices for `react`."""
+        for r in sorted(self.facts.values(), key=lambda x: x.name):
+            if r.name == f.name or not r.owner_cols or not r.tracked:
+                continue
+            fk = next((c for c, ref in r.fks.items() if ref == f.name), None)
+            value = next((c.name for c in r.columns if c.name.lower() in ("value", "emoji", "reaction", "name", "code")
+                          and _is_text(c)), None)
+            if not fk or not value or self._text_columns(r):
+                continue
+            top = self.c.query(f"SELECT {ident(value)} AS v, count(*) AS n FROM {ident(r.name)} WHERE {ident(value)} IS NOT "
+                               f"NULL GROUP BY 1 ORDER BY n DESC, v LIMIT 12")
+            values = [t["v"] for t in top if isinstance(t["v"], str) and len(t["v"]) <= 40 and "\\" not in t["v"]]
+            if len(values) >= 2:
+                return {"table": r.name, "message": fk, "person": r.owner_cols[0], "value": value, "values": values}
+        return None
 
     def _growing(self, f: TableFacts) -> str | None:
         """The created-at column of a table that grows with other people's posts, else None."""

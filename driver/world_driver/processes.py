@@ -501,7 +501,8 @@ EXECUTORS = {"take": take, "cancel": set_values, "advance": set_values, "drift":
 
 def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> list[Any]:
     """Who a new message from the agent is addressed to: the other member of a two-person conversation,
-    and anyone it mentions. Only people other than the agent."""
+    and anyone it mentions. Only people other than the agent. (More than two mentioned = a broadcast, e.g. @channel:
+    the engine lets only a couple of them respond.)"""
     p = proc.get("params") or {}
     mine = {str(i) for i in ctx.agent_ids(p.get("author_table"))}
     out: list[Any] = []
@@ -526,8 +527,9 @@ def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> li
 
 
 def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: Outcome, message: dict[str, Any],
-         person: Any, llm: Any) -> dict[str, Any]:
-    """`person` answers the agent's `message`, seeing only the conversation they belong to (PARE)."""
+         person: Any, llm: Any, broadcast: bool = False) -> dict[str, Any]:
+    """`person` responds to the agent's `message` (reply, react, or nothing), seeing only the conversation they
+    belong to (PARE)."""
     p = proc.get("params") or {}
     table, text_col, author = proc["table"], p["text"], p["author"]
     created = p.get("created")
@@ -546,15 +548,25 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     w.author = f"world:{label}"
     from .llm import actor_prompt, parse_action
 
-    actions = {"reply": 'args {"text": "<your message>"}', "none": "args {} (do not answer)"}
+    reacts = p.get("reactions") or {}
+    actions = {"reply": 'args {"text": "<your message>"}'}
+    if reacts:
+        actions["react"] = 'args {"emoji": "<one of: ' + ", ".join(reacts["values"]) + '>"}'
+    actions["none"] = "args {} (do nothing)"
     system = actor_prompt(ctx.world, f"{names.get(person) or label}", now, actions,
                           persona="You are a member of this conversation at work.")
-    transcript = "\n".join(f"{names.get(r['a']) or r['a']}: {r['t']}" for r in reversed(convo))
-    user = f"The conversation you are in (oldest first):\n{transcript}\n\nThe last message is addressed to you."
+    transcript = "\n".join(f"{names.get(r['a']) or r['a']}: {_plain(r['t'])}" for r in reversed(convo))
+    who = ("The last message was sent to everyone in this conversation, you included." if broadcast
+           else "The last message is addressed to you.")
+    user = f"The conversation you are in (oldest first):\n{transcript}\n\n{who}"
     answer = parse_action(llm.client.complete(system, user, purpose=f"talk {proc['name']}"), list(actions))
     out.text["llm"] = {"action": (answer or {}).get("action"), "reason": (answer or {}).get("reason")}
-    if not answer or answer["action"] != "reply" or not str(answer["args"].get("text") or "").strip():
-        raise NoOp("chose not to answer" if answer else "no valid answer from the LLM: do nothing")
+    if not answer or answer["action"] == "none":
+        raise NoOp("chose not to respond" if answer else "no valid answer from the LLM: do nothing")
+    if answer["action"] == "react":
+        return _react(proc, ctx, w, now, out, message, person, str(answer["args"].get("emoji") or ""))
+    if not str(answer["args"].get("text") or "").strip():
+        raise NoOp("empty reply")
     row = {k: v for k, v in message.items() if not k.startswith("__")}
     for c in ctx.c.primary_key(table):
         row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
@@ -568,3 +580,59 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     out.text[text_col] = {"source": "llm", "value": row[text_col]}
     w.insert(table, row)
     return row
+
+
+def _plain(text: Any) -> str:
+    """Readable text from a stored body (rich-text JSON like {"ops": [{"insert": ...}]} included)."""
+    import json as _json
+
+    try:
+        parts: list[str] = []
+
+        def walk(x: Any) -> None:
+            if isinstance(x, str):
+                parts.append(x)
+            elif isinstance(x, dict):
+                if isinstance(x.get("mention"), dict):
+                    parts.append("@" + str(x["mention"].get("value", "")))
+                else:
+                    for v in x.values():
+                        walk(v)
+            elif isinstance(x, list):
+                for v in x:
+                    walk(v)
+
+        walk(_json.loads(text))
+        return "".join(parts).strip() or str(text)
+    except (ValueError, TypeError):
+        return str(text)
+
+
+def _react(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: Outcome, message: dict[str, Any],
+           person: Any, emoji: str) -> dict[str, Any]:
+    """Put a reaction on the agent's message: a copy of an existing reaction row, re-pointed at this message."""
+    spec = (proc.get("params") or {})["reactions"]
+    table = spec["table"]
+    if emoji not in spec["values"]:
+        emoji = spec["values"][0]
+    mpk = ctx.c.primary_key(proc["table"])[0]
+    if ctx.c.query(f"SELECT 1 AS x FROM {ident(table)} WHERE {ident(spec['message'])} = {lit(message[mpk])} AND "
+                   f"{ident(spec['person'])} = {lit(person)} AND {ident(spec['value'])} = {lit(emoji)} LIMIT 1"):
+        raise NoOp("already reacted that way")
+    sib = ctx.c.query(f"SELECT * FROM {ident(table)} ORDER BY rowid DESC LIMIT 1")
+    row: dict[str, Any] = dict(sib[0]) if sib else {}
+    fks = {f.column: f.ref_table for f in ctx.c.foreign_keys(table)}
+    for c in ctx.c.primary_key(table):
+        row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
+    for c in ctx.c.columns(table):
+        if CREATED.search(c.name):
+            row[c.name] = ctx.fmt(table, c.name, now)
+        elif c.name in fks and c.name not in (spec["message"], spec["person"]):
+            # other links follow the message (same workspace), or are cleared (no stray file link)
+            row[c.name] = message.get(c.name) if c.name in message else None
+    row[spec["message"]] = message[mpk]
+    row[spec["person"]] = person
+    row[spec["value"]] = emoji
+    out.text["reaction"] = {"source": "llm", "value": emoji}
+    w.insert(table, row)
+    return message

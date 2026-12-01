@@ -113,6 +113,7 @@ def test_talk_replies_to_dm_and_mention_seeing_only_their_conversation(chat, mon
     entry, client, _ = chat
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     monkeypatch.setattr(llm_mod, "load_config", lambda path=None: LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"))
+    monkeypatch.setattr(engine_mod, "SETTLE_S", 0.0)
     write_generated(entry, Discovery(entry, client).run())
     world = load_world(entry)
     assert world.process("talk:chat_messages")["enabled"] is True
@@ -137,3 +138,25 @@ def test_talk_replies_to_dm_and_mention_seeing_only_their_conversation(chat, mon
     assert "deploy is done" not in dm_prompt       # the DM partner cannot see the channel
     system = fake.calls[0][1]["messages"][0]["content"]
     assert "Never mention tasks, tests" in system and '"action"' in system
+
+
+def test_talk_can_react_instead_of_replying(chat, monkeypatch: pytest.MonkeyPatch):
+    entry, client, _ = chat
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setattr(llm_mod, "load_config", lambda path=None: LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"))
+    monkeypatch.setattr(engine_mod, "SETTLE_S", 0.0)
+    write_generated(entry, Discovery(entry, client).run())
+    world = load_world(entry)
+    reacts = world.process("talk:chat_messages")["params"]["reactions"]
+    assert reacts["table"] == "chat_reactions" and set(reacts["values"]) == {":tada:", ":eyes:"}
+    fake = FakeLLM('{"action": "react", "args": {"emoji": ":tada:"}, "reason": "they asked for a reaction"}')
+    writer = LLMWriter(world, LLMClient(LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"), transport=fake))
+    eng = Engine(entry, world, client, mode="episode", seed=4, duration=600, start=START, log=lambda _m: None,
+                 llm=writer)
+    client.execute("INSERT INTO chat_messages VALUES ('CM8', 'DM12', 1, 'react if you are in :wave:', '2026-07-23 14:00:00')")
+    eng._talk(0.0)
+    [rec] = eng._talk(10_000.0)
+    assert rec["status"] == "ok" and rec["text"]["reaction"]["value"] == ":tada:"
+    assert client.query("SELECT user_id, value FROM chat_reactions WHERE message_id = 'CM8'") == [
+        {"user_id": 2, "value": ":tada:"}]
+    assert "react" in fake.calls[0][1]["messages"][0]["content"]  # the choice was offered

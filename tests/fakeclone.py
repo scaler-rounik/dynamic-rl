@@ -95,6 +95,10 @@ CREATE TABLE chat_messages (id VARCHAR(16) PRIMARY KEY, conv_id VARCHAR(12) NOT 
   user_id INTEGER NOT NULL REFERENCES users(id), text TEXT NOT NULL, created_at DATETIME NOT NULL);
 CREATE TABLE chat_mentions (id INTEGER PRIMARY KEY, message_id VARCHAR(16) NOT NULL REFERENCES chat_messages(id),
   user_id INTEGER NOT NULL REFERENCES users(id));
+CREATE TABLE chat_reactions (id INTEGER PRIMARY KEY, message_id VARCHAR(16) NOT NULL REFERENCES chat_messages(id),
+  user_id INTEGER NOT NULL REFERENCES users(id), value VARCHAR(40) NOT NULL, created_at DATETIME NOT NULL);
+INSERT INTO chat_reactions VALUES (1, 'CM2', 1, ':tada:', '2026-07-22 09:31:00'), (2, 'CM2', 2, ':tada:', '2026-07-22 09:32:00'),
+  (3, 'CM4', 3, ':eyes:', '2026-07-22 10:01:00');
 INSERT INTO users VALUES (3, 'Third Person', '2026-07-03 10:00:00');
 INSERT INTO convs VALUES ('DM12', 'dm'), ('CGEN', 'general');
 INSERT INTO conv_members VALUES (1, 'DM12', 1), (2, 'DM12', 2), (3, 'CGEN', 1), (4, 'CGEN', 2), (5, 'CGEN', 3);
@@ -109,7 +113,7 @@ INSERT INTO chat_messages VALUES ('CM1', 'DM12', 2, 'are you joining the review 
 def add_chat(path: Path) -> Path:
     conn = sqlite3.connect(path)
     conn.executescript(CHAT)
-    for table in ("convs", "conv_members", "chat_messages", "chat_mentions"):
+    for table in ("convs", "conv_members", "chat_messages", "chat_mentions", "chat_reactions"):
         cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{table}")')]
         for op in ("INSERT", "UPDATE", "DELETE"):
             conn.executescript(trigger_sql(table, cols, op))

@@ -30,10 +30,23 @@ def test_escape_binds_only_touches_bind_like_colons():
     assert escape_binds("SELECT '12:30', 'x::y', 'http://h'") == "SELECT '12:30', 'x::y', 'http://h'"
 
 
+def test_colon_words_survive_the_sql_endpoint(client: CloneClient):
+    # Emoji codes and "x :word" text must be stored exactly, never with a stray backslash.
+    for text in [":star:", "\\:star:", "hi :wave: there", "a:b", "12:30", "x :ok", "::double", "note: yes"]:
+        client.execute(f"UPDATE messages SET body = {lit(text)} WHERE id = 'M1'")
+        assert client.scalar("SELECT body FROM messages WHERE id = 'M1'") == text
+
+
 def test_literals():
     assert lit(None) == "NULL" and lit(True) == "1" and lit(3) == "3" and lit(1.5) == "1.5"
     assert lit("it's") == "'it''s'"
-    assert lit({"b": 1, "a": [1]}) == "'{\"a\":[1],\"b\":1}'"
+    import sqlite3
+    conn = sqlite3.connect(":memory:")
+    assert conn.execute(f"SELECT {lit({'b': 1, 'a': [1]})}").fetchone()[0] == '{"a":[1],"b":1}'
+    for text in [":star:", "\\:x y", "x :ok", "it's :tada:"]:
+        sql = lit(text)
+        assert ":star" not in sql and ":ok" not in sql and ":x" not in sql  # nothing SQLAlchemy could bind
+        assert conn.execute(f"SELECT {sql}").fetchone()[0] == text
 
 
 def test_writer_labels_only_its_own_rows_and_revert_restores_everything(client: CloneClient, db: Path):

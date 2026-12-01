@@ -32,6 +32,7 @@ from .undo import Writer, revert
 from .world import World
 
 LIVE_WINDOW_S = 3600.0
+SETTLE_S = 3.0  # wait this long after an agent message before deciding who it addresses
 
 
 def parse_duration(text: str | None) -> float | None:
@@ -124,6 +125,7 @@ class Engine:
         self.talk_procs = [p for p in world.enabled() if p["kind"] == "talk"] if llm is not None else []
         self.talk_marker = self.start_marker
         self.pending_talk: list[dict[str, Any]] = []
+        self.to_address: list[dict[str, Any]] = []  # agent messages waiting a moment for their mention rows
         if record:
             stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
             base = f"{entry.name}-{mode}-s{self.seed}-{stamp}"
@@ -182,7 +184,8 @@ class Engine:
             if proc["kind"] == "talk":
                 if reply is None or self.llm is None:
                     raise NoOp("talk answers a message addressed to someone; it needs an LLM")
-                row = talk(proc, self.ctx, w, when, out, reply["message"], reply["person"], self.llm)
+                row = talk(proc, self.ctx, w, when, out, reply["message"], reply["person"], self.llm,
+                           broadcast=reply.get("broadcast", False))
             elif proc["kind"] not in EXECUTORS:
                 raise NoOp(f"{proc['kind']} runs only as a follow-up")
             else:
@@ -239,7 +242,10 @@ class Engine:
                          examples=examples, now=self.start + dt.timedelta(seconds=e["t"]))
 
     def _talk(self, elapsed: float) -> list[dict[str, Any]]:
-        """Queue replies to new agent messages addressed to someone; fire the replies that are due."""
+        """Queue responses to new agent messages addressed to someone; fire the responses that are due.
+
+        A message is looked at a few seconds after it appears, because an app may write its mention rows just after
+        the message. A broadcast (more than two people mentioned, e.g. @channel) gets at most two responders."""
         if not self.talk_procs:
             return []
         fresh = self.c.since(self.talk_marker)
@@ -250,16 +256,26 @@ class Engine:
                 continue
             for proc in self.talk_procs:
                 mine = {str(i) for i in self.ctx.agent_ids(proc["params"].get("author_table"))}
-                if ch.table != proc["table"] or str(ch.new.get(proc["params"]["author"])) not in mine:
-                    continue
-                for person in addressed(proc, self.ctx, ch.new):
-                    delay = _talk_delay(self.world.pack, self.ctx.rng(f"talk-delay:{proc['name']}"))
-                    self.pending_talk.append({"t": elapsed + delay, "proc": proc, "message": ch.new, "person": person,
-                                              "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
+                if ch.table == proc["table"] and str(ch.new.get(proc["params"]["author"])) in mine:
+                    self.to_address.append({"at": time.monotonic() + SETTLE_S, "proc": proc, "change": ch, "t": elapsed})
+        ready = [x for x in self.to_address if time.monotonic() >= x["at"] or self.instant]
+        self.to_address = [x for x in self.to_address if x not in ready]
+        for item in ready:
+            proc, ch = item["proc"], item["change"]
+            people = addressed(proc, self.ctx, ch.new)
+            broadcast = len(people) > 2
+            if broadcast:
+                rng = self.ctx.rng(f"talk-pick:{proc['name']}")
+                people = sorted(rng.sample(people, k=min(2, len(people))), key=str)
+            for person in people:
+                delay = _talk_delay(self.world.pack, self.ctx.rng(f"talk-delay:{proc['name']}"))
+                self.pending_talk.append({"t": elapsed + delay, "proc": proc, "message": ch.new, "person": person,
+                                          "broadcast": broadcast, "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
         due = sorted((x for x in self.pending_talk if x["t"] <= elapsed), key=lambda x: (x["t"], x["id"]))
         self.pending_talk = [x for x in self.pending_talk if x["t"] > elapsed]
         return [self.fire(x["proc"], self.start + dt.timedelta(seconds=x["t"]), x["id"], x["t"],
-                          reply={"message": x["message"], "person": x["person"]}) for x in due]
+                          reply={"message": x["message"], "person": x["person"], "broadcast": x["broadcast"]})
+                for x in due]
 
     # ── the run loop ───────────────────────────────────────────────────────
     def run(self, should_stop: Callable[[], bool] = lambda: False, on_event: Callable[[dict], None] | None = None,

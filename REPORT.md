@@ -94,6 +94,26 @@ What was wrong, and what changed:
   since a run began. Now `wd reset <run>` undoes only the world's changes by default; `--all` (an episode reset)
   also undoes people's changes and reports how many.
 
+### @channel and "please react" (same evening)
+
+The user's `@channel ... react to this message` in Acme `#general` got no response. Causes and fixes:
+- **Wrong mentions table:** talk discovery picked `activity_notifications` (first alphabetically) instead of
+  `mentions`, so @-mentions never addressed anyone; only DMs worked. It now prefers a table named for mentions and
+  its direct message link (`mentions.messageId` → `mentionedMemberId`).
+- **Timing race:** Slack writes mention rows just after the message. The engine now decides who is addressed 3 s
+  after an agent message.
+- **Broadcasts:** an @channel/@here (more than two people mentioned) gets at most two seeded responders, not
+  everyone.
+- **React action:** talk can now **reply, react, or do nothing**. React exists when a reaction-like table is found
+  (`reactions`: message link, person, short value); the choices are the 12 emojis people use most.
+- **Verified live:** "@channel quick check: please react with an emoji if you can make the 3pm demo". Two members
+  reacted 👀 (LLM decisions logged), and the chip showed "👀 2" on the open page with no reload.
+- **Driver bug found and fixed:** text with `:word:` (emoji codes) was stored with a stray backslash (`\:star:`).
+  SQLAlchemy reads `:word` in literals as a bind, and its `\:` escape cannot express `:star:`. Literals now spell
+  such colons as `char(58)`, exact through the real endpoint. 195 reactions and 175 activity rows in the Slack
+  sandbox had been corrupted by earlier undos; they were repaired (the original DB has none) without leaving
+  change-log noise. Zocdoc had none.
+
 ## No-key runs
 
 With the key blanked (`OPENAI_API_KEY=`, which the driver treats exactly like no key), via `scripts/nokey_check.sh`:
