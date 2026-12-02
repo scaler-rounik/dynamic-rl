@@ -467,9 +467,7 @@ def _member_author(proc: dict[str, Any], ctx: Context, sib: dict[str, Any], acto
         if value is None or mem.get("person_table") != actor.get("table"):
             continue
         mine = {str(i) for i in ctx.agent_ids(actor.get("table"))}
-        members = sorted((r["k"] for r in ctx.c.query(
-            f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
-            f"{lit(value)} LIMIT 500") if str(r["k"]) not in mine), key=str)
+        members = sorted((k for k in participants(ctx, proc["table"], cont, value) if str(k) not in mine), key=str)
         if not members:
             raise NoOp("nobody but the agent can post there")
         if key not in members:
@@ -532,6 +530,27 @@ EXECUTORS = {"take": take, "cancel": set_values, "advance": set_values, "drift":
              "arrival": arrival}
 
 
+def participants(ctx: Context, table: str, cont: dict[str, Any], value: Any, limit: int = 500) -> list[Any]:
+    """The people in one conversation/channel: its membership rows, plus anyone the container row itself points at
+    (a direct chat that stores its other person as `conversations.contact_id -> users` and has no member rows)."""
+    mem = cont.get("membership") or {}
+    people: list[Any] = []
+    if mem:
+        people = [r["k"] for r in ctx.c.query(
+            f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
+            f"{lit(value)} LIMIT {int(limit)}")]
+    fk = next((f for f in ctx.c.foreign_keys(table) if f.column == cont.get("column")), None)
+    if fk is not None and mem.get("person_table"):
+        cols = [f.column for f in ctx.c.foreign_keys(fk.ref_table) if f.ref_table == mem["person_table"]]
+        if cols:
+            row = ctx.c.query(f"SELECT {', '.join(ident(c) for c in cols)} FROM {ident(fk.ref_table)} WHERE "
+                              f"{ident(fk.ref_column or 'id')} = {lit(value)} LIMIT 1")
+            for c in cols:
+                if row and row[0].get(c) is not None and row[0][c] not in people:
+                    people.append(row[0][c])
+    return people
+
+
 def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> list[Any]:
     """Who a new message from the agent is addressed to: the other member of a two-person conversation,
     and anyone it mentions. Only people other than the agent. (More than two mentioned = a broadcast, e.g. @channel:
@@ -542,14 +561,12 @@ def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> li
     containers = p.get("containers") or ([{"column": p.get("container"), "membership": p.get("membership")}]
                                          if p.get("membership") else [])
     for cont in containers:
-        mem, value = cont.get("membership") or {}, message.get(cont.get("column"))
-        if not mem or value is None:
+        value = message.get(cont.get("column"))
+        if not cont.get("membership") or value is None:
             continue
-        members = [r["k"] for r in ctx.c.query(
-            f"SELECT {ident(mem['person'])} AS k FROM {ident(mem['table'])} WHERE {ident(mem['container'])} = "
-            f"{lit(value)} LIMIT 3")]
-        if len(members) == 2:
-            out += [m for m in members if str(m) not in mine]
+        others = [m for m in participants(ctx, proc["table"], cont, value, limit=3) if str(m) not in mine]
+        if len(others) == 1:  # the agent and one other person: a direct message to them
+            out += others
     men = p.get("mentions") or {}
     pk = ctx.c.primary_key(proc["table"])
     if men and pk:
@@ -600,19 +617,82 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
         return _react(proc, ctx, w, now, out, message, person, str(answer["args"].get("emoji") or ""))
     if not str(answer["args"].get("text") or "").strip():
         raise NoOp("empty reply")
-    row = {k: v for k, v in message.items() if not k.startswith("__")}
+    mine = {str(i) for i in ctx.agent_ids(people)}
+    # The reply is shaped like a message *someone else* wrote (an app may mark the agent's own as "outgoing").
+    row, same_convo = _reply_template(ctx, table, author, container, message, person, mine)
     for c in ctx.c.primary_key(table):
         row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
     for c in ctx.c.unique_columns(table) - set(ctx.c.primary_key(table)):
-        row[c] = ctx.new_unique(table, c, message.get(c), ctx.rng(f"id:{table}"))
-    for c in ctx.c.columns(table):
-        if CREATED.search(c.name) and parse_time(message.get(c.name)) is not None:
+        row[c] = ctx.new_unique(table, c, row.get(c), ctx.rng(f"id:{table}"))
+    stamp = row.get(created) if created else None
+    for c in ctx.c.columns(table):  # creation times, and columns holding the same instant (timestamp, received_at)
+        if (CREATED.search(c.name) or (stamp is not None and c.name != created and row.get(c.name) == stamp)) \
+                and parse_time(row.get(c.name)) is not None:
             row[c.name] = ctx.fmt(table, c.name, now)
+        elif READ_FLAG.match(c.name):
+            row[c.name] = 0
+    # Where the reply goes comes from the agent's message: its conversation/channel, thread, workspace. Other links
+    # (a quoted message, a file) are not carried over from a template found elsewhere.
+    where_cols = {c["column"] for c in containers if c.get("column")}
+    required = {c.name for c in ctx.c.columns(table) if c.notnull}
+    for fk in ctx.c.foreign_keys(table):
+        if fk.column in where_cols or re.search(r"workspace|team|org|tenant|guild|server|space", fk.column, re.I) \
+                or (fk.ref_table == table and re.search(r"parent|thread|root", fk.column, re.I)):
+            row[fk.column] = message.get(fk.column)
+        elif fk.column in required or fk.column == author:
+            continue  # a required link keeps the template's value
+        elif fk.ref_table == table or not same_convo:
+            row[fk.column] = None
     row[author] = person
     row[text_col] = str(answer["args"]["text"]).strip()
     out.text[text_col] = {"source": "llm", "value": row[text_col]}
     w.insert(table, row)
+    _bump_container(ctx, w, table, row, container, author, text_col, created, mine)
     return row
+
+
+def _reply_template(ctx: Context, table: str, author: str, container: str, message: dict[str, Any], person: Any,
+                    mine: set[str]) -> tuple[dict[str, Any], bool]:
+    """(row, from this conversation?): a plain message by someone other than the agent: the replier's own here,
+    else anyone's here, else anyone's in a conversation of the same kind. Of recent ones, the plainest (fewest
+    filled columns). Falls back to the agent's message itself."""
+    not_mine = f"{ident(author)} NOT IN {in_list(sorted(mine))}" if mine else "1"
+    here = f"{ident(container)} = {lit(message.get(container))}"
+    for cond, same in ((f"{ident(author)} = {lit(person)} AND {here}", True), (f"{not_mine} AND {here}", True),
+                       (f"{not_mine} AND {ident(container)} IS NOT NULL", False)):
+        rows = ctx.c.query(f"SELECT {ctx.c.readable(table)} FROM {ident(table)} WHERE {cond} "
+                           f"ORDER BY rowid DESC LIMIT 20")
+        if rows:
+            return dict(min(rows, key=lambda r: sum(v not in (None, "", 0, "[]", "{}") for v in r.values()))), same
+    return {k: v for k, v in message.items() if not k.startswith("__")}, True
+
+
+def _bump_container(ctx: Context, w: Writer, table: str, row: dict[str, Any], container: str, author: str,
+                    text_col: str, created: str | None, mine: set[str]) -> None:
+    """What an app does when a message arrives: the conversation's `last_message_*` preview columns follow it,
+    and its `unread_count` goes up for a message from someone else."""
+    fk = next((f for f in ctx.c.foreign_keys(table) if f.column == container), None)
+    if fk is None or fk.ref_table not in ctx.c.changelog_tables:
+        return
+    words = "|".join(sorted({re.escape(singular(table)), re.escape(singular(table).split("_")[-1])}))
+    sets: list[str] = []
+    for c in ctx.c.columns(fk.ref_table):
+        m = re.fullmatch(rf"last_?(?:{words})_?(\w+)", c.name, re.I)
+        if not m:
+            continue
+        suffix = m.group(1).lstrip("_")
+        if suffix in row:
+            sets.append(f"{ident(c.name)} = {lit(row[suffix])}")
+        elif suffix.lower() in ("text", "body", "preview", "content", "snippet"):
+            sets.append(f"{ident(c.name)} = {lit(row[text_col])}")
+        elif suffix.lower() in ("timestamp", "at", "time", "date") and created:
+            sets.append(f"{ident(c.name)} = {lit(row[created])}")
+    if any(c.name == "unread_count" for c in ctx.c.columns(fk.ref_table)) and str(row.get(author)) not in mine:
+        sets.append('"unread_count" = COALESCE("unread_count", 0) + 1')
+    rowids = ctx.c.rowids(fk.ref_table, f"{ident(fk.ref_column or 'id')} = {lit(row.get(container))}")
+    if sets and rowids:
+        w.run(f"UPDATE {ident(fk.ref_table)} SET {', '.join(sets)} WHERE rowid IN {in_list(rowids)}",
+              fk.ref_table, rowids)
 
 
 def _plain(text: Any) -> str:
