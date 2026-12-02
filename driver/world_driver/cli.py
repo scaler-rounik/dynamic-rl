@@ -171,8 +171,12 @@ def _event_line(rec: dict) -> str:
 @click.option("--unprotected", is_flag=True,
               help="Fully dynamic: ignore protected.json, so the world may change rows grader tasks use; the impact "
                    "on those tasks is written to the run's impact.json (see `wd impact`).")
+@click.option("--llm-text/--no-llm-text", default=None,
+              help="The LLM writes people's text (messages, reviews) to fit where it lands. Default: on for live runs "
+                   "when an LLM key is set, off for episodes.")
 def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: float, port: int | None,
-        start: str | None, instant: bool, quiet: bool, busy: float, reply_in: str | None, unprotected: bool) -> None:
+        start: str | None, instant: bool, quiet: bool, busy: float, reply_in: str | None, unprotected: bool,
+        llm_text: bool | None) -> None:
     """Run the world: live (always on) or episode (seeded, recorded, replayable)."""
     import json
     import signal
@@ -198,7 +202,7 @@ def run(clone: str, mode: str, seed: int | None, duration: str | None, speed: fl
     world = load_world(e)
     eng = Engine(e, world, client_for(clone), mode=mode, seed=seed, speed=speed, reply_in=window,
                  duration=parse_duration(duration), start=parse_anchor(start), instant=instant,
-                 llm=_llm_writer(world), log=click.echo, busy=busy, protect=not unprotected)
+                 llm=_llm_writer(world), log=click.echo, busy=busy, protect=not unprotected, llm_text=llm_text)
     stop = threading.Event()
     signal.signal(signal.SIGTERM, lambda *_a: stop.set())  # the dashboard stops runs with SIGTERM: finish cleanly
     if port:
@@ -262,7 +266,9 @@ def replay(run_id: str) -> None:
 @click.option("--where", "pin", default=None, help="Extra SQL condition on the target, e.g. \"provider_id = 2752\".")
 @click.option("--seed", type=int, default=None)
 @click.option("--unprotected", is_flag=True, help="Fully dynamic: may change rows grader tasks use.")
-def fire(clone: str, process: str, pin: str | None, seed: int | None, unprotected: bool) -> None:
+@click.option("--llm-text/--no-llm-text", default=True, show_default=True,
+              help="The LLM writes people's text (when a key is set).")
+def fire(clone: str, process: str, pin: str | None, seed: int | None, unprotected: bool, llm_text: bool) -> None:
     """Fire one event of a process now (for demos and tests)."""
     import copy
     import json
@@ -281,7 +287,7 @@ def fire(clone: str, process: str, pin: str | None, seed: int | None, unprotecte
         tgt["where"] = f"({tgt['where']}) AND ({pin})" if tgt.get("where") else pin
         tgt["pinned"] = True  # aimed by hand: not redirected to rows near the person
     eng = Engine(e, world, client_for(clone), mode="fire", seed=seed if seed is not None else int(time.time()),
-                 record=False, llm=_llm_writer(world), log=lambda _m: None, protect=not unprotected)
+                 record=False, llm=_llm_writer(world), log=lambda _m: None, protect=not unprotected, llm_text=llm_text)
     rec = eng.fire(proc, clone_now(world.clock, e), f"{process}#fire")
     log_dir = RUNS_DIR / f"{clone}-fire"
     log_dir.mkdir(parents=True, exist_ok=True)

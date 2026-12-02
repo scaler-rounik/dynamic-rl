@@ -474,6 +474,8 @@
       <h3 id="${p}-h" style="margin-top:0">Start a live world</h3>
       <label class="check"><input type="checkbox" name="unprotected" checked> Fully dynamic (ignore protected.json, track impact)</label>
       <p class="hint">On: the world may change rows that grader tasks use, and how close it came to each task is recorded. Off: those rows are protected.</p>
+      <label class="check"><input type="checkbox" name="llm_text" checked> LLM writes people's text (messages, reviews)</label>
+      <p class="hint">On: new messages, reviews and comments are written by the LLM to fit where they land (the chat so far, the doctor and the rating). Off: text is reused from the app's own data. Needs an LLM key; system notices stay templated.</p>
       <div class="fields section-gap">
         <div class="field"><label for="${p}-busy">Busy</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="1"></div>
         <div class="field"><label for="${p}-reply">Replies in (s)</label><input id="${p}-reply" name="reply_in" type="text" size="7" placeholder="3-8" pattern="[0-9.]+-[0-9.]+"></div>
@@ -486,7 +488,8 @@
   }
   function worldBody(form) {
     const fd = new FormData(form);
-    const body = { unprotected: form.elements.unprotected.checked, busy: Number(fd.get('busy')) || 1 };
+    const body = { unprotected: form.elements.unprotected.checked, busy: Number(fd.get('busy')) || 1,
+      llm_text: form.elements.llm_text ? form.elements.llm_text.checked : true };
     const r = String(fd.get('reply_in') || '').trim();
     if (r) body.reply_in = r;
     const s = String(fd.get('seed') || '').trim();

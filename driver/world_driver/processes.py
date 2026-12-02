@@ -473,6 +473,11 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         row[actor["name_column"]] = ctx.text.seed_reuse(table, actor["name_column"], ctx.rng(f"name:{proc['name']}"),
                                                         avoid=sib.get(actor["name_column"]))
     vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat()), "actor": out.actor, "now": now}
+    if (proc.get("text") or {}).get("source") == "llm" or ctx.text.prefer_llm:
+        if actor.get("column"):
+            _conversation_context(ctx, proc, table, row, actor, vars_)
+        if "conversation" not in vars_:
+            vars_.update(_row_context(ctx, table, row, (proc.get("text") or {}).get("columns") or []))
     children = _side_effects(params.get("children") or [], sib, pk, created, ctx)
     # Text comes from the same kind of place as where the row lands: a DM gets DM text, a channel channel text
     # (no "@channel" announcements in a DM), and only from what real people wrote.
@@ -512,6 +517,67 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         w.insert(spec["table"], copy)
         out.text.setdefault("_children", {"source": "copied", "value": []})["value"].append(spec["table"])
     return row
+
+
+def _conversation_context(ctx: Context, proc: dict[str, Any], table: str, row: dict[str, Any],
+                          actor: dict[str, Any], vars_: dict[str, Any]) -> None:
+    """For LLM-written text: who is writing, and the last messages of the conversation the new row lands in."""
+    people = actor.get("table")
+    vars_["author_name"] = (ctx.display_names_for(people, row.get(actor["column"])) if people else None) or out_label(
+        people, row.get(actor["column"]))
+    text_cols = (proc.get("text") or {}).get("columns") or []
+    created = (proc.get("params") or {}).get("created")
+    for cont in (proc.get("params") or {}).get("containers") or []:
+        value = row.get(cont["column"])
+        if value is None or not text_cols:
+            continue
+        poll_col = _poll_column(ctx, table)
+        extra = f", {ident(poll_col)} AS pl" if poll_col else ""
+        order = ident(created) if created else "rowid"
+        convo = ctx.c.query(f"SELECT {ident(actor['column'])} AS a, {ident(text_cols[0])} AS t{extra} FROM "
+                            f"{ident(table)} WHERE {ident(cont['column'])} = {lit(value)} ORDER BY {order} DESC, "
+                            f"rowid DESC LIMIT 10")
+        names: dict[Any, Any] = {}
+        lines = []
+        for r in reversed(convo):
+            if r["a"] not in names:
+                names[r["a"]] = (ctx.display_names_for(people, r["a"]) if people else None) or r["a"]
+            said = " ".join(x for x in (_plain(r["t"]) if r["t"] not in (None, "") else "",
+                                        _poll_text(r.get("pl"))) if x)
+            if said:
+                lines.append(f"{names[r['a']]}: {said}")
+        vars_["conversation"] = lines
+        return
+
+
+def _row_context(ctx: Context, table: str, row: dict[str, Any], text_cols: list[str]) -> dict[str, Any]:
+    """What a person writing this row knows: its short details (a review's rating) and what it is about (the
+    doctor's specialty), so LLM text fits the row."""
+    out: dict[str, Any] = {}
+    fk_cols = {f.column for f in ctx.c.foreign_keys(table)}
+    pk = set(ctx.c.primary_key(table))
+    for k, v in row.items():
+        if k in pk or k in fk_cols or k in text_cols or k.startswith("__") or CREATED.search(k):
+            continue
+        if isinstance(v, (int, float)) and not isinstance(v, bool) or (isinstance(v, str) and 0 < len(v) <= 40):
+            if parse_time(v) is None or isinstance(v, (int, float)) and abs(v) < 10 ** 6:
+                out[k] = v
+    for f in ctx.c.foreign_keys(table):
+        if row.get(f.column) is None:
+            continue
+        cols = [c.name for c in ctx.c.columns(f.ref_table)
+                if re.search(r"title|specialt|categor|type|kind|role|genre", c.name, re.I) and not c.pk]
+        if cols:
+            r = ctx.c.query(f"SELECT {', '.join(ident(c) for c in cols[:4])} FROM {ident(f.ref_table)} WHERE "
+                            f"{ident(f.ref_column or 'id')} = {lit(row[f.column])} LIMIT 1")
+            for c, v in (r[0] if r else {}).items():
+                if isinstance(v, str) and 0 < len(v) <= 60:
+                    out[f"{singular(f.ref_table)}_{c}"] = v
+    return out
+
+
+def out_label(table: str | None, key: Any) -> str:
+    return f"{singular(table or 'person')}-{key}"
 
 
 def _side_effects(specs: list[dict[str, Any]], sib: dict[str, Any], pk: list[str], created: str | None,

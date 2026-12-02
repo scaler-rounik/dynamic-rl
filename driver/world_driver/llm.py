@@ -201,12 +201,24 @@ class LLMWriter:
         if k in self.cache:
             return self.cache[k]
         actions = {"write": 'args {"text": "<the new text>"}', "none": "args {} (write nothing)"}
-        system = actor_prompt(self.world, ctx.get("actor") or "person", now or dt.datetime.now(dt.timezone.utc),
-                              actions)
+        when = now or dt.datetime.now(dt.timezone.utc)
         shown = "\n".join(f"- {e}" for e in (examples or [])[:3])
-        user = (f"Write the `{column}` of a new {table.rstrip('s')} you are posting now.\n"
-                f"Context: {json.dumps({k2: v for k2, v in ctx.items() if isinstance(v, (str, int, float))})}\n"
-                f"Recent ones by other people, for tone and length:\n{shown}")
+        if ctx.get("conversation") is not None:  # a message in a conversation: write the next one in it
+            system = actor_prompt(self.world, ctx.get("author_name") or ctx.get("actor") or "person", when, actions,
+                                  persona="You are a member of this conversation.")
+            history = "\n".join(ctx["conversation"]) or "(no messages yet)"
+            user = (f"The conversation you are in (oldest first):\n{history}\n\n"
+                    "Write the next message you send in it now: something you would naturally say at this point. "
+                    "Continue what is being discussed (answer, add, ask), or if it has gone quiet, bring up something "
+                    "small and ordinary. Do not repeat earlier messages. Match the others' tone and length.\n"
+                    f"Other short messages in this app, for style only:\n{shown}")
+        else:
+            system = actor_prompt(self.world, ctx.get("actor") or "person", when, actions)
+            user = (f"Write the `{column}` of a new {table.rstrip('s')} you are posting now.\n"
+                    f"Context: {json.dumps({k2: v for k2, v in ctx.items() if isinstance(v, (str, int, float))})}\n"
+                    "It must fit that context (for example its rating, and who or what it is about). "
+                    "Write something new, not a copy of the examples.\n"
+                    f"Recent ones by other people, for tone and length only:\n{shown}")
         answer = parse_action(self.client.complete(system, user, purpose=f"text {table}.{column}"), list(actions))
         text = (answer or {}).get("args", {}).get("text") if answer and answer["action"] == "write" else None
         if text:

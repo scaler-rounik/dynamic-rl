@@ -132,6 +132,13 @@ and the rows and pages it names exist.
 0.2 of the busiest hour) so a world is quiet at night but never dead. People answer direct messages, mentions, and
 messages to small groups (under 8 people: up to two of them), by replying, reacting or voting on a poll.
 
+**Where the LLM is used.** Timing, targets and row shapes are always scripted and seeded. The LLM (only with a key)
+decides how people answer the agent (reply, react, vote) and, with "LLM writes people's text" (`wd run --llm-text`,
+on by default for live worlds, off for episodes; a dashboard checkbox), writes the prose people post: a chat message
+sees the conversation so far and its author; another row sees its own details and what it is about (a review: the
+rating, the doctor and specialty). Codes, colours and system notices (templates) are never sent to the LLM; without a
+key, text is reused from the clone's own data.
+
 **A clone whose page does not build.** The dashboard also loads each running clone's web page (the API can answer
 while the page fails to build) and shows "page build error" with the message. `turbopack: true` in `clones.yaml`
 starts that sandbox with `next dev --turbopack` (same code, another bundler) for a clone whose own webpack dev build

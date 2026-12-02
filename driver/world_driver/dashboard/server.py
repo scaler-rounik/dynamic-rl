@@ -454,6 +454,7 @@ class Dashboard:
         cmd = [WD, "run", e.name, "--mode", "live", "--quiet", "--busy", str(float(body.get("busy") or 1))]
         if body.get("unprotected", True):
             cmd.append("--unprotected")
+        cmd.append("--llm-text" if body.get("llm_text", True) else "--no-llm-text")
         if body.get("reply_in"):
             cmd += ["--reply-in", str(body["reply_in"])]
         if body.get("seed") not in (None, ""):

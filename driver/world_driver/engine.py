@@ -105,7 +105,7 @@ class Engine:
                  llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
                  busy: float = 1.0, reply_in: tuple[float, float] | None = None, protect: bool = True,
                  extra: list[dict[str, Any]] | None = None, impact_tasks: list[str] | None = None,
-                 label: str | None = None):
+                 label: str | None = None, llm_text: bool | None = None):
         self.entry, self.world, self.c = entry, world, client
         # protect=False: fully dynamic. protected.json is not used to hold rows still; instead the impact on the
         # tasks it lists is tracked and written to impact.json. `extra` = additional scheduled events
@@ -131,6 +131,9 @@ class Engine:
         prot_data = json.loads(prot_path.read_text()) if prot_path.exists() else None
         protected = Protected(prot_data if protect else None, world.overrides.get("dynamic_tasks"))
         self.ctx = Context(client, world, self.seed, protected, lambda: clone_now(world.clock, entry), llm)
+        # "LLM writes people's text": default on for live worlds when an LLM is configured, off for episodes.
+        self.llm_text = bool(llm is not None and (llm_text if llm_text is not None else mode == "live"))
+        self.ctx.text.prefer_llm = self.llm_text
         self.impact: ImpactTracker | None = None
         if not protect or impact_tasks is not None:
             self.impact = ImpactTracker(client, TaskIndex((prot_data or {}).get("tasks") or {}, impact_tasks))
@@ -178,6 +181,7 @@ class Engine:
             "baselines_sha256": hashlib.sha256(b"".join(p.read_bytes() for p in baselines)).hexdigest(),
             "processes": {n: r for n, r in rates(self.world, self.busy).items()}, "busy": self.busy,
             "reply_in": self.reply_in, "protect": self.protect, "extra_events": len(self.extra),
+            "llm_text": getattr(self, "llm_text", False),
             "followers": {k: [p["name"] for p in v] for k, v in self.followers.items()},
             "started_wall": dt.datetime.now(UTC).isoformat(),
             **extra,

@@ -17,6 +17,7 @@ class TextSource:
         self.c = client
         self.pack = pack
         self.llm = llm
+        self.prefer_llm = False  # "LLM writes people's text": prose columns use the LLM even when set to seed_reuse
         self._counts: dict[tuple[str, str, str], int] = {}
 
     def seed_reuse(self, table: str, column: str, rng: random.Random, avoid: Any = None,
@@ -51,6 +52,8 @@ class TextSource:
               avoid: Any = None, where: str | None = None) -> tuple[Any, str]:
         """(value, how) for one text column, by the process's text source with fallbacks."""
         source = spec.get("source") or (self.pack.get("text") or {}).get("source") or "seed_reuse"
+        if self.prefer_llm and source == "seed_reuse" and _prose(avoid):
+            source = "llm"  # people's prose (a message, a review); codes, colours and system templates stay as they are
         if source == "llm" and self.llm is not None:
             examples = [str(self.seed_reuse(table, column, random.Random(f"ex:{table}:{column}:{i}"), where=where))
                         for i in range(3)]
@@ -63,3 +66,11 @@ class TextSource:
             if out:
                 return out, "template"
         return self.seed_reuse(table, column, rng, avoid, where), "seed_reuse"
+
+
+def _prose(value: Any) -> bool:
+    """Text a person writes: several words, not a code, colour, path or JSON."""
+    if not isinstance(value, str):
+        return False
+    v = value.strip()
+    return len(v) >= 8 and " " in v and not v.startswith(("{", "[", "#", "/", "http")) and "\n{" not in v

@@ -148,3 +148,31 @@ def test_night_is_quiet_but_never_dead():
     assert 15 <= len(events) <= 120   # ~0.2 of the peak rate instead of nothing
     world.pack["activity_floor"] = 0.0
     assert build_schedule(world, 7, start, 0, 6 * 3600) == []
+
+
+def test_llm_writes_the_next_message_of_the_conversation_and_only_prose(direct):
+    import random
+
+    from world_driver.processes import _conversation_context
+
+    eng, client, world = direct
+    proc = {"name": "arrival:dm_messages", "kind": "arrival", "table": "dm_messages",
+            "text": {"source": "seed_reuse", "columns": ["body"]},
+            "params": {"created": "sent_at", "containers": PROC["params"]["containers"]}}
+    vars_: dict = {}
+    _conversation_context(eng.ctx, proc, "dm_messages", {"conversation_id": "D2", "author_id": 2},
+                          {"table": "users", "column": "author_id"}, vars_)
+    assert vars_["conversation"][-1].endswith(": bye") and vars_["author_name"]
+    fake = FakeLLM('{"action": "write", "args": {"text": "see you tomorrow then"}}')
+    writer = LLMWriter(world, LLMClient(LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"), transport=fake))
+    writer.seed, writer.event_id = 1, "e1"
+    eng.ctx.text.llm, eng.ctx.text.prefer_llm = writer, True
+    out = eng.ctx.text.write({"source": "seed_reuse"}, "dm_messages", "body", {**vars_, "now": START},
+                             random.Random(1), avoid="see you there")
+    assert out == ("see you tomorrow then", "llm")
+    prompt = fake.calls[0][1]["messages"][1]["content"]
+    assert ": bye" in prompt and "Write the next message" in prompt
+    # a code is not prose: it is reused, never sent to the LLM
+    assert eng.ctx.text.write({"source": "seed_reuse"}, "dm_messages", "type", {}, random.Random(1),
+                              avoid="incoming")[1] == "seed_reuse"
+    assert len(fake.calls) == 1
