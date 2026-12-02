@@ -14,9 +14,11 @@ from world_driver import llm as llm_mod
 from world_driver import registry
 from world_driver.client import CloneClient, LocalTransport
 from world_driver.discovery import Discovery
-from world_driver.engine import Engine
+from types import SimpleNamespace
+
+from world_driver.engine import Engine, build_schedule
 from world_driver.llm import LLMClient, LLMConfig, LLMWriter
-from world_driver.processes import Outcome, addressed, talk
+from world_driver.processes import Outcome, addressed, addressing, talk
 from world_driver.registry import CloneEntry
 from world_driver.undo import Writer
 from world_driver.world import load_world, write_generated
@@ -32,12 +34,14 @@ CREATE TABLE conversations (id VARCHAR(12) PRIMARY KEY, type TEXT, contact_id IN
 CREATE TABLE conversation_members (id INTEGER PRIMARY KEY, conversation_id VARCHAR(12) NOT NULL REFERENCES conversations(id),
   user_id INTEGER NOT NULL REFERENCES users(id));
 CREATE TABLE dm_messages (id VARCHAR(16) PRIMARY KEY, conversation_id VARCHAR(12) NOT NULL REFERENCES conversations(id),
-  author_id INTEGER NOT NULL REFERENCES users(id), type TEXT NOT NULL, body TEXT NOT NULL, timestamp INTEGER,
-  sent_at INTEGER NOT NULL, received_at INTEGER, quote_message_id VARCHAR(16) REFERENCES dm_messages(id));
+  author_id INTEGER NOT NULL REFERENCES users(id), type TEXT NOT NULL, body TEXT, timestamp INTEGER,
+  sent_at INTEGER NOT NULL, received_at INTEGER, quote_message_id VARCHAR(16) REFERENCES dm_messages(id), poll TEXT);
 INSERT INTO conversations VALUES ('D2', 'direct', 2, 'see you', 1784800000000, 2, 0), ('G1', 'group', NULL, NULL, NULL, NULL, 0);
 INSERT INTO conversation_members VALUES (1, 'G1', 1), (2, 'G1', 2), (3, 'G1', 3);
-INSERT INTO dm_messages VALUES ('M1', 'D2', 2, 'incoming', 'see you', 1784800000000, 1784800000000, 1784800000000, NULL),
-  ('M2', 'D2', 1, 'outgoing', 'bye', 1784800060000, 1784800060000, 1784800060000, 'M1');
+INSERT INTO dm_messages VALUES ('M1', 'D2', 2, 'incoming', 'see you', 1784800000000, 1784800000000, 1784800000000, NULL, NULL),
+  ('M2', 'D2', 1, 'outgoing', 'bye', 1784800060000, 1784800060000, 1784800060000, 'M1', NULL),
+  ('M0', 'G1', 3, 'incoming', NULL, 1784700000000, 1784700000000, 1784700000000, NULL,
+   '{"question": "Lunch?", "options": ["yes", "no"], "allow_multiple": false, "votes": [{"from_id": 2, "from_name": "B", "option_indexes": [0], "voted_at": 1784700001000}], "terminated_at": null}');
 """
 PROC = {"name": "talk:dm_messages", "kind": "talk", "table": "dm_messages", "enabled": True,
         "params": {"author": "author_id", "author_table": "users", "text": "body", "created": "sent_at",
@@ -76,11 +80,11 @@ def direct(tmp_path: Path, fake_repo: Path, monkeypatch: pytest.MonkeyPatch):  #
 def test_direct_chat_without_member_rows_is_addressed_and_answered_like_an_incoming_message(direct):
     eng, client, world = direct
     client.execute("INSERT INTO dm_messages VALUES ('M3', 'D2', 1, 'outgoing', 'how are you?', 1784890000000, "
-                   "1784890000000, 1784890000000, 'M1')")
+                   "1784890000000, 1784890000000, 'M1', NULL)")
     msg = client.query("SELECT * FROM dm_messages WHERE id = 'M3'")[0]
     assert addressed(PROC, eng.ctx, msg) == [2]            # the conversation row's contact, no member rows
     group_msg = {**msg, "conversation_id": "G1"}
-    assert addressed(PROC, eng.ctx, group_msg) == []       # three people: not a direct message
+    assert addressing(PROC, eng.ctx, group_msg) == ([2, 3], "group")  # a small group: its members may respond
 
     fake = FakeLLM('{"action": "reply", "args": {"text": "doing well, you?"}, "reason": "asked"}')
     writer = LLMWriter(world, LLMClient(LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"), transport=fake))
@@ -95,3 +99,52 @@ def test_direct_chat_without_member_rows_is_addressed_and_answered_like_an_incom
     convo = client.query("SELECT * FROM conversations WHERE id = 'D2'")[0]
     assert convo["last_message_text"] == "doing well, you?" and convo["last_message_author_id"] == 2
     assert convo["last_message_timestamp"] == got["sent_at"] and convo["unread_count"] == 1
+
+
+def test_group_poll_gets_a_vote_shaped_like_the_stored_ones(direct):
+    eng, client, world = direct
+    poll = ('{"question": "react to this", "options": ["A", "B"], "allow_multiple": true, "votes": '
+            '[{"from_id": 1, "from_name": "You", "option_indexes": [0], "voted_at": 1784890000000}], "terminated_at": null}')
+    client.execute("INSERT INTO dm_messages VALUES ('P1', 'G1', 1, 'outgoing', NULL, 1784890000000, 1784890000000, "
+                   f"1784890000000, NULL, '{poll}')")
+    msg = client.query("SELECT * FROM dm_messages WHERE id = 'P1'")[0]
+    assert addressing(PROC, eng.ctx, msg) == ([2, 3], "group")
+    fake = FakeLLM('{"action": "vote", "args": {"choices": [2]}, "reason": "I like B"}')
+    writer = LLMWriter(world, LLMClient(LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"), transport=fake))
+    w = Writer(client, "world:user-3")
+    talk(PROC, eng.ctx, w, START, Outcome(), msg, 3, writer, broadcast=True)
+    w.finish()
+    prompt = fake.calls[0][1]["messages"][1]["content"]
+    assert "[poll: react to this | options: 1) A; 2) B" in prompt and '"vote"' in fake.calls[0][1]["messages"][0]["content"]
+    import json
+    votes = json.loads(client.scalar("SELECT poll FROM dm_messages WHERE id = 'P1'"))["votes"]
+    assert len(votes) == 2 and votes[1]["from_id"] == 3 and votes[1]["option_indexes"] == [1]
+    assert votes[1]["voted_at"] > 10 ** 12 and isinstance(votes[1]["from_name"], str)
+    assert client.scalar("SELECT COUNT(*) FROM dm_messages WHERE conversation_id = 'G1'") == 2  # a vote, no new message
+
+
+def test_closed_poll_offers_no_vote(direct):
+    eng, client, world = direct
+    poll = '{"question": "q", "options": ["A"], "votes": [], "terminated_at": 1784890000000}'
+    client.execute("INSERT INTO dm_messages VALUES ('P2', 'G1', 1, 'outgoing', NULL, 1784890000000, 1784890000000, "
+                   f"1784890000000, NULL, '{poll}')")
+    msg = client.query("SELECT * FROM dm_messages WHERE id = 'P2'")[0]
+    fake = FakeLLM('{"action": "none", "args": {}, "reason": "-"}')
+    writer = LLMWriter(world, LLMClient(LLMConfig("openai", "m", "https://x/v1", "OPENAI_API_KEY"), transport=fake))
+    try:
+        talk(PROC, eng.ctx, Writer(client, "world:user-3"), START, Outcome(), msg, 3, writer, broadcast=True)
+    except Exception:
+        pass
+    assert '"vote"' not in fake.calls[0][1]["messages"][0]["content"]
+
+
+def test_night_is_quiet_but_never_dead():
+    proc = {"name": "arrival:x", "kind": "arrival", "table": "x"}
+    night = [0.0] * 6 + [1.0] * 18  # nobody at all from 00:00 to 06:00
+    world = SimpleNamespace(pack={"activity": night, "rates": {"arrival": 60}, "timezone_offset_hours": 0},
+                            enabled=lambda: [proc], generated={})
+    start = dt.datetime(2026, 7, 23, 0, 0, tzinfo=dt.timezone.utc)
+    events = build_schedule(world, 7, start, 0, 6 * 3600)
+    assert 15 <= len(events) <= 120   # ~0.2 of the peak rate instead of nothing
+    world.pack["activity_floor"] = 0.0
+    assert build_schedule(world, 7, start, 0, 6 * 3600) == []

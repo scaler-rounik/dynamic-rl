@@ -128,6 +128,10 @@ sandbox's data (`partial`, `data-mismatch`).
 writes one task per feature in the clones' format; each is checked: the grader compiles, does not already pass,
 and the rows and pages it names exist.
 
+**Activity.** Each pack has a 24-hour activity curve in its own timezone, with a floor (`activity_floor`, default
+0.2 of the busiest hour) so a world is quiet at night but never dead. People answer direct messages, mentions, and
+messages to small groups (under 8 people: up to two of them), by replying, reacting or voting on a poll.
+
 **A clone whose page does not build.** The dashboard also loads each running clone's web page (the API can answer
 while the page fails to build) and shows "page build error" with the message. `turbopack: true` in `clones.yaml`
 starts that sandbox with `next dev --turbopack` (same code, another bundler) for a clone whose own webpack dev build

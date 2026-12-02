@@ -411,11 +411,12 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         free = [c for c in group if c not in fk_cols and c not in pk and sib.get(c) is not None]
         if free:
             row[free[-1]] = ctx.new_unique(table, free[-1], sib.get(free[-1]), ctx.rng(f"id:{table}"))
+    twins = _time_twins(ctx, table, created)
     for c in ctx.c.columns(table):
         v = sib.get(c.name)
         if c.name in pk or v is None:
             continue
-        if CREATED.search(c.name) and parse_time(v) is not None:
+        if (CREATED.search(c.name) or c.name in twins) and parse_time(v) is not None:
             row[c.name] = ctx.fmt(table, c.name, now)
         elif isinstance(v, str) and sib_created is not None:
             pattern = label_pattern(v, sib_created)
@@ -442,6 +443,12 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         out.text[c] = {"source": how, "value": row[c]}
     w.insert(table, row)
     _bump_counters(table, row, ctx, w)
+    text_cols = (proc.get("text") or {}).get("columns") or []
+    for cont in conts:
+        if row.get(cont["column"]) is not None and actor.get("column") and text_cols:
+            mine = {str(i) for i in ctx.agent_ids(actor.get("table"))}
+            _bump_container(ctx, w, table, row, cont["column"], actor["column"], text_cols[0], created, mine)
+            break
     old_author = sib.get(actor.get("column")) if actor.get("column") else None
     for spec, child in children:
         copy = {k: v for k, v in child.items() if not k.startswith("__")}
@@ -572,29 +579,46 @@ def participants(ctx: Context, table: str, cont: dict[str, Any], value: Any, lim
     return people
 
 
-def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> list[Any]:
-    """Who a new message from the agent is addressed to: the other member of a two-person conversation,
-    and anyone it mentions. Only people other than the agent. (More than two mentioned = a broadcast, e.g. @channel:
-    the engine lets only a couple of them respond.)"""
+SMALL_GROUP = 8  # in a group this small, people answer messages to the group; in bigger channels, only mentions
+
+
+def addressing(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> tuple[list[Any], str]:
+    """(people, how) a new message from the agent reaches: "direct" (the other person of a two-person
+    conversation), "mention" (people it mentions; more than two = a broadcast such as @channel), "group" (everyone
+    in a small group: a couple of them may respond), or "none". Only people other than the agent."""
     p = proc.get("params") or {}
     mine = {str(i) for i in ctx.agent_ids(p.get("author_table"))}
-    out: list[Any] = []
     containers = p.get("containers") or ([{"column": p.get("container"), "membership": p.get("membership")}]
                                          if p.get("membership") else [])
+    direct: list[Any] = []
+    group: list[Any] = []
     for cont in containers:
         value = message.get(cont.get("column"))
         if not cont.get("membership") or value is None:
             continue
-        others = [m for m in participants(ctx, proc["table"], cont, value, limit=3) if str(m) not in mine]
+        others = [m for m in participants(ctx, proc["table"], cont, value, limit=SMALL_GROUP + 2)
+                  if str(m) not in mine]
         if len(others) == 1:  # the agent and one other person: a direct message to them
-            out += others
+            direct += others
+        elif 1 < len(others) < SMALL_GROUP:
+            group += others
+    mentioned: list[Any] = []
     men = p.get("mentions") or {}
     pk = ctx.c.primary_key(proc["table"])
     if men and pk:
-        out += [r["k"] for r in ctx.c.query(
+        mentioned = [r["k"] for r in ctx.c.query(
             f"SELECT {ident(men['person'])} AS k FROM {ident(men['table'])} WHERE {ident(men['message'])} = "
             f"{lit(message.get(pk[0]))}") if str(r["k"]) not in mine]
-    return sorted(set(out), key=str)
+    if direct or mentioned:
+        return sorted(set(direct + mentioned), key=str), "direct" if direct and not mentioned else "mention"
+    if group:
+        return sorted(set(group), key=str), "group"
+    return [], "none"
+
+
+def addressed(proc: dict[str, Any], ctx: Context, message: dict[str, Any]) -> list[Any]:
+    """Who a new message from the agent is addressed to (see `addressing`)."""
+    return addressing(proc, ctx, message)[0]
 
 
 def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: Outcome, message: dict[str, Any],
@@ -609,7 +633,9 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     if container is None:
         raise NoOp("the message is in no known conversation")
     order = ident(created) if created else "rowid"
-    convo = ctx.c.query(f"SELECT {ident(author)} AS a, {ident(text_col)} AS t FROM {ident(table)} WHERE "
+    poll_col = _poll_column(ctx, table)
+    extra = f", {ident(poll_col)} AS pl" if poll_col else ""
+    convo = ctx.c.query(f"SELECT {ident(author)} AS a, {ident(text_col)} AS t{extra} FROM {ident(table)} WHERE "
                         f"{ident(container)} = {lit(message.get(container))} ORDER BY {order} DESC, rowid DESC LIMIT 12")
     people = p.get("author_table") or (ctx.world.agent or {}).get("table")
     names = {r["a"]: ctx.display_names_for(people, r["a"]) for r in convo if people}
@@ -623,19 +649,38 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     actions = {"reply": 'args {"text": "<your message>"}'}
     if reacts:
         actions["react"] = 'args {"emoji": "<one of: ' + ", ".join(reacts["values"]) + '>"}'
+    poll = None
+    if poll_col and message.get(poll_col):
+        pk = ctx.c.primary_key(table)  # read it now: others may have voted since the message was sent
+        fresh = ctx.c.scalar(f"SELECT {ident(poll_col)} FROM {ident(table)} WHERE {ident(pk[0])} = "
+                             f"{lit(message.get(pk[0]))}") if pk else message.get(poll_col)
+        poll = _poll(fresh)
+    if poll and poll["open"] and not any(str(_voter(v)) == str(person) for v in poll["votes"]):
+        actions["vote"] = ('args {"choices": [<option numbers from the poll, 1-based>]} (' +
+                           ("one or more" if poll["multiple"] else "exactly one") + ")")
     actions["none"] = "args {} (do nothing)"
     system = actor_prompt(ctx.world, f"{names.get(person) or label}", now, actions,
-                          persona="You are a member of this conversation at work.")
-    transcript = "\n".join(f"{names.get(r['a']) or r['a']}: {_plain(r['t'])}" for r in reversed(convo))
+                          persona="You are a member of this conversation.")
+    transcript = "\n".join(f"{names.get(r['a']) or r['a']}: " + " ".join(
+        x for x in (_plain(r["t"]) if r["t"] not in (None, "") else "", _poll_text(r.get("pl"))) if x)
+        for r in reversed(convo))
     who = ("The last message was sent to everyone in this conversation, you included." if broadcast
            else "The last message is addressed to you.")
-    user = f"The conversation you are in (oldest first):\n{transcript}\n\n{who}"
+    if "vote" in actions:
+        who += " It is a poll: people answer a poll by voting (action \"vote\"), not by writing their choice."
+    said = " ".join(x for x in (_plain(message.get(text_col)) if message.get(text_col) not in (None, "") else "",
+                                 _poll_text(message.get(poll_col)) if poll_col else "") if x)
+    user = (f"The conversation you are in (oldest first):\n{transcript}\n\n{who}\n"
+            f"Respond to that last message only: {said!r} (not to older topics).")
     answer = parse_action(llm.client.complete(system, user, purpose=f"talk {proc['name']}"), list(actions))
     out.text["llm"] = {"action": (answer or {}).get("action"), "reason": (answer or {}).get("reason")}
     if not answer or answer["action"] == "none":
         raise NoOp("chose not to respond" if answer else "no valid answer from the LLM: do nothing")
     if answer["action"] == "react":
         return _react(proc, ctx, w, now, out, message, person, str(answer["args"].get("emoji") or ""))
+    if answer["action"] == "vote" and poll and poll_col:
+        return _vote(ctx, w, now, out, table, poll_col, poll, message, person, people,
+                     answer["args"].get("choices") or [])
     if not str(answer["args"].get("text") or "").strip():
         raise NoOp("empty reply")
     mine = {str(i) for i in ctx.agent_ids(people)}
@@ -645,10 +690,9 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
         row[c] = ctx.new_key(table, c, ctx.rng(f"id:{table}"))
     for c in ctx.c.unique_columns(table) - set(ctx.c.primary_key(table)):
         row[c] = ctx.new_unique(table, c, row.get(c), ctx.rng(f"id:{table}"))
-    stamp = row.get(created) if created else None
+    twins = _time_twins(ctx, table, created)
     for c in ctx.c.columns(table):  # creation times, and columns holding the same instant (timestamp, received_at)
-        if (CREATED.search(c.name) or (stamp is not None and c.name != created and row.get(c.name) == stamp)) \
-                and parse_time(row.get(c.name)) is not None:
+        if (CREATED.search(c.name) or c.name in twins) and parse_time(row.get(c.name)) is not None:
             row[c.name] = ctx.fmt(table, c.name, now)
         elif READ_FLAG.match(c.name):
             row[c.name] = 0
@@ -672,12 +716,147 @@ def talk(proc: dict[str, Any], ctx: Context, w: Writer, now: dt.datetime, out: O
     return row
 
 
+# ── polls stored as JSON on a message: {"question", "options": [...], "votes": [{...}, ...]} ─────────────────
+
+_POLL_COLS: dict[tuple[int, str], str | None] = {}
+_OPTIONS, _VOTES = ("options", "choices", "answers"), ("votes", "responses", "ballots")
+
+
+def _poll_column(ctx: Context, table: str) -> str | None:
+    """The text column of `table` that holds polls (JSON with an options list and a votes list), if any."""
+    key = (id(ctx.c), table)
+    if key not in _POLL_COLS:
+        found = None
+        for c in ctx.c.columns(table):
+            if c.type in ("BLOB", "BYTEA") or c.pk:
+                continue
+            like = " OR ".join(f"({ident(c.name)} LIKE {lit(f'%\"{o}\"%')} AND {ident(c.name)} LIKE {lit(f'%\"{v}\"%')})"
+                               for o in _OPTIONS for v in _VOTES)
+            if ctx.c.scalar(f"SELECT 1 FROM {ident(table)} WHERE {like} LIMIT 1"):
+                found = c.name
+                break
+        _POLL_COLS[key] = found
+    return _POLL_COLS[key]
+
+
+def _poll(value: Any) -> dict[str, Any] | None:
+    import json as _json
+
+    try:
+        data = _json.loads(value) if isinstance(value, str) else value
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    ok = next((k for k in _OPTIONS if isinstance(data.get(k), list)), None)
+    vk = next((k for k in _VOTES if isinstance(data.get(k), list)), None)
+    if not ok or not vk:
+        return None
+    closed = any(data.get(k) for k in ("terminated_at", "closed_at", "ended_at", "closed", "is_closed"))
+    multiple = bool(data.get("allow_multiple") or data.get("multiple") or data.get("allow_multiple_answers"))
+    return {"data": data, "options_key": ok, "votes_key": vk, "options": data[ok], "votes": data[vk],
+            "question": data.get("question") or data.get("title") or "", "open": not closed, "multiple": multiple}
+
+
+def _voter(vote: Any) -> Any:
+    if not isinstance(vote, dict):
+        return None
+    return next((v for k, v in vote.items() if re.search(r"(^|_)(from|user|voter|member|author)(_?id)?$|_id$", k)
+                 and not re.search(r"name", k)), None)
+
+
+def _poll_text(value: Any) -> str:
+    poll = _poll(value)
+    if not poll:
+        return ""
+    opts = "; ".join(f"{i + 1}) {o if not isinstance(o, dict) else (o.get('text') or o.get('label') or o)}"
+                     for i, o in enumerate(poll["options"]))
+    return (f"[poll: {poll['question']} | options: {opts} | {len(poll['votes'])} vote(s) so far"
+            f"{'' if poll['open'] else ' | closed'}]")
+
+
+def _vote(ctx: Context, w: Writer, now: dt.datetime, out: Outcome, table: str, poll_col: str, poll: dict[str, Any],
+          message: dict[str, Any], person: Any, people: str | None, choices: list[Any]) -> dict[str, Any]:
+    """Add `person`'s vote to the poll, shaped like the votes already stored (this poll's, else another one's)."""
+    import json as _json
+
+    n = len(poll["options"])
+    idx = sorted({int(c) - 1 for c in choices if str(c).strip().lstrip("-").isdigit() and 1 <= int(c) <= n})
+    if not idx:
+        raise NoOp("no valid poll option chosen")
+    if not poll["multiple"]:
+        idx = idx[:1]
+    sample = next((v for v in poll["votes"] if isinstance(v, dict)), None)
+    if sample is None:
+        for r in ctx.c.query(f"SELECT {ident(poll_col)} AS v FROM {ident(table)} WHERE {ident(poll_col)} LIKE "
+                             f"{lit('%' + poll['votes_key'] + '%')} ORDER BY rowid DESC LIMIT 50"):
+            other = _poll(r["v"])
+            sample = next((v for v in (other or {}).get("votes") or [] if isinstance(v, dict)), None)
+            if sample:
+                break
+    if sample is None:
+        raise NoOp("no stored vote to learn the vote format from")
+    vote: dict[str, Any] = {}
+    for k, v in sample.items():
+        if re.search(r"name", k, re.I):
+            vote[k] = ctx.display_names_for(people, person) if people else str(person)
+        elif re.search(r"(^|_)(at|time|date)$|timestamp|voted", k, re.I):
+            ts = now.timestamp()
+            vote[k] = (int(ts * 1000) if isinstance(v, int) and v > 10 ** 11 else int(ts) if isinstance(v, (int, float))
+                       else now.isoformat())
+        elif isinstance(v, list) or re.search(r"option|choice|index|answer", k, re.I):
+            picked = [poll["options"][i] for i in idx] if (isinstance(v, list) and v and isinstance(v[0], str)) else idx
+            vote[k] = picked if isinstance(v, list) else picked[0]
+        elif re.search(r"(^|_)(from|user|voter|member|author)(_?id)?$|_id$", k, re.I):
+            vote[k] = person
+        else:
+            vote[k] = v
+    data = poll["data"]
+    data[poll["votes_key"]] = list(poll["votes"]) + [vote]
+    pk = ctx.c.primary_key(table)
+    rowids = ctx.c.rowids(table, f"{ident(pk[0])} = {lit(message.get(pk[0]))}") if pk else []
+    if not rowids:
+        raise NoOp("the poll's message is gone")
+    w.run(f"UPDATE {ident(table)} SET {ident(poll_col)} = {lit(_json.dumps(data, ensure_ascii=False))} "
+          f"WHERE rowid IN {in_list(rowids)}", table, rowids)
+    out.text["vote"] = {"source": "llm", "value": [poll["options"][i] for i in idx]}
+    return {**message, poll_col: _json.dumps(data, ensure_ascii=False)}
+
+
+_TWINS: dict[tuple[int, str, str | None], set[str]] = {}
+
+
+def _time_twins(ctx: Context, table: str, created: str | None) -> set[str]:
+    """Columns that hold the same instant as the creation column in (nearly) every row, e.g. Signal's `timestamp` and
+    `received_at` next to `sent_at`: a new row must move them together, or the app sorts it into the past.
+    Learned once per table from its first rows (the seed data)."""
+    key = (id(ctx.c), table, created)
+    if key in _TWINS:
+        return _TWINS[key]
+    out: set[str] = set()
+    if created:
+        pk = set(ctx.c.primary_key(table))
+        for c in ctx.c.columns(table):
+            if c.name == created or c.name in pk or c.type in ("BLOB", "BYTEA"):
+                continue
+            r = ctx.c.query(f"SELECT SUM({ident(c.name)} = {ident(created)}) AS same, COUNT({ident(c.name)}) AS n "
+                            f"FROM (SELECT {ident(c.name)}, {ident(created)} FROM {ident(table)} ORDER BY rowid LIMIT 2000)")
+            same, n = (r[0]["same"] or 0, r[0]["n"] or 0) if r else (0, 0)
+            if (n >= 20 and same >= 0.9 * n) or (2 <= n < 20 and same == n):  # a small table: every row agrees
+                out.add(c.name)
+    _TWINS[key] = out
+    return out
+
+
 def _reply_template(ctx: Context, table: str, author: str, container: str, message: dict[str, Any], person: Any,
                     mine: set[str]) -> tuple[dict[str, Any], bool]:
     """(row, from this conversation?): a plain message by someone other than the agent: the replier's own here,
     else anyone's here, else anyone's in a conversation of the same kind. Of recent ones, the plainest (fewest
     filled columns). Falls back to the agent's message itself."""
     not_mine = f"{ident(author)} NOT IN {in_list(sorted(mine))}" if mine else "1"
+    not_mine += (" AND rowid NOT IN (SELECT json_extract(details, '$.rowid') FROM dbchangelog WHERE author LIKE "
+                 f"'world%' AND json_extract(details, '$.table') = {lit(table)} AND "
+                 "json_extract(details, '$.operation') = 'INSERT')")  # a real person's message, not a world copy
     here = f"{ident(container)} = {lit(message.get(container))}"
     for cond, same in ((f"{ident(author)} = {lit(person)} AND {here}", True), (f"{not_mine} AND {here}", True),
                        (f"{not_mine} AND {ident(container)} IS NOT NULL", False)):

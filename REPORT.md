@@ -192,6 +192,27 @@ way; the sandbox was at the repo's HEAD (2768695).
 - The dashboard now loads each running clone's web page too and shows "page build error" with the message; before,
   it only checked the API, which answered while the page was broken.
 
+### Signal: replies, groups, polls, and a world you can see (2026-12-02)
+
+- **No reply to a DM:** Signal keeps a direct chat's other person on the conversation (`contact_id`), with no member
+  rows, so nobody was addressed. A conversation's people are now its member rows plus anyone the row points at.
+  Replies are built from a real message someone else wrote (Signal marks the agent's own "outgoing").
+- **"Where are the other changes?"** Two causes. (1) The chat pack's day is US East: at 07:00 UTC it was 3 a.m.
+  there (activity 0.01), so no arrivals were scheduled. At the user's word the day stays, with a floor: no hour
+  drops below 20% of the busiest (`activity_floor` per pack); the night hour then had 25 events instead of 0.
+  (2) New messages *were* arriving but invisibly: Signal sorts by `timestamp`, which equals `sent_at` (and
+  `received_at`) in 99.8% of rows, and the driver only moved `sent_at`, so new rows sorted into September, and the
+  chat list never moved. The driver now learns such "twin" time columns per table from the seed rows (Signal:
+  `timestamp`, `received_at`; Zocdoc reviews: none) and moves them together; a new message in a conversation also
+  updates its `last_message_*` preview and `unread_count`, like the app does.
+- **Groups:** a message to a small group (under 8 people) is answered by up to two members (reply, react, vote or
+  nothing); bigger channels still answer only mentions. Several messages in a row get one answer per person, to
+  the latest, and the prompt names the exact message to respond to.
+- **Polls:** stored as JSON on the message (`question`, `options`, `votes`). Responders see the poll and can vote; a
+  vote is written in the shape of the stored votes (`from_id`, `from_name`, `option_indexes`, `voted_at`), re-read
+  just before writing so votes never overwrite each other. Verified on screen: "What time for the walk?" 6 pm 1,
+  7 pm 1; replies and new messages appear at the bottom, the chat list moves, nothing reloads.
+
 ## No-key runs
 
 With the key blanked (`OPENAI_API_KEY=`, which the driver treats exactly like no key), via `scripts/nokey_check.sh`:

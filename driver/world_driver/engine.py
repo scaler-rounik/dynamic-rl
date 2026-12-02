@@ -26,13 +26,14 @@ from .client import CloneClient
 from .clock import UTC, VirtualClock, clone_now, parse_anchor
 from .client import TRIGGER_AUTHOR
 from .impact import ImpactTracker, TaskIndex
-from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, _plain, addressed, cascade, pick_actor, talk,
-                        target_ref)
+from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, _plain, addressing, cascade, pick_actor,
+                        talk, target_ref)
 from .registry import RUNS_DIR, ROOT, CloneEntry
 from .undo import Writer, revert
 from .world import World
 
 LIVE_WINDOW_S = 3600.0
+ACTIVITY_FLOOR = 0.2  # quietest hour = this share of the busiest (pack `activity_floor` overrides)
 SETTLE_S = 1.5  # wait this long after an agent message before deciding who it addresses
 
 
@@ -64,6 +65,10 @@ def build_schedule(world: World, seed: int, start: dt.datetime, t0: float, t1: f
                    window: int = 0, busy: float = 1.0) -> list[dict[str, Any]]:
     """Seeded Poisson stream per process between virtual seconds t0..t1, thinned by the activity curve."""
     curve = [float(x) for x in (world.pack.get("activity") or [0.5] * 24)]
+    # Never fully asleep: some people are always around (other time zones, night owls). The floor is a share of the
+    # peak hour; the day's average rate stays the pack's.
+    floor = float(world.pack.get("activity_floor", ACTIVITY_FLOOR)) * (max(curve) or 1.0)
+    curve = [max(x, floor) for x in curve]
     peak, mean = max(curve) or 1.0, (sum(curve) / len(curve)) or 1.0
     tz = int(world.pack.get("timezone_offset_hours", 0))
     events = []
@@ -320,16 +325,26 @@ class Engine:
         self.to_address = [x for x in self.to_address if x not in ready]
         for item in ready:
             proc, ch = item["proc"], item["change"]
-            people = addressed(proc, self.ctx, ch.new)
-            broadcast = len(people) > 2
+            people, how = addressing(proc, self.ctx, ch.new)
+            broadcast = how == "group" or len(people) > 2  # a group message or @channel: a couple may respond
             if broadcast:
                 rng = self.ctx.rng(f"talk-pick:{proc['name']}")
                 people = sorted(rng.sample(people, k=min(2, len(people))), key=str)
+            where = _where(proc, ch.new)
             for person in people:
+                # Several messages in a row to the same person in the same conversation get one answer, to the latest
+                # (keeping the first one's timing), not one near-identical answer each.
+                waiting = next((x for x in self.pending_talk if x["proc"]["name"] == proc["name"]
+                                and x["person"] == person and x["where"] == where), None)
+                if waiting is not None:
+                    waiting.update(message=ch.new, broadcast=broadcast,
+                                   id=f"{proc['name']}#reply-to-{ch.id}-{person}")
+                    continue
                 rng = self.ctx.rng(f"talk-delay:{proc['name']}")
                 delay = rng.uniform(*self.reply_in) if self.reply_in else _talk_delay(self.world.pack, rng)
                 self.pending_talk.append({"t": elapsed + delay, "proc": proc, "message": ch.new, "person": person,
-                                          "broadcast": broadcast, "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
+                                          "broadcast": broadcast, "where": where,
+                                          "id": f"{proc['name']}#reply-to-{ch.id}-{person}"})
         due = sorted((x for x in self.pending_talk if x["t"] <= elapsed), key=lambda x: (x["t"], x["id"]))
         self.pending_talk = [x for x in self.pending_talk if x["t"] > elapsed]
         return [self.fire(x["proc"], self.start + dt.timedelta(seconds=x["t"]), x["id"], x["t"],
@@ -411,6 +426,14 @@ class Engine:
             (self.run_dir / "checksums.json").write_text(json.dumps(digest, indent=2) + "\n")
             self._write_meta(summary=summary)
         return summary
+
+
+def _where(proc: dict[str, Any], message: dict[str, Any]) -> Any:
+    """The conversation/channel a message is in (the first container column it has)."""
+    for c in (proc.get("params") or {}).get("containers") or []:
+        if message.get(c.get("column")) is not None:
+            return (c["column"], message[c["column"]])
+    return None
 
 
 def _talk_delay(pack: dict[str, Any], rng: random.Random) -> float:
