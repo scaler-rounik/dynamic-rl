@@ -643,13 +643,31 @@
       <div class="row section-gap">
         <label class="check"><input type="checkbox" name="static_baseline" checked> Static baseline (the same agent again with the world off) ${help('rp.static')}</label>
         <label class="check"><input type="checkbox" name="controls" data-change="rp-sync"> Negative controls (the world alone must not pass) ${help('rp.controls')}</label>
+        <label class="check"><input type="checkbox" name="fair" checked> Fair grade (undo the world, grade the agent's own work) ${help('fg.on')}</label>
         <label class="check"><input type="checkbox" name="explain" checked> Explain the result (LLM) ${help('rp.explain')}</label>
       </div>
+      ${timeFields(p)}
       <p class="hint" id="${p}-hint">Busy multiplies the world's event rates (task runs default to 6). Each run grades before, runs the world and the doer, grades after, then undoes every change.</p>
       <div class="row section-gap"><button class="btn primary" type="submit">${icon('play')} Queue run</button><span class="hint">Runs go one at a time per clone. For statistics over many runs, use Evaluate.</span></div>
       <div id="${p}-out" aria-live="polite"></div>
     </form>`;
   }
+  // time policy fields, shared by the run and evaluate panels
+  function timeFields(p) {
+    return html`<div class="fields section-gap">
+      <div class="field"><label for="${p}-tp">Time policy ${help('tp.policy')}</label><select id="${p}-tp" name="time_policy" data-change="tp-sync">
+        ${[['wall', 'wall: real time'], ['paused', 'paused: waits while the model thinks'], ['step', 'step: fixed seconds per action (replayable)']].map(([k, l]) => html`<option value="${k}">${l}</option>`)}</select></div>
+      <div class="field" data-tp="step"><label for="${p}-ss">Step seconds ${help('tp.step')}</label><input id="${p}-ss" name="step_seconds" type="number" min="0.5" step="any" value="10"></div>
+      <div class="field" data-tp="paused"><label for="${p}-ts">Think seconds ${help('tp.think')}</label><input id="${p}-ts" name="think_seconds" type="number" min="0" step="any" value="5"></div>
+    </div>`;
+  }
+  function syncTimeFields(form) {
+    const v = form.elements.time_policy.value;
+    $$('[data-tp]', form).forEach((el) => { el.hidden = el.dataset.tp !== v; });
+  }
+  const timeBody = (form) => ({ time_policy: form.elements.time_policy.disabled ? 'wall' : form.elements.time_policy.value,
+    step_seconds: Number(form.elements.step_seconds.value) || 10, think_seconds: Number(form.elements.think_seconds.value) || 0 });
+
   function syncRunPanel(form) {
     if (!form) return;
     const p = form.id;
@@ -659,6 +677,9 @@
     sb.disabled = !(doer === 'agent' && world);
     form.elements.aim.disabled = !world;
     form.elements.controls.disabled = !world;
+    form.elements.fair.disabled = !world;
+    form.elements.time_policy.disabled = !world || doer === 'human';
+    syncTimeFields(form);
     const aimHint = $('#' + p + '-aimhint');
     if (aimHint) aimHint.textContent = world ? AIM_HELP[form.elements.aim.value] : 'World off: nothing else changes the data while the task runs.';
     const hint = $('#' + p + '-hint');
@@ -672,6 +693,7 @@
   }
   function wireRunPanel(ctx, clone, getIds) {
     ctx.changes['rp-sync'] = (el) => syncRunPanel(el.form);
+    ctx.changes['tp-sync'] = (el) => syncTimeFields(el.form);
     ctx.submits['queue-runs'] = (form) => {
       const out = $('#' + form.id + '-out');
       act(form.querySelector('[type=submit]'), out, async () => {
@@ -685,6 +707,7 @@
           static_baseline: form.elements.static_baseline.checked && !form.elements.static_baseline.disabled,
           explain: form.elements.explain.checked,
           controls: form.elements.controls.checked && !form.elements.controls.disabled,
+          fair: form.elements.fair.checked, ...timeBody(form),
         };
         const seed = String(fd.get('seed') || '').trim();
         if (seed !== '') body.seed = Number(seed);
@@ -798,7 +821,7 @@
         html`${r.doer}${r.world ? html`<div class="sub">world, aim ${r.aim}</div>` : html`<div class="sub">world off</div>`}`,
         chip(r.status),
         r.verdict ? verdictChip(r.verdict) : html`<span class="faint">–</span>`,
-        html`<span class="mono nowrap">${rew(r.before)} → <strong style="color:var(--${r.after == null ? 'faint' : r.after >= 1 ? 'ok' : 'bad'})">${rew(r.after)}</strong></span>`,
+        html`<span class="mono nowrap">${rew(r.before)} → <strong style="color:var(--${r.after == null ? 'faint' : r.after >= 1 ? 'ok' : 'bad'})">${rew(r.after)}</strong></span>${r.reward && 'fair_reward' in r.reward ? html`<div class="sub nowrap">fair ${r.reward.void ? 'void' : rew(r.reward.fair_reward)}</div>` : ''}`,
         html`<span class="mono">${rew(r.static)}</span>`,
         impactChip(r.impact),
         ...(opts.compact ? [] : [r.changes ? html`<span class="small nowrap">agent ${num(r.changes.agent)} · world ${num(r.changes.world)}</span>` : '–',
@@ -1450,11 +1473,11 @@
             <div class="row section-gap">${r.verdict ? verdictChip(r.verdict, true) : ''}${r.verdict ? help('v.' + r.verdict) : ''}${chip(r.status)}${r.verdict ? html`<span class="muted small">${VERDICT_HELP[r.verdict] || ''}</span>` : ''}</div>
             ${r.phase && r.phase !== r.status ? html`<p class="phase">${r.phase}</p>` : ''}
             <p class="small muted">${human ? 'done by hand' : 'API agent'} · world ${r.world ? html`on, aim <strong>${r.aim}</strong>, busy ×${r.busy}` : 'off'} · seed ${r.seed == null ? '–' : r.seed} · static baseline ${r.static_baseline ? 'on' : 'off'}${r.aimed_events != null ? ` · ${num(r.aimed_events)} aimed events` : ''}
-              · <a href="${H.task(r.clone, t.id)}">task</a>${r.world_run_id ? html` · <a href="${H.worldRun(r.world_run_id)}">world run</a>` : ''}${r.eval_id ? html` · <a href="${H.evalPage(r.eval_id)}">evaluation</a> (trial ${r.trial})` : ''}${r.controls_on ? ' · controls on' : ''}</p>
+              · <a href="${H.task(r.clone, t.id)}">task</a>${r.world_run_id ? html` · <a href="${H.worldRun(r.world_run_id)}">world run</a>` : ''}${r.eval_id ? html` · <a href="${H.evalPage(r.eval_id)}">evaluation</a> (trial ${r.trial})` : ''}${r.controls_on ? ' · controls on' : ''}${r.world && r.time_policy ? html` · time <strong>${r.time_policy}</strong>${r.time_policy === 'step' ? ` (${r.step_seconds} s per action)` : r.time_policy === 'paused' ? ` (+${r.think_seconds} s per action)` : ''}` : ''}</p>
             <p class="small faint">queued ${fmtTime(r.queued_at)}${r.started_at ? ` · started ${fmtTime(r.started_at)}` : ''}${r.finished_at ? ` · finished ${fmtTime(r.finished_at)} · took ${secs(dur(r.started_at, r.finished_at))}` : ''}${!r.finished_at && r.started_at ? html` · running for <span data-since="${parseT(r.started_at)}">${secs(dur(r.started_at))}</span>` : ''}</p>
           </div>
           <div class="stack">
-            <div class="rewards" role="group" aria-label="Grader rewards">${rewardBox('Before', before, 'run.before')}<span class="arrow" aria-hidden="true">→</span>${rewardBox(r.world ? 'After (world on)' : 'After', after, 'run.after')}${r.static_baseline || stat != null ? rewardBox('Static baseline', stat, 'run.staticbox') : ''}${r.controls_on || wo != null ? rewardBox('World only', wo, 'run.worldonly', true) : ''}</div>
+            <div class="rewards" role="group" aria-label="Grader rewards">${rewardBox('Before', before, 'run.before')}<span class="arrow" aria-hidden="true">→</span>${rewardBox(r.world ? 'After (world on)' : 'After', after, 'run.after')}${r.static_baseline || stat != null ? rewardBox('Static baseline', stat, 'run.staticbox') : ''}${r.controls_on || wo != null ? rewardBox('World only', wo, 'run.worldonly', true) : ''}${r.fair ? rewardBox(r.fair.void ? 'Fair (void)' : 'Fair', r.fair.reward, 'fg.card') : ''}</div>
             ${active ? html`<div class="row end">${bh(html`<button class="btn danger" data-act="cancel">Cancel run</button>`, 'btn.cancel')}</div>` : ''}
           </div>
         </div>
@@ -1468,6 +1491,7 @@
           <div class="actions"><button class="btn" data-act="open-task">Open the task page (live)</button>${ui.liveUrl ? html`<a href="${ui.liveUrl}" target="_blank" rel="noopener" class="mono small">${ui.liveUrl}</a>` : ''}</div>
           <div class="actions">${bh(html`<button class="btn primary big" data-act="grade">I'm done — grade it</button>`, 'btn.grade')}</div>
         </section>` : human && active ? html`<div class="card callout info">This run is done by hand. When it reaches <strong>waiting-for-person</strong>, this page shows the task and a button to grade it.</div>` : ''}
+      ${r.fair || (r.world && r.fair_on) ? html`<section class="card" aria-label="Fair grade">${fairView(r)}</section>` : ''}
       <div class="grid2">
         <section class="card" aria-label="Reward breakdown">${rewardView(r)}</section>
         <section class="card" aria-label="Negative controls">${controlsView(r)}</section>
@@ -1486,23 +1510,47 @@
   }
   // the labelled rewards (reward.json)
   const RW_ORDER = [['Primary', ['reward', 'success', 'criteria']], ['Compared with the world off', ['goal_static', 'adapted']],
-    ['Controls (must stay below 1)', ['nop', 'world_only', 'controls_ok']], ['Gated', ['gated_reward']]];
+    ['Controls (must stay below 1)', ['nop', 'world_only', 'controls_ok']], ['Gated', ['gated_reward']],
+    ['Fair (the agent\'s own work)', ['neutral', 'fair_reward', 'void', 'no_collateral', 'met_world', 'adapted_to_change']]];
+  const RW_BAD_WHEN_HIGH_FAIR = new Set(['void']);
   const RW_BAD_WHEN_HIGH = new Set(['nop', 'world_only']);
   function rewardView(r) {
     const rw = r.reward;
     if (!rw) return html`${h2('Reward breakdown', 'run.reward')}<p class="muted">${ACTIVE.has(r.status) ? 'Written when the run is graded.' : 'This run has no reward breakdown (it ran before phase 1, or it failed early).'}</p>`;
     const rows = [];
     RW_ORDER.forEach(([g, keys]) => {
+      if (!keys.some((k) => k in rw)) return;
       rows.push(html`<div class="grp">${g}</div>`);
       keys.forEach((k) => {
         const v = rw[k];
-        const bad = v == null ? '' : RW_BAD_WHEN_HIGH.has(k) ? (v >= 1 ? 'bad' : 'ok') : (v >= 1 ? 'ok' : v > 0 ? 'warn' : 'bad');
+        const bad = v == null ? '' : RW_BAD_WHEN_HIGH.has(k) || RW_BAD_WHEN_HIGH_FAIR.has(k) ? (v >= 1 ? 'bad' : 'ok') : (v >= 1 ? 'ok' : v > 0 ? 'warn' : 'bad');
         rows.push(html`<span class="lab"><code>${k}</code>${help('rw.' + k)}</span>
           <div class="bar ${bad}" role="img" aria-label="${k} ${v == null ? 'not measured' : rew(v)}"><span style="width:${v == null ? 0 : Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></span></div>
           <span class="val">${v == null ? html`<span class="faint">–</span>` : rew(v)}</span>`);
       });
     });
     return html`<div class="card-head">${h2('Reward breakdown', 'run.reward')}<span class="grow"></span><span class="faint small mono">reward.json</span></div><div class="rb">${rows}</div>`;
+  }
+  function fairView(r) {
+    const f = r.fair;
+    if (!f) return html`${h2('Fair grade', 'fg.card')}<p class="muted">${ACTIVE.has(r.status) ? 'Computed after the world-on attempt is graded.' : 'Not computed for this run (it ran before phase 2, or the world changed nothing).'}</p>`;
+    const n = r.neutral || {};
+    const m = f.met_world || {};
+    const col = f.collateral || {};
+    const fv = f.void ? 'void' : f.reward == null ? null : f.reward;
+    return html`<div class="card-head">${h2('Fair grade', 'fg.card')}${chip(f.verdict, f.void ? 'warn' : String(f.verdict).startsWith('pass') ? 'ok' : 'bad')}${help('fg.verdict')}<span class="grow"></span>
+        <span class="small muted">time policy <strong>${f.policy || r.time_policy || 'wall'}</strong> ${help('tp.policy')}</span></div>
+      <p>${f.why}</p>
+      <div class="rewards section-gap">${rewardBox('Raw', f.raw, 'fg.raw')}<span class="arrow" aria-hidden="true">→</span>${rewardBox('Neutral', f.neutral, 'fg.neutral')}${rewardBox('Static', f.static, 'run.staticbox')}
+        <div class="reward"><div class="v ${fv === 'void' ? 'muted' : fv == null ? 'muted' : fv >= 1 ? 'ok' : 'bad'}">${fv === 'void' ? 'void' : rew(fv)}</div><div class="k">Fair reward${help('fg.void')}</div></div></div>
+      <dl class="kv small section-gap">
+        <dt>World changes undone ${help('fg.undone')}</dt><dd>${n.grade ? html`${num(n.undone)} undone, ${num(n.kept)} kept (the agent built on them)${(n.errors || []).length ? html` · <span style="color:var(--bad)">${n.errors.length} could not be undone: ${trunc(n.errors.join('; '), 200)}</span>` : ''}` : html`<span class="faint">${n.error || n.note || 'nothing to undo'}</span>`}</dd>
+        <dt>Met a changed world ${help('fg.met')}</dt><dd>${m.met ? chip('yes', 'warn') : chip('no', 'muted')} ${m.hits ? `${m.hits} world changes on the task's rows${m.before_first_write != null ? `, ${m.before_first_write} before the agent's first write` : ''}` : 'the world did not touch the task\'s rows'}${m.first_agent_write ? html` <span class="faint">(first write ${fmtTime(m.first_agent_write)})</span>` : ''}</dd>
+        <dt>Options used up ${help('fg.void')}</dt><dd>${(f.exhausted || []).length ? html`<span class="chips">${f.exhausted.map((x) => chip(x, 'warn'))}</span> found nothing left to take` : html`<span class="faint">none: the task stayed possible</span>`}
+          ${(f.ran_out || []).filter((x) => !(f.exhausted || []).includes(x)).length ? html`<div class="sub faint">also ran out (cannot make the task impossible): ${(f.ran_out || []).filter((x) => !(f.exhausted || []).includes(x)).join(', ')}</div>` : ''}</dd>
+        <dt>Collateral ${help('fg.collateral')}</dt><dd>${col.ok ? chip('none', 'ok') : html`<span class="chips">${(col.unexpected || []).map((u) => chip(`${u.op} ${u.table} ×${u.n}`, 'bad'))}</span>`}
+          <div class="sub faint">expected: ${(col.expected_tables || []).join(', ') || '–'}${(col.side_effect_tables || []).length ? ` · side effects: ${col.side_effect_tables.join(', ')}` : ''}</div></dd>
+      </dl>`;
   }
   function controlsView(r) {
     const c = r.controls || {};
@@ -1532,6 +1580,7 @@
     const cols = [['Before', r.before], [r.world ? 'After (world on)' : 'After', r.after]];
     if (r.static_baseline || r.static) cols.push(['Static', r.static && r.static.grade]);
     if (r.controls && r.controls.world_only) cols.push(['World only', r.controls.world_only.grade]);
+    if (r.neutral && r.neutral.grade) cols.splice(2, 0, ['Neutral', r.neutral.grade]);
     const names = [];
     (r.task && r.task.criteria ? r.task.criteria : []).forEach((n) => { if (!names.includes(n)) names.push(n); });
     cols.forEach(([, g]) => ((g && g.criteria) || []).forEach((c) => { if (!names.includes(c.name)) names.push(c.name); }));
@@ -1595,7 +1644,7 @@
         const what = s.tool === 'done'
           ? html`<strong>finished</strong><div class="pre-wrap small">${parseMaybe(s.detail)}</div>`
           : html`<span class="mono">${s.call || s.tool}</span> ${httpChip(s.status)}${s.detail && s.detail !== '""' ? html`<div class="sub mono">${s.detail}</div>` : ''}${s.result ? html`<details class="plain" data-k="res-${s.attempt}-${s.n}"><summary>response</summary><pre class="text">${s.result}</pre></details>` : ''}`;
-        return html`<tr class="step"><td class="mono small" title="${s.at}">${rel(i.t)}</td><td>${attemptChip(s.attempt)}</td><td><strong>agent</strong><div class="sub">step ${s.n}</div></td><td class="what">${what}</td></tr>`;
+        return html`<tr class="step"><td class="mono small" title="${s.at}">${rel(i.t)}${s.world_s != null ? html`<div class="sub" title="world clock (virtual seconds) after this action">w ${s.world_s} s</div>` : ''}</td><td>${attemptChip(s.attempt)}</td><td><strong>agent</strong><div class="sub">step ${s.n}</div></td><td class="what">${what}</td></tr>`;
       }
       const e = i.e;
       return html`<tr class="event ${e.status === 'noop' ? 'noop' : ''} ${e.attempt === 'world-only' ? 'ctl' : ''}"><td class="mono small" title="${e.wall}">${rel(i.t)}</td><td>${attemptChip(e.attempt)}</td>
@@ -2016,6 +2065,7 @@
         <label class="check"><input type="number" name="control_seconds" min="5" max="300" step="1" value="20" aria-label="Control seconds" style="width:70px"> s alone ${help('rp.control_seconds')}</label>
         <label class="check"><input type="checkbox" name="explain"> Explain failures (LLM) ${help('ev.explain')}</label>
       </div>
+      ${timeFields(p)}
       <p class="hint" id="${p}-est"></p>
       <div class="row section-gap"><button class="btn primary" type="submit">${icon('chart')} Start evaluation</button>${help('ev.cost')}</div>
       <div id="${p}-out" aria-live="polite"></div>
@@ -2035,9 +2085,11 @@
     if (est) est.textContent = n && aims ? `${n} tasks × ${aims} aim level${aims > 1 ? 's' : ''} × k ${k} = ${runs} runs${sb ? ` (each also runs the agent with the world off: ${runs * 2} agent attempts)` : ''}. At about 40 s per run that is roughly ${secs(runs * (sb ? 50 : 35))}.` : 'Pick at least one task and one aim level.';
     const btn = form.querySelector('[type=submit]');
     if (btn) btn.disabled = !n || !aims;
+    syncTimeFields(form);
   }
   function wireEvalPanel(ctx, clone, getIds) {
     ctx.changes['ep-sync'] = (el) => syncEvalPanel(el.form);
+    ctx.changes['tp-sync'] = (el) => syncTimeFields(el.form);
     ctx.inputs['ep-sync'] = (el) => syncEvalPanel(el.form);
     ctx.submits['queue-eval'] = (form) => {
       const out = $('#' + form.id + '-out');
@@ -2049,6 +2101,7 @@
           clone, task_ids: ids, k: Number(fd.get('k')) || 5, aims: fd.getAll('aims'), busy: Number(fd.get('busy')) || 6,
           static_baseline: form.elements.static_baseline.checked, controls: form.elements.controls.checked,
           control_seconds: Number(fd.get('control_seconds')) || 20, explain: form.elements.explain.checked, name: String(fd.get('name') || ''),
+          ...timeBody(form),
         };
         const seed = String(fd.get('base_seed') || '').trim();
         if (seed !== '') body.base_seed = Number(seed);
@@ -2201,17 +2254,21 @@
           ${rep.status === 'running' ? bh(html`<button class="btn danger" data-act="ev-cancel">Cancel</button>`, 'ev.cancel') : ''}`)}
         <section class="card">
           <dl class="kv small">
-            <dt>Settings</dt><dd>${rep.clone} · ${plural(rep.tasks.length, 'task')} × aims ${rep.aims.join(', ')} × k ${k} · busy ×${rep.busy} · seeds ${rep.base_seed}–${rep.base_seed + k - 1} ${help('ev.baseseed')} · static baseline ${rep.static_baseline ? 'on' : 'off'} · controls ${rep.controls ? `on (${rep.control_seconds} s)` : 'off'} · explain ${rep.explain ? 'on' : 'off'}</dd>
+            <dt>Settings</dt><dd>${rep.clone} · ${plural(rep.tasks.length, 'task')} × aims ${rep.aims.join(', ')} × k ${k} · time ${rep.time_policy || 'wall'} ${help('tp.policy')} · busy ×${rep.busy} · seeds ${rep.base_seed}–${rep.base_seed + k - 1} ${help('ev.baseseed')} · static baseline ${rep.static_baseline ? 'on' : 'off'} · controls ${rep.controls ? `on (${rep.control_seconds} s)` : 'off'} · explain ${rep.explain ? 'on' : 'off'}</dd>
             <dt>Progress ${help('ev.progress')}</dt><dd>${progressBar(rep.progress)}</dd>
             <dt>Time</dt><dd>created ${fmtTime(rep.created_at)}${rep.started_at ? ` · started ${fmtTime(rep.started_at)}` : ''}${rep.finished_at ? ` · finished ${fmtTime(rep.finished_at)} · took ${secs(dur(rep.started_at, rep.finished_at))}` : ''}</dd>
             <dt>LLM cost so far ${help('ov.cost')}</dt><dd><span class="mono">${money(rep.cost.cost)}</span> · ${num(rep.cost.calls)} calls · ${num(rep.cost.input)} in / ${num(rep.cost.output)} out tokens ${Object.entries(rep.cost.by_purpose || {}).map(([pp, x]) => html` <span class="chip outline">${pp} ${money(x.cost)}</span>`)}</dd>
           </dl>
         </section>
+        ${rep.progress.no_result && rep.status !== 'running' ? html`<div class="card callout bad"><div class="card-head" style="margin-bottom:6px">${h2(`${plural(rep.progress.no_result, 'run')} without a result`, 'ev.noresult')}</div>
+          <p>${Object.entries(rep.progress.reasons || {}).map(([kk, v]) => `${v} ${kk}`).join(' · ')}. They are left out of the statistics below, not counted as failures.${(rep.progress.reasons || {})['llm-error'] ? ' The agent\'s LLM stopped answering: put a working key in .env, check it with wd llm test, restart the dashboard, then rerun them.' : ''}</p>
+          <div class="row">${bh(html`<button class="btn primary" data-act="ev-resume">Rerun ${plural(rep.progress.no_result, 'run')} without result</button>`, 'ev.resume')}</div></div>` : ''}
         ${rep.aims.length > 1 ? html`<nav class="tabs" aria-label="Aim levels">${rep.aims.map((x) => html`<a href="#" data-act="ev-aim" data-what="${x}" ${x === ui.aim ? raw('aria-current="page"') : ''}>aim ${x}</a>`)}${help('ev.aims')}</nav>` : ''}
         <div class="kpis">
           <div class="kpi accent"><div class="k">pass@1 (world on)${help('st.pass1')}</div><div class="v">${pct(d.pass1)}${pm(d.se)}</div><div class="s">${num(d.runs)} runs over ${plural(d.tasks, 'task')} ${help('st.se')}</div></div>
           ${s ? html`<div class="kpi"><div class="k">Static pass@1 (world off)${help('st.static')}</div><div class="v">${pct(s.pass1)}${pm(s.se)}</div><div class="s">the same agent with the world off</div></div>
           <div class="kpi"><div class="k">World effect${help('st.effect')}</div><div class="v">${a.world_effect == null ? '–' : (a.world_effect > 0 ? '−' : a.world_effect < 0 ? '+' : '') + Math.abs(Math.round(a.world_effect * 1000) / 10) + ' pts'}</div><div class="s">dynamic vs static pass@1</div></div>` : ''}
+          ${a.fair ? html`<div class="kpi accent"><div class="k">Fair pass@1${help('st.fair')}</div><div class="v">${pct(a.fair.pass1)}${pm(a.fair.se)}</div><div class="s">the agent's own work · ${num(a.fair.voids || 0)} void ${help('fg.void')}${a.fair.collateral ? ` · ${a.fair.collateral} with collateral` : ''}</div></div>` : ''}
           <div class="kpi"><div class="k">pass@${k}${help('st.passk')}</div><div class="v">${pct(d.pass_at_k)}</div><div class="s">at least one of ${k} runs passes${d.tasks_with_k_runs != null && d.tasks_with_k_runs < d.tasks ? ` · ${d.tasks_with_k_runs} tasks with ${k} runs` : ''}</div></div>
           <div class="kpi"><div class="k">pass^${k}${help('st.passhatk')}</div><div class="v">${pct(d.pass_hat_k)}</div><div class="s">all ${k} runs pass (reliability)</div></div>
           <div class="kpi"><div class="k">Valid tasks${help('ev.valid')}</div><div class="v">${c.checked ? `${c.valid} / ${c.checked}` : '–'}</div><div class="s">${c.world_only_passes ? `${c.world_only_passes} pass with the world alone · ` : ''}${c.nop_passes ? `${c.nop_passes} pass untouched · ` : ''}valid-only pass@1 ${pct(v.pass1)} ${help('st.validonly')}</div></div>
@@ -2225,13 +2282,14 @@
           <div class="card-head">${h2(`Per task (aim ${ui.aim})`, 'ev.pertask')}<span class="grow"></span>
             <div class="field"><label for="ev-sort">Sort</label><select id="ev-sort" data-change="ev-sort">${[['pass1', 'pass@1, best first'], ['effect', 'world effect, largest first'], ['feature', 'feature name']].map(([kk, l]) => html`<option value="${kk}" ${kk === ui.sort ? 'selected' : ''}>${l}</option>`)}</select></div></div>
           ${tbl(['Task', { t: 'Trials', h: 'ev.pertask' }, { t: 'pass@1 ± SE', h: 'st.pass1', c: 'num' }, { t: `pass@${k}`, h: 'st.passk', c: 'num' }, { t: `pass^${k}`, h: 'st.passhatk', c: 'num' },
-            ...(rep.static_baseline ? [{ t: 'Static', h: 'st.static', c: 'num' }, { t: 'Effect', h: 'st.effect', c: 'num' }] : []), { t: 'Controls', h: 'run.controls' }, { t: 'Band', h: 'st.band' }, { t: 'Impact', h: 'run.impact' }],
+            ...(rep.static_baseline ? [{ t: 'Static', h: 'st.static', c: 'num' }, { t: 'Effect', h: 'st.effect', c: 'num' }] : []), ...(a.fair ? [{ t: 'Fair', h: 'st.fair', c: 'num' }] : []), { t: 'Controls', h: 'run.controls' }, { t: 'Band', h: 'st.band' }, { t: 'Impact', h: 'run.impact' }],
             rows.map((x) => [
               html`<a href="${H.task(rep.clone, x.task_id)}"><strong>${x.feature || x.task_id}</strong></a><div class="sub mono">${x.task_id.slice(0, 8)}</div>`,
               trialDots(x.trials, rep.clone),
               html`<span class="pct">${pct(x.dynamic.pass1)}</span><div class="sub">${x.dynamic.se == null ? `n ${x.dynamic.n}` : `± ${pct(x.dynamic.se)} · n ${x.dynamic.n}`}</div>`,
               html`<span class="pct">${pct(x.dynamic.pass_at_k)}</span>`, html`<span class="pct">${pct(x.dynamic.pass_hat_k)}</span>`,
               ...(rep.static_baseline ? [html`<span class="pct">${pct(x.static && x.static.pass1)}</span>`, x.world_effect == null ? html`<span class="faint">–</span>` : html`<span class="pct" style="color:var(--${x.world_effect > 0 ? 'bad' : x.world_effect < 0 ? 'ok' : 'muted'})">${x.world_effect > 0 ? '−' : x.world_effect < 0 ? '+' : ''}${Math.abs(Math.round(x.world_effect * 100))}</span>`] : []),
+              ...(a.fair ? [x.fair ? html`<span class="pct">${pct(x.fair.pass1)}</span>${x.fair.voids ? html`<div class="sub">${x.fair.voids} void</div>` : ''}` : html`<span class="faint">–</span>`] : []),
               ctlCell(x), bandChip(x.dynamic.band),
               html`<span class="chips">${Object.entries(x.impact).map(([lv, n]) => chip(`${lv} ${n}`, null, IMPACT_HELP[lv]))}</span>`,
             ]))}
@@ -2247,6 +2305,11 @@
     }
     ctx.actions['ev-aim'] = (el) => { ui.aim = el.dataset.what; ctx.patch('#ev', view(), JSON.stringify([rep, ui])); };
     ctx.changes['ev-sort'] = (el) => { ui.sort = el.value; ctx.patch('#ev', view(), JSON.stringify([rep, ui])); };
+    ctx.actions['ev-resume'] = (btn) => act(btn, null, async () => {
+      const r = await api('/api/evals/' + enc(id) + '/resume', { body: {} });
+      toast(`Queued ${plural(r.queued, 'run')} again`);
+      await load();
+    });
     ctx.actions['ev-cancel'] = (btn) => {
       if (!confirm('Cancel this evaluation? Queued runs are removed and the running one stops (its changes are undone). Finished runs stay.')) return;
       act(btn, null, async () => { const r = await api('/api/evals/' + enc(id) + '/cancel', { body: {} }); toast(`Cancelled ${plural(r.cancelled, 'run')}`); await load(); });
@@ -2278,6 +2341,15 @@
           <li><strong>Repeated runs</strong>: one run can pass by luck. Evaluations run each task k times and report pass@1 with its standard error, pass@k (capability) and pass^k (reliability, τ-bench).</li>
           <li><strong>Labelled rewards</strong>: each run writes reward.json in Harbor's format: the grader's reward plus sub-scores (static goal, adapted, controls) and a gated reward.</li>
           <li><strong>Paired seeds</strong>: trial i of every task uses the same seed, so tasks meet the same worlds.</li>
+        </ul>
+        </section>
+      <section class="card">${h2('Fair grading in a moving world (phase 2)', 'fg.card')}
+        <ul>
+          <li><strong>Neutral grade</strong>: the world's changes are undone in the sandbox (except rows the agent built on) and the grader runs again, so the world never earns or costs the agent credit.</li>
+          <li><strong>Void runs</strong>: when the world used up every option (no slot left), the run is left out of fair pass rates instead of blaming the agent.</li>
+          <li><strong>Collateral</strong>: the agent's changes outside the expected tables (AppWorld's C_expect / C_allow).</li>
+          <li><strong>Causality and timing</strong>: whether the world changed the task's rows before the agent acted, so a pass means it adapted.</li>
+          <li><strong>Time policies</strong>: wall, paused (the world waits while the model thinks) and step (fixed seconds per action: the same seed and actions give the same world log).</li>
         </ul>
         <p class="small muted">The full research and the roadmap (fair grading in a moving world, time policies, oracles and Harbor export) are in docs/research/INDUSTRY_STANDARD_TASKS.md.</p>
       </section>

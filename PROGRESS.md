@@ -51,7 +51,31 @@
     a (?) on every heading, column, field and button (`static/help.js`), Guide and glossary page, revamped look
   - tests: `tests/test_evals.py`; verified end to end on rl_zocdoc@tasks (2 tasks × k=2)
   - not done yet: the full "Zocdoc's 24 tasks × k=5" evaluation (about 2 hours of runs; start it from Evaluations)
-- [ ] Phase 2: fair dynamic grading (actor-split diff, world-log-aware graders, time policies)
+- [x] Phase 2: fair dynamic grading + time policies (2026-12-02)
+  - `fairgrade.py`: neutral grade (the world's changes undone in the sandbox, except rows the agent built on; the
+    run's final undo still restores the start), void runs (an aimed take process ran out while the agent worked,
+    and the agent passes with the world off), collateral (C_expect / C_allow on the agent's changes only),
+    met_world (causality: the world changed the task's rows before the agent's first write)
+  - time policies in `TaskRun`: wall / paused / step; the engine's new driven mode (`begin`, `advance`, `end`)
+  - reward.json adds neutral, fair_reward, void, no_collateral, met_world, adapted_to_change; evaluations report
+    fair pass@1 and voids; dashboard: Fair grade card, time policy fields, help texts, guide section
+  - tests: `tests/test_fairgrade.py` (neutral undo, verdicts, collateral, causality, driven replay);
+    live: `scripts/replay_check.py rl_zocdoc` → same seed + same action = identical world log (7 events, same
+    checksums), another seed differs, 0 changes left
+  - the Zocdoc graders check by provider (any draft for that doctor), so booking another free slot already passes;
+    when the world takes every slot (aim all) the run is now void instead of an agent failure
+  - live on rl_zocdoc@tasks (`scripts/fair_check.py`, booking done by hand through the API, no LLM):
+    aim heavy → the world changed 80 of the task's rows first, another free slot booked: raw 1.0, neutral 1.0
+    (80 world changes undone), fair pass, adapted_to_change 1; aim all → no slot left: raw 0.0, fair void
+    (take:appointment_slots.is_booked ran out); every run undone with 0 errors
+  - only "take" processes running out can void a run (a cancel process running out is reported, not used);
+    FEATURES.md table lists are filtered to real tables; a person's run orders causality by the change log
+- Evaluation of Zocdoc's 24 branch tasks × k=5 (2026-12-02, `runs/evals/20261202-164323-rl_zocdoc@tasks`):
+  the OpenAI key started answering 401 at 17:24 (trial 3); 57 of 120 runs could not run the agent.
+  Fixed: a run whose LLM fails is "no result" (error_kind llm), not a 0; an evaluation stops its queued runs when
+  the LLM stops answering; `POST /api/evals/{id}/resume` (button "Rerun runs without result") reruns them with
+  the same seeds. With 63 valid runs: pass@1 77.8% ± 8.2 (world on), 75.7% (world off), 24/24 tasks valid
+  (both controls 0). pass^5 needs the 57 reruns, which need a working key in `.env`.
 - [ ] Phase 3: reactive oracles + `wd export harbor`
 - [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow
 - [ ] Phase 5: scale + RL

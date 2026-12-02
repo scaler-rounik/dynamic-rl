@@ -74,7 +74,7 @@ def test_evaluation_report(tmp_path, monkeypatch):
         st["reward"] = reward_breakdown(st)
         (run.dir / "run.json").write_text(json.dumps(st))
     rep = evals.report(evals.load(ev["id"]))
-    assert rep["status"] == "done" and rep["progress"] == {"total": 6, "done": 6, "active": 0, "no_result": 0}
+    assert rep["status"] == "done" and rep["progress"] == {"total": 6, "done": 6, "active": 0, "no_result": 0, "reasons": {}}
     light = rep["per_aim"]["light"]
     a, b = light["tasks"]
     assert a["dynamic"]["pass1"] == 1.0 and a["dynamic"]["pass_hat_k"] == 1.0 and a["controls"]["valid"] is True
@@ -85,3 +85,31 @@ def test_evaluation_report(tmp_path, monkeypatch):
     assert light["dynamic_valid_only"]["pass1"] == 1.0  # only task A counts when broken tasks are left out
     s = evals.summary(evals.load(ev["id"]))
     assert s["headline"]["light"]["valid"] == 1 and s["tasks"] == 2
+
+
+def test_llm_failures_are_no_result_and_can_be_rerun(tmp_path, monkeypatch):
+    monkeypatch.setattr(taskrun, "TASKRUNS", tmp_path / "tasks")
+    monkeypatch.setattr(evals, "TASKRUNS", tmp_path / "tasks")
+    monkeypatch.setattr(evals, "EVALS", tmp_path / "evals")
+    monkeypatch.setattr(evals, "RUNS_DIR", tmp_path)
+    entry = SimpleNamespace(name="fake")
+    tasks = [{"id": "aaaa1111", "feature": "Book"}]
+    ev, runs = evals.create(entry, tasks, k=3, aims=["light"], base_seed=5, controls=True)
+    for run, it in zip(runs, ev["runs"]):
+        st = dict(run.state, status="done", before={"reward": 0.0}, after={"reward": 1.0 if it["trial"] == 1 else 0.0})
+        if it["trial"] == 2:  # an older run: the agent's LLM failed (401) but the run was graded 0
+            st["agent"] = {"status": "llm-error"}
+        if it["trial"] == 3:  # a newer run: the LLM failure is an error, no grade
+            st = dict(run.state, status="failed", error_kind="llm", error="LLMUnavailable: 401")
+        st["reward"] = reward_breakdown(st) if st["status"] == "done" else None
+        (run.dir / "run.json").write_text(json.dumps(st))
+    rep = evals.report(evals.load(ev["id"]))
+    assert rep["progress"]["done"] == 1 and rep["progress"]["no_result"] == 2
+    assert rep["progress"]["reasons"] == {"llm-error": 2}
+    t = rep["per_aim"]["light"]["tasks"][0]
+    assert t["dynamic"]["n"] == 1 and t["dynamic"]["pass1"] == 1.0  # the failed LLM runs do not count as 0
+    new = evals.resume(evals.load(ev["id"]), entry, {"aaaa1111": tasks[0]})
+    assert [r.state["trial"] for r in new] == [2, 3] and [r.seed for r in new] == [6, 7]  # same trials, same seeds
+    assert not any(r.controls for r in new)  # trial 1 already measured the controls
+    ev2 = evals.load(ev["id"])
+    assert ev2["runs"][1]["replaced"] == [runs[1].id] and ev2["runs"][1]["run_id"] == new[0].id

@@ -62,7 +62,11 @@ and `/static/...`. No external assets.
 - `GET /api/clones/{name}/tasks/{task_id}` → `{task, files: {"task.json", "grader.py", "auxiliary_data.json",
   "check.json"?}, runs: [{id, status, verdict, finished_at}]}`.
 - `POST /api/runs {clone, task_ids: [], doer: "agent"|"human", world: true, aim: "light", busy: 6,
-  static_baseline: true, seed?: int, explain: true, controls: false, control_seconds: 20}` → `{queued: [run ids]}`.
+  static_baseline: true, seed?: int, explain: true, controls: false, control_seconds: 20, fair: true,
+  time_policy: "wall"|"paused"|"step", step_seconds: 10, think_seconds: 5}` → `{queued: [run ids]}`.
+  Time policy: wall = the world runs on real time beside the doer; paused = the world waits while the model thinks
+  and moves by each action's own time + think_seconds; step = each API call moves it exactly step_seconds (the same
+  seed and actions give the same world log). A person always works on wall time.
   Runs go one at a time per clone. `controls` adds the world-only negative control (the nop control, the grade of
   the untouched start, is always measured).
   Refused while a live world from the dashboard runs on that clone.
@@ -82,19 +86,27 @@ and `/static/...`. No external assets.
   `runs/tasks/<id>/reward.json` (Harbor's flat format): `{reward, success, criteria, goal_static, adapted, nop,
   world_only, controls_ok, gated_reward}` (numbers or null; see `taskrun.reward_breakdown`). Steps and events carry
   `attempt`: dynamic | static | world-only. Verdict `world-alone-passes`: the world-only control passed.
+  Phase 2 (fair grading, see `fairgrade.py`): `neutral: {grade, undone, kept, errors}` (the grader with the world's
+  changes undone, except rows the agent built on), `fair: {reward, void, verdict, why, raw, neutral, static,
+  exhausted: [process], met_world: {met, hits, before_first_write, first_agent_write}, collateral: {expected_tables,
+  side_effect_tables, unexpected: [{table, op, n}], ok}, policy}`; `reward` adds `neutral, fair_reward, void,
+  no_collateral, met_world, adapted_to_change`; `time_policy, step_seconds, think_seconds, world_summary:
+  {policy, virtual_elapsed_s, events, checksums}` (driven worlds); steps carry `world_s` (the world clock after the
+  action, driven worlds).
 - `POST /api/runs/{id}/grade` (a human run: "I am done, grade it now"), `POST /api/runs/{id}/cancel`.
 - `GET /api/runs/{id}/features.md` → the suggested FEATURES.md (download).
 
 ### Evaluations (k runs per task, statistics)
 - `POST /api/evals {clone, task_ids: [], k: 5, aims: ["light"], busy: 6, base_seed?: int, static_baseline: true,
-  controls: true, control_seconds: 20, explain: false, name?: str}` → `{eval: id, runs: n}`. Queues tasks × aims × k
+  controls: true, control_seconds: 20, explain: false, name?: str, time_policy: "wall", step_seconds: 10,
+  think_seconds: 5}` → `{eval: id, runs: n}`. Queues tasks × aims × k
   task runs (trial-major order); trial i of every task uses seed base_seed + i; controls run in trial 1 of each task
   and aim. Needs an LLM key (the API agent).
 - `GET /api/evals` → `{evals: [{id, name, clone, created_at, k, aims, busy, base_seed, static_baseline, controls,
-  status, progress: {total, done, active, no_result}, tasks, cost, headline: {aim: {pass1, se, pass_hat_k, pass_at_k,
-  static_pass1, valid, checked}}}]}`.
+  status, progress: {total, done, active, no_result}, tasks, cost, time_policy, headline: {aim: {pass1, se,
+  pass_hat_k, pass_at_k, static_pass1, valid, checked, fair_pass1, voids}}}]}`.
 - `GET /api/evals/{id}` → the report: settings, `status`, `progress`, `cost: {calls, input, output, cost,
-  by_purpose}`, `per_aim: {aim: {dynamic, static, dynamic_valid_only (aggregates: {tasks, runs, pass1, se, pass_at_k,
+  by_purpose}`, `per_aim: {aim: {dynamic, static, fair (+ voids, collateral), dynamic_valid_only (aggregates: {tasks, runs, pass1, se, pass_at_k,
   pass_hat_k, pass_hat_curve, bands}), world_effect, controls: {checked, valid, nop_passes, world_only_passes},
   tasks: [{task_id, feature, dynamic, static (per-task stats: {n, successes, pass1, se, mean_reward, pass_at_k,
   pass_hat_k, pass_hat_curve, band}), world_effect, controls: {nop, world_only, valid}, impact, verdicts, trials}]}}`,

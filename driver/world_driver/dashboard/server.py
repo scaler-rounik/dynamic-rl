@@ -548,7 +548,11 @@ class Dashboard:
                           busy=float(body.get("busy") or 6), seed=body.get("seed"),
                           static_baseline=bool(body.get("static_baseline", True)),
                           explain=bool(body.get("explain", True)), controls=bool(body.get("controls", False)),
-                          control_seconds=float(body.get("control_seconds") or 20))
+                          control_seconds=float(body.get("control_seconds") or 20),
+                          time_policy=str(body.get("time_policy") or "wall"),
+                          step_seconds=float(body.get("step_seconds") or 10),
+                          think_seconds=float(body.get("think_seconds") if body.get("think_seconds") is not None else 5),
+                          fair=bool(body.get("fair", True)))
             self.queue.submit(run)
             started.append(run.id)
         return {"queued": started}
@@ -559,7 +563,7 @@ class Dashboard:
         for r in load_runs(1500):
             out.append({k: r.get(k) for k in ("id", "clone", "doer", "world", "aim", "status", "phase", "verdict",
                                               "queued_at", "started_at", "finished_at", "error", "eval_id", "trial",
-                                              "seed", "reward", "controls_on")}
+                                              "seed", "reward", "controls_on", "time_policy")}
                        | {"task": {k: r["task"].get(k) for k in ("id", "feature", "source")},
                           "before": (r.get("before") or {}).get("reward"), "after": (r.get("after") or {}).get("reward"),
                           "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
@@ -716,7 +720,11 @@ class Dashboard:
                                     static_baseline=bool(body.get("static_baseline", True)),
                                     controls=bool(body.get("controls", True)),
                                     control_seconds=float(body.get("control_seconds") or 20),
-                                    explain=bool(body.get("explain", False)), name=str(body.get("name") or ""))
+                                    explain=bool(body.get("explain", False)), name=str(body.get("name") or ""),
+                                    time_policy=str(body.get("time_policy") or "wall"),
+                                    step_seconds=float(body.get("step_seconds") or 10),
+                                    think_seconds=float(body.get("think_seconds") if body.get("think_seconds")
+                                                        is not None else 5))
         for run in runs:
             self.queue.submit(run)
         return {"eval": ev["id"], "runs": len(runs)}
@@ -748,6 +756,27 @@ class Dashboard:
             return web.Response(text=json.dumps(rep, indent=1, default=str), content_type="application/json",
                                 headers={"Content-Disposition": f'attachment; filename="eval-{ev["id"]}.json"'})
         return rep
+
+    @blocking
+    def eval_resume(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """Rerun an evaluation's trials that have no result (LLM failure, error, stopped), same seeds."""
+        ev = evals_mod.load(request.match_info["id"])
+        e = self.entry(ev["clone"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        from ..llm import LLMClient, load_config
+
+        cfg = load_config()
+        if not cfg:
+            raise ValueError("an evaluation uses the API agent, which needs an LLM key (OPENAI_API_KEY in .env)")
+        if LLMClient(cfg).complete("Reply with the word ok.", "ok?", purpose="check", max_tokens=5) is None:
+            raise ValueError("the LLM does not answer (check the key in .env with `wd llm test`, then restart the "
+                             "dashboard so it reads the new key)")
+        tasks = {t["id"]: t for t in tasks_mod.list_tasks(e)}
+        runs = evals_mod.resume(ev, e, tasks, self._live_states())
+        for run in runs:
+            self.queue.submit(run)
+        return {"queued": len(runs)}
 
     @blocking
     def eval_cancel(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -857,6 +886,7 @@ class Dashboard:
         r.add_get("/api/evals", self.get_evals)
         r.add_get("/api/evals/{id}", self.get_eval)
         r.add_post("/api/evals/{id}/cancel", self.eval_cancel)
+        r.add_post("/api/evals/{id}/resume", self.eval_resume)
         r.add_get("/api/metrics", self.get_metrics)
         r.add_get("/api/jobs", self.get_jobs)
         r.add_get("/api/jobs/{id}", self.get_job)

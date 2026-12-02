@@ -105,7 +105,7 @@ class Engine:
                  llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
                  busy: float = 1.0, reply_in: tuple[float, float] | None = None, protect: bool = True,
                  extra: list[dict[str, Any]] | None = None, impact_tasks: list[str] | None = None,
-                 label: str | None = None, llm_text: bool | None = None):
+                 label: str | None = None, llm_text: bool | None = None, driven: bool = False):
         self.entry, self.world, self.c = entry, world, client
         # protect=False: fully dynamic. protected.json is not used to hold rows still; instead the impact on the
         # tasks it lists is tracked and written to impact.json. `extra` = additional scheduled events
@@ -126,7 +126,10 @@ class Engine:
         self.reply_in = reply_in  # demo knob: seconds before a person answers (else the pack's talk delay)
         self.log = log
         self.start = start or clone_now(world.clock, entry)
-        self.clock = VirtualClock(self.start, speed, manual=instant)
+        # driven: no loop of its own; the caller moves virtual time with advance() (a task run's time policy:
+        # the world waits while the agent thinks, or moves a fixed step per action), so a run replays exactly
+        self.driven = driven
+        self.clock = VirtualClock(self.start, speed, manual=instant or driven)
         prot_path = entry.dir / "protected.json"
         prot_data = json.loads(prot_path.read_text()) if prot_path.exists() else None
         protected = Protected(prot_data if protect else None, world.overrides.get("dynamic_tasks"))
@@ -356,8 +359,9 @@ class Engine:
                 for x in due]
 
     # ── the run loop ───────────────────────────────────────────────────────
-    def run(self, should_stop: Callable[[], bool] = lambda: False, on_event: Callable[[dict], None] | None = None,
-            tick: float = 1.0) -> dict[str, Any]:
+    def begin(self, on_event: Callable[[dict], None] | None = None) -> None:
+        """Build the schedule and get ready to fire. run() calls it; a driven engine's owner calls it, then
+        advance() as its virtual time moves, then end()."""
         if on_event is not None:  # a failing observer (printing, UI) must never stop the world
             raw_on_event = on_event
 
@@ -366,70 +370,104 @@ class Engine:
                     raw_on_event(rec)
                 except Exception as exc:
                     self.log(f"(event display failed: {type(exc).__name__}: {exc})")
-        horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
-        schedule = build_schedule(self.world, self.seed, self.start, 0.0, horizon, window=0, busy=self.busy)
-        schedule = sorted(schedule + self.extra, key=lambda e: (e["t"], e["process"], e["id"]))
-        window = 0
-        for e in schedule:
+        self._on_event = on_event
+        self._horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
+        schedule = build_schedule(self.world, self.seed, self.start, 0.0, self._horizon, window=0, busy=self.busy)
+        self._schedule = sorted(schedule + self.extra, key=lambda e: (e["t"], e["process"], e["id"]))
+        self._window = 0
+        for e in self._schedule:
             self._append("schedule.jsonl", e)
         self.log(f"{self.mode} run {getattr(self, 'run_id', '-')}: seed {self.seed}, start {self.start.isoformat()}, "
-                 f"speed {self.speed}{' (instant)' if self.instant else ''}, {len(schedule)} events scheduled")
-        self._pregenerate(schedule)
-        i, fired, by_process = 0, Counter(), Counter()
-        elapsed = 0.0
-        while not should_stop():
-            if self.instant:
-                if i >= len(schedule):
-                    break
-                self.clock.advance(schedule[i]["t"] - self.clock.elapsed)
-            elapsed = self.clock.elapsed
-            while i < len(schedule) and schedule[i]["t"] <= elapsed:
-                e = schedule[i]
-                i += 1
-                if e["process"] in self.paused:
-                    self.extra_done += e["id"] in self.extra_ids
-                    continue
-                proc = self._proc(e["process"])
-                rec = self.fire(proc, self.start + dt.timedelta(seconds=e["t"]), e["id"], e["t"])
-                if e["id"] in self.extra_ids:
-                    self.extra_done += 1
-                fired[rec["status"]] += 1
-                by_process[f"{rec['process']}|{rec['status']}"] += 1
-                if on_event:
-                    on_event(rec)
-            for rec in self._talk(elapsed):
-                fired[rec["status"]] += 1
-                by_process[f"{rec['process']}|{rec['status']}"] += 1
-                if on_event:
-                    on_event(rec)
-            if not self.instant:
-                self.write_status(schedule, i, fired, by_process, elapsed)
-            if self.duration is not None and elapsed >= self.duration and i >= len(schedule) \
-                    and not self.pending_talk:
-                break
-            if self.duration is None and elapsed > horizon - 60:  # live: schedule the next window
-                window += 1
-                nxt = build_schedule(self.world, self.seed, self.start, horizon, horizon + LIVE_WINDOW_S, window,
-                                     busy=self.busy)
-                schedule.extend(nxt)
-                for e in nxt:
-                    self._append("schedule.jsonl", e)
-                horizon += LIVE_WINDOW_S
-            if not self.instant:
-                time.sleep(tick)
+                 f"speed {self.speed}{' (instant)' if self.instant else ' (driven)' if self.driven else ''}, "
+                 f"{len(self._schedule)} events scheduled")
+        self._pregenerate(self._schedule)
+        self._i, self._fired, self._by_process = 0, Counter(), Counter()
+        self._elapsed = 0.0
+
+    def _process(self, elapsed: float) -> list[dict[str, Any]]:
+        """Fire every scheduled event and reply due by `elapsed` virtual seconds."""
+        self._elapsed = elapsed
+        out: list[dict[str, Any]] = []
+        schedule = self._schedule
+        while self._i < len(schedule) and schedule[self._i]["t"] <= elapsed:
+            e = schedule[self._i]
+            self._i += 1
+            if e["process"] in self.paused:
+                self.extra_done += e["id"] in self.extra_ids
+                continue
+            proc = self._proc(e["process"])
+            rec = self.fire(proc, self.start + dt.timedelta(seconds=e["t"]), e["id"], e["t"])
+            if e["id"] in self.extra_ids:
+                self.extra_done += 1
+            out.append(rec)
+        out += self._talk(elapsed)
+        for rec in out:
+            self._fired[rec["status"]] += 1
+            self._by_process[f"{rec['process']}|{rec['status']}"] += 1
+            if self._on_event:
+                self._on_event(rec)
+        if self.duration is None and elapsed > self._horizon - 60:  # live: schedule the next window
+            self._window += 1
+            nxt = build_schedule(self.world, self.seed, self.start, self._horizon, self._horizon + LIVE_WINDOW_S,
+                                 self._window, busy=self.busy)
+            schedule.extend(nxt)
+            for e in nxt:
+                self._append("schedule.jsonl", e)
+            self._horizon += LIVE_WINDOW_S
+        return out
+
+    def advance(self, seconds: float) -> list[dict[str, Any]]:
+        """Driven engines only: move virtual time on by `seconds` and fire what came due (in schedule order)."""
+        if not self.driven:
+            raise RuntimeError("advance() is for driven engines")
+        self.clock.advance(max(0.0, float(seconds)))
+        out = self._process(self.clock.elapsed)
+        self.write_status(self._schedule, self._i, self._fired, self._by_process, self._elapsed, force=True)
+        return out
+
+    def advance_until(self, done: Callable[[], bool], step: float = 1.0, limit: float = 600.0) -> float:
+        """Driven: advance in steps until done() or `limit` virtual seconds pass; returns the seconds moved."""
+        moved = 0.0
+        while not done() and moved < limit:
+            self.advance(step)
+            moved += step
+        return moved
+
+    def end(self) -> dict[str, Any]:
         changes = self.c.since(self.start_marker)
         mine = [c for c in changes if c.author.startswith("world:")]
         digest = change_digest(mine)
-        summary = {"events": dict(fired), "paused": sorted(self.paused), "world_changes": len(mine),
+        summary = {"events": dict(self._fired), "paused": sorted(self.paused), "world_changes": len(mine),
                    "other_changes": len(changes) - len(mine), "checksums": digest,
-                   "end_marker": self.c.marker(), "virtual_end": self.clock.now().isoformat()}
+                   "end_marker": self.c.marker(), "virtual_end": self.clock.now().isoformat(),
+                   "virtual_elapsed_s": round(self.clock.elapsed, 3)}
         if self.impact is not None:
             summary["impact"] = self.impact.report()["counts"]
-        self.write_status(schedule, i, fired, by_process, elapsed, done=True, force=True)
+        self.write_status(self._schedule, self._i, self._fired, self._by_process, self._elapsed, done=True,
+                          force=True)
         if self.run_dir:
             (self.run_dir / "checksums.json").write_text(json.dumps(digest, indent=2) + "\n")
             self._write_meta(summary=summary)
         return summary
+
+    def run(self, should_stop: Callable[[], bool] = lambda: False, on_event: Callable[[dict], None] | None = None,
+            tick: float = 1.0) -> dict[str, Any]:
+        self.begin(on_event)
+        while not should_stop():
+            if self.instant:
+                if self._i >= len(self._schedule):
+                    break
+                self.clock.advance(self._schedule[self._i]["t"] - self.clock.elapsed)
+            elapsed = self.clock.elapsed
+            self._process(elapsed)
+            if not self.instant:
+                self.write_status(self._schedule, self._i, self._fired, self._by_process, elapsed)
+            if self.duration is not None and elapsed >= self.duration and self._i >= len(self._schedule) \
+                    and not self.pending_talk:
+                break
+            if not self.instant:
+                time.sleep(tick)
+        return self.end()
 
 
 def _where(proc: dict[str, Any], message: dict[str, Any]) -> Any:

@@ -31,6 +31,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
+from . import fairgrade
 from . import features as feats
 from . import stats
 from . import tasks as tasks_mod
@@ -106,6 +107,10 @@ def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], ai
     return out
 
 
+class LLMUnavailable(RuntimeError):
+    """The agent's LLM did not answer (bad key, quota, outage): the run has no result, it is not a failure."""
+
+
 def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
     """The run's labelled rewards, flat numbers as in Harbor's reward.json (None = not measured):
     reward       the grader's reward on the main attempt (world on, or the only attempt)
@@ -118,6 +123,13 @@ def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
     world_only   control: the grader after the world ran alone, nobody doing the task; must be 0
     controls_ok  1 when every control that ran stayed below 1
     gated_reward reward counted only when controls_ok (a required-pass gate), else 0
+    fair (phase 2, see fairgrade.py; None when the world was off):
+    neutral      the grader on the end state with the world's changes undone (the agent's own work)
+    fair_reward  neutral (or reward when nothing was undone); None when the run is void
+    void         1 when the world used up every option the task needed (the run says nothing about the agent)
+    no_collateral 1 when the agent changed nothing outside the expected and side-effect tables
+    met_world    1 when the world changed the task's rows before the agent's first write
+    adapted_to_change 1/0: fair pass/fail when met_world; None otherwise
     """
     after = (state.get("after") or {})
     reward = after.get("reward")
@@ -135,6 +147,14 @@ def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
            "goal_static": static, "adapted": adapted, "nop": nop, "world_only": world_only,
            "controls_ok": controls_ok,
            "gated_reward": None if reward is None else (reward if controls_ok != 0.0 else 0.0)}
+    f = state.get("fair")
+    if f:
+        met = (f.get("met_world") or {}).get("met")
+        out.update({"neutral": f.get("neutral"), "fair_reward": f.get("reward"), "void": float(bool(f.get("void"))),
+                    "no_collateral": float(bool((f.get("collateral") or {}).get("ok"))),
+                    "met_world": None if met is None else float(bool(met)),
+                    "adapted_to_change": None if not met or f.get("void") or f.get("reward") is None
+                    else float(stats.success(f.get("reward")))})
     return out
 
 
@@ -143,12 +163,23 @@ class TaskRun:
                  aim: str = "light", busy: float = 6.0, seed: int | None = None, static_baseline: bool = True,
                  reply_in: tuple[float, float] | None = (3.0, 8.0), max_steps: int = 30, explain: bool = True,
                  controls: bool = False, control_seconds: float = 20.0, eval_id: str | None = None,
-                 trial: int | None = None, log: Callable[[str], None] = lambda _m: None):
+                 trial: int | None = None, time_policy: str = "wall", step_seconds: float = 10.0,
+                 think_seconds: float = 5.0, fair: bool = True, log: Callable[[str], None] = lambda _m: None):
         self.entry, self.task = entry, task
         self.doer, self.world_on, self.aim, self.busy = doer, world_on, aim, busy
         self.seed = seed if seed is not None else int(time.time()) % 100000
         self.static_baseline = static_baseline and doer == "agent" and world_on
         self.controls, self.control_seconds = controls, control_seconds
+        # time policy (phase 2): wall = the world runs on real time beside the doer; paused = the world waits
+        # while the model thinks and moves by each action's own time + think_seconds; step = each action moves it
+        # exactly step_seconds (same seed + same actions = the same world log). A person always works on wall time.
+        self.time_policy = time_policy if time_policy in ("wall", "paused", "step") else "wall"
+        if doer == "human":
+            self.time_policy = "wall"
+        self.step_seconds, self.think_seconds = float(step_seconds), float(think_seconds)
+        self.fair_on = fair
+        self._driven: Engine | None = None
+        self._changes: dict[str, list[Any]] = {}
         self.reply_in, self.max_steps, self.explain_on, self.log = reply_in, max_steps, explain, log
         stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         base = f"{stamp}-{entry.name}-{task['id'][:8]}"
@@ -165,6 +196,8 @@ class TaskRun:
             "id": self.id, "clone": entry.name, "doer": doer, "world": world_on, "aim": aim, "busy": busy,
             "seed": self.seed, "static_baseline": self.static_baseline, "controls_on": controls,
             "control_seconds": control_seconds, "eval_id": eval_id, "trial": trial,
+            "time_policy": self.time_policy, "step_seconds": self.step_seconds, "think_seconds": self.think_seconds,
+            "fair_on": fair,
             "status": "queued", "phase": "queued",
             "queued_at": _now(), "task": {k: task.get(k) for k in ("id", "source", "feature", "instructions",
                                                                    "starting_url", "category", "criteria", "dir")},
@@ -205,6 +238,16 @@ class TaskRun:
             self.state["changes"] = dynamic["changes"]
             self.state["impact"] = dynamic.get("impact")
             self.state["world_run_id"] = dynamic.get("world_run_id")
+            if dynamic.get("world_summary"):
+                self.state["world_summary"] = dynamic["world_summary"]
+            if self.fair_on and self.world_on and dynamic["changes"]["world"] and not self.stop.is_set():
+                self.phase("grading", "fair grade: undoing the world's changes to grade the agent's own work")
+                try:
+                    self.state["neutral"] = fairgrade.neutral_grade(
+                        client, self.task, client.since(marker), tasks_mod.grade, tasks_mod.fetch_state,
+                        (dynamic.get("agent") or {}).get("answer") or tasks_mod.DEFAULT_RESPONSE)
+                except Exception as exc:
+                    self.state["neutral"] = {"grade": None, "error": f"{type(exc).__name__}: {exc}"}
 
             if self.static_baseline and not self.stop.is_set():
                 self.phase("running", "undoing, then the same agent with the world off (baseline)")
@@ -222,6 +265,8 @@ class TaskRun:
                     "grade": wo["grade"], "changes": wo["changes"], "impact": wo.get("impact"),
                     "seconds": self.control_seconds, "world_run_id": wo.get("world_run_id"),
                     "passes": stats.success(wo["grade"].get("reward"))}
+            if self.fair_on and self.world_on:
+                self.state["fair"] = self._fair()
             self.state["verdict"] = self._verdict()
             self.state["reward"] = reward_breakdown(self.state)
             (self.dir / "reward.json").write_text(json.dumps(self.state["reward"], indent=1) + "\n")
@@ -231,6 +276,7 @@ class TaskRun:
             self.state["status"] = "stopped" if self.stop.is_set() else "done"
         except Exception as exc:
             self.state.update(status="failed", error=f"{type(exc).__name__}: {exc}",
+                              error_kind="llm" if isinstance(exc, LLMUnavailable) else "error",
                               traceback=traceback.format_exc(limit=6))
         finally:
             if self.engine is not None:
@@ -255,6 +301,7 @@ class TaskRun:
         out: dict[str, Any] = {}
         thread = None
         world_stop = threading.Event()
+        driven = world_on and self.time_policy != "wall" and doer in ("agent", "none")
         if world_on:
             self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
             world = load_world(self.entry)
@@ -265,7 +312,7 @@ class TaskRun:
             self.engine = Engine(self.entry, world, client_for(self.entry.name), mode="live", seed=self.seed,
                                  busy=self.busy, reply_in=self.reply_in, protect=False, extra=extra,
                                  impact_tasks=[self.task["id"]], llm=writer, label=f"task-{self.task['id'][:8]}",
-                                 log=lambda _m: None)
+                                 log=lambda _m: None, driven=driven)
             out["world_run_id"] = self.engine.run_id
             self.state["aimed_events"] = len(extra)
 
@@ -274,23 +321,42 @@ class TaskRun:
                                              "status": rec["status"], "actor": rec["actor"],
                                              "target": rec.get("target"), "note": (rec.get("note") or "")[:160],
                                              "attempt": label})
-            thread = threading.Thread(target=self.engine.run, kwargs={
-                "should_stop": lambda: world_stop.is_set() or self.stop.is_set(), "on_event": on_event},
-                name=f"world-{self.id}", daemon=True)
-            thread.start()
-            # The aimed events fire from t=1s: the world moves first, like a busy app would. With heavy/all, wait
-            # until they have all fired, so the doer meets the changed world.
-            deadline = time.monotonic() + (240 if self.aim in ("heavy", "all") else 2.0)
-            time.sleep(2.0)
-            while self.aim in ("heavy", "all") and time.monotonic() < deadline and not self.stop.is_set() \
-                    and self.engine.extra_done < len(extra):
-                time.sleep(0.5)
+            if driven:
+                # the world moves only when this run moves its clock (time policy paused or step)
+                eng = self.engine
+                eng.begin(on_event)
+                self._driven = eng
+                if self.aim in ("heavy", "all"):
+                    eng.advance_until(lambda: eng.extra_done >= len(extra) or self.stop.is_set(), step=1.0,
+                                      limit=900.0)
+                else:
+                    eng.advance(2.0)
+            else:
+                thread = threading.Thread(target=self.engine.run, kwargs={
+                    "should_stop": lambda: world_stop.is_set() or self.stop.is_set(), "on_event": on_event},
+                    name=f"world-{self.id}", daemon=True)
+                thread.start()
+                # The aimed events fire from t=1s: the world moves first, like a busy app would. With heavy/all,
+                # wait until they have all fired, so the doer meets the changed world.
+                deadline = time.monotonic() + (240 if self.aim in ("heavy", "all") else 2.0)
+                time.sleep(2.0)
+                while self.aim in ("heavy", "all") and time.monotonic() < deadline and not self.stop.is_set() \
+                        and self.engine.extra_done < len(extra):
+                    time.sleep(0.5)
         try:
             if doer == "none":
                 self.phase("running", f"{label}: the world runs alone for {self.control_seconds:g} s, nobody acts")
-                end = time.monotonic() + self.control_seconds
-                while time.monotonic() < end and not self.stop.is_set():
-                    time.sleep(0.5)
+                if driven:
+                    moved = 0.0
+                    while moved < self.control_seconds and not self.stop.is_set():
+                        step = min(self.step_seconds if self.time_policy == "step" else 1.0,
+                                   self.control_seconds - moved)
+                        self._driven.advance(step)  # type: ignore[union-attr]
+                        moved += step
+                else:
+                    end = time.monotonic() + self.control_seconds
+                    while time.monotonic() < end and not self.stop.is_set():
+                        time.sleep(0.5)
             elif doer == "agent":
                 out["agent"] = self._agent(client, label)
             else:
@@ -298,15 +364,24 @@ class TaskRun:
                 while not self.grade_now.is_set() and not self.stop.is_set():
                     self.grade_now.wait(1.0)
                     self.save()
-            time.sleep(2.0)  # let the last world events and replies land
+            if driven:
+                self._driven.advance(2.0)  # type: ignore[union-attr]  # the last replies land
+            else:
+                time.sleep(2.0)  # let the last world events and replies land
         finally:
             world_stop.set()
             if thread is not None:
                 thread.join(timeout=60)
+            if driven and self._driven is not None:
+                summ = self._driven.end()
+                out["world_summary"] = {"policy": self.time_policy, "virtual_elapsed_s": summ.get("virtual_elapsed_s"),
+                                        "events": summ.get("events"), "checksums": summ.get("checksums")}
+                self._driven = None
         self.phase("grading", f"{label}: grading the end state")
         out["grade"] = tasks_mod.grade(self.task, tasks_mod.fetch_state(client),
                                        (out.get("agent") or {}).get("answer") or tasks_mod.DEFAULT_RESPONSE)
         changes = client.since(marker)
+        self._changes[label] = changes
         with (self.dir / f"changes-{label}.jsonl").open("w") as fh:
             for c in changes:
                 fh.write(json.dumps({"id": c.id, "table": c.table, "op": c.op, "rowid": c.rowid, "author": c.author,
@@ -331,18 +406,31 @@ class TaskRun:
 
         def on_step(s: dict[str, Any]) -> None:
             args = s.get("args") or {}
+            world_s = None
+            if self._driven is not None and s.get("tool") in ("call_api", "describe_endpoint"):
+                if self.time_policy == "step":
+                    move = self.step_seconds if s.get("tool") == "call_api" else 0.0
+                else:  # paused: the action's own time, plus a short human-like pause per action
+                    move = float(s.get("tool_s") or 0.0) + (self.think_seconds if s.get("tool") == "call_api" else 0.0)
+                if move:
+                    self._driven.advance(move)
+                world_s = round(self._driven.clock.elapsed, 3)
             self.state["steps"].append({"attempt": label, "n": s["n"], "at": s["at"], "tool": s["tool"],
                                         "call": f"{args.get('method', '')} {args.get('path', '')}".strip(),
                                         "status": (s.get("result") or {}).get("status"),
                                         "detail": json.dumps(args.get("body") or args.get("query") or
                                                              args.get("answer") or "", default=str)[:300],
-                                        "result": str((s.get("result") or {}).get("body", ""))[:300]})
+                                        "result": str((s.get("result") or {}).get("body", ""))[:300],
+                                        "world_s": world_s})
             self.save()
         agent = ApiAgent(client, llm, product, clone_now(world.clock, self.entry).strftime("%A %B %d %Y, %H:%M"),
                          max_steps=self.max_steps, on_step=on_step, should_stop=self.stop.is_set)
         t0 = time.monotonic()
         res = agent.run(self.task.get("instructions") or self.task.get("simplified") or "",
                         self.task.get("starting_url"))
+        if res["status"] == "llm-error":
+            raise LLMUnavailable(f"the agent's LLM did not answer ({getattr(llm, 'last_error', None) or 'no answer'}); "
+                                 "check the key in .env with `wd llm test`. This run has no result.")
         return {"status": res["status"], "answer": res["answer"], "steps": len(res["steps"]),
                 "seconds": round(time.monotonic() - t0, 1)}
 
@@ -350,6 +438,39 @@ class TaskRun:
         changes = client.since(marker)
         result = revert(client, changes)
         return {"changes": len(changes), "errors": list(getattr(result, "errors", []) or [])[:5]}
+
+    def _fair(self) -> dict[str, Any]:
+        """Fair grade of the main attempt (see fairgrade.py): neutral grade, void, collateral, met_world."""
+        s = self.state
+        raw = (s.get("after") or {}).get("reward")
+        neutral = ((s.get("neutral") or {}).get("grade") or {}).get("reward")
+        static = ((s.get("static") or {}).get("grade") or {}).get("reward")
+        world = load_world(self.entry)
+        kinds = {p["name"]: p["kind"] for p in world.enabled()}
+        dyn_steps = [x for x in s.get("steps") or [] if x.get("attempt") == "dynamic"]
+        until = dyn_steps[-1]["at"] if dyn_steps else None
+        ex_all = fairgrade.exhausted(s.get("events") or [], kinds, "dynamic", until)
+        ex = fairgrade.exhausted(s.get("events") or [], kinds, "dynamic", until, only=fairgrade.USE_UP)
+        first = fairgrade.first_agent_write(s.get("steps") or [], "dynamic")
+        met = fairgrade.met_world(s.get("impact"), s.get("events") or [], first, "dynamic",
+                                  self._changes.get("dynamic"))
+        expected: set[str] = set()
+        try:
+            md = feats.current(self.entry, self.task.get("root"))
+            sec = feats.find(md[1], self.task.get("feature")) if md else None
+            real = set(client_for(self.entry.name).tables())  # FEATURES.md lists may name columns too
+            expected |= set((sec or {}).get("tables") or []) & real
+        except Exception:
+            pass
+        if static is not None and stats.success(static):
+            expected |= {c.table for c in self._changes.get("static", []) if not fairgrade.is_world(c)}
+        allowed = set((world.overrides or {}).get("allowed_tables") or [])
+        agent_changes = [c for c in self._changes.get("dynamic", []) if not fairgrade.is_world(c)]
+        col = fairgrade.collateral(self.task, agent_changes, expected, allowed)
+        v = fairgrade.verdict(raw, neutral, static, ex)
+        return {**v, "raw": raw, "neutral": neutral, "static": static, "exhausted": ex, "ran_out": ex_all,
+                "met_world": met,
+                "collateral": col, "policy": self.time_policy}
 
     # ── judging ────────────────────────────────────────────────────────────
     def _verdict(self) -> str:
@@ -450,10 +571,18 @@ class TaskQueue:
                 run = q.pop(0)
                 self.current[clone] = run
             if run.stop.is_set():
-                run.state.update(status="stopped", phase="removed from the queue")
+                run.state.update(status="stopped", phase=getattr(run, "skip_reason", None) or "removed from the queue")
                 run.save()
                 continue
             run.run()
+            eid = run.state.get("eval_id")
+            if run.state.get("error_kind") == "llm" and eid:
+                # the LLM stopped answering: the evaluation's other queued runs would all fail the same way
+                with self.lock:
+                    for other in self.queued.get(clone) or []:
+                        if other.state.get("eval_id") == eid:
+                            other.skip_reason = "skipped: the LLM stopped answering (rerun it from the evaluation)"
+                            other.stop.set()
 
     def cancel(self, run_id: str) -> bool:
         run = self.runs.get(run_id)

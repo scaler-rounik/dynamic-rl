@@ -10,6 +10,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import time
 from typing import Any, Callable
 
 from .client import CloneClient
@@ -159,6 +160,7 @@ class ApiAgent:
                 break
             finished = False
             for call in calls:
+                t0 = time.monotonic()
                 name = call["function"]["name"]
                 try:
                     args = json.loads(call["function"].get("arguments") or "{}")
@@ -177,7 +179,8 @@ class ApiAgent:
                         result = {"status": 0, "body": f"request failed: {type(exc).__name__}: {exc}"}
                 else:
                     result = {"error": f"unknown tool {name}"}
-                self._step({"tool": name, "args": args, "result": _short_result(result)})
+                self._step({"tool": name, "args": args, "result": _short_result(result),
+                            "tool_s": round(time.monotonic() - t0, 3)})
                 messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result, default=str)})
             if finished:
                 break

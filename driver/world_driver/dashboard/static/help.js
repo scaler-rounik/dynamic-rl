@@ -182,6 +182,8 @@ window.WD_HELP = {
   'ev.trials': ['All trials', 'Every run of this evaluation, in queue order. Open one for its full story.', 'Evaluations'],
   'ev.download': ['Download report', 'The full report as JSON: settings, every trial, and the statistics per aim and per task.', 'Evaluations'],
   'ev.cancel': ['Cancel evaluation', 'Removes its queued runs and stops the running one (its changes are undone). Finished runs stay, with their statistics.', 'Evaluations'],
+  'ev.resume': ['Rerun runs without result', 'Queues the trials that have no result again (the LLM failed, the run errored or was stopped), with the same task, aim, trial and seed, so the evaluation reaches k runs per task. Their old runs stay on disk. Needs a working LLM key.', 'Evaluations'],
+  'ev.noresult': ['Runs without result', 'Runs that could not measure the agent: its LLM did not answer (llm-error: a bad key, quota or an outage), the run errored, or it was stopped. They are left out of every statistic, not counted as failures.', 'Evaluations'],
   'ev.valid': ['Valid tasks', 'Tasks whose negative controls stayed below 1. A task whose control passed is broken: its pass does not show the agent did anything.', 'Evaluations'],
 
   // ── statistics ───────────────────────────────────────────────────────────
@@ -213,6 +215,28 @@ window.WD_HELP = {
   'mt.worldruns': ['World runs', 'Every world engine run: live (wd run), task runs\' worlds and checks. "no summary" = stopped without writing one (killed) or running where the dashboard cannot see.', 'Metrics'],
   'mt.prices': ['Prices', 'USD per million tokens used for the cost estimate. Override in llm.yaml under prices.', 'Metrics'],
   'mt.notqueued': ['Tasks not queued, and why', 'never-run: runnable and never run. run-before: run at least once. not-runnable:<status>: cannot run on this data.', 'Metrics'],
+
+  // ── fair grading and time (phase 2) ──────────────────────────────────────
+  'fg.card': ['Fair grade', 'Grades the agent\'s own work, not the world\'s. After the world-on attempt, the world\'s changes are undone in the sandbox (except world rows the agent built on) and the grader runs again: the neutral grade.\n\nThe fair reward is the neutral grade, or void when the world used up every option the task needed. Industry graders credit every change to the agent; with the change log we can tell the world\'s apart.', 'Fair grading'],
+  'fg.raw': ['Raw grade', 'The grader on the end state exactly as it is, world changes included (the phase 1 "after" grade).', 'Fair grading'],
+  'fg.neutral': ['Neutral grade', 'The grader on the end state with the world\'s changes undone, except world rows the agent later changed (its work on them counts). Shows what the agent itself achieved.', 'Fair grading'],
+  'fg.verdict': ['Fair verdict', 'pass: the agent\'s own changes satisfy the grader.\npass-world-broke-raw-check: they do; the raw check failed only because of later world changes.\nfail-relied-on-world: the raw check passed only thanks to the world.\nfail: the agent\'s own changes do not satisfy the grader.\nvoid-world-used-up-options: the world left no way to do the task.', 'Fair grading'],
+  'fg.void': ['Void', 'The world used up every option the task needed (an aimed take process found nothing left to take while the agent worked), the agent did not succeed, and the same agent succeeds with the world off. The run says nothing about the agent, so fair pass rates leave it out and count it apart.', 'Fair grading'],
+  'fg.met': ['Met a changed world', 'Causality and timing: the world changed the task\'s own rows (target or related) before the agent\'s first successful write. A fair pass then means the agent adapted.', 'Fair grading'],
+  'fg.collateral': ['Collateral changes', 'The agent\'s changes outside the tables the task is expected to touch (the grader\'s tables, the feature\'s FEATURES.md tables, and what the same agent changed with the world off when it passed) and outside side-effect tables (notifications, logs, sessions…). AppWorld calls these C_expect and C_allow. World changes never count.', 'Fair grading'],
+  'fg.undone': ['World changes undone', 'How many world changes were undone for the neutral grade, and how many were kept because the agent built on them. Everything is restored at the end of the run.', 'Fair grading'],
+  'fg.on': ['Fair grade', 'After the world-on attempt, also grade the agent\'s own work with the world\'s changes undone (a few seconds more per run). On by default.', 'Fair grading'],
+  'tp.policy': ['Time policy', 'How the world\'s clock moves while the agent works.\n\nwall: real time; the world runs beside the agent, so a slow model meets more events.\npaused: the world waits while the model thinks; each action moves it by the action\'s own time plus the think seconds.\nstep: each action moves it exactly the step seconds, so the same seed and the same actions give the same world log (replayable, for RL).\n\nA person doing the task always works on wall time.', 'Fair grading'],
+  'tp.step': ['Step seconds', 'Step policy: virtual seconds the world moves per agent action (API call).', 'Fair grading'],
+  'tp.think': ['Think seconds', 'Paused policy: virtual seconds added per action for "thinking", on top of the action\'s own time.', 'Fair grading'],
+  'rw.neutral': ['neutral', 'The grader with the world\'s changes undone: the agent\'s own work.', 'Reward'],
+  'rw.fair_reward': ['fair_reward', 'The neutral grade, the reward to use in a moving world. Empty when the run is void.', 'Reward'],
+  'rw.void': ['void', '1 when the world used up every option the task needed: the run says nothing about the agent.', 'Reward'],
+  'rw.no_collateral': ['no_collateral', '1 when the agent changed nothing outside the expected and side-effect tables.', 'Reward'],
+  'rw.met_world': ['met_world', '1 when the world changed the task\'s rows before the agent\'s first write.', 'Reward'],
+  'rw.adapted_to_change': ['adapted_to_change', '1: the agent met a changed world and still passed (fair). 0: it met one and failed. Empty when it did not meet one.', 'Reward'],
+  'st.fair': ['Fair pass@1', 'pass@1 over the fair rewards (the agent\'s own work, world changes undone), leaving out void runs. The number to trust in a moving world.', 'Statistics'],
+  'v.void-world-used-up-options': ['void-world-used-up-options', 'The world left no way to do the task; the run says nothing about the agent.', 'Verdicts'],
 
   // ── live engine view ─────────────────────────────────────────────────────
   'eng.fired': ['Fired', 'Events fired so far by status: ok changed the app, no-op found nothing to change, failed raised an error.', 'World'],

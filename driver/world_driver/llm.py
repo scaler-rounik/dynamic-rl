@@ -127,6 +127,7 @@ class LLMClient:
             usage = _usage(data)
         except Exception as exc:
             error = self._scrub(exc)
+        self.last_error = error
         last = messages[-1] if messages else {}
         self._log({"at": dt.datetime.now(dt.timezone.utc).isoformat(), "purpose": purpose, "provider": self.cfg.provider,
                    "model": self.cfg.model, "system_sha256": hashlib.sha256(
