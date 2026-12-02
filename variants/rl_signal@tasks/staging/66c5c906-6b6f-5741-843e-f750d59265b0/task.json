@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Send a text message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "input",
+    "button"
+  ],
+  "task_category": "medium",
+  "instructions": "Clodomiro Santos is about to send a message to the WhatsApp group chat. As soon as he does, copy the exact text of his message and send it as a new message to Naomi Li in your direct chat.",
+  "simplified_instructions": "Wait for Clodomiro Santos to send a message to the WhatsApp group chat. Then, send the exact same text as a message to Naomi Li in your direct chat."
+}

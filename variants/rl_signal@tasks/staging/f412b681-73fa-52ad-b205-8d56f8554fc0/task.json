@@ -8,6 +8,6 @@
     "input"
   ],
   "task_category": "medium",
-  "instructions": "Open the chat with Naomi Li. Before replying, notice that Donald Edwards just sent a message in the Design Guild group chat. Then reply to Naomi's first message, \"morning! ☕\", using the quoted-reply feature: hover that message bubble and choose Reply so it shows as a quote chip above the composer. Then type exactly what Donald Edwards wrote in the Design Guild chat as your reply and send it.",
-  "simplified_instructions": "In the conversation with Naomi Li, first see Donald Edwards send a message in the Design Guild chat. Then reply to Naomi's first message \"morning! ☕\" by quoting it and sending a message with exactly the text Donald Edwards sent in the Design Guild chat."
+  "instructions": "Open the chat with Naomi Li. Reply to her first message, 'morning! ☕', using the quoted-reply feature: hover that message bubble and choose Reply so it shows as a quote chip above the composer. Then, wait for Clodomiro Santos to send a message in the WhatsApp group chat—use the exact text he sends as your reply to Naomi (copy it exactly), and send the quoted reply.",
+  "simplified_instructions": "In the direct conversation with 'Naomi Li' (convo-u-p01), send a new message authored by the current user that quote-replies to Naomi's first message 'morning! ☕' (convo-u-p01-0000). Wait for Clodomiro Santos to send a message in the WhatsApp group chat, and use the exact text of his message as your reply (copy it exactly)."
 }

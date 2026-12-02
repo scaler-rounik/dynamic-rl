@@ -1,0 +1,14 @@
+{
+  "simplified_instructions": "Open the direct conversation with Naomi Li (conversation id convo-u-p01) and mute its notifications. Use the conversation header \"⋮\" menu → \"Mute notifications\" (or the details panel → \"Mute\") and pick any duration, e.g. \"Mute always\". This must set is_muted = true on conversation convo-u-p01.",
+  "instructions": "Mute notifications for your chat with Naomi Li. Open the conversation with Naomi Li, then use the conversation header menu (the \"⋮\" button) → \"Mute notifications\" and choose a duration such as \"Mute always\" so the conversation is muted.",
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Mute a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "menu",
+    "dialog"
+  ],
+  "task_category": "easy"
+}

@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Group description for 'Design — Eng' (g-design) updated to exactly the text Emily Mitchell sent",
+      "eval_function_name": "eval_group_description_matches_emily_message"
+    }
+  ]
+}

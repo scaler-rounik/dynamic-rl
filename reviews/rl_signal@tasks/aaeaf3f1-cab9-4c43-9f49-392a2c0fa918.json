@@ -1,0 +1,18 @@
+{
+ "task_id": "aaeaf3f1-cab9-4c43-9f49-392a2c0fa918",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly matches the grader and criteria: pinning the specified chat is both requested and checked, with no ambiguity or hidden checks.",
+  "at": "2026-12-02T19:30:14.659991+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "74190a5971da2bddab01efa6c7e89bb291f0547adfba37fc8e4c5d389afc6804",
+   "grader.py": "f5f8c99de27a75e944a012e27a749ffd64680e3895ca4ea83dd68ab012068db0",
+   "auxiliary_data.json": "d5142d19fb5e7ec08ac351e55de23518d68e95559e6e7bae1b9b0981dde39eea",
+   "oracle.py": "f6dba61c8866ef540ccb6475133118a4f39179b22d26d9296ae79b9bdba51f94"
+  }
+ }
+}

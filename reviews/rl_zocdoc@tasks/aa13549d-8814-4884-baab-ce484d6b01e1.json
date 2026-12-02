@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies the insurance carrier and plan to select, and the grader checks only that the Medical insurance carrier is set to Aetna, which matches the instruction. There are no ambiguities, unstated checks, or leaks.",
-  "at": "2026-12-02T17:08:37.473793+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly specifies the required end state and matches the grader's check for the Medical insurance carrier being set to Aetna. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:29:41.105004+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "f5524814443113880f61bdee64f708e84184bea0f1324ad9fe4e956b066c2d87",
    "grader.py": "5685289a8ae9004d1afe16f1a6b6678cd7e61a936fe6bce757c833bda43765b0",

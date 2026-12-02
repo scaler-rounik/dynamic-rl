@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "The most recent message sent by Naomi Li in the conversation is pinned",
+      "eval_function_name": "eval_latest_naomi_li_message_pinned"
+    }
+  ]
+}

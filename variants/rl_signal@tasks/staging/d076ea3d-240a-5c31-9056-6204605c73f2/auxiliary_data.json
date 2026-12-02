@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "If no new message from Sofia Hayes arrived during the task, conversation 'Sofia Hayes' (convo-u-p02) is marked as unread (marked_unread is true). If a new message from Sofia Hayes arrived, marked_unread is still false.",
+      "eval_function_name": "eval_conversation_marked_unread_conditional"
+    }
+  ]
+}

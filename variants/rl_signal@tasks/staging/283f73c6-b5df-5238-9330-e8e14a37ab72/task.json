@@ -8,6 +8,6 @@
     "reaction-picker"
   ],
   "task_category": "medium",
-  "instructions": "Open your chat with Naomi Li. Emily Mitchell will message in the Design Guild group chat to tell you which emoji to use. React to Naomi's message that says \"Absolutely. 1pm at the usual place?\" with exactly the emoji Emily asks for.",
-  "simplified_instructions": "In your direct conversation with Naomi Li (convo-u-p01), add a reaction to the message \"Absolutely. 1pm at the usual place?\" (id: convo-u-p01-0004) using the emoji that Emily Mitchell requests in her new message in the Design Guild group chat."
+  "instructions": "Clodomiro Santos will send you, in the group chat, the emoji he wants you to use as a reaction. Open your chat with Naomi Li and react to her message that says \"Absolutely. 1pm at the usual place?\" with exactly the emoji Clodomiro sends.",
+  "simplified_instructions": "Wait for Clodomiro Santos to send an emoji in the group chat. Then, in your direct conversation with Naomi Li (convo-u-p01), add that emoji as your reaction to the message \"Absolutely. 1pm at the usual place?\" (message id convo-u-p01-0004). The reaction must be recorded for the current user (me-0001) with the emoji Clodomiro sent."
 }

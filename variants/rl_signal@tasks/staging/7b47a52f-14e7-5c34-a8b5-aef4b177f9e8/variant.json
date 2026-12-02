@@ -1,0 +1,46 @@
+{
+  "id": "7b47a52f-14e7-5c34-a8b5-aef4b177f9e8",
+  "kind": "reactive",
+  "base": "aaeaf3f1-cab9-4c43-9f49-392a2c0fa918",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Pin a conversation (reactive: wait-and-use, vanessa-message-arrives)",
+  "events": [
+    {
+      "name": "vanessa-message-arrives",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p03'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "A new message from Vanessa Rauscher ('Let's sync up at 6pm?') arrives in the conversation right after the assistant opens the chat.",
+      "values": {
+        "conversation_id": "convo-u-p03",
+        "author_id": "u-p03",
+        "body": "Let's sync up at 6pm?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution pins the conversation before Vanessa's new message arrives, not after, so it does not meet the requirement to wait for her next message.",
+  "created_at": "2026-12-02T17:33:36.636705+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:33:36.636714+00:00",
+    "prompt_sha256": "9b3ba02168c2f686",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "08a6a7af637bf71c82b07cd98e9424416711963afb9f4d0cbc2eb81169c0840b",
+    "grader.py": "9edea31f882b82e7b07906336a98376efda8c2b740df4fc8e50a3a6482022635",
+    "auxiliary_data.json": "e3781a8a278078fba77382272ec0ac05094d232451abf73831c61fb54da586b0"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:33:37.504738+00:00"
+  }
+}

@@ -7,12 +7,16 @@
   "issues": [
    {
     "kind": "ambiguity",
-    "text": "The instruction asks to update both First name and Last name, but the grader only checks that the First name is updated to 'Elizabeth', ignoring the Last name 'Carter'."
+    "text": "The instruction asks to update both first and last name to 'Elizabeth Carter', but the grader only checks that the first name is 'Elizabeth'. This creates ambiguity, as the assistant might reasonably update both names, but only the first name is graded."
+   },
+   {
+    "kind": "unstated-check",
+    "text": "The instruction requires updating both first and last name, but the grader only checks the first name, so the last name update is not enforced."
    }
   ],
-  "summary": "The grader only verifies the first name update, while the instruction requires updating both first and last names, causing ambiguity and potential unfairness.",
-  "at": "2026-12-02T17:07:55.114886+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "There is ambiguity and an unstated-check: the instruction asks for both first and last name updates, but the grader only checks the first name, making the task potentially unfair.",
+  "at": "2026-12-02T19:29:20.932116+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "aeaf284cc30427ece88575b19af751eab59ea5710e3ade4bd668a32c77df1d45",
    "grader.py": "52ffc32bcadaddc33808cd2b83411b62cf5279bbcc9dd496e2f59f7c9f2c93c7",

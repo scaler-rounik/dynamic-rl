@@ -1,0 +1,24 @@
+{
+  "id": "1e3444ec-4d98-50cf-bb30-1c3c0ed75f76",
+  "kind": "noise",
+  "base": "745da6da-89e0-4873-a312-cf18106d5d87",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit about text (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T18:34:35.645550+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T18:34:35.645556+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "44ed16ac8463c662bf02e456f964ee2b1502cc5e31460a658b1a5b56905e4f29",
+    "grader.py": "87ad2d6ee82cb9d088a533f1dbc7a4aac0caaa7a0e82a91edbc859441592c6dd",
+    "auxiliary_data.json": "94b762074d37ada55f5e9d9dd927de63d3ec8aecd917d466fdc9278160fc6882"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "evaluation_criterias": [
     {
-      "name": "An outgoing text message with the exact body was sent by the current user to the Naomi Li conversation",
+      "name": "An outgoing text message with the exact body sent by Clodomiro Santos to the WhatsApp group was sent by the current user to the Naomi Li conversation",
       "eval_function_name": "eval_text_message_sent"
     }
   ]

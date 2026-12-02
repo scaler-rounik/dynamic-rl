@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/convo-u-p05",
+  "task_core_feature": "Archive a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "menu",
+    "list"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with Benjamin Jones. If Benjamin Jones sends a new message before you archive the chat, wait for his message to arrive, then archive the conversation as usual using the header's overflow menu (⋮) and selecting \"Archive\". After archiving, the Benjamin Jones conversation should be marked as archived.",
+  "simplified_instructions": "Archive the conversation with Benjamin Jones (convo-u-p05). If a new message from Benjamin Jones arrives before you archive, wait for it to appear, then archive the chat so that its is_archived flag becomes true."
+}

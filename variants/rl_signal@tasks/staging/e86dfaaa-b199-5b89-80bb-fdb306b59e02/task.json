@@ -1,0 +1,14 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Set the disappearing-messages timer",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "menu",
+    "dropdown",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with Sofia Hayes. Wait for her to send a message saying what to set the disappearing messages timer to, then set the timer to exactly the duration she requests.",
+  "simplified_instructions": "Open the conversation with Sofia Hayes (convo-u-p02), wait for her message specifying the timer duration, and set the disappearing-messages timer to exactly what she asks for."
+}

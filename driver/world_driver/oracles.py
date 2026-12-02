@@ -101,6 +101,9 @@ How to write it (industry practice for reference solutions in a dynamic world):
   React to it the way the instructions say: read the state first, then poll the list where the event shows up
   (a bounded loop, e.g. up to 25 tries; every call is a step that moves time) until it is there, and use what it
   actually says. Never hard-code what the event will carry, and never act on the old state after it has changed.
+  Detect the new row robustly: remember the ids you saw before, and look for an id you have not seen (by its
+  author/fields), anywhere in the list; check the endpoint's description for its order (timelines are often oldest
+  first, so the newest item is the last one).
 - `noise` (when present): some calls fail with 503 on purpose; `api` already retries those a few times.
 - `base_oracle_py` (when present): a validated solution of the task this one is a variant of (same app, same
   endpoints, same data). Start from it and change only what this task's instructions and grader need.
@@ -513,6 +516,13 @@ def evidence_of(state: dict[str, Any], label: str = "") -> str:
         if info and (info.get("error") or info.get("status") != "done"):
             lines.append(f"[{attempt}] the oracle ended '{info.get('status')}': {info.get('error')}\n"
                          f"stderr: {(info.get('stderr') or '')[-1500:]}")
+    for ev in state.get("task_events") or []:  # what the task's own event wrote: the oracle has to find exactly this
+        text = {k: (v or {}).get("value") for k, v in (ev.get("text") or {}).items() if not k.startswith("_")}
+        lines.append(f"the task event {ev.get('id')} fired ({ev.get('status')}) at {ev.get('at')}: it changed "
+                     f"{json.dumps(ev.get('target'), default=str)}" + (f" with {json.dumps(text, ensure_ascii=False)}"
+                                                                       if text else "")
+                     + ". Your oracle must find this row through the API (check the order the list endpoint uses: "
+                       "many timelines are oldest first, so the newest item is the last one).")
     calls = [f"{s.get('attempt')} {s.get('call')} {s.get('detail') or ''} -> {s.get('status')} {s.get('result')}"
              for s in state.get("steps") or []][:40]
     if calls:
@@ -719,6 +729,14 @@ class OracleJob:
         if llm is None:
             raise RuntimeError("writing an oracle needs an LLM (OPENAI_API_KEY in .env); validating does not")
         variant = task.get("variant") or {}
+        check = variant.get("check") or {}
+        if variant and check.get("status") not in (None, "ok") and self.mode in ("write", "repair"):
+            why = f"the variant failed its start check ({check.get('status')}: {check.get('why')}); fix or redraft it"
+            meta.update(status="failed", why=why)
+            save(entry, task["id"], "# no oracle: " + why.replace("\n", " ") + "\n", meta)
+            self.state["status"] = "done"
+            self.state["result"] = {"passed": False, "why": why}
+            return
         if variant.get("kind") == "reactive" and self.mode == "write":
             # cheap first: if the base task's plain solution, replayed blindly, already passes the variant, the
             # variant does not test adaptation, and no oracle is worth drafting for it

@@ -1,0 +1,18 @@
+{
+ "task_id": "5d5578f7-85d0-40a0-94c3-1acbc5763da5",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required end state and the grader checks only for that, with no ambiguity or hidden checks.",
+  "at": "2026-12-02T19:30:06.844026+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "1ab0c512b9b358d6182b86b0f4de96369937006018717a1dd6017758fe7f5166",
+   "grader.py": "f3d36043a5e5ed85bfd79655ae82de28b2ed54c5bb52ead9841001f4c02f0e71",
+   "auxiliary_data.json": "e408bec4399660252a19b1669b419d431d0a1ebe2c1d4308f194170ee4b3a030",
+   "oracle.py": "8fea764a1844c18b657a1494dd8e44db4b4e72f5971a11de9503eff37c28c3d3"
+  }
+ }
+}

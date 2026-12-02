@@ -1,0 +1,23 @@
+{
+ "task_id": "034fd911-9195-47f7-9211-43e72881b632",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "ambiguity",
+    "text": "The instruction specifies the reply message content ('Good morning! Big day ahead ☀️'), but the grader only checks that a quote-reply was sent to the correct message, not the content. This allows any reply content to pass, which is ambiguous given the instruction."
+   }
+  ],
+  "summary": "The grader does not check that the reply message matches the content specified in the instruction, leading to ambiguity about what is required to pass.",
+  "at": "2026-12-02T19:29:58.316623+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "e385f69867618387ad52f2e14f35b24389cf0dbe4d6c15d47c702b0dc0727309",
+   "grader.py": "610bb2e041dc06644f93d2b1720b5018f2fbeb69b9a7930184988f547b5e6906",
+   "auxiliary_data.json": "9f5d7a9c921c56ce40d42923f9b23f0e2cf17f190b61fda325ad0f92420f94a0",
+   "oracle.py": "0d62e463164c2e48b2121194632348e9ad56c937c1cece1141068854cc3d2cf3"
+  }
+ }
+}

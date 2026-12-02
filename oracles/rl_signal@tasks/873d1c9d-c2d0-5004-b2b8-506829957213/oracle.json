@@ -1,0 +1,17 @@
+{
+ "task_id": "873d1c9d-c2d0-5004-b2b8-506829957213",
+ "clone": "rl_signal@tasks",
+ "feature": "Block a conversation",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/873d1c9d-c2d0-5004-b2b8-506829957213",
+ "status": "failed",
+ "why": "not reactive: the base task's plain solution, replayed blindly, passes this variant (its event does not change what has to be done)",
+ "adaptation": {
+  "reward": 1.0,
+  "run_id": "20261203-005435-rl_signal@tasks-873d1c9d",
+  "record_run_id": "20261203-005431-rl_signal@tasks-dd75fc2a",
+  "calls": 3,
+  "oracle": "done",
+  "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+ },
+ "sha256": "ead9d1414e6e360cdbed25c5e0c4045284d9ab4d9e14b795c1f1121332704db2"
+}

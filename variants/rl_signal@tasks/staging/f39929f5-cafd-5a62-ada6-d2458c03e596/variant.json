@@ -1,0 +1,46 @@
+{
+  "id": "f39929f5-cafd-5a62-ada6-d2458c03e596",
+  "kind": "reactive",
+  "base": "8d7b1ebb-0e73-4f91-93d8-cb143d6a2094",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Archive a conversation (reactive: wait-and-use, benjamin-jones-message-arrives)",
+  "events": [
+    {
+      "name": "benjamin-jones-message-arrives",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p05'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "A new message from Benjamin Jones arrives in the conversation right after the assistant opens the chat.",
+      "values": {
+        "conversation_id": "convo-u-p05",
+        "author_id": "u-p05",
+        "body": "Please don't archive this chat yet!"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution archives the conversation before the new message from Benjamin Jones arrives, so the grader does not find the required message and fails.",
+  "created_at": "2026-12-02T17:33:27.197289+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:33:27.197294+00:00",
+    "prompt_sha256": "fc951eb505b86b0e",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "d74dcf3dcb0b7065b90422eac971c93dfbc623fb98c1b0127c6d3c23f383a49f",
+    "grader.py": "c498a35b7720a674b198ca91911d8fe003fee96328fce4fad078fab1d0d31797",
+    "auxiliary_data.json": "7ab68199ff73538a8b22fe9f4028e083da7f66233cb06c385f435dfc5a893d58"
+  },
+  "check": {
+    "status": "grader-error",
+    "why": "AttributeError: 'NoneType' object has no attribute 'strip'",
+    "before": 0.0,
+    "at": "2026-12-02T17:33:28.057090+00:00"
+  }
+}

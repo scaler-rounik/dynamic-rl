@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies the required action and the grader checks exactly for the self-pay flag on the correct provider's booking draft, with no ambiguity, unstated checks, or leaks.",
-  "at": "2026-12-02T17:08:11.411918+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly matches the grader and criteria, with no ambiguity or hidden checks. No issues found.",
+  "at": "2026-12-02T19:29:27.689475+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "b0206e69b5aea6dd0685b320846051155abb9233c839e3ec5688aecb252cb4b6",
    "grader.py": "9e1cde4ad6d724d5d87ffa5457354493ee35dbbb9ef184e920b0544215b9c3ef",

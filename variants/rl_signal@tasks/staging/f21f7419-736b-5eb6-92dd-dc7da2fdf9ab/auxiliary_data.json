@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Disappearing-messages timer for the Sofia Hayes conversation (convo-u-p02) is set to the duration Sofia requests in her message",
+      "eval_function_name": "eval_disappearing_timer_matches_sofia_request"
+    }
+  ]
+}

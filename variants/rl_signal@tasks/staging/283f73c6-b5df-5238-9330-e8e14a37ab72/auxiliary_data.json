@@ -1,8 +1,8 @@
 {
   "evaluation_criterias": [
     {
-      "name": "Current user (me-0001) reacted to Naomi Li's message \"Absolutely. 1pm at the usual place?\" (convo-u-p01-0004) with the emoji Emily Mitchell requested (🎉)",
-      "eval_function_name": "eval_message_reacted"
+      "name": "Current user (me-0001) reacted to Naomi Li's message \"Absolutely. 1pm at the usual place?\" (convo-u-p01-0004) with exactly the emoji Clodomiro Santos sent in the group chat",
+      "eval_function_name": "eval_message_reacted_with_clodomiro_emoji"
     }
   ]
 }

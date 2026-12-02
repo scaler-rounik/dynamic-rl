@@ -1,0 +1,18 @@
+{
+ "task_id": "1d330aa5-1618-4ba4-b318-701a0ad92d26",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction and grader are aligned: the grader checks for a poll with the specified question in the correct group, matching the instruction. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:30:04.100000+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "a7445312fd0491eb5f7bc12af2ea4cd3471221d2fcd1c311f22e31f48fd99537",
+   "grader.py": "9d99af6d7e721f281f64ff0a1c99704995c578f481da57b5bab0b09d0b562050",
+   "auxiliary_data.json": "e947550d72b6ec1ee3fca819e5aa40144efdc0a94f22a3169c3dc24c8ec3d8ee",
+   "oracle.py": "f9a21f71e53c4d5e74ea3adec8eddd6d258cb76feb87d85dfcab90054c66b9ff"
+  }
+ }
+}

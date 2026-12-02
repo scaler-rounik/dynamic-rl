@@ -109,6 +109,10 @@ def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], ai
     return out
 
 
+class DirtySandbox(RuntimeError):
+    """The clone's change log holds changes no run owns: the start state is not the data the task was written for."""
+
+
 class LLMUnavailable(RuntimeError):
     """The agent's LLM did not answer (bad key, quota, outage): the run has no result, it is not a failure."""
 
@@ -181,7 +185,7 @@ class TaskRun:
                  controls: bool = False, control_seconds: float = 20.0, eval_id: str | None = None,
                  trial: int | None = None, time_policy: str = "wall", step_seconds: float = 10.0,
                  think_seconds: float = 5.0, fair: bool = True, oracle_path: str | Path | None = None,
-                 log: Callable[[str], None] = lambda _m: None):
+                 allow_dirty: bool = False, log: Callable[[str], None] = lambda _m: None):
         self.entry, self.task = entry, task
         self.doer, self.world_on, self.aim, self.busy = doer, world_on, aim, busy
         self.seed = seed if seed is not None else int(time.time()) % 100000
@@ -196,6 +200,7 @@ class TaskRun:
             self.time_policy = "wall"
         self.step_seconds, self.think_seconds = float(step_seconds), float(think_seconds)
         self.fair_on = fair
+        self.allow_dirty = allow_dirty
         # a task variant (phase 4, events.py): task events that fire in every attempt, and noise
         self.task_events = events_mod.events_of(task)
         self.noise = events_mod.noise_of(task)
@@ -252,10 +257,26 @@ class TaskRun:
 
     # ── the run ────────────────────────────────────────────────────────────
     def run(self) -> dict[str, Any]:
+        """The whole run holds the clone's lock: another process's run waits, never interleaves."""
+        from .registry import clone_lock
+
+        self.phase("queued", "waiting for the clone (another run may be using it)")
+        with clone_lock(self.entry.name):
+            return self._run()
+
+    def _run(self) -> dict[str, Any]:
         client = client_for(self.entry.name)
         marker = None
         try:
             self.state["started_at"] = _now()
+            # a clean start: every run undoes and purges its own changes, so change-log rows here mean an earlier
+            # undo failed (or someone changed the app); grading on top of them would grade the wrong state
+            left = int(client.scalar("SELECT COUNT(*) FROM dbchangelog") or 0)
+            if left and not self.allow_dirty:
+                raise DirtySandbox(
+                    f"the sandbox is not clean: {left} change-log rows were never undone (an earlier run's undo failed, "
+                    f"or someone changed the app). Undo them (`wd reset {self.entry.name} --all`) or restore "
+                    f"the sandbox's data, then run again.")
             marker = client.marker()
             self.state["start_marker"] = marker
             self.phase("running", "grading the start state")

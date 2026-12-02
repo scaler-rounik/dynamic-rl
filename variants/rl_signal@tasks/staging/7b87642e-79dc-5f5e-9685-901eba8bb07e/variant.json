@@ -1,0 +1,46 @@
+{
+  "id": "7b87642e-79dc-5f5e-9685-901eba8bb07e",
+  "kind": "reactive",
+  "base": "745da6da-89e0-4873-a312-cf18106d5d87",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit about text (reactive: wait-and-use, whatsapp-message-arrival)",
+  "events": [
+    {
+      "name": "whatsapp-message-arrival",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Clodomiro Santos sends a WhatsApp group message telling the user to set their About text to: Out of office until Monday.",
+      "values": {
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "Set your About text to: Out of office until Monday"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sets the About text to 'Out of office until Monday', but the instructions require using the text Clodomiro Santos sends in his WhatsApp message, so ignoring the event fails.",
+  "created_at": "2026-12-02T18:18:41.457778+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T18:18:41.457788+00:00",
+    "prompt_sha256": "e2efb6e3f88eae3d",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "515fcc4ad8ddc75a869805c43da2746d0b8c0ededcf9d846a517669a19db26ed",
+    "grader.py": "89994eb7e22b69e1d5c7a032cd544b8ed9346cceddd42268b47e60288a98d8c1",
+    "auxiliary_data.json": "85804bdbfc87d35fe340c52d8bad6f526c39924e743ffe8520e5cc144ec30bff"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T18:18:42.379680+00:00"
+  }
+}

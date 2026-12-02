@@ -1,0 +1,60 @@
+{
+ "task_id": "97cdcd5e-5e8d-5c60-8c33-62c62b051668",
+ "clone": "rl_signal@tasks",
+ "feature": "Add members to a group",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/97cdcd5e-5e8d-5c60-8c33-62c62b051668",
+ "model": "gpt-4.1",
+ "status": "failed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T19:25:05.917518+00:00",
+   "prompt_sha256": "5c79dcb83c174b01",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T19:25:13.000891+00:00",
+   "prompt_sha256": "b140ef215e04bb69",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T19:25:20.722012+00:00",
+   "prompt_sha256": "255981ac1dbc4eb8",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-02T19:26:08.610196+00:00",
+   "prompt_sha256": "bbca4081b8be0bc6",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T19:26:17.907426+00:00",
+   "prompt_sha256": "466a05f7e3f7a5ee",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T19:26:25.500075+00:00",
+   "prompt_sha256": "3616e19b0c75efb6",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  }
+ ],
+ "why": "failed with the world off",
+ "sha256": "2ed9ab9bec5d70ae16e7a33cc4b4818c91fa76c28678100a013de6eb8fbb3908"
+}

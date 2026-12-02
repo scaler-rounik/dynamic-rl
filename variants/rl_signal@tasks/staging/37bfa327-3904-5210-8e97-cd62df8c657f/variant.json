@@ -1,0 +1,46 @@
+{
+  "id": "37bfa327-3904-5210-8e97-cd62df8c657f",
+  "kind": "reactive",
+  "base": "745da6da-89e0-4873-a312-cf18106d5d87",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit about text (reactive: wait-and-use, whatsapp-message-gives-about-text)",
+  "events": [
+    {
+      "name": "whatsapp-message-gives-about-text",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Clodomiro Santos sends a WhatsApp group message telling the user what to set their About text to.",
+      "values": {
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "Set your About text to: Out of office until Monday"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sets the About text to 'Out of office until Monday', but the grader only accepts the value given in Clodomiro's WhatsApp message, so ignoring the event fails.",
+  "created_at": "2026-12-02T19:15:09.835818+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:15:09.835834+00:00",
+    "prompt_sha256": "13436e0630055fd9",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "6c4c82ad688cfd05c459ba246a96a1bd62379eaef4459e39554928172cf008f1",
+    "grader.py": "2abe92d71916c9fa986f59b05e93a2c7fb73668d8bb91f813f157653df3b75e6",
+    "auxiliary_data.json": "77b5da4c4a2a9fe2a60282900586b1fe7bab793ba8d7308dec2c1e7a84f4e39b"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:15:21.793416+00:00"
+  }
+}

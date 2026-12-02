@@ -3,44 +3,44 @@
   "kind": "reactive",
   "base": "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
   "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
-  "title": "Send a text message (reactive: wait-and-use, design-guild-message-arrives)",
+  "title": "Send a text message (reactive: wait-and-use, group-message-arrival)",
   "events": [
     {
-      "name": "design-guild-message-arrives",
+      "name": "group-message-arrival",
       "process": "arrival:messages",
       "kind": "arrival",
       "table": "messages",
-      "where": "\"conversation_id\" = 'g-design'",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
       "when": {
         "after_calls": 1
       },
-      "describe": "Donald Edwards sends a new message to the Design Guild group chat right after the assistant loads the Naomi Li conversation.",
+      "describe": "Clodomiro Santos sends a message to the WhatsApp group chat with the text: 'Running five minutes late, be right there'.",
       "values": {
-        "conversation_id": "g-design",
-        "author_id": "u-p16",
-        "body": "Awesome! Keep the requests coming. I'll share the playlist link here once it's ready so everyone can add their favorites..."
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "Running five minutes late, be right there"
       }
     }
   ],
   "noise": {},
   "pattern": "wait-and-use",
-  "why_static_fails": "A static solution might send the message to the wrong chat if it does not notice the new Design Guild message and confirm it is sending to Naomi Li.",
-  "created_at": "2026-12-02T17:06:12.711288+00:00",
+  "why_static_fails": "The plain solution always sends the fixed message, but the grader only accepts the message if it matches exactly what Clodomiro Santos sends to the WhatsApp group, which could be different.",
+  "created_at": "2026-12-02T18:16:34.792837+00:00",
   "author": {
     "by": "llm:gpt-4.1",
-    "at": "2026-12-02T17:06:12.711303+00:00",
-    "prompt_sha256": "d31605695e55b6a0",
-    "menu_size": 2
+    "at": "2026-12-02T18:16:34.792849+00:00",
+    "prompt_sha256": "d626fde0a485cec1",
+    "menu_size": 1
   },
   "hashes": {
-    "task.json": "e85e346c5a854e13582cad971a04d7093edece5a9d242faf40ab38d1b2f5d513",
-    "grader.py": "d121dc21f4aa204fd364d3208f504e2bdc18b6fe249c1cf4b0cc4d8df937b660",
-    "auxiliary_data.json": "a3bd48a3c0035bf540bb5cad6d395c7913265333619540af57d538e5d178c963"
+    "task.json": "e79e50fe9009194e4fd790fa739e9745d4df749af6c81d10d100b73d9a314813",
+    "grader.py": "ecb7f62d2b90760b0498e2ef43819fb043860ec2640280ab4a2abdfbdf667759",
+    "auxiliary_data.json": "0263cae9c2303d7ecf78271ee166100f60a7ffc152f14fea920c172b13269cd0"
   },
   "check": {
     "status": "ok",
     "why": null,
     "before": 0.0,
-    "at": "2026-12-02T17:06:35.191364+00:00"
+    "at": "2026-12-02T18:16:35.675134+00:00"
   }
 }

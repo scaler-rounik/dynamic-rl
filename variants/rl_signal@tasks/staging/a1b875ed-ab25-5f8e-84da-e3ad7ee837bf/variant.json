@@ -1,0 +1,46 @@
+{
+  "id": "a1b875ed-ab25-5f8e-84da-e3ad7ee837bf",
+  "kind": "reactive",
+  "base": "dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Block a conversation (reactive: wait-and-use, deeksha-message-arrives)",
+  "events": [
+    {
+      "name": "deeksha-message-arrives",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p04'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Deeksha Mendonsa sends a new message in the conversation right after the assistant opens the chat.",
+      "values": {
+        "conversation_id": "convo-u-p04",
+        "author_id": "u-p04",
+        "body": "I hope we can talk this out before you block me."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution blocks the conversation without reading Deeksha's new message, so the new message remains unread.",
+  "created_at": "2026-12-02T17:33:51.993569+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:33:51.993582+00:00",
+    "prompt_sha256": "694959bcea95f205",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "9d0c71ff45cf23cac621f8602436e816b6a06089d18050a4c164070d50f039a9",
+    "grader.py": "c16d73e8d47712254c3fc8b8261de747ef21f1c84a5ad34a4c60106eccf42135",
+    "auxiliary_data.json": "0eca25e684c68198ef8f609b048f631c2856fafb28895815bc22866997be2c94"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:33:52.903691+00:00"
+  }
+}

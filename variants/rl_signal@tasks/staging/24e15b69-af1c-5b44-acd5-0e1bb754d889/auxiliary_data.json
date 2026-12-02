@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "The contact Ronald Nelson requests in his message is an active member of the 'Family ❤️' group (g-family)",
+      "eval_function_name": "eval_group_member_added"
+    }
+  ]
+}

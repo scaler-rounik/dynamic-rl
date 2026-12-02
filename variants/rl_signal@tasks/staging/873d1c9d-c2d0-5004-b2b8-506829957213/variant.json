@@ -1,0 +1,46 @@
+{
+  "id": "873d1c9d-c2d0-5004-b2b8-506829957213",
+  "kind": "reactive",
+  "base": "dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Block a conversation (reactive: wait-and-use, deeksha-sends-block-reason)",
+  "events": [
+    {
+      "name": "deeksha-sends-block-reason",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p04'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Deeksha Mendonsa sends a new message in the conversation, stating her reason for wanting to be blocked (\"I need you to stop messaging me.\") right after the assistant opens the chat.",
+      "values": {
+        "conversation_id": "convo-u-p04",
+        "author_id": "u-p04",
+        "body": "I need you to stop messaging me."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution blocks the conversation before Deeksha's reason message arrives, so the required message is missing.",
+  "created_at": "2026-12-02T19:24:30.878439+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:24:30.878453+00:00",
+    "prompt_sha256": "0890c1a55198e97e",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "96c1fe16c999ade64b527687e1b331feb05364773444c592e9ea23169e14d14b",
+    "grader.py": "b9db85f228b5b5f0082e8e027e7c16a00d8c4e0023c5d38edde2a63a58b4ab53",
+    "auxiliary_data.json": "bf1f8b81dfee81c455d2547a07bbf0fcd41116187c7fe67148c70ea90c54434e"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:24:31.869948+00:00"
+  }
+}

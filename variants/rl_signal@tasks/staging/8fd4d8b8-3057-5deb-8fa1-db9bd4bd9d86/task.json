@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Pin a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "button",
+    "dropdown"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with \"Vanessa Rauscher\" from the chat list. Wait for Vanessa to send a message asking you to pin the chat. Once she does, use the conversation header \"⋮\" (More options) menu and select \"Pin chat\" so that the conversation is pinned.",
+  "simplified_instructions": "Wait for Vanessa Rauscher to send a message in your chat asking you to pin the conversation. After she asks, pin the conversation using the header menu."
+}

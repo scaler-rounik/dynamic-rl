@@ -1,0 +1,14 @@
+{
+  "simplified_instructions": "In the 'Weekend Trip 🏔️' group chat (conversation g-trip), create and send a poll whose question is exactly \"Which weekend works best?\" with at least two options, e.g. \"This weekend\" and \"Next weekend\".",
+  "instructions": "Open the 'Weekend Trip 🏔️' group chat. In the message composer, click the \"+\" attachment button and choose \"Poll\" to open the poll creation modal. Set the question to \"Which weekend works best?\", add the two options \"This weekend\" and \"Next weekend\", then click \"Send\" to post the poll to the group.",
+  "starting_url": "/#chat/g-trip",
+  "task_core_feature": "Create a poll",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "form",
+    "input"
+  ],
+  "task_category": "easy"
+}

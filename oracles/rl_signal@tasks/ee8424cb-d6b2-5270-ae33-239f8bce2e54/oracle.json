@@ -1,0 +1,17 @@
+{
+ "task_id": "ee8424cb-d6b2-5270-ae33-239f8bce2e54",
+ "clone": "rl_signal@tasks",
+ "feature": "Mark a conversation as read",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/ee8424cb-d6b2-5270-ae33-239f8bce2e54",
+ "status": "failed",
+ "why": "not reactive: the base task's plain solution, replayed blindly, passes this variant (its event does not change what has to be done)",
+ "adaptation": {
+  "reward": 1.0,
+  "run_id": "20261203-005408-rl_signal@tasks-ee8424cb",
+  "record_run_id": "20261203-005405-rl_signal@tasks-bd943cea",
+  "calls": 3,
+  "oracle": "done",
+  "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+ },
+ "sha256": "ead9d1414e6e360cdbed25c5e0c4045284d9ab4d9e14b795c1f1121332704db2"
+}

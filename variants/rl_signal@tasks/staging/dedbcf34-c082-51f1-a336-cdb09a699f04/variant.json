@@ -1,0 +1,46 @@
+{
+  "id": "dedbcf34-c082-51f1-a336-cdb09a699f04",
+  "kind": "reactive",
+  "base": "15fbf6f6-40de-4c80-8a78-b86341b0dc86",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Pin a message (reactive: wait-and-use, naomi-li-sends-message-with-pin-target)",
+  "events": [
+    {
+      "name": "naomi-li-sends-message-with-pin-target",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p01'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Naomi Li sends a new message in the conversation, asking to pin her last message instead.",
+      "values": {
+        "conversation_id": "convo-u-p01",
+        "author_id": "u-p01",
+        "body": "Please pin my last message instead!"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always pins the original target message, not the latest message from Naomi Li as requested in her new message.",
+  "created_at": "2026-12-02T18:46:07.963633+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T18:46:07.963655+00:00",
+    "prompt_sha256": "007de828b604a48b",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "a6f5c909da80e46b7d62828d9c436410834a40404ca5d8ba915856c1cc377aac",
+    "grader.py": "6d2936ae1a50a1efdd71ebe7aab2624fc194634718f9186bfb207893cfed1614",
+    "auxiliary_data.json": "8110d096c2a322f9d36778ccf3bf854f1eaead0d546c1c4c5ac7abdc0ab9ef13"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T18:46:43.189608+00:00"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "task_id": "66c5c906-6b6f-5741-843e-f750d59265b0",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader and criteria: copy Clodomiro Santos's group message to Naomi Li. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:25.049034+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "5c2a95c866c2ec2477f5c72350132e5ac65c91b2f24d2c14d1ce37fabd677f08",
+   "grader.py": "14fc187820daea607cc3a189ceb589be22dfbbd34ece8f15563074474b065d23",
+   "auxiliary_data.json": "0263cae9c2303d7ecf78271ee166100f60a7ffc152f14fea920c172b13269cd0",
+   "variant.json": "7fb46bdae177ad3fcaf67dacc66316cb63cf6a9d3e9461059ddcce98f84123fe",
+   "oracle.py": "45a3f075aec82e89ab6ce7a86fb99d9ad86773d7201015a5f26ccad0d8fd0a2a"
+  }
+ }
+}

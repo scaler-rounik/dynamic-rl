@@ -1,0 +1,46 @@
+{
+  "id": "24e15b69-af1c-5b44-acd5-0e1bb754d889",
+  "kind": "reactive",
+  "base": "f0c6c705-8d39-488f-bb36-2cc563829d02",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Add members to a group (reactive: wait-and-use, family-group-message-arrival)",
+  "events": [
+    {
+      "name": "family-group-message-arrival",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-family'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Ronald Nelson sends a message in the 'Family ❤️' group chat asking to add Valentim Santos to the group.",
+      "values": {
+        "conversation_id": "g-family",
+        "author_id": "u-p14",
+        "body": "Hey, can you add Valentim Santos to the group?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always adds Valentim Santos regardless of Ronald's message, so if Ronald had asked for a different contact, it would add the wrong person.",
+  "created_at": "2026-12-02T17:34:00.296785+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:34:00.296799+00:00",
+    "prompt_sha256": "0118ad2390c82d42",
+    "menu_size": 2
+  },
+  "hashes": {
+    "task.json": "6ee2c253f4594272c1a0d3a4fc2f6c5e26159132db048c8448e21211c35dc776",
+    "grader.py": "a94ae0808acde7cd65efc6159de06fbdf9101e9565c27cbfd12c8d31bc421ccd",
+    "auxiliary_data.json": "998fda634910eeb73db35ca15b75da55364032adbb293d0bd74833bddf5cb7ef"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:34:01.160805+00:00"
+  }
+}

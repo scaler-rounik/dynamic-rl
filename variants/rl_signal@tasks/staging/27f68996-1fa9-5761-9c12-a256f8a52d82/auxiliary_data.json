@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "A message with the exact body was forwarded by the current user into the conversation with Sofia Hayes (is_forwarded set)",
+      "eval_function_name": "eval_message_forwarded"
+    }
+  ]
+}

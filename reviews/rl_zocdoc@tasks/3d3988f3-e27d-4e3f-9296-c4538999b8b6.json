@@ -7,12 +7,12 @@
   "issues": [
    {
     "kind": "ambiguity",
-    "text": "The instruction requires updating the full mailing address (street, apt, city, state, ZIP), but the grader only checks that the ZIP code is updated to 10011, allowing partial completion to pass."
+    "text": "The instruction asks to update the entire mailing address (street, apt, city, state, ZIP), but the grader only checks that the ZIP is updated to 10011. This allows for ambiguity: the assistant could update only the ZIP and ignore the other fields, which would not fully satisfy the user's request."
    }
   ],
-  "summary": "The grader only verifies the ZIP code update, while the instruction asks for a full address update, creating ambiguity and potential partial task completion passing.",
-  "at": "2026-12-02T17:08:05.592488+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The grader only checks the ZIP code, while the instruction asks for a full address update, leading to ambiguity about what is required to pass.",
+  "at": "2026-12-02T19:29:24.731271+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "843addb686d008fab66118512b0ec73689814a5503dfc823777b0a3334d8e8d0",
    "grader.py": "091bfb3e85055fc688e0772ddad3143ac3253cc3862010d922baeb1186b23581",

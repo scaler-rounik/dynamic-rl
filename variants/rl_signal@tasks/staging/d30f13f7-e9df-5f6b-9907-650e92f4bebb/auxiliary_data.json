@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Message request from Antje Bast (convo-u-p07) is accepted: removal_stage is cleared (NULL) and the chat's messages have been wiped — the state left by the delete -> accept flow.",
+      "eval_function_name": "eval_message_request_accepted"
+    }
+  ]
+}

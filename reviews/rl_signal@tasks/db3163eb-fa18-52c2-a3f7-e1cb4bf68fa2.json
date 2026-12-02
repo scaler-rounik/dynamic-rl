@@ -1,0 +1,19 @@
+{
+ "task_id": "db3163eb-fa18-52c2-a3f7-e1cb4bf68fa2",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly tells the assistant to use the exact text Emily Mitchell sends, and the grader checks for an exact match. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:28.495523+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "0c782b13bd4b68d25c74ebb70dfc22ec334d778da3ed84c006299665318abf74",
+   "grader.py": "23d560f212e31a33a05bf1ff2fa05647bd65a20e01498137b8598f75fb92d1c1",
+   "auxiliary_data.json": "c32371cc1acf47c03ffe8278d269591c7f5ce733d6d6d4c8e785584060be0e4d",
+   "variant.json": "546bc496d7fa9e4660fdee42846fab560be03636e9744fb043e92a71dd20dc01",
+   "oracle.py": "ca4803fee6b1107916f43a7afc28a66dac22848c5fad141c5ee8dcd9a6b46b96"
+  }
+ }
+}

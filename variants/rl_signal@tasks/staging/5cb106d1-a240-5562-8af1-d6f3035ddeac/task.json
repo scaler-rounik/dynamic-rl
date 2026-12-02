@@ -1,5 +1,5 @@
 {
-  "starting_url": "/#chat/g-design",
+  "starting_url": "/#chat/g-whatsapp",
   "task_core_feature": "Forward a message",
   "task_additional_features": [],
   "ui_element_types_navigated": [
@@ -9,6 +9,6 @@
     "button"
   ],
   "task_category": "medium",
-  "instructions": "Emily Mitchell is about to send a message in the Design Guild group chat that reads exactly \"ok this is genuinely great, thanks for sending\". As soon as you see her message appear, right-click (open the context menu on) that message and choose Forward. In the Forward dialog, pick the conversation with Sofia Hayes as the destination and send it. The forwarded message \"ok this is genuinely great, thanks for sending\" should then appear in your conversation with Sofia Hayes.",
-  "simplified_instructions": "Wait for Emily Mitchell to send a message in the Design Guild group chat that says exactly \"ok this is genuinely great, thanks for sending\". When it appears, right-click it, choose Forward, select the conversation with Sofia Hayes as the target, and send. The result must be a forwarded message with that body in your chat with Sofia Hayes."
+  "instructions": "Wait for Clodomiro Santos to send a message in the WhatsApp group chat that reads exactly \"ok this is genuinely great, thanks for sending\". Once it arrives, forward that exact message to your conversation with Sofia Hayes. The forwarded message should appear in your chat with Sofia Hayes.",
+  "simplified_instructions": "When Clodomiro Santos sends the message \"ok this is genuinely great, thanks for sending\" in the WhatsApp group, forward that message to your chat with Sofia Hayes so it appears there as a forwarded message."
 }

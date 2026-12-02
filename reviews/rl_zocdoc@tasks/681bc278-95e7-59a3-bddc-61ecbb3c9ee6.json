@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies the provider to save and the grader checks that this provider is added to the saved providers list for the current user. There are no ambiguities, unstated checks, or leaks, and the grader logic aligns with the instruction.",
-  "at": "2026-12-02T17:08:56.370466+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction is clear and matches the grader, which only checks that the provider is saved for the user. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:29:51.765101+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "956d17f6020f1faf52427c6903996659a120ef90ad16fe1ae19f4fc4fb6f5a18",
    "grader.py": "30a8097bec4881c97a1a89f8dbf99d4c6315a63285f3412348bd9634760660ea",

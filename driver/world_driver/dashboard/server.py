@@ -1266,7 +1266,7 @@ class Dashboard:
             ids = [r["task_id"] for r in review_mod.board(e) if r["gate"]["passed"]
                    and not (r.get("llm_audit") or {}).get("verdict")]
         found = {tid: tasks_mod.get_task(e, tid) for tid in ids}
-        llm = LLMClient(cfg)
+        llm = variants_mod.drafting_llm() or LLMClient(cfg)  # judgement: the drafting model
 
         def work(log: Callable[[str], None]) -> Any:
             out = {}

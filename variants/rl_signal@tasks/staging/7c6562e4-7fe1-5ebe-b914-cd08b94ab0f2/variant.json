@@ -1,0 +1,24 @@
+{
+  "id": "7c6562e4-7fe1-5ebe-b914-cd08b94ab0f2",
+  "kind": "noise",
+  "base": "1347c9a1-a0cf-4a06-b82a-420805b4e664",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Mute a conversation (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T17:47:04.421895+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T17:47:04.421898+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "aa5c64fbfa9181797003c2c6890c6c2e45094ca5214796886c9d4deebeb0c8b2",
+    "grader.py": "6c4313118f657db67bc1bb0fd68cd9f148785fc0171c7f7b4ae2f190262f02cf",
+    "auxiliary_data.json": "aa3be866c42707cbd1a7957bd80a340352af3d31742365e0a9841c42b54b26dd"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Mark a conversation as read",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "context-menu",
+    "menu-item"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat list in the left pane and find the direct conversation with \"Naomi Li\", which currently has unread messages. Naomi will send you a new message in that conversation before you mark it as read. Wait for Naomi's new message to arrive, then right-click the chat row for \"Naomi Li\" and choose \"Mark read\" so that all unread messages, including the new one, are marked as read and the conversation no longer shows any unread messages.",
+  "simplified_instructions": "Wait for Naomi Li to send a new message in your direct conversation with her. Once her new message arrives, mark the conversation as read so that its unread_count becomes 0 (all unread messages, including the new one, are marked read)."
+}

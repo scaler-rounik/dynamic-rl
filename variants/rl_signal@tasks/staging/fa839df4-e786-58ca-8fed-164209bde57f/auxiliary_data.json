@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation with Naomi Li (convo-u-p01) is muted for one hour (is_muted is true and mute_expires_at is about one hour from now)",
+      "eval_function_name": "eval_conversation_muted_one_hour"
+    }
+  ]
+}

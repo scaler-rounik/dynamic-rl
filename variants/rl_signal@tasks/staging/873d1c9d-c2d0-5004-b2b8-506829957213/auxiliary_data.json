@@ -1,0 +1,12 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation convo-u-p04 (Deeksha Mendonsa) is blocked (is_blocked = true)",
+      "eval_function_name": "eval_conversation_blocked"
+    },
+    {
+      "name": "Deeksha's reason message appears in the conversation before it is blocked",
+      "eval_function_name": "eval_reason_message_present"
+    }
+  ]
+}

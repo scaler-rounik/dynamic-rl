@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Forward a message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "context-menu",
+    "modal",
+    "list",
+    "button"
+  ],
+  "task_category": "medium",
+  "instructions": "In your direct chat with Naomi Li, locate the message that reads exactly \"ok this is genuinely great, thanks for sending\". Right-click (open the context menu on) that message and choose Forward. In the Forward dialog, pick the conversation with Sofia Hayes as the destination and send it. Note: things can change while you work, so make sure you are forwarding the message from your direct chat with Naomi Li, not from any other chat, even if another message with the same text appears elsewhere.",
+  "simplified_instructions": "Open your direct conversation with Naomi Li and find the message you sent that reads exactly \"ok this is genuinely great, thanks for sending\". Right-click that message to open its context menu, choose \"Forward\", then in the Forward dialog select the conversation with Sofia Hayes as the target and press Send. Make sure you are forwarding the message from your chat with Naomi Li, not from any other chat, even if another message with the same text appears elsewhere."
+}

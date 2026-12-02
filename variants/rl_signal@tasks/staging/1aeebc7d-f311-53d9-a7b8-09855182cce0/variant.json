@@ -1,0 +1,24 @@
+{
+  "id": "1aeebc7d-f311-53d9-a7b8-09855182cce0",
+  "kind": "noise",
+  "base": "1d330aa5-1618-4ba4-b318-701a0ad92d26",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Create a poll (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T18:32:28.021675+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T18:32:28.021681+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "3aaf90295ba14a05aae44563f915feea58e2bcda9aa8b0f7144f2e850457dde7",
+    "grader.py": "9d99af6d7e721f281f64ff0a1c99704995c578f481da57b5bab0b09d0b562050",
+    "auxiliary_data.json": "a495da62f91e5f38d3f098aff0efd2f5445a3e6447faa17e862995c355817657"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Current user's profile about text updated to exactly what Clodomiro Santos wrote in the WhatsApp group message",
+      "eval_function_name": "eval_profile_about_updated_to_clodomiro_message"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Both Valentim Santos (u-p20) and Claire Rose (u-p21) are active members of the 'Family ❤️' group (g-family)",
+      "eval_function_name": "eval_both_members_added"
+    }
+  ]
+}

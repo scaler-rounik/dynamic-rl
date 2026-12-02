@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Pin a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "button",
+    "dropdown"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with \"Vanessa Rauscher\" from the chat list. Wait for Vanessa to send her next message, then pin the conversation using the conversation header \"⋮\" (More options) menu → \"Pin chat\". A toast should confirm and the menu item should change to \"Unpin chat\".",
+  "simplified_instructions": "Open the conversation with Vanessa Rauscher, wait for her next message to arrive, then pin the chat using the header menu."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "66c5c906-6b6f-5741-843e-f750d59265b0",
+  "kind": "reactive",
+  "base": "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Send a text message (reactive: wait-and-use, whatsapp-group-message-body-wait-and-use)",
+  "events": [
+    {
+      "name": "whatsapp-group-message-body-wait-and-use",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Clodomiro Santos sends a message to the WhatsApp group chat; the message body is the text the user wants to send to Naomi.",
+      "values": {
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "the text you write"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sends the fixed message 'Running five minutes late, be right there', but the grader only accepts sending exactly the text Clodomiro Santos wrote in the WhatsApp group.",
+  "created_at": "2026-12-02T18:50:34.729432+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T18:50:34.729444+00:00",
+    "prompt_sha256": "09d20309031e8cc3",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "5c2a95c866c2ec2477f5c72350132e5ac65c91b2f24d2c14d1ce37fabd677f08",
+    "grader.py": "14fc187820daea607cc3a189ceb589be22dfbbd34ece8f15563074474b065d23",
+    "auxiliary_data.json": "0263cae9c2303d7ecf78271ee166100f60a7ffc152f14fea920c172b13269cd0"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T18:51:03.442204+00:00"
+  }
+}

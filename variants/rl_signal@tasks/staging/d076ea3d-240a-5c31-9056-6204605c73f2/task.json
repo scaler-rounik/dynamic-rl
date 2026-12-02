@@ -1,0 +1,14 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Mark a conversation as unread",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "button",
+    "dropdown",
+    "menu"
+  ],
+  "task_category": "medium",
+  "instructions": "In the chat list, open the conversation with 'Sofia Hayes' (it is currently a read chat with no unread messages). Mark this conversation as unread using the chat header overflow menu (⋮) → 'Mark as unread' (or by right-clicking the 'Sofia Hayes' row in the chat list and choosing 'Mark as unread'). If a new message from Sofia arrives while you are doing this, do not mark the conversation as unread (since it will already be unread due to the new message).",
+  "simplified_instructions": "Mark the existing direct conversation with 'Sofia Hayes' (conversation id convo-u-p02) as unread, unless a new message from Sofia arrives while you are doing this—in that case, do nothing."
+}

@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies enabling autofill permission and the grader checks exactly that setting for the logged-in patient, with no ambiguity, unstated checks, or leaks.",
-  "at": "2026-12-02T17:08:28.632433+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly asks the assistant to enable autofill and save, matching the grader's check for the autofill permission being enabled. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:29:35.982649+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "69ddf3a4b664669da8e51e742e7670a35b114ae56af800fe3f5b64fba925fe0d",
    "grader.py": "dcf41c0b820ff2d8d5453c2eb4ca18067ea26b25002ecbbc23f5e6484276e4a2",

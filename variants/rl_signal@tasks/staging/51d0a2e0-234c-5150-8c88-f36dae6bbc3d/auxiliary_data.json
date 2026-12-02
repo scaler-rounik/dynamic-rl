@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "A quote-reply to Naomi Li's first message 'morning! ☕' (convo-u-p01-0000) was sent by the current user in the conversation convo-u-p01, and the reply's body matches exactly the text Clodomiro Santos sent in the WhatsApp group chat.",
+      "eval_function_name": "eval_reply_message_sent_with_clodomiro_text"
+    }
+  ]
+}

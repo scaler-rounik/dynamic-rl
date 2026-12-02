@@ -1,0 +1,18 @@
+{
+ "task_id": "87fd79e1-ed43-43e6-9cf4-40db58a2facf",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader's check for the exact group description. No ambiguity or hidden checks are present.",
+  "at": "2026-12-02T19:30:10.931925+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "5fc521c73257ebff14e49a7d732c69a4554df5510ebde3bf76a8e438688b8dd8",
+   "grader.py": "977d17805273bf17451b5f167c58a69924ad8c22a93d4c151ea1194e84bb2fdc",
+   "auxiliary_data.json": "c0bc5e939370aa32f917a35eb197e3886eb312207cce5ad7ffa2aff5c81d0d24",
+   "oracle.py": "28c3171f3ebf0b64f1a212da3dac3a6187548d6a5f632d4697b3347489123378"
+  }
+ }
+}

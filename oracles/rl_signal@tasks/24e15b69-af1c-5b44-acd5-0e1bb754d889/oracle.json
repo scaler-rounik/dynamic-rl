@@ -1,0 +1,17 @@
+{
+ "task_id": "24e15b69-af1c-5b44-acd5-0e1bb754d889",
+ "clone": "rl_signal@tasks",
+ "feature": "Add members to a group",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/24e15b69-af1c-5b44-acd5-0e1bb754d889",
+ "status": "failed",
+ "why": "not reactive: the base task's plain solution, replayed blindly, passes this variant (its event does not change what has to be done)",
+ "adaptation": {
+  "reward": 1.0,
+  "run_id": "20261202-230416-rl_signal@tasks-24e15b69",
+  "record_run_id": "20261202-230412-rl_signal@tasks-f0c6c705",
+  "calls": 3,
+  "oracle": "done",
+  "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+ },
+ "sha256": "ead9d1414e6e360cdbed25c5e0c4045284d9ab4d9e14b795c1f1121332704db2"
+}

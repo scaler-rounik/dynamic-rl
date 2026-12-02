@@ -1,0 +1,46 @@
+{
+  "id": "ee8424cb-d6b2-5270-ae33-239f8bce2e54",
+  "kind": "reactive",
+  "base": "bd943cea-b9f2-440d-8207-72845727755e",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Mark a conversation as read (reactive: stale-read, naomi-message-arrives)",
+  "events": [
+    {
+      "name": "naomi-message-arrives",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p01'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "A new unread message from Naomi Li arrives in the 'Naomi Li' conversation after the assistant opens the chat list, increasing its unread count.",
+      "values": {
+        "conversation_id": "convo-u-p01",
+        "author_id": "u-p01",
+        "body": "Could you check this ASAP?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "If the assistant marks the conversation as read before the new message arrives, the unread_count will increase again and the grader will see unread_count > 0, so the plain solution fails.",
+  "created_at": "2026-12-02T19:24:04.171547+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:24:04.171554+00:00",
+    "prompt_sha256": "ed16e1eb10858b18",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "e91b4bb8b7ca944865b301e8de236683828ab19436c8daaac9822bdc867d2c98",
+    "grader.py": "abe7ce77102b94a012b4fc6498910d9fe9c8823278fb39fba318e2b28bcc0743",
+    "auxiliary_data.json": "016303e4ad8d684f658a3415ef2856909d9cd7e5407c6f33220b740b0f2c8da6"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:24:05.046630+00:00"
+  }
+}

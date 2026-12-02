@@ -302,10 +302,11 @@ def fire(clone: str, process: str, pin: str | None, seed: int | None, unprotecte
 @main.command()
 @click.argument("target")
 @click.option("--all", "everything", is_flag=True,
-              help="Run id only: also undo every agent and human change since the run started (episode reset).")
+              help="Also undo every agent and human change: a run back to its exact start, or a clone back to its "
+                   "sandbox's start (every change in its change log).")
 def reset(target: str, everything: bool) -> None:
     """Undo a run's world changes (TARGET = run id; --all: back to its exact start), or every driver change
-    (TARGET = clone). People's own changes are kept unless --all."""
+    (TARGET = clone; --all: every change in its change log). People's own changes are kept unless --all."""
     from .registry import RUNS_DIR, load_registry
     from .runs import reset_clone, reset_run
 
@@ -313,6 +314,13 @@ def reset(target: str, everything: bool) -> None:
         result = reset_run(target, everything=everything)
         what = (f"back to the exact start of run {target} ({result.people} agent/human changes undone too)"
                 if everything else f"world changes of run {target} undone (people's changes kept)")
+    elif target in load_registry() and everything:
+        from .registry import client_for
+        from .undo import revert
+
+        client = client_for(target)
+        result = revert(client, client.since(0), purge=True)
+        what = f"every change in {target}'s change log undone (world, agent and people)"
     elif target in load_registry():
         result, what = reset_clone(target), f"every world:* change undone in {target}"
     else:
@@ -581,7 +589,9 @@ def review_audit_llm(clone: str, task: str | None, all_tasks: bool) -> None:
     ts = [t for t in tasks.list_tasks(e) if t.get("has_grader")]
     ts = [t for t in ts if (all_tasks and (oracles.load(e, t["id"]) or {}).get("status") == "validated")
           or (task and t["id"].startswith(task))]
-    llm = LLMClient(cfg)
+    from . import variants
+
+    llm = variants.drafting_llm() or LLMClient(cfg)  # judgement: the drafting model (gpt-4.1)
     for t in ts:
         res = review_mod.llm_audit(e, t, llm)
         click.echo(f"{t['id'][:8]}  {res.get('verdict')}: {res.get('summary', '')[:110]}")

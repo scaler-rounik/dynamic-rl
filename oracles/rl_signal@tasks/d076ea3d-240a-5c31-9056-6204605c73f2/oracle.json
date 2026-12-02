@@ -1,0 +1,57 @@
+{
+ "task_id": "d076ea3d-240a-5c31-9056-6204605c73f2",
+ "clone": "rl_signal@tasks",
+ "feature": "Mark a conversation as unread",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/d076ea3d-240a-5c31-9056-6204605c73f2",
+ "model": "gpt-4.1",
+ "status": "failed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T19:02:57.783373+00:00",
+   "prompt_sha256": "13e3dade8562fb76",
+   "kind": "draft",
+   "world_off": 1.0,
+   "gate": {
+    "passed": false,
+    "why": "failed: world_only",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "failed the gate"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T19:06:27.978202+00:00",
+   "prompt_sha256": "14986a23668275cf",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": false,
+    "why": "failed: world_only",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "failed the gate"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T19:10:45.782931+00:00",
+   "prompt_sha256": "827a017abf531d34",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": false,
+    "why": "failed: world_only",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "failed the gate"
+  }
+ ],
+ "why": "failed the gate",
+ "sha256": "c84d4adeaad12102f79ebb3d7c87b86aac274ebeba006ad821e1f32367479b10"
+}

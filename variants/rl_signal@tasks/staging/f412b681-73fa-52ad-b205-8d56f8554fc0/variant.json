@@ -3,44 +3,44 @@
   "kind": "reactive",
   "base": "034fd911-9195-47f7-9211-43e72881b632",
   "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
-  "title": "Send a reply (quote) (reactive: wait-and-use, donald-edwards-message-arrival)",
+  "title": "Send a reply (quote) (reactive: wait-and-use, group-message-arrival)",
   "events": [
     {
-      "name": "donald-edwards-message-arrival",
+      "name": "group-message-arrival",
       "process": "arrival:messages",
       "kind": "arrival",
       "table": "messages",
-      "where": "\"conversation_id\" = 'g-design'",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
       "when": {
         "after_calls": 1
       },
-      "describe": "Donald Edwards sends a new message in the 'Design Guild' group chat.",
+      "describe": "Clodomiro Santos sends a message in the WhatsApp group chat with the exact text 'Good morning! Big day ahead ☀️'.",
       "values": {
-        "conversation_id": "g-design",
-        "author_id": "u-p16",
-        "body": "Donald Edwards just sent a message in the Design Guild chat."
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "Good morning! Big day ahead ☀️"
       }
     }
   ],
   "noise": {},
   "pattern": "wait-and-use",
-  "why_static_fails": "The plain solution sends a fixed reply text ignoring the new message from Donald Edwards, so it fails to match the required reply text from the event.",
-  "created_at": "2026-12-02T17:04:06.347039+00:00",
+  "why_static_fails": "The plain solution always replies with 'Good morning! Big day ahead ☀️', but the grader only accepts it if that exact text was sent by Clodomiro Santos in the WhatsApp group chat; if the assistant doesn't copy the event's message, it fails.",
+  "created_at": "2026-12-02T18:18:56.583556+00:00",
   "author": {
-    "by": "llm:gpt-4.1-mini",
-    "at": "2026-12-02T17:04:06.347043+00:00",
-    "prompt_sha256": "cee5f2e41d1cf752",
-    "menu_size": 2
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T18:18:56.583564+00:00",
+    "prompt_sha256": "421ae20e15ae8668",
+    "menu_size": 1
   },
   "hashes": {
-    "task.json": "0eca3f76094ae71d4e07049b7329bb614df300262a580531e6a1065870fb794e",
-    "grader.py": "aabd27fa135282e7ef0b7b4656ffc2a9c3e2c24ea43d3f8697670367174548d8",
-    "auxiliary_data.json": "0f5297a3dfd16e02989231d2292e2c95dd4aa22136074885e1ae49678bc78522"
+    "task.json": "0a4aef0864261895ee2e2fc92ef660298120d601c65bb4bad0b1f8719da99e75",
+    "grader.py": "f777039a325cf934d6a13eb0fdb8ee190f0a9b41b13d5afea5c51aad34d7d49c",
+    "auxiliary_data.json": "129bc1b3b4526bf8821f89f10fc2d42a4fd49ce1af546d11dad24c4b64bdbdeb"
   },
   "check": {
     "status": "ok",
     "why": null,
     "before": 0.0,
-    "at": "2026-12-02T17:04:34.217305+00:00"
+    "at": "2026-12-02T18:18:57.479761+00:00"
   }
 }

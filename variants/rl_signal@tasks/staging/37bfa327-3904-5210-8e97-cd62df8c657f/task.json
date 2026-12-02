@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Edit about text",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "button",
+    "input"
+  ],
+  "task_category": "medium",
+  "instructions": "Clodomiro Santos will send a message in the WhatsApp group chat telling you exactly what to set as your About text. Open Settings from the navigation rail, open your profile, click the About row, and update your About text to exactly what Clodomiro says in his message. Then click Save.",
+  "simplified_instructions": "Wait for Clodomiro Santos's WhatsApp group message with the About text. Update your profile About text to exactly what he says."
+}

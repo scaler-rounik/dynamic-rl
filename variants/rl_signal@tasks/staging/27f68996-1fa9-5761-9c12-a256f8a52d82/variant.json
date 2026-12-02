@@ -1,0 +1,46 @@
+{
+  "id": "27f68996-1fa9-5761-9c12-a256f8a52d82",
+  "kind": "reactive",
+  "base": "7842e6d0-f642-4484-854d-6b01e91e4977",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Forward a message (reactive: stale-read, group-message-arrival)",
+  "events": [
+    {
+      "name": "group-message-arrival",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
+      "when": {
+        "after_calls": 2
+      },
+      "describe": "Clodomiro Santos sends a new message to the WhatsApp group with the exact body 'ok this is genuinely great, thanks for sending'.",
+      "values": {
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "ok this is genuinely great, thanks for sending"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "The plain solution will forward the new group message with the same body instead of the one from Naomi Li, which does not meet the requirement to forward the message from the direct chat.",
+  "created_at": "2026-12-02T19:16:11.605246+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:16:11.605259+00:00",
+    "prompt_sha256": "c03029399d18189a",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "b0d6c5d3cdbde97599266243d14fab5a66cfc6224db77fdaecb5821905d507e5",
+    "grader.py": "c86f61ea60b57989fb5b1fab04a5666819bb0e7bf006b94fafbd46bac72394f0",
+    "auxiliary_data.json": "55b2970c25a3b27b265c7bd2fabbc5e728a3d4e7a1beb218e1254c104fdd5538"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:16:24.884286+00:00"
+  }
+}

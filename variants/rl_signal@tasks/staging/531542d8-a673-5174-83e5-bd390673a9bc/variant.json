@@ -1,0 +1,24 @@
+{
+  "id": "531542d8-a673-5174-83e5-bd390673a9bc",
+  "kind": "noise",
+  "base": "bd943cea-b9f2-440d-8207-72845727755e",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Mark a conversation as read (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T17:49:31.010095+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T17:49:31.010099+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "b1ddb9718db37395e6bd324c72942bf644f3e73d6b909d432ad77ab4d3181881",
+    "grader.py": "28e201ddaa8fb0f2d11dd9ef04b9d83b3b7d9dc168ff90f9ee2893b9e5f3efd8",
+    "auxiliary_data.json": "016303e4ad8d684f658a3415ef2856909d9cd7e5407c6f33220b740b0f2c8da6"
+  }
+}

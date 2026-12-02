@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p04",
+  "task_core_feature": "Block a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "modal"
+  ],
+  "task_category": "medium",
+  "instructions": "Open your chat with Deeksha Mendonsa. She will send a message explaining why she wants to be blocked. After you receive her message, block this conversation. Use the ⋮ (more options) menu in the conversation header, choose \"Block\", and confirm the \"Block Deeksha Mendonsa?\" dialog.",
+  "simplified_instructions": "Block the direct conversation with Deeksha Mendonsa, but only after she sends a message explaining why she wants to be blocked. Wait for her message, then use the conversation header overflow menu (⋮) and choose \"Block\", then confirm."
+}

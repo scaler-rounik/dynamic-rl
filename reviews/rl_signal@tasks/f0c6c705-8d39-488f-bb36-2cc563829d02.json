@@ -1,0 +1,18 @@
+{
+ "task_id": "f0c6c705-8d39-488f-bb36-2cc563829d02",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader and criteria: the only requirement is that Valentim Santos becomes an active member of the 'Family ❤️' group. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:19.679253+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "4035be7e5de5a88d866f994891ab2220f6505d86660e9b148b6d4da466c46502",
+   "grader.py": "72c0cda547fdb4528b1566f695b7732d00cfb42d332ab9b90e96ddb7913bb1d4",
+   "auxiliary_data.json": "a30e566af1309da98227fc271e25469932e6c480e0c534bb191d5d2e23d4a1d6",
+   "oracle.py": "617591ed1948914889f051d5642772e2e1cb06a859c236d7c0a35f01e737775c"
+  }
+ }
+}

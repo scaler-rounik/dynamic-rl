@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/g-design+details",
+  "task_core_feature": "Edit the group description",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "form",
+    "input"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the group chat named \"Design — Eng\". Emily Mitchell will send a message in the chat with the exact text you should use for the group description. Set the group Description to exactly what Emily writes, then save.",
+  "simplified_instructions": "Open the group conversation titled \"Design — Eng\" (id g-design), wait for Emily Mitchell to send a message with the new description, and set the group Description to exactly what she writes. Save the change."
+}

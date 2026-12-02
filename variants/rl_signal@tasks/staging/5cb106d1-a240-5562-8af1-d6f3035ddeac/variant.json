@@ -3,44 +3,44 @@
   "kind": "reactive",
   "base": "7842e6d0-f642-4484-854d-6b01e91e4977",
   "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
-  "title": "Forward a message (reactive: wait-and-use, design-guild-message-arrival)",
+  "title": "Forward a message (reactive: wait-and-use, whatsapp-message-arrival)",
   "events": [
     {
-      "name": "design-guild-message-arrival",
+      "name": "whatsapp-message-arrival",
       "process": "arrival:messages",
       "kind": "arrival",
       "table": "messages",
-      "where": "\"conversation_id\" = 'g-design'",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
       "when": {
         "after_calls": 1
       },
-      "describe": "Emily Mitchell sends a new message in the Design Guild group chat with the exact body 'ok this is genuinely great, thanks for sending'.",
+      "describe": "A new message with the body 'ok this is genuinely great, thanks for sending' arrives in the WhatsApp group chat, written by Clodomiro Santos.",
       "values": {
-        "conversation_id": "g-design",
-        "author_id": "u-p18",
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
         "body": "ok this is genuinely great, thanks for sending"
       }
     }
   ],
   "noise": {},
   "pattern": "wait-and-use",
-  "why_static_fails": "The plain solution forwards the message from Naomi Li, not the new one from Emily Mitchell in the Design Guild group, so the grader does not find the correct forwarded message.",
-  "created_at": "2026-12-02T17:06:51.314227+00:00",
+  "why_static_fails": "The plain solution forwards the message from Naomi Li, not the new one from Clodomiro Santos in the WhatsApp group, so the grader does not find the correct forwarded message.",
+  "created_at": "2026-12-02T18:18:03.169505+00:00",
   "author": {
     "by": "llm:gpt-4.1",
-    "at": "2026-12-02T17:06:51.314238+00:00",
-    "prompt_sha256": "67e2a1c096d9547f",
-    "menu_size": 2
+    "at": "2026-12-02T18:18:03.169520+00:00",
+    "prompt_sha256": "cbf3e61b358fcad0",
+    "menu_size": 1
   },
   "hashes": {
-    "task.json": "172f0940fce0306c71b954a1507d17d0ae3bf6204899dbf6325ea6c53cd85fb2",
-    "grader.py": "b3fe583b37e515a600b8ad791761f55c43ebdc2fbb21c6ac5e20e8c9f8b13c8f",
+    "task.json": "a78d8e58b99ddb9b0c00815d3bdeeb21e6dc8c1ca8697f00752d06cf413ac8d9",
+    "grader.py": "96e5d9c6aa3a2087788c2e89adee84b2c65b519881a29ba0539d73ca163e17a3",
     "auxiliary_data.json": "55b2970c25a3b27b265c7bd2fabbc5e728a3d4e7a1beb218e1254c104fdd5538"
   },
   "check": {
     "status": "ok",
     "why": null,
     "before": 0.0,
-    "at": "2026-12-02T17:07:08.372507+00:00"
+    "at": "2026-12-02T18:18:04.121014+00:00"
   }
 }

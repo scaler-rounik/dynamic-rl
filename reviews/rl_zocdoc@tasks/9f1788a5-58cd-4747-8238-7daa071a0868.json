@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly asks to remove a specific provider from saved providers, and the grader correctly checks that the provider is no longer saved. There are no ambiguities, unstated checks, or ways to cheat.",
-  "at": "2026-12-02T17:08:30.546241+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly matches the grader and criteria: it asks to un-save Dr. Alan Shah, and the grader checks that this provider is no longer in the saved list. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:29:37.129497+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "2db58c082fd1a518a632b75a8145397c60cb48e863bf42bc424cf437f534eaaa",
    "grader.py": "7625484dba8d4a8b2f87ee07de459dafe5154e2c96283983d5c1a267ab05629a",

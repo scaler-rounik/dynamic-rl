@@ -1,0 +1,18 @@
+{
+ "task_id": "15fbf6f6-40de-4c80-8a78-b86341b0dc86",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader and criteria; there are no ambiguities, leaks, or unstated checks.",
+  "at": "2026-12-02T19:30:02.999137+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "ac3c21312a3214fe5a95f2d57942d1075e299c3848835956a8d36a91ee54d7ba",
+   "grader.py": "cca594655d3a033166d46ed186361aa46ebd42711d2dbc4edb6d3747204f61f0",
+   "auxiliary_data.json": "4e9608a994a008afdf5cf0fa3f542352116915c0eebba9e2163c80b9d972c527",
+   "oracle.py": "e1df3804d9733eb02595919ce8646ac978ad2996b1123de80535d5e4e66bf270"
+  }
+ }
+}

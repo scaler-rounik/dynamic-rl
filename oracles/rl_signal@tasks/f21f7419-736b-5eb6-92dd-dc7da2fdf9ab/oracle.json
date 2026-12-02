@@ -1,0 +1,130 @@
+{
+ "task_id": "f21f7419-736b-5eb6-92dd-dc7da2fdf9ab",
+ "clone": "rl_signal@tasks",
+ "feature": "Set the disappearing-messages timer",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/f21f7419-736b-5eb6-92dd-dc7da2fdf9ab",
+ "model": "gpt-4.1",
+ "status": "validated",
+ "validated_at": "2026-12-02T19:22:01.339071+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true,
+   "adaptation": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": 0.0,
+  "adaptation": {
+   "reward": 0.0,
+   "run_id": "20261203-005138-rl_signal@tasks-f21f7419",
+   "record_run_id": "20261203-005111-rl_signal@tasks-8c841f3a",
+   "calls": 2,
+   "oracle": "done",
+   "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+  },
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 0,
+  "runs": [
+   {
+    "run_id": "20261203-004819-rl_signal@tasks-f21f7419",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-004859-rl_signal@tasks-f21f7419",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-004940-rl_signal@tasks-f21f7419",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-005016-rl_signal@tasks-f21f7419",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T19:22:01.339056+00:00",
+  "evidence": null
+ },
+ "why": "every check passed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T19:18:09.598497+00:00",
+   "prompt_sha256": "2a8ca639221d7076",
+   "kind": "draft",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "validated_sha256": "02905c124ddf01ce6b5ebf3e76c1145f5af8c85dcec3adecfbc46b5d4d3e877e",
+ "sha256": "02905c124ddf01ce6b5ebf3e76c1145f5af8c85dcec3adecfbc46b5d4d3e877e"
+}

@@ -44,7 +44,10 @@ PASSING = ("pass", "pass-world-broke-raw-check")
 AUDIT_SYSTEM = """\
 You audit one RL task for a web app clone before it goes into a benchmark (like Terminal-Bench's task review).
 You get the instruction the assistant sees, the grader (python) and its criteria, and for a variant its task
-events (things that happen in the app while the assistant works) and the base task it came from.
+events (things that happen in the app while the assistant works) and the base task it came from. The assistant sees
+ONLY `instruction`: the grader, its criteria, the task events and their values are all hidden from it (events only
+happen in the app while it works), so a value that appears in `task_events`, the criteria or the grader is not a leak (a leak is the instruction itself giving away what an event will
+carry or change). Also check that an event's text is real content, not a placeholder.
 Find problems that would make the task unfair or gameable:
 - ambiguity: the instruction allows more than one reasonable end state, but the grader accepts only one;
 - unstated-check: the grader checks something the instruction does not ask for (a value, a format, a field);

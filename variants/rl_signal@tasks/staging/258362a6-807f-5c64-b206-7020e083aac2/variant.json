@@ -1,0 +1,24 @@
+{
+  "id": "258362a6-807f-5c64-b206-7020e083aac2",
+  "kind": "noise",
+  "base": "c26722c8-6895-4b20-ac14-5427f876b4d4",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit the group name (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T18:36:11.946738+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T18:36:11.946744+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "50d21bd1f5e71d7511457ffab57e9c21dba5863cbb16d1a9490c00be25c5e492",
+    "grader.py": "74f2712162e2535030364b786d25797d894ebdd022d1556de4894e4d6273b3b2",
+    "auxiliary_data.json": "df70ccd18413153b6cdbb49d299c7cb019a92884705106c07782f4cd7eefdb57"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Group 'Design — Eng' (g-design) renamed to 'Design Guild'",
+      "eval_function_name": "eval_group_title_changed"
+    }
+  ]
+}

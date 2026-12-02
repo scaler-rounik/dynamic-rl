@@ -1,0 +1,19 @@
+{
+ "task_id": "aea4a5bc-a2bf-57b2-8596-a9635d713b97",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly tells the assistant to wait for Claire's message and use her suggested options, matching the grader and criteria. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:27.481534+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "669a347dec4579f10dea5fd9b441ac0ce3e6b24561a6e5f04ccef61f87eb273b",
+   "grader.py": "378cc3fa888db8076a8cbdd37ed25021e5723c90eaa64103cc6dd87d0d83399f",
+   "auxiliary_data.json": "76e4057d516c847441a2bca4d5c78ce29d3096ec251fee168d5d45265b7158da",
+   "variant.json": "fd21e05fdd95d283259d33b6b51f6e4301e1cf600d16c0eb9d96b36c14358c85",
+   "oracle.py": "2047207480e5df43f86feb5f650927c30bd48a8e4344b6b3de2d4df6e75cbc4c"
+  }
+ }
+}

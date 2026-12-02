@@ -1,0 +1,24 @@
+{
+  "id": "e7af29d4-43a3-5a6b-9a67-371f1660f176",
+  "kind": "noise",
+  "base": "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Send a text message (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T17:44:50.720283+00:00",
+  "author": {
+    "by": "pipeline",
+    "at": "2026-12-02T17:44:50.720286+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "b7f79f2d1d40029ec2874437b8af409f2d8decb5f262fc2978f2900a2a034c4e",
+    "grader.py": "6dfe741c1be35037f16bbf101c6370c8c6eceb5c6265291f28432f7c5ea3e2af",
+    "auxiliary_data.json": "a3bd48a3c0035bf540bb5cad6d395c7913265333619540af57d538e5d178c963"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "db3163eb-fa18-52c2-a3f7-e1cb4bf68fa2",
+  "kind": "reactive",
+  "base": "87fd79e1-ed43-43e6-9cf4-40db58a2facf",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit the group description (reactive: wait-and-use, group-desc-from-message)",
+  "events": [
+    {
+      "name": "group-desc-from-message",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-design'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Emily Mitchell sends a message in the 'Design — Eng' group chat with the exact text to use as the new group description.",
+      "values": {
+        "conversation_id": "g-design",
+        "author_id": "u-p18",
+        "body": "Design + engineering sync for the mobile redesign"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sets the description to the original target text, not to the message Emily sends, so it fails if her message is different or missing.",
+  "created_at": "2026-12-02T17:33:13.307736+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:33:13.307745+00:00",
+    "prompt_sha256": "231c2cd32da32e2e",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "0c782b13bd4b68d25c74ebb70dfc22ec334d778da3ed84c006299665318abf74",
+    "grader.py": "23d560f212e31a33a05bf1ff2fa05647bd65a20e01498137b8598f75fb92d1c1",
+    "auxiliary_data.json": "c32371cc1acf47c03ffe8278d269591c7f5ce733d6d6d4c8e785584060be0e4d"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:33:14.190252+00:00"
+  }
+}

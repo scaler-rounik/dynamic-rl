@@ -1,0 +1,18 @@
+{
+ "task_id": "bd943cea-b9f2-440d-8207-72845727755e",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required action and the grader checks only that the unread count is zero for the correct conversation. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:30:15.759958+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "859014eff26a870cf3a95f84f89e861a538ae3f662d20ffd394accedc8b741e1",
+   "grader.py": "28e201ddaa8fb0f2d11dd9ef04b9d83b3b7d9dc168ff90f9ee2893b9e5f3efd8",
+   "auxiliary_data.json": "d3334acff1b335c9196e1ae2676422d5de527ee039380965381785771249dac0",
+   "oracle.py": "613e3e0d6859f24e75308d390730fdc4db42a46def441a19d01d840005af399c"
+  }
+ }
+}

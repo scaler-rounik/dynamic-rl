@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation with Benjamin Jones (convo-u-p05) is archived after his new message arrives",
+      "eval_function_name": "eval_conversation_archived"
+    }
+  ]
+}

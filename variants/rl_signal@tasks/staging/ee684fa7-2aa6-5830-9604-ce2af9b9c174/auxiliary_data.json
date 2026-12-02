@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation 'Naomi Li' (convo-u-p01) is marked read (unread_count == 0)",
+      "eval_function_name": "eval_conversation_marked_read"
+    }
+  ]
+}

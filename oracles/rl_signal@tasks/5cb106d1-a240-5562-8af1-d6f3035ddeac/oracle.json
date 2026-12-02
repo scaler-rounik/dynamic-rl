@@ -1,0 +1,60 @@
+{
+ "task_id": "5cb106d1-a240-5562-8af1-d6f3035ddeac",
+ "clone": "rl_signal@tasks",
+ "feature": "Forward a message",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/5cb106d1-a240-5562-8af1-d6f3035ddeac",
+ "model": "gpt-4.1",
+ "status": "failed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T18:18:13.995545+00:00",
+   "prompt_sha256": "bb012b11158117f7",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T18:18:22.117692+00:00",
+   "prompt_sha256": "eb3e49964488f097",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T18:18:30.259844+00:00",
+   "prompt_sha256": "a46d17b896311d43",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-02T19:25:39.733662+00:00",
+   "prompt_sha256": "c1990afccd18c468",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T19:25:49.651411+00:00",
+   "prompt_sha256": "34406e5757e7cc78",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T19:25:58.460030+00:00",
+   "prompt_sha256": "3910c92ef23c02e7",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  }
+ ],
+ "why": "failed with the world off",
+ "sha256": "85c31911318ead8e1d3de00cda9b3e75be0f93dc9e26920f9d441ffb89fa952e"
+}

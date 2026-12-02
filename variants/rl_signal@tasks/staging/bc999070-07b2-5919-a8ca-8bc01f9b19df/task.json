@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p07",
+  "task_core_feature": "Accept a message request",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Accept the message request from Antje Bast, but before you do, wait for Antje to send a new message in the chat. Once her new message arrives, accept the message request as usual (delete the chat to revert it to a message request, then click Accept).",
+  "simplified_instructions": "Wait for Antje Bast to send a new message in the chat. After her new message arrives, accept the message request: delete the chat (to revert it to a message request), then click Accept. After this, the conversation with Antje Bast (convo-u-p07) must be accepted (removal_stage cleared) and have no remaining messages."
+}

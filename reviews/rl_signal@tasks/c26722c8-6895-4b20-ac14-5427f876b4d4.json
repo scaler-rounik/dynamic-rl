@@ -1,0 +1,18 @@
+{
+ "task_id": "c26722c8-6895-4b20-ac14-5427f876b4d4",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader's check for the group name change. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:30:17.111478+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "a943a0a0f8566b4bcb3fabf68d2dcac32c46d95d1cc57a1893b07a9e43178b8a",
+   "grader.py": "74f2712162e2535030364b786d25797d894ebdd022d1556de4894e4d6273b3b2",
+   "auxiliary_data.json": "2266e1f40d42b79a7d55e59c8772a07f296724510dec204a42046764d773cd3b",
+   "oracle.py": "8bbe9535f1a0134eb8b054b133a7544e43a3bd1deee906c07f9648c425a5b516"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p07",
+  "task_core_feature": "Accept a message request",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Accept the message request from Antje Bast. While you are doing this, Antje will send you a new message in the chat. Make sure that after accepting, the conversation with Antje Bast is no longer a message request and that all messages, including the new one from Antje, have been cleared.",
+  "simplified_instructions": "Accept the message request from 'Antje Bast' (convo-u-p07). While you are working, Antje will send a new message in the chat. After accepting, the conversation must not be a message request and must have no messages at all (including the new one)."
+}

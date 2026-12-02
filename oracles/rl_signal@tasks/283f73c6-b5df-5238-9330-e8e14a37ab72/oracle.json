@@ -1,0 +1,39 @@
+{
+ "task_id": "283f73c6-b5df-5238-9330-e8e14a37ab72",
+ "clone": "rl_signal@tasks",
+ "feature": "React to a message",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/283f73c6-b5df-5238-9330-e8e14a37ab72",
+ "model": "gpt-4.1",
+ "status": "failed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T18:17:03.694327+00:00",
+   "prompt_sha256": "8451914dafaf4065",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T18:17:22.517667+00:00",
+   "prompt_sha256": "91eef8e356e0a09c",
+   "kind": "repair",
+   "result": "refused by the static check",
+   "problems": [
+    "line 28: import regex is not allowed",
+    "line 43: import regex is not allowed"
+   ]
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T18:17:28.450899+00:00",
+   "prompt_sha256": "4bac036ff3ed1a4d",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  }
+ ],
+ "why": "failed with the world off",
+ "sha256": "4d45a200d93fefe68aef4999bae47cf178da2b9fe7899f00fbbcc24f75b8319a"
+}

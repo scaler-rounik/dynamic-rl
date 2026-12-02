@@ -1,0 +1,46 @@
+{
+  "id": "97cdcd5e-5e8d-5c60-8c33-62c62b051668",
+  "kind": "reactive",
+  "base": "f0c6c705-8d39-488f-bb36-2cc563829d02",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Add members to a group (reactive: wait-and-use, family-group-message-wait-use)",
+  "events": [
+    {
+      "name": "family-group-message-wait-use",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-family'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Ronald Nelson sends a message in the 'Family ❤️' group chat asking to add Claire Rose to the group as well.",
+      "values": {
+        "conversation_id": "g-family",
+        "author_id": "u-p14",
+        "body": "Please add Claire Rose to the group too."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution only adds Valentim Santos and ignores Ronald Nelson's message requesting Claire Rose be added, so Claire is not a member and the grader fails.",
+  "created_at": "2026-12-02T19:24:44.861451+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:24:44.861461+00:00",
+    "prompt_sha256": "38ffe51d9c8cc029",
+    "menu_size": 2
+  },
+  "hashes": {
+    "task.json": "80d994d36905decbff068dc6b27433aa559454d763c3528fead095bb0864677c",
+    "grader.py": "942a0d826965c0477cceae788750c7e37c81e8d3a76ef519dae3eaea957b706b",
+    "auxiliary_data.json": "4d4f9df20a9c0e8f1a6d3fcc67bc59255be1644f0b3272dddce875b6d3001939"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:24:45.735724+00:00"
+  }
+}

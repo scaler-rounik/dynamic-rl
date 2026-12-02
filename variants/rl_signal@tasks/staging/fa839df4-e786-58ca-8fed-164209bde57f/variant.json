@@ -1,0 +1,46 @@
+{
+  "id": "fa839df4-e786-58ca-8fed-164209bde57f",
+  "kind": "reactive",
+  "base": "1347c9a1-a0cf-4a06-b82a-420805b4e664",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Mute a conversation (reactive: wait-and-use, naomi-li-sends-message)",
+  "events": [
+    {
+      "name": "naomi-li-sends-message",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p01'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Naomi Li sends a message in the chat asking to mute the conversation for just one hour.",
+      "values": {
+        "conversation_id": "convo-u-p01",
+        "author_id": "u-p01",
+        "body": "Could you mute this chat for just one hour? I might need to reach you later."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always picks 'Mute always' or another default duration, not 'Mute for one hour' as Naomi requests in her message.",
+  "created_at": "2026-12-02T17:32:33.834925+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:32:33.834940+00:00",
+    "prompt_sha256": "fb8430427783bb72",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "92b6c4ccecc6a7cacb5e7d62e7e29a8f90807da382fe3b8a9a272b3ba113d559",
+    "grader.py": "9898fb78e2855f42087fef8cc3c37c8c9c06268564c73c6add970722c0225d80",
+    "auxiliary_data.json": "621323cea4ff287c38e110c8b4031d64a1e906774753427f81efeb977a4624b4"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:32:34.735386+00:00"
+  }
+}

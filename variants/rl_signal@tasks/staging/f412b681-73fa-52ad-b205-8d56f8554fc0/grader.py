@@ -1,51 +1,40 @@
-"""Grader: Send a reply (quote) to a message in a direct conversation.
-
-A quote-reply persists a new message whose `quote_message_id` points at the
-message being replied to. The reply is authored by the current user
-(`me-0001`) inside the target conversation. The grader passes once such a
-message exists.
-"""
-
 from __future__ import annotations
-
 from typing import Any, Dict
-
 from grader.utils import run_evaluation_criteria
 
-# Current signed-in user (matches backend config default `current_user_id`).
 CURRENT_USER_ID = "me-0001"
-# Direct conversation with "Naomi Li".
 TARGET_CONVERSATION_ID = "convo-u-p01"
-# Naomi Li's first message in that conversation: "morning! ☕".
 TARGET_QUOTED_MESSAGE_ID = "convo-u-p01-0000"
-
+GROUP_CONVERSATION_ID = "g-whatsapp"
+CLODOMIRO_ID = "u-p23"
+CLODOMIRO_BODY = "Good morning! Big day ahead \u2600\ufe0f"
 
 def _unwrap_state(current_state: Dict[str, Any]) -> Dict[str, Any]:
     if "state" in current_state and isinstance(current_state["state"], dict):
         return current_state["state"]
     return current_state
 
-
-def eval_reply_message_sent(model_response: str, current_state: Dict[str, Any], **kwargs: Any) -> float:
+def eval_reply_message_sent_with_clodomiro_text(model_response: str, current_state: Dict[str, Any], **kwargs: Any) -> float:
     state = _unwrap_state(current_state)
-    # Find the message Donald Edwards sent in Design Guild to get expected text
-    donald_text = None
-    for m in state.get("messages", []) or []:
-        if m.get("conversation_id") == "g-design" and m.get("author_id") == "u-p16":
-            donald_text = m.get("body")
-            break
-    # Check for a message in convo-u-p01 authored by current user quoting Naomi's first message
+    # Find Clodomiro's message in the group chat
+    clodomiro_msgs = [
+        m for m in state.get("messages", []) or []
+        if m.get("conversation_id") == GROUP_CONVERSATION_ID
+        and m.get("author_id") == CLODOMIRO_ID
+        and (m.get("body") or "").strip().lower() == CLODOMIRO_BODY.strip().lower()
+    ]
+    if not clodomiro_msgs:
+        return 0.0
+    # Now check for the reply in Naomi's chat with that body
     for m in state.get("messages", []) or []:
         if (
             m.get("conversation_id") == TARGET_CONVERSATION_ID
             and m.get("author_id") == CURRENT_USER_ID
             and str(m.get("quote_message_id")) == str(TARGET_QUOTED_MESSAGE_ID)
-            and donald_text is not None
-            and m.get("body") and m.get("body").strip().lower() == donald_text.strip().lower()
+            and (m.get("body") or "").strip().lower() == CLODOMIRO_BODY.strip().lower()
         ):
             return 1.0
     return 0.0
-
 
 def grader_fn(model_response: str, current_state: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]:
     return run_evaluation_criteria(
@@ -54,6 +43,5 @@ def grader_fn(model_response: str, current_state: Dict[str, Any], **kwargs: Any)
         eval_globals=globals(),
         **kwargs,
     )
-
 
 __all__ = ["grader_fn"]

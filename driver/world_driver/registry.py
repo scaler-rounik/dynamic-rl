@@ -82,3 +82,23 @@ def load_env(path: Path | None = None) -> None:
             continue
         key, value = line.split("=", 1)
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+import contextlib  # noqa: E402
+import fcntl  # noqa: E402
+
+
+@contextlib.contextmanager
+def clone_lock(name: str):
+    """One user of a clone's database at a time, across processes (the dashboard's queue, CLI jobs, scripts):
+    an exclusive advisory lock on state/locks/<clone>.lock, held for one task run (or one read of the app's
+    state). Waits until it is free."""
+    path = ROOT / "state" / "locks" / f"{name}.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as fh:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+

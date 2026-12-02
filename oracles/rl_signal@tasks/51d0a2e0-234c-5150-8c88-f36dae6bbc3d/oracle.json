@@ -1,0 +1,17 @@
+{
+ "task_id": "51d0a2e0-234c-5150-8c88-f36dae6bbc3d",
+ "clone": "rl_signal@tasks",
+ "feature": "Send a reply (quote)",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_signal@tasks/staging/51d0a2e0-234c-5150-8c88-f36dae6bbc3d",
+ "status": "failed",
+ "why": "not reactive: the base task's plain solution, replayed blindly, passes this variant (its event does not change what has to be done)",
+ "adaptation": {
+  "reward": 1.0,
+  "run_id": "20261203-001043-rl_signal@tasks-51d0a2e0",
+  "record_run_id": "20261203-001014-rl_signal@tasks-034fd911",
+  "calls": 2,
+  "oracle": "done",
+  "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+ },
+ "sha256": "ead9d1414e6e360cdbed25c5e0c4045284d9ab4d9e14b795c1f1121332704db2"
+}

@@ -1,0 +1,14 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Edit the group name",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "input",
+    "form"
+  ],
+  "task_category": "medium",
+  "instructions": "In the chat list, open the group named \"Design — Eng\". Donald Edwards will send a message in the group chat with the new name he wants for the group. Open the group's details panel (click the header at the top of the conversation), then click the group name to open the \"Edit group\" dialog. Change the \"Group name\" field to exactly the name Donald sends in his message, and click Save.",
+  "simplified_instructions": "Open the group conversation currently named \"Design — Eng\". Wait for Donald Edwards to send a message with the new group name. Open its details panel (click the conversation header / group name at the top), then click the group title to open the \"Edit group\" dialog (EditGroupAttributesModal). Change the \"Group name\" field to exactly the name Donald sends and click Save."
+}

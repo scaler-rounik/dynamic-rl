@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "React to a message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "message",
+    "button",
+    "reaction-picker"
+  ],
+  "task_category": "medium",
+  "instructions": "Clodomiro Santos will send you a message in the group chat asking you to put a specific emoji on your lunch message to Naomi Li. Wait for his message, then react to Naomi Li's message that says \"Absolutely. 1pm at the usual place?\" with exactly the emoji Clodomiro asks for.",
+  "simplified_instructions": "Wait for Clodomiro Santos to send a message in the group chat telling you which emoji to use. Then, in your direct chat with Naomi Li, react to the message \"Absolutely. 1pm at the usual place?\" (convo-u-p01-0004) with the emoji Clodomiro requests."
+}

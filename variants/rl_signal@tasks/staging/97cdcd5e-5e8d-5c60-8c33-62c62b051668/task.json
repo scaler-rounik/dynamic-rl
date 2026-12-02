@@ -1,0 +1,15 @@
+{
+  "starting_url": "/#chat/g-family",
+  "task_core_feature": "Add members to a group",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "checkbox",
+    "input",
+    "list"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the group chat named 'Family ❤️' and add the contact 'Valentim Santos' to the group. Before you confirm, check if anyone in the group sends a message asking to add another contact. If Ronald Nelson sends a message asking to add someone else, add both Valentim Santos and the contact Ronald mentions to the group in the same update.",
+  "simplified_instructions": "In the 'Family ❤️' group (g-family), add Valentim Santos (u-p20) as a member. Before confirming, check if Ronald Nelson sends a message asking to add another contact; if so, add both Valentim Santos and the contact Ronald mentions (here: Claire Rose) in the same update."
+}

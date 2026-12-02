@@ -1,0 +1,46 @@
+{
+  "id": "d076ea3d-240a-5c31-9056-6204605c73f2",
+  "kind": "reactive",
+  "base": "5d5578f7-85d0-40a0-94c3-1acbc5763da5",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Mark a conversation as unread (reactive: stale-read, sofia-sends-message-in-convo)",
+  "events": [
+    {
+      "name": "sofia-sends-message-in-convo",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p02'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Sofia Hayes sends a new message in the conversation right after the assistant opens the chat details.",
+      "values": {
+        "conversation_id": "convo-u-p02",
+        "author_id": "u-p02",
+        "body": "Just checking in, how are you?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "The plain solution always marks the conversation as unread, but if a new message from Sofia arrives, the conversation is already unread and should not be marked again.",
+  "created_at": "2026-12-02T19:01:48.898807+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:01:48.898813+00:00",
+    "prompt_sha256": "06dc6f7a0d4b8bae",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "08491c50f5498571ccc0939ea5d808d21bc46787aab6f00fe2ed2a514f4098f3",
+    "grader.py": "7954e97faf586ae3bc3c05e99df47afbdba9d21a9b39a261b9ccc6489091fc4e",
+    "auxiliary_data.json": "faa131131bdae1595b46807bc1f3cbd42c41165d67da9097f21182f776084ddd"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:01:57.038053+00:00"
+  }
+}

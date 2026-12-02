@@ -1,0 +1,46 @@
+{
+  "id": "8fd4d8b8-3057-5deb-8fa1-db9bd4bd9d86",
+  "kind": "reactive",
+  "base": "aaeaf3f1-cab9-4c43-9f49-392a2c0fa918",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Pin a conversation (reactive: wait-and-use, vanessa-message-pin-instruction)",
+  "events": [
+    {
+      "name": "vanessa-message-pin-instruction",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p03'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Vanessa Rauscher sends a new message in the conversation, asking the user to pin the chat.",
+      "values": {
+        "conversation_id": "convo-u-p03",
+        "author_id": "u-p03",
+        "body": "Could you please pin this chat for me?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution pins the conversation before Vanessa's request message arrives, so the grader fails because the required message is not present.",
+  "created_at": "2026-12-02T19:23:49.372240+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:23:49.372253+00:00",
+    "prompt_sha256": "0a1ccc90e594d768",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "e5444aaae4f70f9a18d34d91d7c9d062b875f1ff1d75d9b3b849e1a1e236edec",
+    "grader.py": "835c6b418304db1ae38ace4e4b6936b80f91163f0958ee8d0fcadc5e4c37975e",
+    "auxiliary_data.json": "e3781a8a278078fba77382272ec0ac05094d232451abf73831c61fb54da586b0"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:23:50.383054+00:00"
+  }
+}

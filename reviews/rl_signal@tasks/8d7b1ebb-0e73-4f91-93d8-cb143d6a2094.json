@@ -1,0 +1,18 @@
+{
+ "task_id": "8d7b1ebb-0e73-4f91-93d8-cb143d6a2094",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies which conversation to archive and how, and the grader only checks that this conversation is archived. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:30:12.849039+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "52d99b3c61c596376afc8999ecc45ce93f17c9ab29647968e2e4978da6bc02d8",
+   "grader.py": "bf4ed322bd924c91c0c21af2141ddd51e42fd7b14e7ea9dc756be4e7d7eb303d",
+   "auxiliary_data.json": "eef9cae14c5615decacd29a90b9ed079dd4c3c8d1c0a85ac2ea53d046bd9e930",
+   "oracle.py": "d6240a6560c3a873534cf55c6fe6540959d4284961ce9926b36af0deedfa5f81"
+  }
+ }
+}

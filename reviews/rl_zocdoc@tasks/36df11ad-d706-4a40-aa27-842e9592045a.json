@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly states the required actions and expected outcome, and the grader correctly checks for the creation of an upcoming appointment with the specified provider. There are no ambiguities, unstated checks, or ways to cheat the task.",
-  "at": "2026-12-02T17:07:58.083206+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly matches the grader and criteria: the user is to finalize a booking, and the grader checks for an upcoming appointment with the correct provider. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:29:22.157879+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "6d0548e2e9c1aebec197962160f222d9f9388d0573086fc4f926256b276bff80",
    "grader.py": "bd7c8a199e1f0d9b60959cfcbf4abc972fbd650e8cd7ed8fbe0740fb1cf8e878",

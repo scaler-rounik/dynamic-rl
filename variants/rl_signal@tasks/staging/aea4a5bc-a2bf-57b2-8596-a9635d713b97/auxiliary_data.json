@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "A poll with the question 'Which weekend works best?' was created in the Weekend Trip group (g-trip) using exactly the two options Claire Rose suggested in her message.",
+      "eval_function_name": "eval_poll_created_with_claire_options"
+    }
+  ]
+}

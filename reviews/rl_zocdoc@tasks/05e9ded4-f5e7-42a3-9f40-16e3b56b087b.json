@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction and grader align well: the instruction specifies creating a booking draft for Dr. Arash Nassim Yazd without finalizing, and the grader checks for a booking draft with the correct provider_id. There are no ambiguities, leaks, or cheats.",
-  "at": "2026-12-02T17:07:42.815196+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly matches the grader and criteria: it asks to start a booking draft for the specified doctor, and the grader checks for the creation of that draft. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:29:16.045631+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "9eb6beded253aeecd7bdb4278074535732d2e19901e12f429e66e9f64585532f",
    "grader.py": "5230f6f0cd46e007bdc29c540d5b34d615fd4ae27288e6ebe74f6772386443c4",

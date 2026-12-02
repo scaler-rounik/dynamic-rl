@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Current user's profile about text updated to the target value",
+      "eval_function_name": "eval_profile_about_updated"
+    }
+  ]
+}

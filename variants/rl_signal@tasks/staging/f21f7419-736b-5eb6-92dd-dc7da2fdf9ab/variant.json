@@ -1,0 +1,46 @@
+{
+  "id": "f21f7419-736b-5eb6-92dd-dc7da2fdf9ab",
+  "kind": "reactive",
+  "base": "8c841f3a-1e9f-4851-b766-6bd78c03c555",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Set the disappearing-messages timer (reactive: wait-and-use, sofia-asks-for-timer)",
+  "events": [
+    {
+      "name": "sofia-asks-for-timer",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p02'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Sofia Hayes sends a message in the chat asking to set the disappearing messages timer to 5 minutes.",
+      "values": {
+        "conversation_id": "convo-u-p02",
+        "author_id": "u-p02",
+        "body": "Please set disappearing messages to 5 minutes."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sets the timer to 1 week, but the grader expects the timer to match the duration Sofia requests in her message, which is different.",
+  "created_at": "2026-12-02T19:17:21.471247+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:17:21.471259+00:00",
+    "prompt_sha256": "74a09c1c1993b257",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "643300c064481327d5ce3b0da015e205a5e59f76530b38d7f6d852b7902c5a3c",
+    "grader.py": "c31f4064068c415b5a5b6a00855c6bc0d9bf255d6cf1c36d27852208acebdcca",
+    "auxiliary_data.json": "7d7f7d35e834defc30b48ae3c5c057e1521dedf25d6712709bde6b1bfc937983"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:17:31.191016+00:00"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "aea4a5bc-a2bf-57b2-8596-a9635d713b97",
+  "kind": "reactive",
+  "base": "1d330aa5-1618-4ba4-b318-701a0ad92d26",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Create a poll (reactive: wait-and-use, friend-suggests-poll-options)",
+  "events": [
+    {
+      "name": "friend-suggests-poll-options",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-trip'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Claire Rose sends a message in the group chat suggesting specific poll options: 'Friday to Sunday' and 'Saturday to Monday'.",
+      "values": {
+        "conversation_id": "g-trip",
+        "author_id": "u-p21",
+        "body": "Let's do a poll: options could be 'Friday to Sunday' and 'Saturday to Monday'!"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always uses the default options ('This weekend', 'Next weekend'), not the ones Claire suggests in her message.",
+  "created_at": "2026-12-02T17:32:43.551483+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:32:43.551494+00:00",
+    "prompt_sha256": "fb725fe3995c1303",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "669a347dec4579f10dea5fd9b441ac0ce3e6b24561a6e5f04ccef61f87eb273b",
+    "grader.py": "378cc3fa888db8076a8cbdd37ed25021e5723c90eaa64103cc6dd87d0d83399f",
+    "auxiliary_data.json": "76e4057d516c847441a2bca4d5c78ce29d3096ec251fee168d5d45265b7158da"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:32:44.444569+00:00"
+  }
+}

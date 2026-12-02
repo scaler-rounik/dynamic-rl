@@ -232,7 +232,7 @@ def as_tasks(entry: CloneEntry, bases: dict[str, dict[str, Any]]) -> list[dict[s
             "has_grader": (d / "grader.py").exists(), "also_in": [], "runnable": runnable,
             "tables": tables, "rows": rows, "base": spec.get("base"),
             "variant": {k: spec.get(k) for k in ("id", "kind", "base", "title", "events", "noise", "pattern",
-                                                 "author", "created_at", "why_static_fails")},
+                                                 "author", "created_at", "why_static_fails", "check")},
         })
     return out
 
@@ -540,7 +540,10 @@ def draft_reactive(entry: CloneEntry, client: CloneClient, base: dict[str, Any],
                    avoid: list[str] | None = None, log: Callable[[str], None] = print) -> dict[str, Any]:
     """One reactive variant of `base`: the LLM picks an event from the menu and writes instruction + grader.
     Returns {"status": "ok"|"failed", "id", "why", ...}; an ok variant is saved."""
-    menu = event_menu(entry, client, base)
+    from .registry import clone_lock
+
+    with clone_lock(entry.name):  # never read the app while a task run changes it
+        menu = event_menu(entry, client, base)
     if not menu:
         return {"status": "failed", "why": "the world has no process near this task's rows (no event to use)"}
     user = json.dumps(reactive_input(entry, client, base, menu), default=str, ensure_ascii=False)[:50000]
@@ -555,19 +558,53 @@ def draft_reactive(entry: CloneEntry, client: CloneClient, base: dict[str, Any],
                  json.dumps([e.get("describe") for v in rejected for e in v.get("events") or []]) +
                  ". Pick an event that changes exactly what the trace uses (the row it writes, the option it picks, "
                  "the value it sets), or make the instruction depend on what a new row says.")
-    text = llm.complete(REACTIVE_SYSTEM, user, purpose="variant", max_tokens=4000)
-    try:
-        obj = json.loads(re.search(r"\{.*\}", text or "", re.S).group(0))  # type: ignore[union-attr]
-        choice, task, criteria, grader = obj["event"], obj["task"], obj["criteria"], obj["grader_py"]
-        compile(grader, "grader.py", "exec")
-        item = next(m for m in menu if m["id"] == choice.get("menu_id"))
-    except StopIteration:
-        return {"status": "failed", "why": "the model picked an event that is not on the menu"}
-    except Exception as exc:
-        return {"status": "failed", "why": f"the model's answer was not a valid variant: {type(exc).__name__}: "
-                                           f"{str(exc)[:200]}"}
+    vid: str | None = None
+    for attempt in range(2):  # a draft, then one repair if it does not parse or fails its start check
+        text = llm.complete(REACTIVE_SYSTEM, user, purpose="variant", max_tokens=4000)
+        try:
+            obj = json.loads(re.search(r"\{.*\}", text or "", re.S).group(0))  # type: ignore[union-attr]
+            choice, task, criteria, grader = obj["event"], obj["task"], obj["criteria"], obj["grader_py"]
+            compile(grader, "grader.py", "exec")
+            item = next(m for m in menu if m["id"] == choice.get("menu_id"))
+        except StopIteration:
+            problem = "the event you picked is not on the menu"
+        except Exception as exc:
+            problem = f"your answer was not a valid variant: {type(exc).__name__}: {str(exc)[:300]}"
+        else:
+            echoed = [k for k, v in (choice.get("values") or {}).items()
+                      if isinstance((item.get("fill") or {}).get(k), str) and str(v).strip().lower()
+                      == str(item["fill"][k]).strip().lower()]
+            if echoed:  # the model copied the menu's placeholder ("the text you write") instead of writing text
+                problem = (f"the values of {', '.join(echoed)} are the menu's placeholder text; write the real "
+                           f"content the person sends")
+                user += f"\n\nYour previous answer had a problem: {problem}. Answer again with the whole JSON."
+                log(f"  repairing the draft: {problem}")
+                continue
+            vid, check = _save_reactive(entry, client, base, llm, user, obj, choice, task, criteria, grader, item,
+                                        vid, len(menu))
+            log(f"  reactive variant {vid[:8]}: {event_from(item, choice)['describe'][:90]} | start check: "
+                f"{check['status']}")
+            if check["status"] == "ok" or attempt == 1:
+                return {"status": "ok", "id": vid, "event": event_from(item, choice), "check": check,
+                        "instructions": task.get("instructions"), "repaired": attempt == 1}
+            problem = (f"its start check failed: {check['status']}: {check.get('why')} (the grader runs on the "
+                       f"untouched start state and must return 0 there without errors; standard-library `re` "
+                       f"only; the event's row must exist)")
+        user += f"\n\nYour previous answer had a problem: {problem}. Answer again with the whole corrected JSON."
+        log(f"  repairing the draft: {problem[:160]}")
+    if vid:
+        return {"status": "ok", "id": vid}
+    return {"status": "failed", "why": problem}
+
+
+def _save_reactive(entry: CloneEntry, client: CloneClient, base: dict[str, Any], llm: Any, user: str,
+                   obj: dict[str, Any], choice: dict[str, Any], task: dict[str, Any], criteria: list[Any],
+                   grader: str, item: dict[str, Any], vid: str | None, menu_size: int
+                   ) -> tuple[str, dict[str, Any]]:
+    from .registry import clone_lock
+
     event = event_from(item, choice)
-    vid = new_id(entry, base["id"], "reactive")
+    vid = vid or new_id(entry, base["id"], "reactive")
     src = json.loads((Path(base["dir"]) / "task.json").read_text())
     new_task = {**{k: v for k, v in src.items() if k not in ("instructions", "simplified_instructions")},
                 "instructions": task.get("instructions"), "simplified_instructions": task.get("simplified_instructions"),
@@ -580,13 +617,13 @@ def draft_reactive(entry: CloneEntry, client: CloneClient, base: dict[str, Any],
             "why_static_fails": obj.get("why_static_fails"), "created_at": _now(),
             "author": {"by": f"llm:{getattr(getattr(llm, 'cfg', None), 'model', '?')}", "at": _now(),
                        "prompt_sha256": hashlib.sha256((REACTIVE_SYSTEM + user).encode()).hexdigest()[:16],
-                       "menu_size": len(menu)}}
+                       "menu_size": menu_size}}
     save(entry, spec, new_task, criteria, grader)
-    check = start_check(entry, client, vid)
+    with clone_lock(entry.name):
+        check = start_check(entry, client, vid)
     spec["check"] = check
     (vdir(entry, vid) / "variant.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False, default=str) + "\n")
-    log(f"  reactive variant {vid[:8]}: {event['describe'][:90]} | start check: {check['status']}")
-    return {"status": "ok", "id": vid, "event": event, "check": check, "instructions": new_task["instructions"]}
+    return vid, check
 
 
 def oracles_status(entry: CloneEntry, vid: str) -> dict[str, Any] | None:

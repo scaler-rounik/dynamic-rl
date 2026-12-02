@@ -119,7 +119,7 @@
     dependency and compiles); the layers are cached now.
   - not done here: Harbor runs with LLM agents (claude-code, codex...: their own keys); pushing images to a registry
     for remote sandboxes (phase 5); mutation tests and an exploit-agent pass from the gate in research §5.3(d).
-- [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow (in progress)
+- [x] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow (2026-12-03)
   - `events.py`: task events (a world process pinned to a row / fixed values, fired right after the doer's n-th call
     or at a virtual time; fire with the world off too; labelled `world:event:<name>`, so the change log's undo, the
     proxy and replay treat them as driver writes while fair grading never undoes them nor counts them as the world)
@@ -147,6 +147,42 @@
   - CLI: `wd variant list|make`, `wd review board|audit-llm|decide`, `wd dataset create|add|build|export|check`.
   - client: fresh HTTP connections after a 5xx (Signal's DELETE of a 50k-message chat crashes the handler and
     drops the connection); SQLite "database is locked" is retried (a transient busy error; the statement did not run).
+  - safety (after an incident, below): a task run refuses to start on a sandbox whose change log is not empty
+    (`DirtySandbox`), and holds a per-clone file lock (`state/locks/<clone>.lock`) so runs from the dashboard, CLI
+    jobs and scripts never interleave; variant drafting reads the app under the same lock. `wd reset <clone> --all`
+    undoes every change in a clone's change log.
+  - Signal: `rl_signal@tasks` (Signal's code + the task branch's data, API only, :8121), `wd init` (7 processes;
+    3/6 pass readiness: message, conversation and story arrivals), Harbor app image (12 min, cached apt layers).
+  - Results (the dataset `dynamic-zocdoc-signal`):
+    - Zocdoc: 24 base oracles (phase 3) + 1 reactive variant (another patient books the slot the agent just read,
+      right after it read it) + 6 noise variants, all gated. Most Zocdoc tasks only touch the patient's own rows,
+      which no world process changes: 19 tasks had an empty event menu; 4 drafts were dropped by the replay
+      pre-check (not reactive), 2 asked for something the API cannot do (reply to a review: deleted), 1 never parsed.
+    - Signal: 18/18 base oracles gated; 6 reactive variants gated (wait-and-use: the poll options, the group
+      description, the mute length, the emoji, the disappearing-message timer and a text to copy all come from a
+      message that arrives mid-task); 6 noise variants. 20 drafts were dropped by the replay pre-check (mostly
+      "notice the message and carry on"), 6 more because no working oracle could be written (5 failed with the
+      world off, 1 failed the gate).
+    - Evaluations (API agent gpt-4.1-mini, k=3, aim light, step): Zocdoc variants 7/7 at 3/3 (controls valid);
+      Signal 27 items: fair pass@1 64.2%, pass^3 48.1%, bands 18 easy / 3 medium / 6 unsolved, 27/27 controls
+      valid, $0.58; the 3 later reactive variants: 0/3, 1/3, 3/3. Reactive variants are harder than their base
+      task (group description from Emily's message 0/3 vs the plain task 3/3; mute length 2/3 vs 3/3).
+      Noise at 10% failed 4 of 52 calls on Zocdoc; the agent retried and passed every time.
+    - LLM audit (gpt-4.1, advice): 57 ok, 4 concerns, all in the original branch graders (legal name checks only
+      the first name, mailing address only the ZIP, the quoted reply not its text).
+    - Versions: 0.1.0 (Zocdoc, 31 items; harbor oracle 31/31 = 1.0, nop 31/31 = 0.0), 1.0.0 (61 items: 31 Zocdoc +
+      30 Signal; 42 base, 7 reactive, 12 noise; 44 easy, 4 medium, 13 hard-but-oracle-solvable; review: 51
+      awaiting audit, 10 awaiting an independent solver; harbor lint 61/61, oracle 61/61 = 1.0, nop 61/61 = 0.0,
+      0 errors), 1.0.1 (metadata only: one band; chosen as a patch automatically). Held-out split exported; no
+      held-out seed appears in any file but the world container's env. Canary in every file but instruction.md.
+    - No item is approved yet: approving is a person's decision (Review page or `wd review decide`).
+  - Incident (2026-12-02 22:29-22:36): drafting Signal variants while a gate ran on the same sandbox made SQLite
+    answer "database is locked"; five runs failed and their undo failed too, leaving 58 changes (14 conversations,
+    messages, the "Design — Eng" group renamed). Everything Signal validated after that was redone on a restored
+    sandbox (the branch's data.db copied again): 15 base gates re-run (all passed), 5 variants drafted from the
+    dirty data deleted and redrafted. The lock and the clean-start guard above make this impossible to miss now.
+  - Not done: no person has audited any item; Zocdoc's reactive yield is low (its world has no messaging);
+    `exports/` and the images stay local (phase 5: registry, remote sandboxes).
 - [ ] Phase 5: scale + RL
 
 ## Running sandboxes (local only)
@@ -155,6 +191,7 @@
 |---|---|---|---|
 | rl_zocdoc | 8101 | 3101 | `scripts/sandbox.sh rl_zocdoc 8101 3101`; proxy `wd proxy rl_zocdoc --port 9080` |
 | rl_slack | 8102 | 3102 | `scripts/sandbox.sh rl_slack 8102 3102 ../dynamic-rl/rl_slack/backend/data/data.db`; proxy `wd proxy rl_slack --port 9081` |
+| rl_signal@tasks | 8121 | – | `SANDBOX_REF=refs/remotes/origin/atomic-feature-tasks/signal-29th-june-20260629-45218d API_ONLY=1 scripts/sandbox.sh 'rl_signal@tasks' 8121 3121` (Signal's code, the task branch's data; API only) |
 | others | 8103–8110 | – | `API_ONLY=1 scripts/sandbox.sh <clone> <api> <web>` (started and stopped by scripts/generality.py) |
 
 ## Open questions to the user
@@ -176,3 +213,18 @@
   The change log is cleared at every clone start, so it rarely has history.
 - When no other person rows exist (Zocdoc has one patient), other people exist only as labels (`world:patient-<n>`).
 - `revert(..., purge=True)` also deletes the change-log rows of both the original and the undo, so the log returns to its marker.
+- Phase 4: task events are labelled `world:event:<name>` (not a new author prefix), so the undo, proxy and replay
+  code keeps working; only fair grading tells them apart (`fairgrade.is_world` excludes them, `is_agent` is the
+  third class).
+- Phase 4: an event fires "after the doer's n-th API call" by default, not at a virtual time: the same moment in
+  every time policy, and right between the doer's read and its write (stale-read). A person gets 30 s per call.
+- Phase 4: the adaptation check uses a *static* oracle (the base oracle's calls, recorded with the world off and
+  replayed blindly); the phase 3 oracles are reactive themselves, so running one on a variant proves nothing.
+- Phase 4: reactive variants are drafted with `variant_model` (gpt-4.1): gpt-4.1-mini kept writing "notice the
+  message and carry on" variants and gave the event's content away. Rejected drafts are fed back to the next draft.
+- Phase 4: the dataset `dynamic-zocdoc-signal` takes items that are "gated" (validated oracle), with every item's
+  review stage in the manifest, so the hard tasks no agent has solved yet stay in (flagged awaiting-solver). A
+  person's approval is recorded per item; an approved-only version can be cut from the same working set.
+- Phase 4: held-out seeds live only in gitignored `state/datasets/<name>/heldout.json` (mode 600); a version holds
+  their count and sha256(salt + seeds). A held-out export carries the seed only in the world container's env.
+

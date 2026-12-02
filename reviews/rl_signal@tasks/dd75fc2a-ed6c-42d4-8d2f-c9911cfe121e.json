@@ -1,0 +1,18 @@
+{
+ "task_id": "dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly matches the grader's check for blocking the specified conversation, with no ambiguity or hidden checks.",
+  "at": "2026-12-02T19:30:18.429327+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "b68df7f0a5ccde45e10cc64dd9b20cc2d2ed561e3036d04fdc5536c4f0e9388a",
+   "grader.py": "ae0552d65579441d6ac483e8e76d066e5d37a1607ab9164c0ee23f75a82adca6",
+   "auxiliary_data.json": "8fd4c561bc3a079f0af16ad2daf7f560526bbf9e29c397f083b9e1271c66031c",
+   "oracle.py": "a0329c581e0eafae619e96dbd2b6c24738993623a1cbf377871b94007e3a5368"
+  }
+ }
+}

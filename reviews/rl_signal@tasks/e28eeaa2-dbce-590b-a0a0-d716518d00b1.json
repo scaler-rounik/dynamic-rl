@@ -1,0 +1,19 @@
+{
+ "task_id": "e28eeaa2-dbce-590b-a0a0-d716518d00b1",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly tells the assistant to wait for Clodomiro's message and use the emoji he requests; the grader checks for exactly that. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:29.572586+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "2b0be8201e0fa042b6eb9223ac2a30a04d5c42afa020d045f58df2a97c151a50",
+   "grader.py": "cb56c298fc29545816d31e6bae9b32939bd903edc1cf37be07d0d17477c723b6",
+   "auxiliary_data.json": "30ba96101d4efa119eb7b9a31058c4b9125dbdd9d173b07e4bd16e6fd5bc5ac8",
+   "variant.json": "4609dfe4dacd4363600b557d05f3f21f6450ab8738b325463ff3fcac566c3416",
+   "oracle.py": "e6dc07bd51e439d926a28e43c23abd25e5f2d332a40ed6a1263241a93f13b0ae"
+  }
+ }
+}

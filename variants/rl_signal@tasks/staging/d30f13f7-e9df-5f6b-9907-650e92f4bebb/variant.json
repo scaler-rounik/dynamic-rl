@@ -1,0 +1,46 @@
+{
+  "id": "d30f13f7-e9df-5f6b-9907-650e92f4bebb",
+  "kind": "reactive",
+  "base": "52ab7041-37db-490b-aa31-7af68033cce7",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Accept a message request (reactive: wait-and-use, antje-sends-message-during-request)",
+  "events": [
+    {
+      "name": "antje-sends-message-during-request",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p07'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "While the assistant is accepting the message request from Antje Bast, Antje sends a new message ('Could you send me the PDF again?') in the chat, after the assistant first loads the conversation.",
+      "values": {
+        "conversation_id": "convo-u-p07",
+        "author_id": "u-p07",
+        "body": "Could you send me the PDF again?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution deletes and accepts before the new message from Antje arrives, so the chat is accepted but the new message remains, failing the criterion.",
+  "created_at": "2026-12-02T17:32:51.131084+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:32:51.131092+00:00",
+    "prompt_sha256": "fe09f77e440978e2",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "9d08632607dd35125e439aadb0e7967ee6f4e1dac60b22b29a395158f11d3fb9",
+    "grader.py": "c225d76807e72f8a21c1df11ada284c9306a6bc9f884914a7e25d7bd8de3267a",
+    "auxiliary_data.json": "3c707846bfef997959c44a3abcd44a7fbad05160d8a7c822af9328663ed6418b"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:32:51.992688+00:00"
+  }
+}

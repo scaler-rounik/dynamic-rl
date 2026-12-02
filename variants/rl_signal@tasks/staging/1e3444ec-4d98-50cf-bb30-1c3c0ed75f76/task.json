@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Update the current user's (Alexander Walker, me-0001) profile About text to exactly \"Out of office until Monday\". Flow: NavRail → Settings → Profile chip → About row → replace the text → Save.",
+  "instructions": "Change your profile's About text to exactly: \"Out of office until Monday\". Open Settings from the navigation rail, open your profile, click the About row, replace the existing text with \"Out of office until Monday\", then click Save.",
+  "starting_url": "/",
+  "task_core_feature": "Edit about text",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "button",
+    "input"
+  ],
+  "task_category": "easy"
+}

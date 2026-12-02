@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies the required action and the grader checks exactly that preference without extra unstated checks or ambiguity.",
-  "at": "2026-12-02T17:08:12.933628+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction is clear, the grader checks only the stated requirement, and there are no leaks or ambiguities. The task is fair and well-defined.",
+  "at": "2026-12-02T19:29:28.859782+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "01b14d26ad3a6b09164950f3f255739ac193ea7dc4602650056644065ff81807",
    "grader.py": "220ca6b046dcd9b8e5a358090d8760f5bdfd5314b1e8438839c4712054377ffd",

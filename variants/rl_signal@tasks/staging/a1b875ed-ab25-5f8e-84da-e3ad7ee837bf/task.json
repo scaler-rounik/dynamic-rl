@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p04",
+  "task_core_feature": "Block a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "modal"
+  ],
+  "task_category": "medium",
+  "instructions": "Open your chat with Deeksha Mendonsa. If she sends a new message before you block her, make sure to read it, then proceed to block the conversation as usual. Click the ⋮ (more options) menu in the conversation header, choose \"Block\", and confirm the \"Block Deeksha Mendonsa?\" dialog.",
+  "simplified_instructions": "Block the direct conversation with Deeksha Mendonsa. If she sends a new message before you block her, make sure to read it, then block the conversation using the header overflow menu (⋮) and confirm. This must set is_blocked = true on the conversation convo-u-p04."
+}

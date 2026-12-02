@@ -1,0 +1,18 @@
+{
+ "task_id": "7842e6d0-f642-4484-854d-6b01e91e4977",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction and grader are aligned, with no ambiguity or unstated checks. The grader checks only for the correct message, forwarded by the user, into the correct conversation, with the forwarded flag set.",
+  "at": "2026-12-02T19:30:09.802704+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "d0c77edde951b4a4548ed4ab7fce1525d48125544ed3c3c498fffa7749465a27",
+   "grader.py": "72581bb128ecf3cce146573e0e68680def9a170b354ffe247f0c36d53194e55f",
+   "auxiliary_data.json": "b35010cb57d55d5cb256decb1218b71c7ccc74f0f29ffe670c24b16074677357",
+   "oracle.py": "cdf6236650924939680fbd8223519063df0171c467c87ef4c40083f12cf02cef"
+  }
+ }
+}

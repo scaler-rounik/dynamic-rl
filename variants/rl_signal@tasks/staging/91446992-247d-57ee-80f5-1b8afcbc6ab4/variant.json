@@ -1,0 +1,46 @@
+{
+  "id": "91446992-247d-57ee-80f5-1b8afcbc6ab4",
+  "kind": "reactive",
+  "base": "c26722c8-6895-4b20-ac14-5427f876b4d4",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Edit the group name (reactive: wait-and-use, donald-sends-new-group-name)",
+  "events": [
+    {
+      "name": "donald-sends-new-group-name",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-design'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Donald Edwards sends a message in the group chat suggesting the new group name: 'Let's rename this group to \"Design Guild\"'.",
+      "values": {
+        "conversation_id": "g-design",
+        "author_id": "u-p16",
+        "body": "Let's rename this group to \"Design Guild\""
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always renames the group to 'Design Guild', but the grader only accepts the name Donald sends in his message, so ignoring the event fails.",
+  "created_at": "2026-12-02T19:24:17.939067+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T19:24:17.939087+00:00",
+    "prompt_sha256": "4efa3b1235ddeaf9",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "2f42e2270dd99cf92f06f61999474848a3dbfd6b6fca8ee714d6d8c5724a207c",
+    "grader.py": "08e2a11b8edbaa80359468de4d1e9924a689d95d71c1a6d409e7ac2c04d09ff7",
+    "auxiliary_data.json": "6798fc85729aa4ec08a760b11fc2cd3134e2c916a777230f7643884383561de3"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T19:24:18.826816+00:00"
+  }
+}

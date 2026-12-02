@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Mute a conversation",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "menu",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Naomi Li will send a message in your chat asking you to mute notifications for just one hour. Open your conversation with Naomi Li, then use the conversation header menu (the \"⋮\" button) → \"Mute notifications\" and select the option to mute for one hour, so the conversation is muted for that duration.",
+  "simplified_instructions": "Wait for Naomi Li to send a message in your chat asking to mute notifications for one hour. Then, open the conversation with Naomi Li (convo-u-p01), use the header \"⋮\" menu → \"Mute notifications\", and select \"Mute for one hour\". This must set is_muted = true and mute_expires_at to one hour from now on conversation convo-u-p01."
+}

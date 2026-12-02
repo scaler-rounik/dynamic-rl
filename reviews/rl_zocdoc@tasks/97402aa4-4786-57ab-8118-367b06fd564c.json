@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction and grader align well: the task requires creating a booking draft for the specified doctor without finalizing, and the grader checks exactly that. There are no ambiguities, leaks, or cheats detected.",
-  "at": "2026-12-02T17:09:01.775232+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction and grader are aligned: the instruction asks to start a booking draft for the specified doctor and stop at the review-and-book page, and the grader checks only for the creation of the correct booking draft. No ambiguity, unstated checks, or leaks are present.",
+  "at": "2026-12-02T19:29:54.076145+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "0769c1c892a1f7c5ced7efb5c1b346fdcfab82a85bf6900d06ea2940505a651b",
    "grader.py": "5230f6f0cd46e007bdc29c540d5b34d615fd4ae27288e6ebe74f6772386443c4",

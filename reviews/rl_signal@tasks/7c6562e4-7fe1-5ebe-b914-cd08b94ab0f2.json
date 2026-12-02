@@ -1,0 +1,19 @@
+{
+ "task_id": "7c6562e4-7fe1-5ebe-b914-cd08b94ab0f2",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly asks to mute notifications for Naomi Li's chat, and the grader only checks that the conversation is muted. There are no ambiguities or unstated checks.",
+  "at": "2026-12-02T19:30:26.222179+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "aa5c64fbfa9181797003c2c6890c6c2e45094ca5214796886c9d4deebeb0c8b2",
+   "grader.py": "6c4313118f657db67bc1bb0fd68cd9f148785fc0171c7f7b4ae2f190262f02cf",
+   "auxiliary_data.json": "aa3be866c42707cbd1a7957bd80a340352af3d31742365e0a9841c42b54b26dd",
+   "variant.json": "6978a5ba5b5c87f205c57773a4bb45fda7d90f2d1abbbd0ef15b11e2d90d8949",
+   "oracle.py": "de03d62989d320ce8acfc4a78ba159cf076421ff08051cc83859867ce260a7ce"
+  }
+ }
+}

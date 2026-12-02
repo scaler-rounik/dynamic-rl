@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation 'Vanessa Rauscher' (convo-u-p03) is pinned (is_pinned is true)",
+      "eval_function_name": "eval_conversation_pinned"
+    }
+  ]
+}

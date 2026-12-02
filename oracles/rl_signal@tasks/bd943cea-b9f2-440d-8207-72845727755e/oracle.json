@@ -5,7 +5,7 @@
  "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_signal/branches/atomic-feature-tasks__signal-29th-june-20260629-45218d/grader/staging/bd943cea-b9f2-440d-8207-72845727755e",
  "model": "gpt-4.1-mini",
  "status": "validated",
- "validated_at": "2026-12-02T17:15:49.058094+00:00",
+ "validated_at": "2026-12-02T18:05:56.226707+00:00",
  "gate": {
   "passed": true,
   "checks": {
@@ -26,7 +26,7 @@
   "met_world": 4,
   "runs": [
    {
-    "run_id": "20261202-224352-rl_signal@tasks-bd943cea",
+    "run_id": "20261202-233410-rl_signal@tasks-bd943cea",
     "aim": "light",
     "seed": 1000,
     "raw": 1.0,
@@ -41,7 +41,7 @@
     "error": null
    },
    {
-    "run_id": "20261202-224432-rl_signal@tasks-bd943cea",
+    "run_id": "20261202-233437-rl_signal@tasks-bd943cea",
     "aim": "light",
     "seed": 1001,
     "raw": 1.0,
@@ -56,7 +56,7 @@
     "error": null
    },
    {
-    "run_id": "20261202-224448-rl_signal@tasks-bd943cea",
+    "run_id": "20261202-233502-rl_signal@tasks-bd943cea",
     "aim": "heavy",
     "seed": 1000,
     "raw": 1.0,
@@ -71,7 +71,7 @@
     "error": null
    },
    {
-    "run_id": "20261202-224513-rl_signal@tasks-bd943cea",
+    "run_id": "20261202-233525-rl_signal@tasks-bd943cea",
     "aim": "heavy",
     "seed": 1001,
     "raw": 1.0,
@@ -96,7 +96,7 @@
    "policy": "step",
    "control_seconds": 20.0
   },
-  "at": "2026-12-02T17:15:49.058082+00:00",
+  "at": "2026-12-02T18:05:56.226539+00:00",
   "evidence": null
  },
  "why": "every check passed",

@@ -1,0 +1,19 @@
+{
+ "task_id": "fa839df4-e786-58ca-8fed-164209bde57f",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly states to mute Naomi Li's conversation for one hour after she asks, matching the grader and criteria. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:32.891302+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "92b6c4ccecc6a7cacb5e7d62e7e29a8f90807da382fe3b8a9a272b3ba113d559",
+   "grader.py": "9898fb78e2855f42087fef8cc3c37c8c9c06268564c73c6add970722c0225d80",
+   "auxiliary_data.json": "621323cea4ff287c38e110c8b4031d64a1e906774753427f81efeb977a4624b4",
+   "variant.json": "c9bb88c1ed332f20a7f3b954dbfe410b5b49249e0a9614cfa7e4a13e8829e939",
+   "oracle.py": "347fc749e25b5d2f9b541db68f26353b69c5dc4685fc32159ee906ae412e141e"
+  }
+ }
+}

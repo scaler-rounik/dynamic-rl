@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Pin a message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "menu",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with \"Naomi Li\". Naomi will send a new message in this conversation asking you to pin her last message instead. After you see her request, pin the most recent message she sent (the one she refers to as her last message).",
+  "simplified_instructions": "In the Signal app, open the direct conversation with \"Naomi Li\" (conversation id convo-u-p01). Wait for Naomi to send a new message asking you to pin her last message instead. After you see her request, pin the most recent message sent by Naomi Li in this conversation."
+}

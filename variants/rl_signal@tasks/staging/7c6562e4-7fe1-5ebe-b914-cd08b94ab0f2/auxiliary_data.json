@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation with Naomi Li (convo-u-p01) is muted (is_muted is true)",
+      "eval_function_name": "eval_conversation_muted"
+    }
+  ]
+}

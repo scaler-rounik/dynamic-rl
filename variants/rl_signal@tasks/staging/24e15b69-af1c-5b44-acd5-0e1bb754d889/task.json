@@ -1,0 +1,15 @@
+{
+  "starting_url": "/#chat/g-family",
+  "task_core_feature": "Add members to a group",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "checkbox",
+    "input",
+    "list"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the group chat named 'Family ❤️'. Ronald Nelson will send a message in the chat asking you to add a specific contact to the group. Add exactly the contact Ronald asks for to the group using the group details panel: choose 'Add members', select the contact named in Ronald's message, then confirm with 'Update' so that contact becomes a member of the 'Family ❤️' group.",
+  "simplified_instructions": "In the 'Family ❤️' group chat, wait for Ronald Nelson to send a message asking you to add a contact. Add exactly the contact Ronald requests as a member of the group using the group details panel."
+}

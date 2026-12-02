@@ -1,0 +1,18 @@
+{
+ "task_id": "1347c9a1-a0cf-4a06-b82a-420805b4e664",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly matches the grader and criteria: mute the conversation with Naomi Li. No ambiguity, leaks, or unstated checks are present.",
+  "at": "2026-12-02T19:30:02.064160+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "aee0d4af85b4a3d4e290f74aefe12c251469f9efd77e8bd591fe020b36e38305",
+   "grader.py": "6c4313118f657db67bc1bb0fd68cd9f148785fc0171c7f7b4ae2f190262f02cf",
+   "auxiliary_data.json": "f70d252e5d2f97542ae476a86990ba1ea11de47002854c3a4787a98a4534dce0",
+   "oracle.py": "de03d62989d320ce8acfc4a78ba159cf076421ff08051cc83859867ce260a7ce"
+  }
+ }
+}

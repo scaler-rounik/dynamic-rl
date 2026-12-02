@@ -5,9 +5,9 @@
  "llm_audit": {
   "verdict": "ok",
   "issues": [],
-  "summary": "The instruction clearly specifies updating the sex to Female, and the grader checks exactly that field for the logged-in user. There are no ambiguities, unstated checks, or cheats.",
-  "at": "2026-12-02T17:08:40.501938+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The instruction clearly asks to update the 'Sex' field to 'Female', and the grader checks only that this field is updated accordingly. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:29:42.740511+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "6b01a33a1fe1262d452756f6608d1cf5c954ea8c8083fdd3646abd73d699ca93",
    "grader.py": "9546a8eca1d2b9074c851eb4476d6db81f26a5c4986d61e92282df1b822fd378",

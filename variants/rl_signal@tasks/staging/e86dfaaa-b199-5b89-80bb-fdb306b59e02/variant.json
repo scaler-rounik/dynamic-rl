@@ -1,0 +1,46 @@
+{
+  "id": "e86dfaaa-b199-5b89-80bb-fdb306b59e02",
+  "kind": "reactive",
+  "base": "8c841f3a-1e9f-4851-b766-6bd78c03c555",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Set the disappearing-messages timer (reactive: wait-and-use, sofia-sends-timer-request)",
+  "events": [
+    {
+      "name": "sofia-sends-timer-request",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'convo-u-p02'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Sofia Hayes sends a message in the chat asking to set the disappearing messages timer to 1 week.",
+      "values": {
+        "conversation_id": "convo-u-p02",
+        "author_id": "u-p02",
+        "body": "Can you set our disappearing messages timer to 1 week?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sets the timer to 1 week, but the instructions require waiting for Sofia's message and using the duration she requests; if the assistant ignores the event, it may set the wrong timer if Sofia asks for a different duration.",
+  "created_at": "2026-12-02T17:33:20.313974+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:33:20.313983+00:00",
+    "prompt_sha256": "4a71dbef7cc89cc3",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "bd8c5663663bd555236050564d7212d59447eec8ce51ae9e46d89f4db1304e21",
+    "grader.py": "490cf6f395958b4b21a9aec3627d2f378d0f4a729dbeff1c74b600425e4b21ea",
+    "auxiliary_data.json": "5ae5fed978852cd651f2ef996e9182c64e761f3271f5473d059c348cfa170b39"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:33:21.185901+00:00"
+  }
+}

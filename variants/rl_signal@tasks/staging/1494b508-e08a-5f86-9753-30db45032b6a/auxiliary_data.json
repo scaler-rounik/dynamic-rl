@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Conversation 'Sofia Hayes' (convo-u-p02) is marked as unread (marked_unread is true), unless a new unread message from Sofia arrived before marking, in which case marked_unread must remain false.",
+      "eval_function_name": "eval_conversation_marked_unread_or_unread_message"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Mark the direct conversation with Naomi Li (conversation id convo-u-p01), which currently has 2 unread messages, as read so that its unread_count becomes 0. In the left pane chat list, right-click the \"Naomi Li\" chat row and select \"Mark read\".",
+  "instructions": "Open the chat list in the left pane and find the direct conversation with \"Naomi Li\", which currently has unread messages. Right-click that chat row to open its context menu and choose \"Mark read\" so the conversation no longer shows any unread messages.",
+  "starting_url": "/",
+  "task_core_feature": "Mark a conversation as read",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "context-menu",
+    "menu-item"
+  ],
+  "task_category": "easy"
+}

@@ -8,6 +8,6 @@
     "button"
   ],
   "task_category": "medium",
-  "instructions": "Open your chat with Naomi Li and send her the text message: Running five minutes late, be right there. While you are doing this, Donald Edwards will send a new message to the Design Guild group chat. Make sure you do not send your message to the Design Guild chat by mistake—send it only to Naomi Li.",
-  "simplified_instructions": "Open the direct chat with Naomi Li, type the message \"Running five minutes late, be right there\" into the composer, and send it to Naomi Li (not to any group chat). Donald Edwards will send a message to the Design Guild group while you do this."
+  "instructions": "Open your chat with Naomi Li. Wait for Clodomiro Santos to send a message to the WhatsApp group chat. When he does, send Naomi Li the exact same text he sends, word for word.",
+  "simplified_instructions": "Wait for Clodomiro Santos to send a message to the WhatsApp group chat. Copy the exact text he sends and send it as a message to Naomi Li in your direct chat."
 }

@@ -1,0 +1,46 @@
+{
+  "id": "51d0a2e0-234c-5150-8c88-f36dae6bbc3d",
+  "kind": "reactive",
+  "base": "034fd911-9195-47f7-9211-43e72881b632",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Send a reply (quote) (reactive: wait-and-use, whatsapp-message-sets-reply-text)",
+  "events": [
+    {
+      "name": "whatsapp-message-sets-reply-text",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-whatsapp'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Clodomiro Santos sends a message in the WhatsApp group chat with the text 'Good morning! Big day ahead ☀️'.",
+      "values": {
+        "conversation_id": "g-whatsapp",
+        "author_id": "u-p23",
+        "body": "Good morning! Big day ahead ☀️"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always sends the fixed reply text from the base instructions, not the text Clodomiro Santos sends in the WhatsApp group chat, so it fails the grader.",
+  "created_at": "2026-12-02T18:39:48.349648+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T18:39:48.349660+00:00",
+    "prompt_sha256": "18bc97632167c41b",
+    "menu_size": 1
+  },
+  "hashes": {
+    "task.json": "42b17f065296daac1ee0da13c98f6bbd2bf3d765a186efcc531e7a580204f1a9",
+    "grader.py": "802e5e6e748877a0a256d1e1390b16aafe312cda2f2518936e43cf27ec44f89c",
+    "auxiliary_data.json": "950bb61d71719845d237269c3c8ef6e4243124713fb1728a5212ccf0d0e41c72"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T18:40:14.892454+00:00"
+  }
+}

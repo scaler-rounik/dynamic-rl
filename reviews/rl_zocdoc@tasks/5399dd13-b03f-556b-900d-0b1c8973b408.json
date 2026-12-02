@@ -7,12 +7,12 @@
   "issues": [
    {
     "kind": "unstated-check",
-    "text": "The grader only checks that the first name is updated to 'Elizabeth' but does not verify that the last name is updated to 'Carter' as requested in the instruction."
+    "text": "The instruction asks to update both first and last names (to 'Elizabeth Carter'), but the grader only checks that the first name is updated to 'Elizabeth' and ignores the last name."
    }
   ],
-  "summary": "The task instruction requires updating both first and last names, but the grader only validates the first name, making the task unfair and potentially gameable.",
-  "at": "2026-12-02T17:08:54.464381+00:00",
-  "model": "gpt-4.1-mini",
+  "summary": "The grader only checks the first name, but the instruction requires updating both first and last names, creating a mismatch between what is asked and what is graded.",
+  "at": "2026-12-02T19:29:50.729379+00:00",
+  "model": "gpt-4.1",
   "hashes": {
    "task.json": "ab47c3aa2272d0bd91aeb0fbc5d181c8c178759d33af6bd98de2acda69d01a69",
    "grader.py": "52ffc32bcadaddc33808cd2b83411b62cf5279bbcc9dd496e2f59f7c9f2c93c7",

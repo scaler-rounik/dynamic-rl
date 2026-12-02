@@ -1,0 +1,19 @@
+{
+ "task_id": "531542d8-a673-5174-83e5-bd390673a9bc",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction is clear and matches the grader's check for marking the conversation as read. No ambiguity or unstated checks are present.",
+  "at": "2026-12-02T19:30:23.929434+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "b1ddb9718db37395e6bd324c72942bf644f3e73d6b909d432ad77ab4d3181881",
+   "grader.py": "28e201ddaa8fb0f2d11dd9ef04b9d83b3b7d9dc168ff90f9ee2893b9e5f3efd8",
+   "auxiliary_data.json": "016303e4ad8d684f658a3415ef2856909d9cd7e5407c6f33220b740b0f2c8da6",
+   "variant.json": "55d94fd0afec3679519f5a9fcd9551eddc8da7c61ae6e4ebe80e28cf3d99fec2",
+   "oracle.py": "613e3e0d6859f24e75308d390730fdc4db42a46def441a19d01d840005af399c"
+  }
+ }
+}

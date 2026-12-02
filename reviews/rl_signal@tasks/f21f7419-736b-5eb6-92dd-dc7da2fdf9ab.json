@@ -1,0 +1,19 @@
+{
+ "task_id": "f21f7419-736b-5eb6-92dd-dc7da2fdf9ab",
+ "clone": "rl_signal@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly tells the assistant to wait for Sofia's message and set the timer to the requested duration; the grader checks only this and does not require any unstated actions or formats.",
+  "at": "2026-12-02T19:30:31.657750+00:00",
+  "model": "gpt-4.1",
+  "hashes": {
+   "task.json": "643300c064481327d5ce3b0da015e205a5e59f76530b38d7f6d852b7902c5a3c",
+   "grader.py": "c31f4064068c415b5a5b6a00855c6bc0d9bf255d6cf1c36d27852208acebdcca",
+   "auxiliary_data.json": "7d7f7d35e834defc30b48ae3c5c057e1521dedf25d6712709bde6b1bfc937983",
+   "variant.json": "5e3e82e81a020799341ca0185adc1cc25837cee3f429fb140a15ccbc8baa3f69",
+   "oracle.py": "02905c124ddf01ce6b5ebf3e76c1145f5af8c85dcec3adecfbc46b5d4d3e877e"
+  }
+ }
+}
