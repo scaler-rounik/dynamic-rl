@@ -1,0 +1,120 @@
+{
+ "task_id": "932ab2c9-3c73-4b0b-9e8a-f4022203bbd4",
+ "clone": "rl_zocdoc@tasks",
+ "feature": "Update date of birth",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_zocdoc/branches/atomic-feature-tasks__zocdoc-run1-20260727-acdc50/grader/staging/932ab2c9-3c73-4b0b-9e8a-f4022203bbd4",
+ "model": "gpt-4.1-mini",
+ "status": "validated",
+ "validated_at": "2026-12-02T14:29:36.259251+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 0,
+  "runs": [
+   {
+    "run_id": "20261202-195852-rl_zocdoc@tasks-932ab2c9",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-195909-rl_zocdoc@tasks-932ab2c9",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-195917-rl_zocdoc@tasks-932ab2c9",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-195927-rl_zocdoc@tasks-932ab2c9",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T14:29:36.259246+00:00",
+  "evidence": null
+ },
+ "why": "every check passed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T14:28:44.158476+00:00",
+   "prompt_sha256": "583a7dcd604b5530",
+   "kind": "draft",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "validated_sha256": "ba66ff216fed0f8f277a34cbbe17e2bdc12d1e32ab7c0e776bb176f5ab2aa412",
+ "sha256": "ba66ff216fed0f8f277a34cbbe17e2bdc12d1e32ab7c0e776bb176f5ab2aa412"
+}

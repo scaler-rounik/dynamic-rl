@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 import click
 
@@ -389,6 +390,172 @@ def llm_test() -> None:
                f"logged to runs/llm-test.jsonl")
     if not ok:
         raise SystemExit(1)
+
+
+@main.group()
+def oracle() -> None:
+    """Reference solutions (oracles): reactive programs that do a task through the app's API (phase 3)."""
+
+
+def _oracle_tasks(clone: str, task: str | None, all_tasks: bool) -> tuple[Any, list[dict[str, Any]]]:
+    from . import oracles
+    from .registry import entry
+
+    e = entry(clone)
+    ts = oracles.solvable_tasks(e)
+    if all_tasks:
+        return e, [t for t in ts if t["source"].startswith("branch:")] or ts
+    if not task:
+        raise click.UsageError("give a task id (or its first 8 characters), or --all")
+    pick = [t for t in ts if t["id"].startswith(task)]
+    if len(pick) != 1:
+        raise click.UsageError(f"{task!r} matches {len(pick)} tasks")
+    return e, pick
+
+
+@oracle.command("list")
+@click.argument("clone")
+def oracle_list(clone: str) -> None:
+    """Each task's oracle: none, draft, failed, validated (and its gate)."""
+    from . import oracles
+    from .registry import entry
+
+    e = entry(clone)
+    for row in oracles.summary(e, oracles.solvable_tasks(e)):
+        g = row["gate"] or {}
+        gate = (f"static {g.get('static')} nop {g.get('nop')} world-only {g.get('world_only')} dynamic "
+                f"{g.get('dynamic_pass')}/{g.get('dynamic_runs')} voids {g.get('voids')}") if g.get("passed") is not None else ""
+        click.echo(f"{row['task_id'][:8]}  {row['status']:9}  {(row['feature'] or '')[:46]:46}  {gate}")
+
+
+@oracle.command("write")
+@click.argument("clone")
+@click.argument("task", required=False)
+@click.option("--all", "all_tasks", is_flag=True, help="Every branch task of the clone.")
+@click.option("--rounds", default=3, show_default=True, help="Drafts the LLM may make (first draft + repairs).")
+@click.option("--repair", is_flag=True, help="Start from the saved oracle instead of a fresh draft.")
+@click.option("--skip-validated", is_flag=True, help="With --all: leave validated oracles alone.")
+def oracle_write(clone: str, task: str | None, all_tasks: bool, rounds: int, repair: bool, skip_validated: bool) -> None:
+    """Draft an oracle with the LLM, then validate it (repairing it from the evidence when the gate fails)."""
+    from . import oracles
+
+    e, picked = _oracle_tasks(clone, task, all_tasks)
+    for t in picked:
+        if skip_validated and (oracles.load(e, t["id"]) or {}).get("status") == "validated":
+            continue
+        job = oracles.OracleJob(e, t, mode="repair" if repair else "write", rounds=rounds, log=click.echo)
+        st = job.run()
+        res = st.get("result") or {}
+        click.echo(f"== {t['id'][:8]}: {'VALIDATED' if res.get('passed') else 'not validated'} ({res.get('why')}); "
+                   f"{len(st['rounds'])} draft(s); job {job.id}")
+
+
+@oracle.command("validate")
+@click.argument("clone")
+@click.argument("task", required=False)
+@click.option("--all", "all_tasks", is_flag=True)
+@click.option("--aims", default="light,heavy", show_default=True)
+@click.option("--seeds", default=2, show_default=True)
+@click.option("--policy", type=click.Choice(["step", "paused", "wall"]), default="step", show_default=True)
+def oracle_validate(clone: str, task: str | None, all_tasks: bool, aims: str, seeds: int, policy: str) -> None:
+    """Run the validation gate on saved oracles (no LLM needed)."""
+    from . import oracles
+
+    e, picked = _oracle_tasks(clone, task, all_tasks)
+    for t in picked:
+        if not oracles.load(e, t["id"]):
+            click.echo(f"== {t['id'][:8]}: no oracle")
+            continue
+        job = oracles.OracleJob(e, t, mode="validate", log=click.echo,
+                                gate_cfg={"aims": [a for a in aims.split(",") if a], "seeds": seeds, "policy": policy})
+        st = job.run()
+        res = st.get("result") or {}
+        click.echo(f"== {t['id'][:8]}: {'PASSED' if res.get('passed') else 'FAILED'} ({res.get('why')})")
+
+
+@main.command("world-serve")
+def world_serve() -> None:
+    """The world sidecar of an exported Harbor task (settings from WD_* environment variables)."""
+    from . import world_serve as ws
+
+    ws.serve(**ws.from_env())
+
+
+@main.command("world-collect")
+@click.argument("out", default="/evidence")
+def world_collect(out: str) -> None:
+    """Inside an exported task's world container: write the separate verifier's evidence to OUT."""
+    import json as _json
+
+    from . import world_serve as ws
+
+    click.echo(_json.dumps(ws.collect_cli(out)))
+
+
+@main.group()
+def harbor() -> None:
+    """Package tasks as Harbor tasks with the world as a sidecar, and run them with Harbor (phase 3)."""
+
+
+@harbor.command("build")
+@click.argument("clone")
+@click.option("--only", type=click.Choice(["app", "world"]), default=None)
+def harbor_build(clone: str, only: str | None) -> None:
+    """Build the clone's app image and the world sidecar image (docker; reused while nothing changed)."""
+    from . import harbor as hb
+    from .registry import entry
+
+    hb.build(entry(clone), log=click.echo, only=only)
+
+
+@harbor.command("export")
+@click.argument("clone")
+@click.argument("task", required=False)
+@click.option("--all", "all_tasks", is_flag=True, help="Every task with a validated oracle.")
+@click.option("--seed", default=1000, show_default=True)
+@click.option("--aim", type=click.Choice(["none", "light", "heavy", "all"]), default="light", show_default=True)
+@click.option("--busy", default=6.0, show_default=True)
+@click.option("--policy", type=click.Choice(["step", "paused", "wall"]), default="step", show_default=True)
+@click.option("--lint/--no-lint", default=True, show_default=True, help="Run `harbor lint` on each exported task.")
+def harbor_export(clone: str, task: str | None, all_tasks: bool, seed: int, aim: str, busy: float, policy: str,
+                  lint: bool) -> None:
+    """Write exports/harbor/<clone>/<task>/ (instruction, task.toml, compose, solution, verifier)."""
+    from . import harbor as hb
+    from . import oracles
+
+    e, picked = _oracle_tasks(clone, task, all_tasks)
+    if all_tasks:
+        picked = [t for t in picked if (oracles.load(e, t["id"]) or {}).get("status") == "validated"]
+    for t in picked:
+        d = hb.export_task(e, t, seed=seed, aim=aim, busy=busy, policy=policy)
+        line = f"exported {t['id'][:8]} -> {d}"
+        if lint:
+            res = hb.lint(d)
+            line += f"  (harbor lint: {'ok' if res['ok'] else 'problems'})"
+            if not res["ok"]:
+                line += "\n" + res["output"]
+        click.echo(line)
+
+
+@harbor.command("run")
+@click.argument("clone")
+@click.option("--agent", "-a", default="oracle", show_default=True, help="oracle, nop, or any Harbor agent.")
+@click.option("--model", "-m", default=None)
+@click.option("--include", "-i", multiple=True, help="Task name glob (repeatable).")
+@click.option("-k", default=1, show_default=True)
+@click.option("--concurrency", "-n", default=3, show_default=True)
+def harbor_run(clone: str, agent: str, model: str | None, include: tuple[str, ...], k: int, concurrency: int) -> None:
+    """`harbor run` the exported tasks on local docker and print each trial's rewards."""
+    from . import harbor as hb
+    from .registry import entry
+
+    res = hb.run(entry(clone), agent, include=list(include), k=k, concurrency=concurrency, model=model,
+                 log=click.echo)
+    for t in res["trials"]:
+        r = t["rewards"]
+        click.echo(f"{t['task']:60} reward {r.get('reward')} raw {r.get('raw')} neutral {r.get('neutral')} "
+                   f"void {r.get('void')} {t['verdict'] or ''} {t['error'] or ''}")
+    click.echo(f"job {res['job']}: {res['n']} trials, mean reward {res['mean_reward']}, errors {res['errors']}")
 
 
 @main.command()

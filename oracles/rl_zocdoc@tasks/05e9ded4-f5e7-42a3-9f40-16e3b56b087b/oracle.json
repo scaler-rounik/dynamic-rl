@@ -1,0 +1,128 @@
+{
+ "task_id": "05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+ "clone": "rl_zocdoc@tasks",
+ "feature": "Start a booking (create a booking draft from a chosen slot)",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_zocdoc/branches/atomic-feature-tasks__zocdoc-run1-20260727-acdc50/grader/staging/05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+ "model": "gpt-4.1-mini",
+ "status": "validated",
+ "validated_at": "2026-12-02T14:09:13.565147+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 4,
+  "runs": [
+   {
+    "run_id": "20261202-193701-rl_zocdoc@tasks-05e9ded4",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-193739-rl_zocdoc@tasks-05e9ded4",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-193757-rl_zocdoc@tasks-05e9ded4",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-193835-rl_zocdoc@tasks-05e9ded4",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T14:09:13.565141+00:00",
+  "evidence": null
+ },
+ "why": "every check passed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T14:06:32.065330+00:00",
+   "prompt_sha256": "dd9cd9cb7abfa1b9",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T14:06:53.821513+00:00",
+   "prompt_sha256": "7fb8ae2138c444e2",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "validated_sha256": "8a2715f4afddb6aba37e168f7da2d4d37810de10674995e3b3f141a5391cd944",
+ "sha256": "8a2715f4afddb6aba37e168f7da2d4d37810de10674995e3b3f141a5391cd944"
+}

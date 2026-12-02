@@ -112,7 +112,33 @@ and `/static/...`. No external assets.
   pass_hat_k, pass_hat_curve, band}), world_effect, controls: {nop, world_only, valid}, impact, verdicts, trials}]}}`,
   `trials: [...]`. `?download=1` returns it as a file. Statistics: see `stats.py`.
 - `POST /api/evals/{id}/cancel` → `{cancelled: n}` (queued and running runs of it).
-- `GET /api/nav` → `{active_runs, running_evals}` (sidebar badges).
+- `GET /api/nav` → `{active_runs, running_evals, oracle_jobs, harbor_ops}` (sidebar badges).
+
+### Oracles: reference solutions (phase 3)
+- `GET /api/oracles?clone=` → `{clone, clones, reachable, llm, gate (defaults), counts: {status: n}, rows: [{task_id,
+  feature, runnable, status: none|draft|failed|validated|changed, rounds, validated_at, gate: {passed, static, nop,
+  world_only, dynamic_pass, dynamic_runs, voids, met_world}, drafted_by, why, job (active job or null)}],
+  jobs: [{id, mode, clone, task, status, phase, rounds, runs, result}]}`.
+- `GET /api/oracles/{clone}/{task}` → `{task, oracle: {status, source, sha256, model, rounds, gate: {passed, checks,
+  why, static, nop, world_only, dynamic_pass, dynamic_runs, voids, met_world, runs: [{run_id, aim, seed, raw,
+  neutral, fair, verdict, void, met_world}], config, evidence}}, jobs, exports}`.
+- `POST /api/oracles/{clone}/write|repair|validate {task_ids?: [], all?: bool, skip_validated?: bool, rounds: 3,
+  aims: ["light","heavy"], seeds: 2, policy: "step", base_seed: 1000}` → `{queued: [job ids], skipped}`. Jobs run
+  through the clone's task queue (one at a time). write/repair need the LLM; validate does not.
+- `POST /api/oracles/{clone}/{task}/run {world, aim, busy, seed, controls, time_policy}` → `{queued: [run id]}`: one
+  TaskRun with doer "oracle". `POST /api/runs` also accepts `doer: "oracle"`.
+- `GET /api/oracles/jobs/{id}` → the job record (rounds with each draft's result, the gate, the runs).
+
+### Harbor export (phase 3)
+- `GET /api/harbor?clone=` → `{clone, clones, installed, docker, images: {app, world: {tag, id, present}},
+  exports: [{folder, path, name, task_id, aim, seed, time_policy, has_solution}], dataset_dir, jobs: [Harbor job
+  results], op (the current/last operation with its log), validated (tasks with a validated oracle), oracles}`.
+- `POST /api/harbor/{clone}/build|export|run|lint` → `{started}`; runs in the background, one operation per clone;
+  follow it in `GET /api/harbor` → `op`. Bodies: export `{task_ids?: [], all?: bool, seed: 1000, aim: "light",
+  busy: 6, policy: "step", lint: true}`; run `{agent: "oracle"|"nop"|<any Harbor agent>, model?, k: 1,
+  concurrency: 3, include?: [task name globs]}`.
+- `GET /api/harbor/jobs/{job}` → `{job, dir, n, mean_reward, errors, trials: [{trial, task, agent, rewards
+  (reward.json), verdict, why, error, exception}]}`.
 
 ### FEATURES.md
 - `GET /api/clones/{name}/features` → `{source ("upload <file>" | "branch <b>" | null), uploads: [names],

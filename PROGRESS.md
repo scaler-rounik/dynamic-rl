@@ -76,7 +76,49 @@
   the LLM stops answering; `POST /api/evals/{id}/resume` (button "Rerun runs without result") reruns them with
   the same seeds. With 63 valid runs: pass@1 77.8% ± 8.2 (world on), 75.7% (world off), 24/24 tasks valid
   (both controls 0). pass^5 needs the 57 reruns, which need a working key in `.env`.
-- [ ] Phase 3: reactive oracles + `wd export harbor`
+  Rerun with a new key (19:01-19:31): all 120 runs have a result. World on: pass@1 76.7% ± 8.5, pass@5 83.3%,
+  pass^5 75.0% (curve 76.7 / 75 / 75 / 75 / 75); world off: pass@1 75.8%; fair pass@1 75.0% over the 57 runs graded
+  by phase 2 code (0 voids); 24/24 tasks valid; bands: 18 easy, 2 hard, 4 unsolved. LLM cost $1.02 in all.
+  Not easy: Remove a saved practice 0/5, Rate a completed appointment 0/5, Set insurance (search picker) 0/5, Update
+  sex 0/5 (2/5 with the world off), Confirm a booking 1/5, Update insurance on a booking draft 1/5.
+- [x] Phase 3: reactive oracles + `wd export harbor` (2026-12-02)
+  - `oracles.py` + `oracle_api.py`: a reference solution is a small Python program, `solve(api) -> str`, that does
+    the task through the app's API as the signed-in user and reacts to what the world changed. It runs in its own
+    process (static check: allowed imports only, no files/eval/dunders; no inherited secrets) and reaches the app
+    only through the driver over a JSON-line RPC, so every call is a recorded step that moves a driven world's clock
+    (TaskRun doer "oracle"). In Harbor the same file talks HTTP to the sidecar (APP_URL).
+  - drafting: the LLM gets the task, its grader, the API catalog, details of the endpoints past runs used and of
+    those that match the task's tables, the world's processes near the task, and the shortest passing agent run.
+    Repairs get the grader's criteria, the oracle's calls, its error and the docs of the endpoints it called.
+    Rule learned live: the task's rows exist at the start, so "not found" means a wrong query, never "already done".
+    `oracle_model` (llm.yaml) / `WD_ORACLE_MODEL`: a stronger model for drafting only.
+  - validation gate (`OracleJob`, through the clone's task queue): world off 1.0; world on a fair pass at every
+    aim (light, heavy) x 2 seeds, time policy step (void allowed); nop and world-only < 1. Repair up to 3 drafts.
+  - Zocdoc: all 24 branch tasks validated (static 1.0, nop 0, world-only 0, world on 4/4 each). 19 with gpt-4.1-mini
+    on the first pass (15 on the first draft); fb0c5ccb after the drafter learned endpoint docs; 1c39576d and 3731db82
+    needed gpt-4.1 (mini kept sending status=completed to a list that accepts upcoming|past|all, and kept concluding
+    "already not saved"). The oracle solves the 4 tasks the LLM agent never solved, so those were agent errors.
+  - `harbor.py` + `world_serve.py`: `wd harbor build` (app image = the clone's backend built like its own
+    Dockerfile's backend stage, branch data.db, no frontend/tiles; world image = this driver), `wd harbor export`
+    (instruction.md, task.toml schema 1.4 with world seed/aim/policy/image ids/hashes, compose: app on an internal
+    network, world sidecar = the agent's only way to the app (blocks plumbing endpoints, moves the clock per call),
+    main = the agent; solution = the validated oracle; separate verifier: `[[verifier.collect]]` runs
+    `wd world-collect /evidence` in the world container after main is stopped, tests/grade.py grades raw + neutral
+    with the task's own grader and applies the fair verdict; reward.json numbers only), `wd harbor run`.
+  - Harbor 0.27.0 in `.venv-harbor` (never global). All 24 exported Zocdoc tasks: `harbor lint` clean;
+    `harbor run -a oracle` 24/24 reward 1.0 (0 errors, 5 min 16 s at 3 concurrent); `harbor run -a nop` 24/24
+    reward 0.0 (the world-only control under Harbor). Example trial (booking): environment up in 65 s, 11 world
+    changes, 9 on the task's rows before the oracle's first write, each call moved the world 10 s, neutral undid 11,
+    verdict pass.
+  - dashboard: Oracles page (status, gate, write / repair / validate, jobs), one-oracle page (code, drafts, gate runs),
+    Harbor page (build, export, run any Harbor agent, live log, jobs with per-trial rewards), doer "oracle" in the run
+    panel, help texts for all of it, Guide section; assets are version-stamped so a browser never runs a stale app.js.
+  - tests: `tests/test_oracles.py` (static check, RPC isolation + reactivity, HTTP mode, verifier contract on
+    collected evidence incl. void / relied-on-world / missing evidence, verdict parity with fairgrade, sidecar token).
+  - first image build took ~48 min: deb.debian.org served the compiler at a few hundred KB/s (greenlet is a git
+    dependency and compiles); the layers are cached now.
+  - not done here: Harbor runs with LLM agents (claude-code, codex...: their own keys); pushing images to a registry
+    for remote sandboxes (phase 5); mutation tests and an exploit-agent pass from the gate in research §5.3(d).
 - [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow
 - [ ] Phase 5: scale + RL
 

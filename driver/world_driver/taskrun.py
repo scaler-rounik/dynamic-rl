@@ -5,7 +5,8 @@ A task run:
  2. starts the world, fully dynamic (protection off), optionally aimed at the task: the world's own processes,
     restricted to the rows the task names and the rows pointing at them (that doctor's slots, that channel's
     messages), fire early and often;
- 3. the task is done by the API agent, or by a person in the browser (the run waits for "grade now");
+ 3. the task is done by the API agent, by the task's reference solution (doer "oracle", see oracles.py), or by a
+    person in the browser (the run waits for "grade now");
  4. grades the end state ("after") and records every change, the agent's and the world's, plus the impact;
  5. optionally repeats the agent on the same start state with the world off ("static"), for comparison;
  6. optionally runs the negative controls (industry practice: a task must not pass without the agent):
@@ -164,11 +165,13 @@ class TaskRun:
                  reply_in: tuple[float, float] | None = (3.0, 8.0), max_steps: int = 30, explain: bool = True,
                  controls: bool = False, control_seconds: float = 20.0, eval_id: str | None = None,
                  trial: int | None = None, time_policy: str = "wall", step_seconds: float = 10.0,
-                 think_seconds: float = 5.0, fair: bool = True, log: Callable[[str], None] = lambda _m: None):
+                 think_seconds: float = 5.0, fair: bool = True, oracle_path: str | Path | None = None,
+                 log: Callable[[str], None] = lambda _m: None):
         self.entry, self.task = entry, task
         self.doer, self.world_on, self.aim, self.busy = doer, world_on, aim, busy
         self.seed = seed if seed is not None else int(time.time()) % 100000
-        self.static_baseline = static_baseline and doer == "agent" and world_on
+        self.static_baseline = static_baseline and doer in ("agent", "oracle") and world_on
+        self.oracle_path = Path(oracle_path) if oracle_path else None
         self.controls, self.control_seconds = controls, control_seconds
         # time policy (phase 2): wall = the world runs on real time beside the doer; paused = the world waits
         # while the model thinks and moves by each action's own time + think_seconds; step = each action moves it
@@ -197,7 +200,7 @@ class TaskRun:
             "seed": self.seed, "static_baseline": self.static_baseline, "controls_on": controls,
             "control_seconds": control_seconds, "eval_id": eval_id, "trial": trial,
             "time_policy": self.time_policy, "step_seconds": self.step_seconds, "think_seconds": self.think_seconds,
-            "fair_on": fair,
+            "fair_on": fair, "oracle_path": str(oracle_path) if oracle_path else None,
             "status": "queued", "phase": "queued",
             "queued_at": _now(), "task": {k: task.get(k) for k in ("id", "source", "feature", "instructions",
                                                                    "starting_url", "category", "criteria", "dir")},
@@ -301,7 +304,7 @@ class TaskRun:
         out: dict[str, Any] = {}
         thread = None
         world_stop = threading.Event()
-        driven = world_on and self.time_policy != "wall" and doer in ("agent", "none")
+        driven = world_on and self.time_policy != "wall" and doer in ("agent", "none", "oracle")
         if world_on:
             self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
             world = load_world(self.entry)
@@ -359,6 +362,8 @@ class TaskRun:
                         time.sleep(0.5)
             elif doer == "agent":
                 out["agent"] = self._agent(client, label)
+            elif doer == "oracle":
+                out["agent"] = self._oracle(client, label)
             else:
                 self.phase("waiting-for-person", f"{label}: waiting for you to do the task, then press Grade")
                 while not self.grade_now.is_set() and not self.stop.is_set():
@@ -404,27 +409,9 @@ class TaskRun:
         self.phase("running", f"{label}: the agent is doing the task")
         product = self.entry.repo.replace("rl_", "").replace("_", " ").title()
 
-        def on_step(s: dict[str, Any]) -> None:
-            args = s.get("args") or {}
-            world_s = None
-            if self._driven is not None and s.get("tool") in ("call_api", "describe_endpoint"):
-                if self.time_policy == "step":
-                    move = self.step_seconds if s.get("tool") == "call_api" else 0.0
-                else:  # paused: the action's own time, plus a short human-like pause per action
-                    move = float(s.get("tool_s") or 0.0) + (self.think_seconds if s.get("tool") == "call_api" else 0.0)
-                if move:
-                    self._driven.advance(move)
-                world_s = round(self._driven.clock.elapsed, 3)
-            self.state["steps"].append({"attempt": label, "n": s["n"], "at": s["at"], "tool": s["tool"],
-                                        "call": f"{args.get('method', '')} {args.get('path', '')}".strip(),
-                                        "status": (s.get("result") or {}).get("status"),
-                                        "detail": json.dumps(args.get("body") or args.get("query") or
-                                                             args.get("answer") or "", default=str)[:300],
-                                        "result": str((s.get("result") or {}).get("body", ""))[:300],
-                                        "world_s": world_s})
-            self.save()
         agent = ApiAgent(client, llm, product, clone_now(world.clock, self.entry).strftime("%A %B %d %Y, %H:%M"),
-                         max_steps=self.max_steps, on_step=on_step, should_stop=self.stop.is_set)
+                         max_steps=self.max_steps, on_step=lambda st: self._record_step(label, st),
+                         should_stop=self.stop.is_set)
         t0 = time.monotonic()
         res = agent.run(self.task.get("instructions") or self.task.get("simplified") or "",
                         self.task.get("starting_url"))
@@ -433,6 +420,43 @@ class TaskRun:
                                  "check the key in .env with `wd llm test`. This run has no result.")
         return {"status": res["status"], "answer": res["answer"], "steps": len(res["steps"]),
                 "seconds": round(time.monotonic() - t0, 1)}
+
+    def _record_step(self, label: str, s: dict[str, Any]) -> None:
+        """One step of the doer (agent or oracle): recorded with its wall time, and under a driven time policy it
+        moves the world (step: step_seconds per API call; paused: the call's own time + think_seconds)."""
+        args = s.get("args") or {}
+        world_s = None
+        if self._driven is not None and s.get("tool") in ("call_api", "describe_endpoint"):
+            if self.time_policy == "step":
+                move = self.step_seconds if s.get("tool") == "call_api" else 0.0
+            else:  # paused: the action's own time, plus a short human-like pause per action
+                move = float(s.get("tool_s") or 0.0) + (self.think_seconds if s.get("tool") == "call_api" else 0.0)
+            if move:
+                self._driven.advance(move)
+            world_s = round(self._driven.clock.elapsed, 3)
+        self.state["steps"].append({"attempt": label, "n": s["n"], "at": s["at"], "tool": s["tool"],
+                                    "call": f"{args.get('method', '')} {args.get('path', '')}".strip(),
+                                    "status": (s.get("result") or {}).get("status"),
+                                    "detail": json.dumps(args.get("body") or args.get("query") or
+                                                         args.get("answer") or "", default=str)[:300],
+                                    "result": str((s.get("result") or {}).get("body", ""))[:300],
+                                    "world_s": world_s})
+        self.save()
+
+    def _oracle(self, client: CloneClient, label: str) -> dict[str, Any]:
+        """The task's reference solution does the task (a subprocess that reaches the API only through us)."""
+        from . import oracles
+
+        path = self.oracle_path or oracles.oracle_path(self.entry, self.task["id"])
+        if not path.exists():
+            raise RuntimeError("this task has no oracle yet (write one on the Oracles page, or `wd oracle write`)")
+        source = path.read_text()
+        self.state["oracle_sha256"] = oracles.hashlib.sha256(source.encode()).hexdigest()
+        self.phase("running", f"{label}: the reference solution (oracle) is doing the task")
+        res = oracles.run_source(client, source, on_call=lambda st: self._record_step(label, st),
+                                 should_stop=self.stop.is_set)
+        return {"status": res["status"], "answer": res["answer"], "steps": len(res["steps"]),
+                "seconds": res["seconds"], "error": res.get("error"), "stderr": (res.get("stderr") or "")[-2000:]}
 
     def _undo(self, client: CloneClient, marker: int) -> dict[str, Any]:
         changes = client.since(marker)

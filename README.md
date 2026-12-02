@@ -72,6 +72,9 @@ counts as someone using it).
 | `wd status` | Registered clones, whether they are up, their world files. |
 | `wd llm test` | Checks the configured LLM answers with valid JSON (never shows the key). |
 | `wd baseline take\|verify` | Read-only snapshots of every repo under `../dynamic-rl`, to prove nothing there changed. |
+| `wd oracle list\|write\|validate <clone> [<task>\|--all]` | Reference solutions (phase 3): `write` has the LLM draft a reactive oracle (a program that does the task through the app's API) and validates it, repairing it from the evidence; `validate` reruns the gate (world off 1.0, world on a fair pass at each aim × seed, nop and world-only below 1). `oracle_model` in `llm.yaml` (or `WD_ORACLE_MODEL`) picks a stronger model for drafting only. Saved in `oracles/<clone>/<task>/`. |
+| `wd harbor build\|export\|run <clone>` | Harbor (phase 3): `build` makes the app and world-sidecar images; `export` writes Harbor task folders to `exports/harbor/<clone>/` (only tasks with a validated oracle); `run -a oracle\|nop\|<agent>` runs them with Harbor (installed in `.venv-harbor`) on local Docker and prints each trial's labelled rewards. |
+| `wd world-serve`, `wd world-collect <dir>` | Inside an exported task: the world sidecar, and its evidence for Harbor's separate verifier. |
 
 ## Files
 

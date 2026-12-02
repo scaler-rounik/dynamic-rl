@@ -1,0 +1,168 @@
+{
+ "task_id": "3731db82-0ac8-4614-9826-2e0ec021e361",
+ "clone": "rl_zocdoc@tasks",
+ "feature": "Rate a completed appointment",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_zocdoc/branches/atomic-feature-tasks__zocdoc-run1-20260727-acdc50/grader/staging/3731db82-0ac8-4614-9826-2e0ec021e361",
+ "model": "gpt-4.1",
+ "status": "validated",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T14:18:51.123644+00:00",
+   "prompt_sha256": "42eff03bf55b4c94",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T14:19:06.440800+00:00",
+   "prompt_sha256": "25edf27d5dc545d3",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T14:19:22.477800+00:00",
+   "prompt_sha256": "f8c5bec458e92e63",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-02T14:44:32.180234+00:00",
+   "prompt_sha256": "78e25793254ef813",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-02T14:44:49.119422+00:00",
+   "prompt_sha256": "29175ff9c026eaf9",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-02T14:45:06.431400+00:00",
+   "prompt_sha256": "d8dc4267aac4719f",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-02T14:54:26.877441+00:00",
+   "prompt_sha256": "78e25793254ef813",
+   "kind": "draft",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "why": "every check passed",
+ "sha256": "c076f9a28b54b337a2d62527033d149e604304578b37ad51d3fd81439ee543d3",
+ "validated_at": "2026-12-02T14:55:15.757201+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 0,
+  "runs": [
+   {
+    "run_id": "20261202-202434-rl_zocdoc@tasks-3731db82",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-202450-rl_zocdoc@tasks-3731db82",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-202458-rl_zocdoc@tasks-3731db82",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-202507-rl_zocdoc@tasks-3731db82",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T14:55:15.757186+00:00",
+  "evidence": null
+ },
+ "validated_sha256": "c076f9a28b54b337a2d62527033d149e604304578b37ad51d3fd81439ee543d3"
+}

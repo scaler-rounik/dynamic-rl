@@ -31,6 +31,8 @@ from aiohttp import web
 
 from .. import evals as evals_mod
 from .. import features as feats
+from .. import harbor as harbor_mod
+from .. import oracles as oracles_mod
 from .. import metrics as metrics_mod
 from .. import tasks as tasks_mod
 from ..registry import CLONES_DIR, ROOT, RUNS_DIR, CloneEntry, client_for, load_env, load_registry
@@ -214,6 +216,8 @@ class Dashboard:
         self.procs = Procs()
         self.jobs = Jobs()
         self.queue = TaskQueue()
+        self.harbor_ops: dict[str, dict[str, Any]] = {}
+        self._docker: tuple[float, bool] = (0.0, False)
         self._reach: dict[str, tuple[float, bool]] = {}
         self._cache: dict[str, tuple[float, Any]] = {}
         self._mark_interrupted()
@@ -734,8 +738,10 @@ class Dashboard:
         """Small counts for the sidebar badges (polled every few seconds)."""
         active = [r for r in list(self.queue.runs.values())
                   if r.state.get("status") in ("queued", "running", "waiting-for-person", "grading")]
-        return {"active_runs": len(active), "running_evals": len({r.state.get("eval_id") for r in active
-                                                                   if r.state.get("eval_id")})}
+        return {"active_runs": len([r for r in active if not isinstance(r, oracles_mod.OracleJob)]),
+                "running_evals": len({r.state.get("eval_id") for r in active if r.state.get("eval_id")}),
+                "oracle_jobs": len([r for r in active if isinstance(r, oracles_mod.OracleJob)]),
+                "harbor_ops": len([o for o in self.harbor_ops.values() if o.get("status") == "running"])}
 
     @blocking
     def get_evals(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -855,6 +861,226 @@ class Dashboard:
             e.pop("ops", None)
         return out
 
+    # ── oracles: reference solutions (phase 3) ─────────────────────────────
+    def _oracle_jobs(self, clone: str | None = None) -> list[dict[str, Any]]:
+        live = {r.id: r for r in list(self.queue.runs.values()) if isinstance(r, oracles_mod.OracleJob)}
+        out = []
+        for j in oracles_mod.list_jobs(400):
+            if clone and j.get("clone") != clone:
+                continue
+            lj = live.get(j["id"])
+            if lj is not None:
+                j = lj.state
+            elif j.get("status") in ("queued", "running"):
+                fresh = time.time() - (oracles_mod.JOBS / j["id"] / "job.json").stat().st_mtime < 300
+                if not fresh:  # (a job started from the command line keeps writing its job.json while it runs)
+                    j = {**j, "status": "interrupted", "phase": "interrupted: the process running it stopped"}
+            res = j.get("result") or {}
+            out.append({k: j.get(k) for k in ("id", "mode", "clone", "task", "status", "phase", "queued_at",
+                                              "started_at", "finished_at", "error")}
+                       | {"rounds": len(j.get("rounds") or []), "runs": j.get("runs") or [],
+                          "result": {k: res.get(k) for k in ("passed", "why", "dynamic_pass", "dynamic_runs", "voids")}})
+        return out
+
+    def _task_clones(self) -> list[str]:
+        def compute() -> list[str]:
+            return [n for n, e in self.registry().items() if tasks_mod.list_tasks(e)]
+        return self.cached("task-clones", 15.0, compute)
+
+    @blocking
+    def get_oracles(self, request: web.Request, body: dict[str, Any]) -> Any:
+        clones = self._task_clones()
+        clone = request.query.get("clone") or next((c for c in clones if "@tasks" in c), clones[0] if clones else None)
+        if not clone:
+            return {"clone": None, "clones": [], "rows": [], "jobs": []}
+        e = self.entry(clone)
+        rows = oracles_mod.summary(e, oracles_mod.solvable_tasks(e))
+        jobs = self._oracle_jobs(e.name)
+        active = {}
+        for j in jobs:
+            if j["status"] in ("queued", "running"):
+                active.setdefault((j.get("task") or {}).get("id"), j)
+        for r in rows:
+            r["job"] = active.get(r["task_id"])
+        counts: dict[str, int] = {}
+        for r in rows:
+            counts[r["status"]] = counts.get(r["status"], 0) + 1
+        from ..llm import load_config
+
+        return {"clone": e.name, "clones": clones, "rows": rows, "jobs": jobs[:80], "counts": counts,
+                "llm": bool(load_config()), "reachable": self.reachable(e.url), "gate": oracles_mod.DEFAULT_GATE}
+
+    @blocking
+    def get_oracle(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["clone"])
+        tid = request.match_info["task"]
+        t = tasks_mod.get_task(e, tid)
+        return {"clone": e.name, "task": {k: t.get(k) for k in ("id", "feature", "instructions", "source", "starting_url",
+                                                                 "criteria", "tables", "runnable")},
+                "oracle": oracles_mod.load(e, tid, with_source=True),
+                "jobs": [j for j in self._oracle_jobs(e.name) if (j.get("task") or {}).get("id") == tid],
+                "exports": [x for x in harbor_mod.exports(e) if x.get("task_id") == tid]}
+
+    @blocking
+    def get_oracle_job(self, request: web.Request, body: dict[str, Any]) -> Any:
+        jid = request.match_info["id"]
+        live = self.queue.runs.get(jid)
+        if isinstance(live, oracles_mod.OracleJob):
+            return live.state
+        p = oracles_mod.JOBS / jid / "job.json"
+        if not p.exists():
+            raise KeyError(f"no oracle job {jid}")
+        return json.loads(p.read_text())
+
+    @blocking
+    def post_oracles(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """write | repair | validate the oracles of the given tasks (queued: one at a time per clone)."""
+        e = self.entry(request.match_info["clone"])
+        action = request.match_info["action"]
+        if action not in ("write", "repair", "validate"):
+            raise ValueError(f"unknown action {action}")
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
+            raise ValueError(f"{e.name} has a live world running; stop it first (oracle runs start their own world)")
+        from ..llm import load_config
+
+        if action != "validate" and not load_config():
+            raise ValueError("writing an oracle needs the LLM (OPENAI_API_KEY in .env); validating a saved one does not")
+        ids = list(body.get("task_ids") or [])
+        if body.get("all"):
+            ids = [t["id"] for t in oracles_mod.solvable_tasks(e) if t["source"].startswith("branch:")]
+        busy = {(j.get("task") or {}).get("id") for j in self._oracle_jobs(e.name) if j["status"] in ("queued", "running")}
+        gate_cfg = {k: body[k] for k in ("aims", "seeds", "policy", "base_seed") if body.get(k) not in (None, "", [])}
+        found = {tid: tasks_mod.get_task(e, tid) for tid in ids}  # every id must exist before anything is queued
+        queued, skipped = [], []
+        for tid in ids:
+            meta = oracles_mod.load(e, tid)
+            if tid in busy or (action != "write" and not meta) or \
+                    (body.get("skip_validated") and (meta or {}).get("status") == "validated"):
+                skipped.append(tid)
+                continue
+            job = oracles_mod.OracleJob(e, found[tid], mode=action,
+                                        rounds=int(body.get("rounds") or 3), gate_cfg=gate_cfg)
+            self.queue.submit(job)
+            queued.append(job.id)
+        return {"queued": queued, "skipped": skipped}
+
+    @blocking
+    def run_oracle(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """One TaskRun with the oracle as the doer (shows on the run page like an agent run)."""
+        e = self.entry(request.match_info["clone"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        t = tasks_mod.get_task(e, request.match_info["task"])
+        if not oracles_mod.load(e, t["id"]):
+            raise ValueError("this task has no oracle yet")
+        run = TaskRun(e, t, doer="oracle", world_on=bool(body.get("world", True)), aim=body.get("aim", "light"),
+                      busy=float(body.get("busy") or 6), seed=body.get("seed"),
+                      static_baseline=bool(body.get("static_baseline", True)), explain=False,
+                      controls=bool(body.get("controls", False)), time_policy=str(body.get("time_policy") or "step"))
+        self.queue.submit(run)
+        return {"queued": [run.id]}
+
+    # ── Harbor export and runs (phase 3) ───────────────────────────────────
+    def _docker_ok(self) -> bool:
+        stamp, ok = self._docker
+        if time.monotonic() - stamp > 30:
+            try:
+                ok = subprocess.run(["docker", "info", "--format", "{{.ServerVersion}}"], capture_output=True,
+                                    timeout=8).returncode == 0
+            except (OSError, subprocess.TimeoutExpired):
+                ok = False
+            self._docker = (time.monotonic(), ok)
+        return ok
+
+    @blocking
+    def get_harbor(self, request: web.Request, body: dict[str, Any]) -> Any:
+        clones = self._task_clones()
+        clone = request.query.get("clone") or next((c for c in clones if "@tasks" in c), clones[0] if clones else None)
+        if not clone:
+            return {"clone": None, "clones": []}
+        e = self.entry(clone)
+        images = harbor_mod.image_tags(e)
+        for v in images.values():
+            v["present"] = bool(v.get("tag")) and harbor_mod._image_id(v["tag"]) is not None
+        slug = harbor_mod.slug(e.name)
+        rows = oracles_mod.summary(e, oracles_mod.solvable_tasks(e))
+        return {"clone": e.name, "clones": clones, "installed": harbor_mod.HARBOR_BIN.exists(),
+                "docker": self._docker_ok(), "images": images, "exports": harbor_mod.exports(e),
+                "dataset_dir": str(harbor_mod.dataset_dir(e)),
+                "jobs": [j for j in harbor_mod.list_jobs() if slug in j["job"]][:40],
+                "op": self.harbor_ops.get(e.name), "validated": [r for r in rows if r["status"] == "validated"],
+                "oracles": {r["task_id"]: r["status"] for r in rows}}
+
+    @blocking
+    def post_harbor(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """build | export | run | lint, as a background operation (one at a time per clone)."""
+        e = self.entry(request.match_info["clone"])
+        action = request.match_info["action"]
+        op = self.harbor_ops.get(e.name)
+        if op and op.get("status") == "running":
+            raise ValueError(f"{op['op']} is still running for {e.name}")
+        if action in ("build", "run") and not self._docker_ok():
+            raise ValueError("docker is not running (start Docker Desktop)")
+        if action in ("run", "lint") and not harbor_mod.HARBOR_BIN.exists():
+            raise ValueError("Harbor is not installed (uv venv .venv-harbor && VIRTUAL_ENV=.venv-harbor uv pip install harbor)")
+        state: dict[str, Any] = {"op": action, "status": "running", "started": _now(), "log": [], "body": body}
+        self.harbor_ops[e.name] = state
+
+        def log(line: str) -> None:
+            state["log"].append(str(line)[:2000])
+            del state["log"][:-400]
+
+        def work() -> None:
+            try:
+                if action == "build":
+                    state["result"] = harbor_mod.build(e, log=log)
+                elif action == "export":
+                    ids = list(body.get("task_ids") or [])
+                    if body.get("all"):
+                        ids = [r["task_id"] for r in oracles_mod.summary(e, oracles_mod.solvable_tasks(e))
+                               if r["status"] == "validated"]
+                    done = []
+                    for tid in ids:
+                        d = harbor_mod.export_task(e, tasks_mod.get_task(e, tid), seed=int(body.get("seed") or 1000),
+                                                   aim=str(body.get("aim") or "light"),
+                                                   busy=float(body.get("busy") or 6),
+                                                   policy=str(body.get("policy") or "step"))
+                        lint = harbor_mod.lint(d) if body.get("lint", True) and harbor_mod.HARBOR_BIN.exists() else None
+                        log(f"exported {tid[:8]} -> {d}" + (f" (harbor lint: {'ok' if lint['ok'] else 'problems'})"
+                                                            if lint else ""))
+                        if lint and not lint["ok"]:
+                            log(lint["output"])
+                        done.append({"task_id": tid, "path": str(d), "lint_ok": (lint or {}).get("ok")})
+                    state["result"] = {"exported": done}
+                elif action == "run":
+                    state["result"] = harbor_mod.run(e, str(body.get("agent") or "oracle"),
+                                                     include=list(body.get("include") or []), k=int(body.get("k") or 1),
+                                                     concurrency=int(body.get("concurrency") or 3),
+                                                     model=body.get("model") or None, log=log)
+                elif action == "lint":
+                    state["result"] = [{"folder": x["folder"], **harbor_mod.lint(Path(x["path"]))}
+                                       for x in harbor_mod.exports(e)]
+                else:
+                    raise ValueError(f"unknown action {action}")
+                state["status"] = "done"
+            except Exception as exc:
+                state.update(status="failed", error=f"{type(exc).__name__}: {exc}",
+                             traceback=traceback.format_exc(limit=5))
+                log(state["error"])
+            state["finished"] = _now()
+
+        threading.Thread(target=work, daemon=True, name=f"harbor-{action}-{e.name}").start()
+        return {"started": action}
+
+    @blocking
+    def get_harbor_job(self, request: web.Request, body: dict[str, Any]) -> Any:
+        res = harbor_mod.results(request.match_info["job"])
+        if not res["n"] and not (harbor_mod.JOBS / request.match_info["job"]).exists():
+            raise KeyError("no such Harbor job")
+        return res
+
     # ── wiring ─────────────────────────────────────────────────────────────
     def app(self) -> web.Application:
         app = web.Application(client_max_size=50 * 1024 ** 2)
@@ -887,13 +1113,26 @@ class Dashboard:
         r.add_get("/api/evals/{id}", self.get_eval)
         r.add_post("/api/evals/{id}/cancel", self.eval_cancel)
         r.add_post("/api/evals/{id}/resume", self.eval_resume)
+        r.add_get("/api/oracles", self.get_oracles)
+        r.add_get("/api/oracles/jobs/{id}", self.get_oracle_job)
+        r.add_get("/api/oracles/{clone}/{task}", self.get_oracle)
+        r.add_post("/api/oracles/{clone}/{task}/run", self.run_oracle)
+        r.add_post("/api/oracles/{clone}/{action}", self.post_oracles)
+        r.add_get("/api/harbor", self.get_harbor)
+        r.add_get("/api/harbor/jobs/{job}", self.get_harbor_job)
+        r.add_post("/api/harbor/{clone}/{action}", self.post_harbor)
         r.add_get("/api/metrics", self.get_metrics)
         r.add_get("/api/jobs", self.get_jobs)
         r.add_get("/api/jobs/{id}", self.get_job)
         r.add_get("/api/world-runs/{id}", self.world_run)
 
         async def index(_request: web.Request) -> web.StreamResponse:
-            return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
+            # stamp each asset with its modification time, so a browser never runs a stale app.js after an update
+            text = (STATIC / "index.html").read_text()
+            for name in ("app.js", "help.js", "style.css"):
+                stamp = int((STATIC / name).stat().st_mtime)
+                text = text.replace(f"/static/{name}\"", f"/static/{name}?v={stamp}\"")
+            return web.Response(text=text, content_type="text/html", headers={"Cache-Control": "no-store"})
         r.add_get("/", index)
         r.add_static("/static/", STATIC, show_index=False)
         return app
