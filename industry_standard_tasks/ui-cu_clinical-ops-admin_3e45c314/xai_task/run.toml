@@ -1,0 +1,3 @@
+[execution]
+agent_timeout_seconds = 12000
+verifier_timeout_seconds = 4200

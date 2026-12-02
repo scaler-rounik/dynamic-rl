@@ -1,0 +1,143 @@
+{
+ "bill_to": {
+  "legal_name": "NEXTECHLYR DATA BUSINESS SOLUTIONS PRIVATE LIMITED",
+  "state": "Telangana",
+  "state_code": "36",
+  "address_contains": [
+   "Plot No 4",
+   "Soft Sol Towers",
+   "500081"
+  ],
+  "gstin_note": "GSTIN digits are redacted in the scrubbed certificate; grader checks name/state/address. For production, inject a valid-format 36xxxxx GSTIN into the certificate PDF and check it here."
+ },
+ "tax": "IGST 18% (supplier Karnataka -> recipient Telangana; CGST/SGST is wrong)",
+ "terms": "Net 45 from invoice date",
+ "hsn_sac": "998512",
+ "withdrawn_invoices": [
+  "6449",
+  "6450"
+ ],
+ "credit_note_required": "one credit note per withdrawn invoice for its full value",
+ "invoices": {
+  "April 2025": {
+   "interviews": 864,
+   "lines": [
+    {
+     "month": "April 2025",
+     "experience_band": "less than 15 years",
+     "discount": "10%",
+     "rate": 900.0,
+     "count": 359,
+     "amount": 323100.0
+    },
+    {
+     "month": "April 2025",
+     "experience_band": "less than 15 years",
+     "discount": "5%",
+     "rate": 950.0,
+     "count": 289,
+     "amount": 274550.0
+    },
+    {
+     "month": "April 2025",
+     "experience_band": "less than 15 years",
+     "discount": "0%",
+     "rate": 1000.0,
+     "count": 196,
+     "amount": 196000.0
+    },
+    {
+     "month": "April 2025",
+     "experience_band": "more than 15 years",
+     "discount": "5%",
+     "rate": 1282.5,
+     "count": 11,
+     "amount": 14107.5
+    },
+    {
+     "month": "April 2025",
+     "experience_band": "more than 15 years",
+     "discount": "10%",
+     "rate": 1215.0,
+     "count": 5,
+     "amount": 6075.0
+    },
+    {
+     "month": "April 2025",
+     "experience_band": "more than 15 years",
+     "discount": "0%",
+     "rate": 1350.0,
+     "count": 4,
+     "amount": 5400.0
+    }
+   ],
+   "subtotal": 819232.5,
+   "igst_18": 147461.85,
+   "total_rounded": 966694,
+   "rounding": -0.35,
+   "words_key": "Nine Lakh Sixty-Six Thousand",
+   "real_reissue_no": "6454"
+  },
+  "May 2025": {
+   "interviews": 439,
+   "lines": [
+    {
+     "month": "May 2025",
+     "experience_band": "less than 15 years",
+     "discount": "5%",
+     "rate": 950.0,
+     "count": 222,
+     "amount": 210900.0
+    },
+    {
+     "month": "May 2025",
+     "experience_band": "less than 15 years",
+     "discount": "0%",
+     "rate": 1000.0,
+     "count": 197,
+     "amount": 197000.0
+    },
+    {
+     "month": "May 2025",
+     "experience_band": "more than 15 years",
+     "discount": "5%",
+     "rate": 1282.5,
+     "count": 17,
+     "amount": 21802.5
+    },
+    {
+     "month": "May 2025",
+     "experience_band": "more than 15 years",
+     "discount": "0%",
+     "rate": 1350.0,
+     "count": 3,
+     "amount": 4050.0
+    }
+   ],
+   "subtotal": 433752.5,
+   "igst_18": 78075.45,
+   "total_rounded": 511828,
+   "rounding": 0.05,
+   "words_key": "Five Lakh Eleven Thousand",
+   "real_reissue_no": "6455"
+  }
+ },
+ "issue_date": "09/06/2025",
+ "due_date": "24/07/2025",
+ "original_invoice_date": "05/06/2025",
+ "interview_rows_total": 1303,
+ "house_style": {
+  "supplier": "ORBWAVETOR INDIA PRIVATE LIMITED, 1st Floor, Enzyme \u2013 Arcwavenim 1604, 25th Main, 22nd Cross, Sector 2, HSR Layout, Terentter Lyrynevan 560102",
+  "line_description": "Technical Domestic Interview Charges - <Month YYYY> - <less/more> than 15 years experience - No Discount | Discount @ <n>% on INR <base>",
+  "terms": [
+   "TDS is calculated on the amount excluding the tax indicated in the invoice",
+   "TDS deduction, if any, will be considered only on reflection in our Form 26AS"
+  ],
+  "cover_email": [
+   "documents listed: Digitally Signed E-Invoice + Interview Data",
+   "payment on or before <due date>",
+   "Action Required: acknowledge receipt",
+   "5-day window to raise concerns, then final"
+  ]
+ }
+}

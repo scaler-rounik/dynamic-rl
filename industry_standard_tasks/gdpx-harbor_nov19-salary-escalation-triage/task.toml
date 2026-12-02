@@ -1,0 +1,27 @@
+schema_version = "1.3"
+artifacts = ["/app/workspace/deliverables"]
+
+[metadata]
+domain = "finance"
+subdomain = "payroll operations / payout reconciliation"
+source = "Zolo (co-living) ops mailbox 27 Nov - 17 Dec 2019 (scrubbed export); ground truth = statuses derived from payroll's credited file, rejection file, the PSMS master and the hold list, validated against the ops lead's own 17 Dec escalation register"
+grading = "programmatic: claim list vs thread, per-employee status, credited/rejected amounts, duplicate flags; judge criteria in reward_criteria.toml cover the thread reply"
+
+[verifier]
+timeout_sec = 600.0
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 10800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 1200.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

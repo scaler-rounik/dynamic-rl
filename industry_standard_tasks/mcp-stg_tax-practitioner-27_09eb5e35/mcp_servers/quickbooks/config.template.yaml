@@ -1,0 +1,16 @@
+project_name: rl_quickbooks
+control_hub_url: ''
+basic_auth:
+  enabled: true
+  keys: []
+apps:
+  quickbooks:
+    app_url: ''
+    login:
+      user_id: '1'
+    reference_current_timestamp: '2026-09-30T23:59:59Z'
+    database_seed: ''
+    mcp_servers:
+      tools:
+        enabled: true
+        port: 8001

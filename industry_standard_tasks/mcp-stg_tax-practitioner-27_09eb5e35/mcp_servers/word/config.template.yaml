@@ -1,0 +1,18 @@
+project_name: rl_ms_word
+environment: development
+control_hub_url: ''
+basic_auth:
+  enabled: true
+  keys: []
+  bypass_key: ''
+apps:
+  word:
+    app_url: http://localhost
+    login:
+      user_id: 1
+    reference_current_timestamp: '2026-09-30T23:59:59Z'
+    database_seed: ''
+    mcp_servers:
+      word-rl-mcp-server:
+        enabled: true
+        port: 8001

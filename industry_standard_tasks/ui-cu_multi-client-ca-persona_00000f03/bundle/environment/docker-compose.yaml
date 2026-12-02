@@ -1,0 +1,29 @@
+# Generated benchmark environment (shim-era: evidence captured over HTTP,
+# no app-runtime changes required). Volume is rw in main only so test.sh
+# can write the final snapshot — drop to :ro when Phase 1 lands.
+services:
+  main:
+    image: 616580903603.dkr.ecr.ap-south-1.amazonaws.com/smb/chrome-x11_desktop@sha256:45eea7a13b00e7e60762d9a2f0128492dbf8f93beb40a5f3bf9226d82b26479b
+    platform: linux/amd64
+    network_mode: "service:app"
+    environment:
+      APP_URL: http://app
+    volumes:
+      - /opt/harbor/repo/shared/rewardkit/run.sh:/opt/harbor/rewardkit/run.sh:ro
+      - grading-evidence:/tmp/grading
+
+  app:
+    image: 616580903603.dkr.ecr.ap-south-1.amazonaws.com/srl/superover-googly/multi_rl_tax_practitioner_27/main:latest
+    platform: linux/amd64
+
+  evidence:
+    image: curlimages/curl:8.9.1
+    # curlimages/curl runs as uid 100; the grading-evidence volume is
+    # root-owned, so the shim needs root to mkdir + write initial_state.
+    user: root
+    volumes:
+      - grading-evidence:/tmp/grading
+    command: ["sh", "-c", "mkdir -p /tmp/grading/apps/multi-client-ca-persona; i=0; until curl -sf http://app/api/health -o /dev/null || curl -sf http://app/health -o /dev/null || curl -sf http://app/api/state -o /dev/null; do i=$$((i+1)); [ $$i -gt 150 ] && exit 1; sleep 2; done; curl -sfS 'http://app/api/state.db?apps=adobe_acrobat,ms_excel' -o /tmp/grading/apps/multi-client-ca-persona/initial_state.db || curl -sfS 'http://app/api/v2/state?apps=adobe_acrobat,ms_excel' -o /tmp/grading/apps/multi-client-ca-persona/initial_state.json || curl -sfS 'http://app/api/state?apps=adobe_acrobat,ms_excel' -o /tmp/grading/apps/multi-client-ca-persona/initial_state.json; sleep infinity"]
+
+volumes:
+  grading-evidence:

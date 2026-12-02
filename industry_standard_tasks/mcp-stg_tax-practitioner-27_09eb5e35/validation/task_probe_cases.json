@@ -1,0 +1,273 @@
+[
+  {
+    "display_id": "T01",
+    "task_id": "tax-practitioner-27-d3ffc1c7-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Kryixbea"
+    }
+  },
+  {
+    "display_id": "T02",
+    "task_id": "tax-practitioner-27-16667cb9-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T03",
+    "task_id": "tax-practitioner-27-624c3a92-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T04",
+    "task_id": "tax-practitioner-27-2011069b-v6f",
+    "app": "acrobat",
+    "tool": "get_pdf_text",
+    "arguments": {
+      "file_id": "fcfa9d0b-3923-59ff-864d-b0d462da3013"
+    }
+  },
+  {
+    "display_id": "T05",
+    "task_id": "tax-practitioner-27-8bf0e5b7-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Synovapolova"
+    }
+  },
+  {
+    "display_id": "T06",
+    "task_id": "tax-practitioner-27-d7f07f46-v6f",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "25"
+    }
+  },
+  {
+    "display_id": "T07",
+    "task_id": "tax-practitioner-27-5b8f9beb-v6c",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "45"
+    }
+  },
+  {
+    "display_id": "T08",
+    "task_id": "tax-practitioner-27-f243ea78-v6f",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "Proposal_HELENTWREN_US Winding Up"
+    }
+  },
+  {
+    "display_id": "T09",
+    "task_id": "tax-practitioner-27-1107bc17-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Astisvan"
+    }
+  },
+  {
+    "display_id": "T10",
+    "task_id": "tax-practitioner-27-d9800762-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Zoremi"
+    }
+  },
+  {
+    "display_id": "T11",
+    "task_id": "tax-practitioner-27-670db825-v6c",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Vexovazen"
+    }
+  },
+  {
+    "display_id": "T12",
+    "task_id": "tax-practitioner-27-3df21e7e-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T13",
+    "task_id": "tax-practitioner-27-6e7f1d55-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Riripusefl"
+    }
+  },
+  {
+    "display_id": "T14",
+    "task_id": "tax-practitioner-27-a1ec02be-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Cryopathver"
+    }
+  },
+  {
+    "display_id": "T15",
+    "task_id": "tax-practitioner-27-91a8ad48-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Kryancevan"
+    }
+  },
+  {
+    "display_id": "T16",
+    "task_id": "tax-practitioner-27-75e546f6-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T17",
+    "task_id": "tax-practitioner-27-79754928-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Kryixbea"
+    }
+  },
+  {
+    "display_id": "T18",
+    "task_id": "tax-practitioner-27-a5be9043-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "detail": "full",
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T19",
+    "task_id": "tax-practitioner-27-f4d32dd8-v6c",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T20",
+    "task_id": "tax-practitioner-27-4f848efb-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T21",
+    "task_id": "tax-practitioner-27-f2ec9c44-v6f",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T22",
+    "task_id": "tax-practitioner-27-7c2571c4-v6c",
+    "app": "acrobat",
+    "tool": "get_pdf_text",
+    "arguments": {
+      "file_id": "d8fde71d-e2ab-5897-9feb-d46fa3f7609b"
+    }
+  },
+  {
+    "display_id": "T23",
+    "task_id": "tax-practitioner-27-f72069e7-v6c",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "Project Brinovex - Tax Diligence Agenda - 09.02.2026 (with comments)"
+    }
+  },
+  {
+    "display_id": "T24",
+    "task_id": "tax-practitioner-27-daa0e381-v6c",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Kryixbea"
+    }
+  },
+  {
+    "display_id": "T25",
+    "task_id": "tax-practitioner-27-3976222a-v6c",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "131"
+    }
+  },
+  {
+    "display_id": "T26",
+    "task_id": "tax-practitioner-27-09eb5e35-v6c",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Brightarnexix"
+    }
+  },
+  {
+    "display_id": "T27",
+    "task_id": "tax-practitioner-27-d8b6129a-v6f",
+    "app": "acrobat",
+    "tool": "get_pdf_text",
+    "arguments": {
+      "file_id": "b8fe17eb-08a7-5fe0-a1b1-685e74eafe38"
+    }
+  },
+  {
+    "display_id": "T28",
+    "task_id": "tax-practitioner-27-21088837-v6c",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "78"
+    }
+  },
+  {
+    "display_id": "T29",
+    "task_id": "tax-practitioner-27-1d6957f3-v6f",
+    "app": "word",
+    "tool": "get_document_text",
+    "arguments": {
+      "filename": "125"
+    }
+  },
+  {
+    "display_id": "T30",
+    "task_id": "tax-practitioner-27-fdaa8003-v6c",
+    "app": "outlook",
+    "tool": "search_messages",
+    "arguments": {
+      "query": "Traxel"
+    }
+  }
+]

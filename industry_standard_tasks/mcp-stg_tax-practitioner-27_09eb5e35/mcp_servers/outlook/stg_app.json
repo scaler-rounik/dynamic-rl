@@ -1,0 +1,19 @@
+{
+  "slug": "outlook",
+  "argv": [
+    "-m",
+    "outlook_mcp.server",
+    "--transport",
+    "streamable-http",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "{port}"
+  ],
+  "backend_env": {
+    "RL_ENV_CURRENT_DATE": "2026-09-30T23:59:59Z",
+    "RL_ENV_DISPLAY_TZ": "Asia/Kolkata",
+    "RUNTIME_CONFIG_PATH": "/app/combined/runtime-config/outlook.yaml",
+    "RL_ENV_CONFIG_PATH": "/app/combined/runtime-config/outlook.yaml"
+  }
+}

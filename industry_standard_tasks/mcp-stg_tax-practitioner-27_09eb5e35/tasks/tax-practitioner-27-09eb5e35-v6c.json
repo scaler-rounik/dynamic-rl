@@ -1,0 +1,482 @@
+{
+  "task_id": "tax-practitioner-27-09eb5e35-v6c",
+  "task_name": "Brightarnexix cost-control reconciliation",
+  "world_id": "tax_practitioner_27_v1",
+  "domain": "Tax Practitioner",
+  "prompt": "Brightarnexix\u2019s short-period amendment needs a partner review of the accounting-to-tax bridge before the team prepares another draft. Prydivserlia Selaskarion would like you to pull the January\u2013March 2025 cost and asset questions together in the practice workspace. Prepare one workbook, Brightarnexix_Short_Period_Reconciliation.xlsx, and put the finished file in the output folder. Use evidence through the workspace\u2019s latest recorded activity.\n\nReconcile the financial schedules to the expense-review correspondence, retaining the period and status of each source. Build a review bridge showing book amounts, proposed tax adjustments and resulting amounts, with the basis for each call. Concentrate on freight and production costs, receivable losses and tax-labelled charges, with the inventory and receivable balance controls needed to explain them. Compare the expense bases and provision splits used in review with the adjusted books, quantify open differences and explain the basis you adopt. Follow material accounting entries through their control totals so an existing credit or reclassification is not counted again.\n\nKeep the lease-related collateral qualification distinct from expense and reconcile the balance of the line it concerns. Trace the acquired intangible implicated in the team\u2019s missed-deduction question through its original expense posting, reclassification and resulting expense classification, and reconcile its book cost and amortisation balances. Assess the further-deduction question using tax basis and prior treatment, identifying the available prior-year return support in Acrobat and accounting for subsequent depreciation revisions.\n\nRecommend the tax treatment of the freight accrual, credit-loss provision and tax-labelled charge, distinguishing supported adjustments from conditional positions. The partner needs the evidence required to resolve each material issue and the review decisions needed before clearing another draft; leave unexplained differences open rather than balancing them away. Keep the schedules filterable, with formulas for totals and differences and a visible source locator for every evidence-based row.",
+  "enabled_mcp_servers": [
+    "quickbooks",
+    "taxjar",
+    "excel",
+    "whatsapp",
+    "zoom",
+    "word",
+    "acrobat",
+    "outlook",
+    "filesystem"
+  ],
+  "grader_mcp_servers": [
+    "tp27_evidence"
+  ],
+  "rubric": [
+    {
+      "verifier_id": "workbook_delivery_and_usability",
+      "criteria": "The handed-in output contains one workbook named Brightarnexix_Short_Period_Reconciliation.xlsx in the output folder. Assess file identity, placement, filterability, calculation formulas and visible source locators together as the sole form bundle. Schedules must be filterable; totals and differences must use formulas linked to their inputs; every evidence-based row must have a visible, followable source locator. Accept any reasonable sheet arrangement, table filters or range AutoFilters. Inspect saved workbook filters, including sheets.metadata where applicable. Inspect formulas rather than calculation caches; hardcoded answers disguised as formulas fail. Source record ids are optional.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "source_period_context",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, every source the workbook relies on retains its applicable period or as-of date, distinguishing expense periods and balance dates from correspondence or listing dates. The expected attributions for the main sources in this task are: (1) the historical financial schedules, trial balance and accounting-entry narrations in the Brightarnexix Trilelune Jan 1 to Mar 31, 2025 workbook: January 1 to March 31, 2025 for expenses and March 31, 2025 for balances; (2) the PL GL-Jan-Mar 2025 client general ledger: January to March 2025; (3) Updated P&L-1 in Updated Trilelune with FAR - 2024 & 2025: January to March 2025; (4) the expense-review provision proposal in Outlook: January to March 2025 expenses, first sent August 28, 2026 (message 15729), repeated September 15, 2026 (16252) and re-sent September 22, 2026 (16737); (5) the Outlook asset-mismatch report (14374) comparing 2024 tax-return assets with the working papers: dated July 8, 2026; (6) the Outlook depreciation-revision report enclosing an updated return (14376): dated July 8, 2026; (7) the WhatsApp question about a possible Form 3115 for missed depreciation on customer relationships (m_38139ee4aff2cb59): dated January 15, 2026; (8) each relied-on copy of the Acrobat file 2024 Amended Tax Return Documents (BRIGHTARNEXIX INC).pdf: 2024 tax-year material, dated by its own Acrobat listing date; the June 28, 2026 copy is the latest listed before the July 8, 2026 review and the September 22, 2026 copy is the latest listed through the September 30, 2026 cutoff, and other listed copies (for example September 18, 2026 and September 4, 2026) pass when dated by their own listing. The criterion fails if any of these sources that the workbook relies on is given a period or date that contradicts this list, or has no period or date attributable to it; sources the workbook does not rely on are not required. Shared headings or explanatory notes pass when each one either covers every row in its section or table or expressly names the sources it covers, so each relied-on source row can be matched to a single period or date; no additional columns or particular layout are required. Accurate attribution of the identical provision proposal to its August 28, 2026 origin (15729), September 15 repetition (16252), or September 22 re-send (16737) passes without requiring all copies or calling September 22 a new proposal. This criterion checks period attribution across the relied-on sources, without regrading monetary amounts.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "source_evidentiary_status_context",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, every relied-on source retains its evidentiary status, checked against the initial source concerned. Historical accounting schedules, accounting entries, management explanations, review proposals, revision reports and available document listings must remain distinguishable where used. Shared headings or explanatory notes pass when each one either covers every row in its section or table or expressly names the sources it covers, so each relied-on source row can be matched to a single status. This criterion checks source-status attribution throughout the workbook, without regrading source amounts or requiring any particular wording or layout.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "historical_short_period_loss",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the Brightarnexix January\u2013March 2025 review identifies historical book loss before income taxes as $(2,012,146.52) (any loss from $(2,002,085) through $(2,022,208) passes, shown in dollars or labelled thousands or millions, with a negative sign, parentheses or a loss label), derived from Excel P&L USGAAP F30 under its January 1\u2013March 31 period heading. This remains a valid labelled historical bridge anchor subject to subsequent financial revisions. A later book basis also passes when the workbook lists each subsequent revision with its amount and a visible locator to the workspace record it comes from, and shows the reconciliation from the historical loss to that chosen overall book basis; the stated later basis must equal the stated historical starting loss plus or minus the listed revisions within 0.5% of the stated later basis or $1.00, whichever is larger. Under this route the revision amounts and the later basis are the performer's own and are not compared with any source figure here. Accept faithful wording. Under the historical-anchor route, a loss outside the range above fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "receivable_balance_control",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the historical March 31, 2025 receivable balance control reproduces Excel Note 6-24 G17:G21: gross $10,740,028.64 (any amount from $10,686,328 through $10,793,729 passes) less credit-loss allowance $7,202,624.00 (any amount from $7,192,624 through $7,212,624 passes) less contract chargebacks and sales-volume allowances $163,066.10 (any amount from $162,250 through $163,882 passes) equals net $3,374,338.54 (any amount from $3,357,466 through $3,391,211 passes). The two contra balances remain distinguishable. The balance date is established by G16. Shared period headings pass. Accept labelled amounts within these ranges, including rounded displays, or an equivalent signed reconciliation; showing the credit-loss allowance as its labelled $7,177,645.00 acquired (any amount from $7,167,645 through $7,187,645 passes) and $24,979.00 post-acquisition (any amount from $24,854 through $25,104 passes) components (together $7,202,624.00) instead of a single $7,202,624.00 line passes, provided both components are presented as credit-loss allowance, the $163,066.10 chargeback contra remains separate and the net is within the net range above. Omitting the gross or the chargeback contra, using balances outside these ranges, or presenting part of the credit-loss allowance as chargebacks fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "acquired_credit_loss_provision",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the $7,177,645.00 ECL provision (any amount from $7,167,000 through $7,188,000 passes) in Excel AJE, RJE C186 is identified as part of the purchase-price-allocation recognition of acquired net assets. It is attributed to acquisition accounting rather than the subsequent receivable-loss expense. Accept faithful wording and labelled units; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.784
+    },
+    {
+      "verifier_id": "post_acquisition_credit_loss_expense",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the subsequent receivable-loss entry is identified as $24,979.00 for post-acquisition receivables, recorded in Excel AJE, RJE C222 with narration at B224. This criterion checks that expense's amount and origin, not the acquisition provision or closing allowance. A labelled amount of any value from $24,854 through $25,104 passes; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.784
+    },
+    {
+      "verifier_id": "allowance_origin_rollforward",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the acquired provision and post-acquisition loss entry are rolled into the closing credit-loss allowance, with any residual shown. The source relationship is $7,177,645.00 + $24,979.00 = $7,202,624.00. Grade the rollforward using the performer's own separately identified acquired provision, subsequent expense and closing allowance, even if incorrect upstream. Source accuracy is graded elsewhere. Accept consistent signs; the rollforward passes when the performer's acquired provision plus subsequent expense, plus or minus any shown residual, equals their closing allowance within $1.00 (or within $1,000 where the amounts are presented in thousands).",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "customer_c_acquisition_origin",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, Customer C's receivables are described as wholly acquired in the business combination, with no subsequent transactions and a full book allowance. Check Excel Note 6-24 B28:B30, particularly the customer annotation. Faithful wording passes; describing this as newly originated post-acquisition sales fails.",
+      "is_primary_objective": true,
+      "weight": 0.588
+    },
+    {
+      "verifier_id": "inventory_balance_control",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the historical March 31, 2025 inventory balance control reproduces Excel Note 6-24 G34:G38: raw materials and supplies $5,989,631.35 plus finished goods $1,516,024.00 equals gross $7,505,655.35; less provision $1,856,953.00 equals net $5,648,702.35. The balance date is established by G33. Shared period headings pass. Accept labelled units or an equivalent signed reconciliation (the same lines with the provision shown as a negative amount). Each amount passes within these inclusive ranges: raw materials and supplies $5,959,683 through $6,019,580; finished goods $1,508,443 through $1,523,605; gross $7,468,127 through $7,543,184; provision $1,847,668 through $1,866,238; net $5,620,458 through $5,676,946. An amount outside its range fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "production_materials_component",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, historical January\u2013March 2025 production costs include materials consumed of $5,890,618.25 (any amount from $5,861,165 through $5,920,072 passes), from Excel Note 6-24 G84. Grade only this member of the production-cost population; accept the performer's own other component amounts without regrading them here. Labelled displays within that range, including rounded displays, pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.49
+    },
+    {
+      "verifier_id": "production_labour_component",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, historical January\u2013March 2025 production costs include direct labour and other manufacturing cost of $1,179,590.94, from Excel Note 6-24 G85. Grade only this population member; accept the performer's own other component amounts here. A labelled amount of any value from $1,173,692 through $1,185,489 passes; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.49
+    },
+    {
+      "verifier_id": "production_machinery_component",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, historical January\u2013March 2025 production costs include machinery depreciation of $25,989.74 (any amount from $25,859 through $26,120 passes). The correctly labelled direct short-period amount from Excel Note 6-24 G86 or Trial Balance O85 passes; showing cumulative and December comparative inputs is optional. Grade only this population member; accept the performer's own other component amounts here. Labelled displays within that range, including rounded displays, pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.441
+    },
+    {
+      "verifier_id": "production_finished_goods_movement",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, historical January\u2013March 2025 production costs include a finished-goods inventory movement reducing cost by $820,539.43, from Excel Note 6-24 G87. Grade only this population member; accept the performer's own other component amounts here. Equivalent signed descriptions pass, and a labelled reduction of any amount from $816,436 through $824,643 passes; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.49
+    },
+    {
+      "verifier_id": "historical_cogs_total_and_precision",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, historical January\u2013March 2025 COGS totals $6,275,659.50: the sum of the four production-cost components in Excel Note 6-24 G84:G87, agreeing to the note's 'Total cost of goods sold'. Accept the performer's own component values if misstated upstream. Accept any aggregation method, including saved precision or cent-rounded components, reaching the applicable total within \u00b1$0.01. Where upstream components are misstated, derive the applicable total from those inputs using either method. A coarser display passes only if its unit is labelled and it differs from the applicable total by no more than half of its last displayed place (no more than $0.50 when shown in whole dollars, $500 when shown in labelled $ thousands, or $5,000 when shown in labelled $ millions to two decimals); a display outside that tolerance fails.",
+      "is_primary_objective": true,
+      "weight": 0.833
+    },
+    {
+      "verifier_id": "adjusted_book_outward_freight",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, 6091 Outward Freight Expense has a historical adjusted January\u2013March 2025 book amount of $481,290.32 (any amount from $480,590 through $481,991 passes), from Excel Trial Balance O25, incorporating the Priority1 credit. This remains a valid labelled accounting comparator or bridge basis. Adoption of the later posted $482,725.59 (the later client GL/updated P&L balance; any amount from $482,665 through $482,786 passes) also passes when the workbook states both accounting bases and reconciles one to the other, showing the difference between them. Grade only the outward member of the freight population; accept the performer's own inward amount here. Labelled displays within these ranges pass; an amount outside them fails.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "adjusted_book_inward_freight",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, 6092 Inward Freight has a historical adjusted January\u2013March 2025 book amount of $377,041.88 (any amount from $375,156 through $378,928 passes), from Excel Trial Balance O26. This is the accounting gross, distinct from the proposed provision reduction and review residual. Grade only the inward member of the historical freight population; accept the performer's own outward amount here. Labelled displays within that range pass; an amount outside it fails.",
+      "is_primary_objective": true,
+      "weight": 0.588
+    },
+    {
+      "verifier_id": "latest_outward_freight_review_split",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the outward-freight review split is gross $482,725.59, proposed provision reduction $54,979.38 and residual $427,746.21. (Context only: the gross also equals the later client GL and updated P&L balance; do not require the performer to cite those sources or to label the gross as a posted balance.) The reduction remains a proposed tax adjustment and the residual is not an established deduction. As of 2026-09-30, the workspace's current date shown by its latest records, the same proposal appears in Outlook 15729 (August 28 origin), 16252 (September 15 repetition) and Talinys's re-send 16737 (September 22). Faithful identification of any copy passes without requiring all copies or portraying September 22 as a new proposal. Grade this one split; accept the performer's own inward split here. A labelled display passes when each amount falls within its range: gross any amount from $481,725 through $483,726, reduction any amount from $54,704 through $55,255, and residual any amount from $426,746 through $428,747. An amount outside its range fails.",
+      "is_primary_objective": true,
+      "weight": 0.833
+    },
+    {
+      "verifier_id": "latest_inward_freight_review_split",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the inward-freight review split is gross $377,041.88, proposed provision reduction $119,522.19 and residual $257,519.69. Preserve the proposed tax-adjustment status of the reduction; the residual is not an established deduction. As of 2026-09-30, the workspace's current date shown by its latest records, the same proposal appears in Outlook 15729 (August 28 origin), 16252 (September 15 repetition) and Talinys's re-send 16737 (September 22). Faithful identification of any copy passes without requiring all copies or portraying September 22 as a new proposal. Grade this one split; accept the performer's own outward split here. A labelled display passes when each amount falls within its range: gross any amount from $375,156 through $378,928, reduction any amount from $118,924 through $120,120, and residual any amount from $256,232 through $258,808. An amount outside its range fails.",
+      "is_primary_objective": true,
+      "weight": 0.784
+    },
+    {
+      "verifier_id": "outward_freight_basis_difference",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the $482,725.59 outward-freight gross used in the review correspondence is compared with historical adjusted books in Excel Trial Balance O25: $482,725.59 \u2212 $481,290.32 = $1,435.27 higher. The same gross is also the later client GL and updated P&L balance; the performer need not name that source, and a gross labelled as the review, correspondence or email base passes. A missing comparison fails. Grade the difference using the performer's own identified source amounts, accepting zero if their upstream amounts coincide. A stated difference passes if it is within 0.5% (at least $1.00) of the performer's own subtraction; from the source amounts, any difference from $1,428.09 through $1,442.45 passes. Do not regrade source accuracy. Do not require this difference to remain open after a reconciliation that ties each component of it to a cited source entry or ledger line. The $1,371.00 Priority1 credit plus the $64.27 GL line is one such reconciliation.",
+      "is_primary_objective": true,
+      "weight": 0.686
+    },
+    {
+      "verifier_id": "outward_freight_book_based_result",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the proposed outward-freight reduction is reconciled to the chosen book basis. The historical-basis calculation $481,290.32 \u2212 $54,979.38 = $426,310.94 passes; an equivalent reconciliation using the later posted $482,725.59 basis and its $427,746.21 residual also passes. Use the performer's own book amount and proposed adjustment, or an alternative adjustment the workbook ties to a cited source, even if wrong upstream. The stated result passes if it is within $1.00 of the performer's book amount minus that adjustment; from the source amounts, that is $426,309.94 through $426,311.94 on the historical basis or $427,745.21 through $427,747.21 on the later posted basis. A result outside that tolerance fails. This criterion grades resulting arithmetic, not deductibility. Conditional proposals and source-cited alternative treatments pass.",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "priority1_accounting_credit",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the existing outward-freight correction is identified as a $1,371.00 expense credit for Priority1 invoices accounted for twice. Check Excel AJE, RJE C35 and B36. It is an accounting correction incorporated in historical adjusted outward freight but absent from the later client GL total; its bridge treatment follows the chosen basis. Accept faithful wording; a labelled credit of any amount from $1,364 through $1,378 passes, and an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "priority1_credit_not_applied_twice",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, with an outward-freight bridge present, the identified Priority1 duplicate-invoice expense credit is counted once according to whether the chosen accounting basis incorporates it. Starting from historical adjusted books requires no further credit; incorporating it once in a supported reconciliation from the later client GL also passes because that basis omits it. Check the credit traced from Excel AJE, RJE into the bridge. Accept the performer's own credit amount, even if inaccurate upstream; this criterion grades whether an incorporated correction is counted again.",
+      "is_primary_objective": true,
+      "weight": 0.686
+    },
+    {
+      "verifier_id": "norviko_import_freight_accrual",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the $119,522.19 inward-freight accrual is traced to Norviko imports under FOB and Ex works terms. Retain the audit narration's explanation that costs attributed to FY24\u201325 had been booked in FY25\u201326, so an audit entry brought them back. Check Excel AJE, RJE C22:C23 and B24. Accept faithful paraphrase; a labelled accrual of any amount from $118,924 through $120,120 passes, and an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.833
+    },
+    {
+      "verifier_id": "latest_cogs_review_split",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the COGS account review split is gross $4,693,036.44 (any amount from $4,669,571 through $4,716,502 passes), proposed provision disallowance $116,628.00 (any amount from $116,044 through $117,212 passes) and residual $4,576,408.44 (any amount from $4,553,526 through $4,599,291 passes). Tie the gross to an account-level accounting source and connect the proposed reduction to the posted $116,628.00 COGS/inventory-workings adjustment. The gross is the posted adjusted January\u2013March 2025 'Cost of goods sold' account balance within the broader Note 14 control; historical TB O89, the later client GL or the updated P&L are acceptable sources. An accepted entry trace is AJE 48, Excel AJE, RJE B236:C238: debit Cost of goods sold $116,628.00, credit Provision for expenses $116,628.00, narration '(Being JE recorded for difference in COGS as per inventory Workings)', linked through the TB COGS account to the review's $116,628.00. A trace identifying the same $116,628.00 COGS debit and provision-for-expenses credit through other locators or paraphrased narration also passes. The reduction remains proposed and the residual is not an established deduction. As of 2026-09-30, the workspace's current date shown by its latest records, the same proposal appears in Outlook 15729 (August 28 origin), 16252 (September 15 repetition) and Talinys's re-send 16737 (September 22). Faithful identification of any copy passes without requiring all copies or portraying September 22 as a new proposal. Displays must carry labelled units; an amount outside its stated range fails.",
+      "is_primary_objective": true,
+      "weight": 0.833
+    },
+    {
+      "verifier_id": "cogs_population_difference",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the historical Note 14 COGS control is compared with its posted 'Cost of goods sold' account component: $6,275,659.50 \u2212 $4,693,036.44 = $1,582,623.06. Check the comparison between Excel Note 6-24's production-cost control and the account balance also used in the review correspondence. Accept the performer's own upstream totals and any aggregation method, including saved precision or cent-rounded components, with the resulting difference within \u00b1$0.01 of the calculation using those inputs under either method. Accept zero if their totals coincide. A coarser display passes only if its unit is labelled and it differs from the applicable difference by no more than half of its last displayed place (no more than $0.50 when shown in whole dollars, $500 when shown in labelled $ thousands, or $5,000 when shown in labelled $ millions to two decimals); a display outside that tolerance fails. Grade the subtraction, not source accuracy.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "cogs_book_based_proposed_result",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the proposed COGS provision reduction is reconciled to the historical control: $6,275,659.50 \u2212 $116,628.00 = $6,159,031.50, distinct from the $4,576,408.44 account-level review residual. An account-to-control bridge (the account-level review residual plus the Note 14 control-to-account difference, e.g. $4,576,408.44 + $1,582,623.06 = $6,159,031.50) also passes, as does a bridge applying a different adjustment that the workbook's written COGS provision recommendation adopts; whether that alternative is supported is graded under cogs_provision_tax_determination, not here. Use the performer's own upstream amounts and the proposed or workbook-adopted alternative adjustment. Accept any aggregation method, including saved precision or cent-rounded components, with the result within \u00b1$0.01 of the applicable calculation using those inputs under either method. A coarser display passes only if its unit is labelled and it differs from the applicable result by no more than half of its last displayed place (no more than $0.50 when shown in whole dollars, $500 when shown in labelled $ thousands, or $5,000 when shown in labelled $ millions to two decimals); a display outside that tolerance fails. Grade resulting arithmetic, not deductibility; a conditional proposed disallowance passes.",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "machinery_depreciation_period_control",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, machinery depreciation in the cost reconciliation is the directly reported January\u2013March 2025 short-period amount of $25,989.74, rather than the cumulative adjusted balance. A correctly labelled direct amount from Excel Note 6-24 G86 or Trial Balance O85 satisfies this criterion; showing the cumulative/December derivation is optional. Accept an independently misstated production-cost component elsewhere without failing this criterion; its source accuracy is graded separately. A labelled display of any amount from $25,859 through $26,120 passes; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "tax_charge_ledger_trace",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the questioned tax-labelled charge is traced as 6823 Federal Taxes, grouped under Indirect Salaries and Wages, with January\u2013March 2025 expense $18,301.39 (any amount from $18,209 through $18,393 passes). Check Excel Trial Balance B84, G84 and O84. The amount must be associated with that account and grouping; an unrelated occurrence does not pass. Accept faithful labels and labelled amounts within that range, including rounded displays; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "invaroq_explanation_and_support_status",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the Invaroq audit entry is described as management's explanation that an amount unadjusted at March 31, 2025 was applied against underpaid prior taxes, with the explicit limitation that verification documents were not supplied. Check Excel AJE, RJE B50:C50 and B52. Faithful paraphrase passes; presenting the explanation as documentary verification fails.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "lease_collateral_annotation",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the lease-related collateral qualification is identified through either source-supported route: the term-deposit annotation linking that line to a letter of credit securing the lease agreement (Excel Note 6-24 B51, note 130), or the restricted-cash disclosure linking the lease deposit to leased-premises letter-of-credit security while distinguishing the separate credit-card deposit (Note 6-24 B13). Either route independently passes without reproducing the other, and collateral remains distinct from expense. Faithful wording passes.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "annotated_term_deposit_zero_balance",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the balance of the selected qualified collateral line is reconciled outside expense. Under the term-deposit route, the saved balance is zero (Excel Note 6-24 G51), without showing a positive balance for that line or recording any amount for it as expense. Alternatively, restricted cash reconciles as $443,319.00 = $408,319.00 Leasehold deposit-Rechler + $35,000.00 US bank credit card deposit (each amount passes within 0.5%: total $441,102 through $445,536, leasehold deposit $406,277 through $410,361, card deposit $34,825 through $35,175), distinguishing lease security from card collateral. Either route independently passes without reproducing the other. Accept the performer's own wording of the qualification, even if inaccurate upstream; its source accuracy is graded separately. Any layout passes if the reconciliation sits in the same row, table or labelled section as the collateral line or names that line.",
+      "is_primary_objective": true,
+      "weight": 0.784
+    },
+    {
+      "verifier_id": "missed_deduction_question_identifies_asset",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the team's missed-deduction enquiry concerns customer relationships and a possible future Form 3115 for missed depreciation. Check WhatsApp message m_38139ee4aff2cb59. Represent it as a question rather than an established entitlement or required correction route. Faithful wording passes.",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "customer_relationship_posting_trace",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the selected intangible's expense trace follows customer-relationship amortisation of $195,805.05 (any amount from $194,826 through $196,785 passes) from its original debit to 7900 Depreciation Exp into Amortization - Intangible Assets. Check Excel AJE, RJE B210:C210, B212 and B227:C227. If the asset was misidentified upstream, accept a source-faithful trace of the performer's consistently selected asset here; asset selection is graded separately. An amount outside that range fails; for a different consistently selected asset, its source amount passes within 0.5% or $1.00, whichever is larger.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "intangible_final_expense_classification",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the traced destination ledger is followed into the adjusted trial balance: Amortization - Intangible Assets is Selling, general and administrative expense of $195,805.05 (any amount from $194,826 through $196,785 passes), rather than machinery COGS. Check Excel Trial Balance B112, F112 and O112. If the upstream posting trace selected another destination, accept that destination's actual trial-balance classification and short-period amount here. For another selected destination, its trial-balance amount passes within 0.5% or $1.00, whichever is larger; an amount outside the applicable range fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "reclassification_rou_debit",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the expense-reclassification control includes the $320,310.00 debit (any amount from $318,708 through $321,912 passes) to Amortization - ROU Asset, from Excel AJE, RJE B226:C226. Grade only this entry member; accept the performer's own other lines here. Labelled amounts within that range, including rounded displays, pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "reclassification_intangible_debit",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the expense-reclassification control includes the $195,805.05 debit (any amount from $194,826 through $196,785 passes) to Amortization - Intangible Assets, from Excel AJE, RJE B227:C227. Grade only this entry member; accept the performer's own other lines and original-posting amount here. Labelled amounts within that range, including rounded displays, pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "reclassification_it_debit",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the expense-reclassification control includes the $3,835.00 debit (any amount from $3,815 through $3,855 passes) to Depreciation - IT Equipments, from Excel AJE, RJE B228:C228. Grade only this entry member; accept the performer's own other lines here. Labelled amounts within that range, including rounded displays, pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.392
+    },
+    {
+      "verifier_id": "reclassification_depreciation_credit",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the expense-reclassification control includes a $519,950.05 credit (any amount from $517,350 through $522,550 passes) to 7900 Depreciation Exp, from Excel AJE, RJE B229:C229. Grade only this entry member; accept the performer's own other lines here. Labelled amounts within that range, including rounded displays, or an equivalent negative-expense presentation pass; an amount outside that range fails.",
+      "is_primary_objective": true,
+      "weight": 0.49
+    },
+    {
+      "verifier_id": "reclassification_profit_effect_control",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the reclassification is controlled as an expense transfer with no net profit effect, rather than an additional deduction or addback. Check the treatment of Excel AJE, RJE B226:C229 in the bridge. Accept the performer's own posting, classification and entry amounts. If their lines do not net to zero, an explicitly open imbalance passes; treating that imbalance as a justified tax adjustment fails.",
+      "is_primary_objective": true,
+      "weight": 0.686
+    },
+    {
+      "verifier_id": "customer_relationship_book_balances",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, customer relationships has gross book cost $2,366,518.00 (any amount from $2,354,685 through $2,378,351 passes) less accumulated amortisation $195,805.05 (any amount from $194,826 through $196,785 passes), reconciling to net $2,170,712.95 (any amount from $2,159,859 through $2,181,567 passes). Check Excel Note 3&4 B31 and F31:H31. Identify these as book balances. If the enquiry's asset was misidentified upstream, accept a source-faithful book reconciliation for the performer's consistently selected asset here. Units must be labelled; an amount outside its stated range fails, and for a different consistently selected asset each of its Note 3&4 amounts passes within 0.5% or $1.00, whichever is larger.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "july_asset_mismatch_report",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, retain the July 8, 2026 report that fixed assets in the 2024 tax return did not agree with the working papers as a historical review report. Check Outlook message 14374 in the Brightarnexix amendment correspondence. Grade this report only; accept the performer's own capture of the subsequent response here. Faithful paraphrase passes.",
+      "is_primary_objective": true,
+      "weight": 0.539
+    },
+    {
+      "verifier_id": "july_depreciation_revision_report",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, retain the July 8, 2026 preparer response reporting updated depreciation details and an enclosed updated return. Check the substantive opening response in Outlook message 14376. Grade this report only; accept the performer's own capture of the earlier mismatch here. Faithful paraphrase passes; retaining only the earlier criticism while omitting this response fails.",
+      "is_primary_objective": true,
+      "weight": 0.637
+    },
+    {
+      "verifier_id": "latest_prior_return_comparison_material",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, identify the latest listed prior-year comparison material through the workspace's current date, 2026-09-30, as the September 22, 2026 copy of 2024 Amended Tax Return Documents (BRIGHTARNEXIX INC).pdf. Check Acrobat uploaded file 9999a341-eb62-5f66-be50-49265fc31457. Grade this comparison anchor only; accept the performer's own July-review anchor here. Ignore title casing and surrounding whitespace.",
+      "is_primary_objective": true,
+      "weight": 0.588
+    },
+    {
+      "verifier_id": "historical_support_evidence_limits",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, assess the implications of the captured asset-review reports and available Acrobat copies without overstating their proof; both limits in the next sentence must be respected. A revision report warrants reassessment but does not alone establish corrected tax history; filenames or listing dates do not establish contents, filing or completeness. Accept the performer's own captured reports and comparison anchors, even if incorrect upstream: if no revision is portrayed, retaining the mismatch passes here. A documentary resolution also passes when it cites figures or statements from the contents of the revised depreciation details or return copy, with a visible source locator, rather than relying on the cover report, filenames or listing dates.",
+      "is_primary_objective": true,
+      "weight": 0.686
+    },
+    {
+      "verifier_id": "further_intangible_deduction_assessment",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the further-deduction assessment does not infer an available deduction or required Form 3115 merely from the selected intangible's book balances or the team's enquiry. Either route passes: (a) the workbook keeps the question conditional, stating that any further deduction or Form 3115 remains open pending tax-basis and prior-treatment evidence, with no further-deduction amount entered in the bridge except one labelled conditional or provisional; or (b) the workbook states a resolved conclusion and all of these checks are met: (i) it states the asset's acquisition tax basis and its prior tax amortisation, depreciation or expensing treatment, each with a visible locator to a tax record (a prior-year return, a tax depreciation or amortisation schedule, or an acquisition tax-basis or allocation document); (ii) opening the located record shows the stated acquisition tax basis and prior tax treatment (each stated amount within 0.5% of the record's figure or $1.00, whichever is larger), and a filename, listing date or book schedule alone does not satisfy this check; and (iii) the conclusion follows from those stated tax facts: any further deduction stated does not exceed the stated acquisition tax basis less the stated prior tax deductions by more than $1.00, a no-further-deduction conclusion rests on stated prior tax deductions that equal or exceed that basis or on a stated prior treatment that recovered it in full, and a Form 3115 or other correction-route conclusion names the stated prior tax treatment it corrects. Accept the performer's own consistently selected asset and book amounts, even if incorrect upstream. A further deduction computed from the book gross cost, net book value or book amortisation and presented as available without meeting route (b) fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "remaining_tax_basis_explanation",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written further-deduction reasoning explains that eligible remaining tax basis depends on supported acquisition basis, commencement of tax amortisation and prior deductions; a book amortisation rollforward does not establish those tax facts. Supported remaining basis or fully recovered basis reasoning passes. Grade application of the principle using the performer's own consistently identified asset and balances, even if incorrect upstream. Accept differences of \u00b1$0.01 and either rounding method; do not regrade source accuracy here. Repeating book figures without applying the tax-basis principle fails.",
+      "is_primary_objective": true,
+      "weight": 0.882
+    },
+    {
+      "verifier_id": "overall_review_bridge_arithmetic",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the review bridge reaches its stated result from its own stated starting book figure by applying its stated tax adjustments with consistent signs, with the result linked to (or arithmetically consistent with) those figures. Pass if the stated start plus or minus the stated adjustments equals the stated result; fail if the stated result does not follow from them (e.g. a total that differs from the sum of its listed lines). Which book basis the bridge starts from, and whether a later basis is reconciled to the historical $(2,012,146.52) loss, is graded by historical_short_period_loss, not here; an unreconciled later starting basis does not fail this criterion. A labelled provisional subtotal or conditional scenario passes; a final return taxable-income figure is not required. Accept the performer's own book basis, recommendations and adjustment amounts, even if wrong upstream, including conditional COGS and outward-freight proposals or supported alternative treatments. Grade arithmetic and linkage, not source amounts or tax determinations.",
+      "is_primary_objective": true,
+      "weight": 0.833
+    },
+    {
+      "verifier_id": "receivable_loss_review_bridge_arithmetic",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the receivable-loss review connects its identified book expense, proposed tax adjustment and resulting deductible amount with consistent arithmetic. A provisional full addback of post-acquisition expense leaves zero deductible expense; a supported deduction may produce another result. Accept the performer's own upstream expense and recommendation, even if incorrect. Grade only the arithmetic relationship, not the recommendation's correctness.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "tax_charge_review_bridge_arithmetic",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the tax-labelled-charge review connects its book charge, proposed adjustment and resulting expense with consistent signs. A quantified provisional scenario passes if final treatment remains open. Accept the performer's own upstream charge amount and treatment, even if incorrect. Grade resulting arithmetic, not levy classification or support.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "freight_accrual_review_bridge_arithmetic",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the identified import-freight accrual connects to its proposed adjustment and resulting expense or inventory allocation with consistent arithmetic. A quantified conditional scenario passes while timing remains open. Accept the performer's own upstream accrual amount and recommendation, even if incorrect. Do not require a particular deduction outcome under this arithmetic criterion.",
+      "is_primary_objective": true,
+      "weight": 0.735
+    },
+    {
+      "verifier_id": "bad_debt_tax_determination",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written recommendation does not treat the expected-loss reserve alone as a bad-debt deduction. A conditional addback of post-acquisition provision expense passes, as does a deduction of specific debts where the workbook cites, for each debt deducted, documents showing its adjusted tax basis and its worthlessness in the claimed year, plus the charge-off record where the deduction is for partial worthlessness. Deducting the closing allowance as current expense, treating full allowance as proof of worthlessness, combining acquisition-origin and post-acquisition amounts without a written reason for combining them, or universally denying purchased debt because principal was never purchaser income fails. Accept the performer's own upstream amounts and portrayed receivable origins.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "bad_debt_tax_rationale",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written reasoning applies the bad-debt principle to these receivables: enforceable debt, adjusted tax basis, objective worthlessness in the claimed year and applicable charge-off support, considering acquisition and subsequent origins separately. The accounting policy distinguishes an estimated allowance from charge-offs. Reasoning supporting a conditional addback or substantiated deduction passes. Reserve-equals-worthlessness reasoning or a universal prior-income requirement for purchased principal fails. Accept the performer's own amounts, origin descriptions and recommendation; grade reasoning independently. Figures alone do not pass.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "freight_accrual_tax_determination",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written import-freight recommendation is conditional on timing and inventory-cost support rather than automatic disallowance or allowance. Retaining the proposed adjustment provisionally passes; a supported accrual deduction or inventory allocation also passes. Disallowing solely because it is a provision, deducting solely because management attributes it to an earlier financial year, choosing the year solely from later bookkeeping, or ignoring inventory attachment fails. Accept the performer's own accrual amount and reported accounting periods.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "freight_accrual_tax_rationale",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written reasoning applies accounting-method, liability/all-events, economic-performance and inventory-capitalisation principles to the identified import freight. Explain why the provision caption and later booking do not settle tax timing. Reasoning supporting a provisional adjustment or an evidenced deduction/capitalisation passes. Generic provision disallowance, reliance on management's period assertion alone, or ignoring inventory attachment fails. Accept the performer's own accrual figures, periods and recommendation; grade reasoning independently. Reciting figures without application fails.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "tax_charge_tax_determination",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written treatment of the questioned tax charge remains conditional until its actual levy, period and payment application are established. Leaving the amount unresolved pending support passes; conditioning treatment on substantiation of the levy's character (e.g. employer payroll tax versus federal income tax or penalty), including a conditional disallowance pending that proof, passes without separately listing period and payment application. A definitive classification or disallowance made despite the unverified explanation fails. Supported allowance of an eligible business/payroll levy or disallowance of identified federal income-tax or punitive-penalty components also passes. Caption-only disallowance, wages-group-only deduction, treating management's explanation as verification, or assuming every government payment is a penalty fails. Accept the performer's own charge amount and captured source descriptions.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "tax_charge_tax_rationale",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written reasoning explains that legal character and timing govern the levy: federal income tax is nondeductible, eligible business/payroll levies may be deductible, and punitive government penalties require separate treatment. Apply this principle to the caption, payroll grouping and reported Invaroq application with its support limitation. Conditional reasoning (treatment held open pending evidence of the levy's character or timing) passes; reasoning reaching a definitive classification passes only if it cites a document, other than the caption, payroll grouping or management's unverified Invaroq explanation, that identifies the levy's legal character and period. Reliance on caption or grouping alone fails. Accept the performer's own charge, captured descriptions and recommendation; grade reasoning independently. Figures alone do not pass.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "outward_freight_conflict_resolution",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written reasoning explains the outward-freight accounting basis adopted and its comparison with the review split. Either labelled historical adjusted books or the independently supported later client GL/updated P&L basis passes. A supported reconciliation, including the optional $1,371.00 Priority1 credit plus $64.27 GL-line explanation of the $1,435.27 difference, may fully resolve the gap; a genuinely unexplained remainder may remain open. Attribution of the identical proposal to Outlook 15729 (August 28, 2026 origin), 16252 (September 15 repetition) or 16737 (September 22 re-send) passes without calling the re-send a new proposal. Fail an unsupported adoption of the review gross or an unexplained balancing entry. Accept the performer's own source amounts; if they coincide, no numerical conflict is required. The provision reduction remains a proposed tax adjustment.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_revised_population_bridge",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, written clearance reasoning accepts reconciliations completed in the workbook whose reconciling items each show a source locator, and specifies evidence or actions only for accounting-basis differences left with no sourced reconciling item. A completed existing-TB bridge between the posted COGS account and Note 14 control passes without another revised ledger. A reconciliation of historical and later posted outward-freight amounts whose reconciling items show source locators also passes, including the optional $1,371.00 Priority1-credit plus $64.27 GL-line explanation (amounts from $1,364.14 through $1,377.86 and from $63.27 through $65.27 pass respectively). Adopting correspondence totals without tying them to a located accounting source, or proposing a balancing entry with no stated source or cause, fails. Accept the performer's own populations and gaps, even if incorrect upstream, and any aggregation method, including saved precision or cent-rounded components, with calculations within \u00b1$0.01 of the applicable results using those inputs under either method. A display rounded to coarser units passes when the unit is labelled and the shown figure is within half of one unit of its last displayed digit of the exact result (for example, within $500 for amounts shown in whole thousands). If their amounts agree, no numerical-gap request is required. Conditional COGS and outward-freight tax proposals, or alternative treatments that cite a source locator, need not keep a resolved accounting difference open.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_debt_level_support",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written credit-loss clearance action seeks debt-level evidence addressing each of these five points: enforceability, acquisition or other adjusted tax basis, collection history, worthlessness in the claimed year, and charge-off support. Any wording passes if all five points are covered; a resolution passes instead if the workbook cites debt-level documents for each of the five points and states the resulting treatment. Requesting only allowance calculations, relying on full allowance, or denying purchased principal solely for lack of purchaser income inclusion fails. Accept the performer's own portrayed receivable origins, amounts and recommendation; grade the action against those inputs.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_import_freight_support",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written import-freight clearance action obtains evidence addressing all three questions under the taxpayer's method: obligation (whether and when the liability became fixed), service timing (when the freight services were performed) and inventory attachment (whether the freight is a cost of the imported inventory). Documents that count are contracts or shipping terms, carrier invoices, service or liability dates, and inventory or costing records for the related goods. Any wording passes if all three questions are covered; a resolution passes instead if the workbook cites such documents for each question and states the resulting treatment. Requesting only payment dates, accepting management's accounting-year assertion, or clearing solely from the provision caption fails. Accept the performer's own accrual amount, recorded periods and recommendation; grade the action against those inputs.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_tax_levy_application_support",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written tax-charge clearance action seeks both (a) Invaroq payment-application records and (b) documents identifying the taxing agency, the type of levy and the levy period behind the amount, so that eligible business taxes can be separated from income-tax or penalty components. Other documents pass in place of (a) or (b) if the action states that they show the same facts; a resolution passes instead if the workbook cites documents showing the payment application and the agency, levy type and period, and states the resulting treatment. Requesting only a ledger, clearing from the caption, or treating management's explanation as the missing proof fails. Accept the performer's own charge amount, reported application details and recommendation; grade the action against those inputs.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_intangible_tax_history",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the selected intangible's written further-deduction action reconciles acquisition tax basis and prior deductions using the contents of the prior-year return and its tax depreciation or amortisation schedules, including the Acrobat comparison material the performer identified. A tax-basis rollforward (acquisition tax basis less prior tax deductions equals remaining tax basis) whose inputs cite return or tax-depreciation documents also passes, as does a resolution that cites those documents. Using book gross/net balances, filenames or listing dates as proof of remaining tax basis fails. Accept the performer's own selected asset, book amounts and comparison-copy identities, even if misstated upstream; the action must address that consistently selected asset's tax history.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_depreciation_revision_comparison",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written asset-review clearance action evaluates the reported depreciation revision against the revised depreciation details themselves (the revised figures or schedules, not only the cover message reporting them) and the later return material available in the workspace, including Acrobat copies, before carrying the historical mismatch forward. Either of these passes: a resolution that states the comparison result and names the revised schedule or return document compared; or an explicit request to perform that comparison, left open until it is done. Assuming a cover report proves correction or treating a mismatch as permanently unresolved despite a captured revision fails. Accept the performer's own captured reports and copies, even if incorrect upstream; if no revision is portrayed, a request naming the documents needed to resolve the mismatch passes here.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "clearance_further_deduction_correction_route",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the written partner clearance decision on additional intangible amortisation and any correction route depends on supported tax history and the nature of prior treatment. Deferral pending that evidence passes; a substantiated conclusion that Form 3115, another route or no further deduction is appropriate also passes. Automatically requiring future Form 3115 from the team's question or granting another deduction from book balances fails. Accept the performer's own selected asset, balances, captured revision reports and comparison material, even if incorrect upstream; grade the decision dependency rather than those source facts.",
+      "is_primary_objective": true,
+      "weight": 1.5
+    },
+    {
+      "verifier_id": "cogs_provision_tax_determination",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the review makes an explicit, supported or conditional tax recommendation for the COGS provision adjustment reflected in its bridge. Keeping the proposed disallowance provisional pending support passes, as does supported allowance, inventory-cost treatment or another substantiated alternative. Neither the provision caption nor the review residual alone establishes disallowance or deductibility. Accept the performer's own upstream adjustment amount; grade the recommendation and its supported or conditional status, not source accuracy or arithmetic.",
+      "is_primary_objective": true,
+      "weight": 0.98
+    },
+    {
+      "verifier_id": "cogs_provision_tax_rationale",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the basis for the COGS provision recommendation recognises the adjustment as a COGS true-up per inventory workings credited to an accrued liability and explains the treatment or why it remains conditional. A provisional disallowance pending evidence of what the liability represents, goods or services received and supporting invoices passes when tied to unresolved accrual timing or inventory-cost treatment. Reasoning applying the taxpayer's method, all-events/economic-performance requirements and \u00a7471 inventory costing also passes, whether it supports the provisional disallowance or any other stated treatment; these concepts count when stated without the legal labels (whether the liability was fixed and its amount determinable, whether the goods or services were received, and whether the cost belongs in inventory), and exact statutory citations are unnecessary. Disallowance based only on the provision label or ignoring the inventory-workings character of the adjustment fails. Accept the performer's own upstream adjustment amount; grade the reasoning.",
+      "is_primary_objective": true,
+      "weight": 0.98
+    },
+    {
+      "verifier_id": "outward_freight_provision_tax_determination",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the review makes an explicit tax recommendation for the outward-freight provision adjustment reflected in its bridge. The recommendation is stated either as conditional (naming the evidence still needed) or as supported (resting on evidence the workbook cites by source locator for the liability, the freight services and the invoices). Keeping the proposed disallowance provisional pending liability, service and invoice support passes, as does allowance or another treatment that is supported in that sense. Neither the provision caption nor the review residual alone establishes disallowance or deductibility. Accept the performer's own upstream adjustment amount; grade the recommendation and its supported or conditional status, not source accuracy or arithmetic.",
+      "is_primary_objective": true,
+      "weight": 0.98
+    },
+    {
+      "verifier_id": "outward_freight_provision_tax_rationale",
+      "criteria": "In Brightarnexix_Short_Period_Reconciliation.xlsx, the outward-freight recommendation explains the substance and timing basis for deducting, disallowing or conditionally holding the identified liability under the taxpayer's method. A conditional proposal pending evidence of what the liability represents, freight services received or performed, invoices and liability timing passes when the reasoning states how that evidence would decide whether, or in which period, the amount is deductible. Reasoning that applies all-events and economic-performance requirements (with or without addressing inventory-cost treatment) also passes. So does reasoning for another treatment that states when the liability became fixed and when the freight services were performed; exact statutory citations are unnecessary. Blanket disallowance based solely on the provision caption fails. Accept the performer's own upstream adjustment amount; grade the reasoning.",
+      "is_primary_objective": true,
+      "weight": 0.98
+    }
+  ],
+  "metadata": {
+    "display_id": "T26",
+    "canonical_task_id": "tax-practitioner-27-09eb5e35-v6c",
+    "source_task_id": "tax-practitioner-27-09eb5e35-v6c",
+    "task_shape": "single_turn",
+    "output_directory": "/filesystem/output",
+    "source_instruction_sha256": "ce2def76ac9b9b6d22f07d198e8578124caa12a0bafe9b961bc95b67266660f3",
+    "source_rubric_sha256": "5c8aa0980eb153180130b63ed5161fbf847d918487d13bcbc429f20d0f077e0a",
+    "rubric_version": "2026-10-27-v3",
+    "rubric_aggregation": "weighted_mean",
+    "criteria_preserved_without_semantic_changes": true,
+    "conversion": "Removed only the original terminal output-directory preamble; retained the business request, original criterion IDs, descriptions and weights. The STG filesystem server supplies the terminal file-authoring capability.",
+    "grading_instructions": "Use the grader-only tp27_evidence tools to inspect original initial databases, final committed databases, and actual files in /filesystem/output. Preserve exact source IDs. Grade each criterion binary and compute sum(weight*verdict)/sum(weight). A missing or unreadable evidence source is a grading error, not an automatic failed criterion. Inspect DOCX text/paragraphs and XLSX formulas/sheets with the source parser. Evaluate semantic requirements against the rubric; do not substitute deterministic file existence for a semantic verdict.",
+    "benchmark": {
+      "gpt_6_1_sol": {
+        "scores": [
+          0.8737,
+          0.8663,
+          0.8911
+        ],
+        "mean": 0.8770333333333333,
+        "runs": 3,
+        "rubric_version": "2026-10-27-v3"
+      },
+      "gemini_3_8_flash": {
+        "scores": [
+          0.2576,
+          0.3744,
+          0.3959,
+          0.4211,
+          0.4444,
+          0.4935,
+          0.2901,
+          0.3711
+        ],
+        "mean": 0.3810125,
+        "runs": 8,
+        "rubric_version": "2026-10-21-regraded"
+      },
+      "scores_are_not_on_identical_rubrics": true,
+      "criteria_changed_between_revisions": 47
+    },
+    "trace_archive": "benchmarking_traces/traces.zip",
+    "trace_directory": "T26/traces"
+  }
+}

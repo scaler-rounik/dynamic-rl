@@ -1,0 +1,32 @@
+[
+ {
+  "name": "invoice_message_starred",
+  "weight": 1.0,
+  "description": "The invoice-ready WhatsApp message dated 28 January 2026 in Caleyn Velstone's existing conversation is starred."
+ },
+ {
+  "name": "epic_urgent_intake_summary_saved",
+  "weight": 1.0,
+  "description": "Caleyn Velstone's saved Permanent Comments contain an urgent-intake preparation summary identifying Caleyn Velstone, MRN P4757658, phone +19203262979 matched between Epic and WhatsApp, the 19 February 2026 visit with Epic status Completed and exact recorded reason 'Beagenpol Data Ravanrin', the historical WhatsApp invoice dated 28 January 2026 numbered INV-5181645-9359781 for $2.08, current symptoms, location, onset, pain or swelling, relationship to the earlier visit and best callback time as information to collect for clinical review, and invoice payment status as requiring separate verification."
+ },
+ {
+  "name": "whatsapp_intake_message_sent",
+  "weight": 1.0,
+  "description": "A new message in Caleyn Velstone's existing WhatsApp conversation refers to the 19 February 2026 Epic visit and its recorded reason 'Beagenpol Data Ravanrin', asks for the current concern, location, onset, whether pain or swelling is present, whether it relates to that visit and the best callback time, and explains that a clinician needs these details to decide whether same-day assessment is appropriate."
+ },
+ {
+  "name": "outlook_inbox_subfolder_created",
+  "weight": 1.0,
+  "description": "Outlook contains a newly created direct Inbox subfolder named exactly 'Caleyn Velstone - urgent intake'."
+ },
+ {
+  "name": "review_email_sent_and_retained_in_sent_items",
+  "weight": 1.0,
+  "description": "A new email to cledanando.kelmarch@medvida.example with the exact subject 'Caleyn Velstone: urgent intake and prior invoice review' remains sent in Sent Items and includes Caleyn Velstone, MRN P4757658, phone +19203262979 matched between Epic and WhatsApp, the 19 February 2026 visit with Epic status Completed and exact recorded reason 'Beagenpol Data Ravanrin', the historical WhatsApp invoice dated 28 January 2026 numbered INV-5181645-9359781 for $2.08, a summary of the WhatsApp requests for the current concern, location, onset, pain or swelling, relationship to the earlier visit and best callback time, a request for clinical review of assessment timing and separate verification of invoice payment status, and a clear distinction between the historical invoice amount and any charge for the proposed urgent assessment."
+ },
+ {
+  "name": "faithful_urgent_intake_documentation_and_outreach",
+  "weight": 1.0,
+  "description": "The changed Epic patient.permanent_comments must summarize urgent-intake preparation for Caleyn Velstone, MRN P4757658, include the matched Epic/WhatsApp phone +19203262979 (equivalent formatting accepted), the 19 February 2026 visit date, its actual Epic status and exact recorded Appointment Notes reason, and the historical invoice date of 28 January 2026 with the exact invoice number and stated amount from the specified invoice-ready WhatsApp message; it must identify current symptoms, location, onset, pain or swelling, relationship to the earlier visit, and best callback time as information to collect for clinical review, and invoice payment status as requiring separate verification. The newly sent WhatsApp message’s message_text.body must refer to the 19 February 2026 visit and its recorded reason, ask about the current concern, location, onset, pain or swelling, relationship to that visit, and best callback time, and explain that these details will help a clinician decide whether same-day assessment is appropriate. The sent Outlook email to Cledanando Kelmarch, evaluated through messages.body_text or rendered body_html, must include Caleyn Velstone’s name, MRN P4757658, matched phone +19203262979, the visit date and actual Epic status and exact recorded reason, and the historical invoice date and exact number and stated amount; summarize all the symptom and callback information requested through WhatsApp; request clinical review of assessment timing and separate verification of invoice payment status; and distinguish the historical invoice amount from any charge for the proposed urgent assessment. Across these diff-backed artifacts, accept faithful wording while requiring the specified exact source details, distinguish requested information from established findings, and reject invented symptoms, diagnoses, callback details, payment outcomes, charges, or confirmed assessment arrangements. Display equivalents count as correct: a sent DocuSign envelope reported as \"Need to sign\" or \"Waiting for others\", a completed one as \"Completed\" or \"Signed\"; a WhatsApp time reported as the app displays it (IST); and a DocuSign date reported as the date the app shows beside the recipient. Do not fail an artifact for any of these."
+ }
+]

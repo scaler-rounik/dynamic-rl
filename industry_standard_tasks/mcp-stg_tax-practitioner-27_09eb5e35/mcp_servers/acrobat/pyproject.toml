@@ -1,0 +1,16 @@
+[project]
+name = "tp27-acrobat-mcp"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "mcp>=1.27.0,<2",
+  "httpx>=0.27.0,<1",
+  "pymupdf>=1.24.0,<2",
+  "uvicorn>=0.30.0,<1",
+  "starlette>=0.37.0,<1",
+  "PyYAML==6.0.2",
+  "zstandard>=0.25,<1"
+]
+
+[tool.uv]
+package = false

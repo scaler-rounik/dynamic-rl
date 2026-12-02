@@ -1,0 +1,57 @@
+{
+  "clean_python_image": "python:3.13-slim-trixie",
+  "results": [
+    {
+      "server": "acrobat",
+      "exit_code": 0,
+      "seconds": 2.2445657380012562
+    },
+    {
+      "server": "excel",
+      "exit_code": 0,
+      "seconds": 3.5501720340107568
+    },
+    {
+      "server": "filesystem",
+      "exit_code": 0,
+      "seconds": 0.8707207439874765
+    },
+    {
+      "server": "outlook",
+      "exit_code": 0,
+      "seconds": 2.2604382279969286
+    },
+    {
+      "server": "quickbooks",
+      "exit_code": 0,
+      "seconds": 1.388535181991756
+    },
+    {
+      "server": "taxjar",
+      "exit_code": 0,
+      "seconds": 0.7397301960008917
+    },
+    {
+      "server": "tp27_evidence",
+      "exit_code": 0,
+      "seconds": 0.2753744840010768
+    },
+    {
+      "server": "whatsapp",
+      "exit_code": 0,
+      "seconds": 1.1112245870026527
+    },
+    {
+      "server": "word",
+      "exit_code": 0,
+      "seconds": 27.55511222500354
+    },
+    {
+      "server": "zoom",
+      "exit_code": 0,
+      "seconds": 0.7670838720077882
+    }
+  ],
+  "elapsed_seconds": 30.092074034997495,
+  "all_setups_passed": true
+}

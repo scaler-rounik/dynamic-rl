@@ -1,0 +1,464 @@
+[
+  {
+    "id": "ent_001",
+    "name": "Marvel Cinematic Universe",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 184000000,
+    "activity_score": 94,
+    "created_days_ago": 96,
+    "posts": [
+      "🎬 New trailer just dropped — assemble and watch it now!",
+      "Tickets are live for the next big premiere. 🍿 Grab yours early!",
+      "Thanks for an incredible 180M followers! 🦸 More reveals soon."
+    ]
+  },
+  {
+    "id": "ent_002",
+    "name": "बॉलीवुड तड़का 🎥",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 27500000,
+    "activity_score": 88,
+    "created_days_ago": 61,
+    "posts": [
+      "🌟 आज का बड़ा अपडेट — नया गाना रिलीज़ हो गया है, अभी सुनें!",
+      "बॉक्स ऑफिस पर धमाका! 🎉 इस वीकेंड की टॉप मूवी देखें।",
+      "बैकस्टेज की झलकियाँ जल्द आ रही हैं। 📸 बने रहिए!"
+    ]
+  },
+  {
+    "id": "ent_003",
+    "name": "Anime World 🎌",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 9300000,
+    "activity_score": 91,
+    "created_days_ago": 44,
+    "posts": [
+      "🔥 New season confirmed! Episode 1 streaming this weekend.",
+      "Poll time: who's your favorite protagonist this year? 🗳️",
+      "Fresh fan art drop incoming. ✨ Stay tuned, otaku fam!"
+    ]
+  },
+  {
+    "id": "ent_004",
+    "name": "Comedy Adda 😂",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4100000,
+    "activity_score": 79,
+    "created_days_ago": 33,
+    "posts": [
+      "😂 New stand-up clip just posted — tag someone who needs a laugh!",
+      "Live show announced for next month. 🎤 Booking link in bio soon.",
+      "Behind-the-scenes bloopers dropping tonight. 🤣"
+    ]
+  },
+  {
+    "id": "ent_005",
+    "name": "PUBG Mobile Squad",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 6700000,
+    "activity_score": 86,
+    "created_days_ago": 52,
+    "posts": [
+      "🎮 New update live! Fresh map and weapons to explore now.",
+      "Tournament registrations open — prize pool announced! 🏆",
+      "Winner winner! 🍗 Watch today's clutch highlights."
+    ]
+  },
+  {
+    "id": "ent_006",
+    "name": "தமிழ் சினிமா அப்டேட்ஸ்",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3850000,
+    "activity_score": 77,
+    "created_days_ago": 70,
+    "posts": [
+      "🎬 புதிய டீசர் வெளியீடு! இப்போதே பாருங்கள்.",
+      "இந்த வார வெளியீட்டுப் படங்களின் பட்டியல் இதோ! 🍿",
+      "நடிகர்களின் பேட்டி விரைவில் வருகிறது. 📸"
+    ]
+  },
+  {
+    "id": "ent_007",
+    "name": "Hollywood Buzz",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 15200000,
+    "activity_score": 83,
+    "created_days_ago": 88,
+    "posts": [
+      "🌟 Casting just confirmed for the year's biggest blockbuster!",
+      "Red carpet looks are in — vote for your favorite. 👗",
+      "Streaming release dates dropping today. 🍿 Mark your calendar!"
+    ]
+  },
+  {
+    "id": "ent_008",
+    "name": "Lo-Fi Beats Radio 🎧",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 420000,
+    "activity_score": 64,
+    "created_days_ago": 18,
+    "posts": [
+      "🎧 New chill mix is up — perfect for studying tonight.",
+      "Weekly playlist refreshed! ✨ Hit play and relax.",
+      "Thanks for 400K listeners! 💙 More vibes coming."
+    ]
+  },
+  {
+    "id": "ent_009",
+    "name": "Meme Republic 🤣",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 2300000,
+    "activity_score": 81,
+    "created_days_ago": 26,
+    "posts": [
+      "🤣 Fresh batch of memes just dropped — your Monday cure!",
+      "Tag a friend who totally relates to this one. 😅",
+      "Caption contest tonight! 🏆 Best one gets featured."
+    ]
+  },
+  {
+    "id": "ent_010",
+    "name": "K-Pop Hub 💜",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 11800000,
+    "activity_score": 90,
+    "created_days_ago": 49,
+    "posts": [
+      "💜 Comeback confirmed! New MV teaser is out now.",
+      "Concert tour dates announced — check your city! 🎤",
+      "Stream party tonight at 8 PM. 🔥 Let's hit those records!"
+    ]
+  },
+  {
+    "id": "ent_011",
+    "name": "Web Series Adda",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1750000,
+    "activity_score": 72,
+    "created_days_ago": 57,
+    "posts": [
+      "📺 New season just dropped — binge it this weekend!",
+      "Top 5 must-watch thrillers of the month. 🔥 Saved for you.",
+      "Cast interview going live tomorrow. 🎬 Don't miss it."
+    ]
+  },
+  {
+    "id": "ent_012",
+    "name": "Punjabi Music Beats",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5600000,
+    "activity_score": 84,
+    "created_days_ago": 41,
+    "posts": [
+      "🎵 New track out now — turn it up and vibe!",
+      "Music video crossed 50M views! 🎉 Thank you, fam.",
+      "Live session this Friday night. 🔥 Set a reminder!"
+    ]
+  },
+  {
+    "id": "ent_013",
+    "name": "Valorant India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1320000,
+    "activity_score": 80,
+    "created_days_ago": 35,
+    "posts": [
+      "🎮 New agent revealed — abilities breakdown inside!",
+      "Ranked season ends soon. ⏳ Push for that rank now!",
+      "Watch party for the finals tonight. 🏆 Join us live."
+    ]
+  },
+  {
+    "id": "ent_014",
+    "name": "देसी कॉमेडी क्लब",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 680000,
+    "activity_score": 68,
+    "created_days_ago": 23,
+    "posts": [
+      "😂 आज का नया वीडियो आ गया — दोस्तों को टैग करो!",
+      "इस हफ्ते का बेस्ट जोक यहीं मिलेगा। 🤣",
+      "लाइव शो की डेट जल्द आ रही है। 🎤"
+    ]
+  },
+  {
+    "id": "ent_015",
+    "name": "Sci-Fi Universe 🚀",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 310000,
+    "activity_score": 59,
+    "created_days_ago": 12,
+    "posts": [
+      "🚀 New space epic trailer just landed — watch the future!",
+      "Top 10 sci-fi films you missed. 🛸 Thread inside.",
+      "Theory of the week dropping tonight. 👽"
+    ]
+  },
+  {
+    "id": "ent_016",
+    "name": "Indie Music Vault",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 94000,
+    "activity_score": 52,
+    "created_days_ago": 6,
+    "posts": [
+      "🎸 Fresh indie single out now — support the artist!",
+      "New discoveries playlist updated. ✨ Give it a listen.",
+      "Acoustic session coming this weekend. 🎶"
+    ]
+  },
+  {
+    "id": "ent_017",
+    "name": "Cricket Highlights TV",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 22400000,
+    "activity_score": 87,
+    "created_days_ago": 73,
+    "posts": [
+      "🏏 What a match! Watch the full highlights now.",
+      "Player of the day announced — agree with the pick? 🌟",
+      "Live updates rolling in for tonight's clash. 🔥"
+    ]
+  },
+  {
+    "id": "ent_018",
+    "name": "మూవీ మ్యానియా తెలుగు",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2900000,
+    "activity_score": 75,
+    "created_days_ago": 64,
+    "posts": [
+      "🎬 కొత్త టీజర్ విడుదల! ఇప్పుడే చూడండి.",
+      "ఈ వారం టాప్ సినిమాల జాబితా ఇదిగో! 🍿",
+      "నటుల ఇంటర్వ్యూ త్వరలో వస్తోంది. 📸"
+    ]
+  },
+  {
+    "id": "ent_019",
+    "name": "Stand-Up Nation",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1980000,
+    "activity_score": 74,
+    "created_days_ago": 38,
+    "posts": [
+      "🎤 New special premieres this Friday — set your reminder!",
+      "Open mic clip of the week is hilarious. 😂 Watch now.",
+      "Tour announcement coming Monday. 🚐 Stay tuned!"
+    ]
+  },
+  {
+    "id": "ent_020",
+    "name": "Retro Cinema Classics",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 156000,
+    "activity_score": 48,
+    "created_days_ago": 4,
+    "posts": [
+      "🎞️ Throwback to a timeless classic — rediscover it today!",
+      "Vintage poster of the week posted. 🖼️ Tap to enjoy.",
+      "Curating an all-time favorites list. 🍿 Suggestions welcome!"
+    ]
+  },
+  {
+    "id": "ent_021",
+    "name": "GTA Online Crew",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 870000,
+    "activity_score": 76,
+    "created_days_ago": 29,
+    "posts": [
+      "🎮 New heist update is live — gear up, crew!",
+      "Best money-making tricks this week. 💰 Thread inside.",
+      "Squad night tonight at 9. 🚗 Join the lobby!"
+    ]
+  },
+  {
+    "id": "ent_022",
+    "name": "Reality Show Tea ☕",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 540000,
+    "activity_score": 67,
+    "created_days_ago": 16,
+    "posts": [
+      "☕ Tonight's episode recap is up — drama level off the charts!",
+      "Eviction predictions thread is open. 🗳️ Cast your vote!",
+      "Exclusive contestant gossip dropping soon. 👀"
+    ]
+  },
+  {
+    "id": "ent_023",
+    "name": "EDM Festival Vibes",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3300000,
+    "activity_score": 82,
+    "created_days_ago": 47,
+    "posts": [
+      "🎶 Lineup just revealed — who are you most hyped for?",
+      "Early bird passes are live! 🎟️ Grab them before they sell out.",
+      "Aftermovie drops tonight. 🔥 Relive the madness."
+    ]
+  },
+  {
+    "id": "ent_024",
+    "name": "Horror Tales Channel 👻",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 720000,
+    "activity_score": 70,
+    "created_days_ago": 31,
+    "posts": [
+      "👻 New chilling story posted — read it if you dare!",
+      "Scariest films to watch tonight. 🎬 List inside.",
+      "Spooky season countdown begins. 🎃 Stay frightened!"
+    ]
+  },
+  {
+    "id": "ent_025",
+    "name": "Bollywood Gossip Daily",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1450000,
+    "activity_score": 71,
+    "created_days_ago": 21,
+    "posts": [
+      "📰 Today's hottest filmi buzz is here — don't miss it!",
+      "Spotted: stars at the airport. 📸 Full gallery posted.",
+      "Wedding rumors confirmed? 💍 We've got the scoop."
+    ]
+  },
+  {
+    "id": "ent_026",
+    "name": "Minecraft Builders Hub",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1100000,
+    "activity_score": 78,
+    "created_days_ago": 27,
+    "posts": [
+      "🧱 Epic mega-build reveal today — block by block brilliance!",
+      "New survival challenge starts tonight. ⛏️ Join in!",
+      "Texture pack giveaway this week. 🎁 Stay tuned."
+    ]
+  },
+  {
+    "id": "ent_027",
+    "name": "Disney Magic Fans ✨",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 41000000,
+    "activity_score": 89,
+    "created_days_ago": 80,
+    "posts": [
+      "✨ New animated feature announced — the magic returns!",
+      "Streaming arrivals this month revealed. 🍿 Save the list.",
+      "Thanks for 40M dreamers! 🏰 More wonder ahead."
+    ]
+  },
+  {
+    "id": "ent_028",
+    "name": "Rap Cypher India 🎤",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 980000,
+    "activity_score": 77,
+    "created_days_ago": 19,
+    "posts": [
+      "🎤 Fresh verse just dropped — bars on bars!",
+      "Cypher submissions open now. 🔥 Show us your flow.",
+      "Underground spotlight artist of the week posted. 🙌"
+    ]
+  },
+  {
+    "id": "ent_029",
+    "name": "Mobile Gaming Pro",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 260000,
+    "activity_score": 61,
+    "created_days_ago": 9,
+    "posts": [
+      "📱 Top 5 new mobile games this week — must-try picks!",
+      "Pro settings guide is up. ⚙️ Boost your gameplay.",
+      "Giveaway alert! 🎁 Comment to enter."
+    ]
+  },
+  {
+    "id": "ent_030",
+    "name": "मराठी सिनेमा कट्टा",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 430000,
+    "activity_score": 63,
+    "created_days_ago": 14,
+    "posts": [
+      "🎬 नवीन ट्रेलर रिलीज! आत्ताच बघा.",
+      "या आठवड्यातील टॉप मराठी सिनेमे इथे आहेत. 🍿",
+      "कलाकारांची मुलाखत लवकरच येतेय. 📸"
+    ]
+  },
+  {
+    "id": "ent_031",
+    "name": "Sitcom Legends 📺",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 380000,
+    "activity_score": 57,
+    "created_days_ago": 11,
+    "posts": [
+      "📺 Funniest scene of the day posted — laugh guaranteed!",
+      "Which sitcom finale broke your heart? 💔 Let's discuss.",
+      "Trivia night incoming this weekend. 🧠 Get ready!"
+    ]
+  },
+  {
+    "id": "ent_032",
+    "name": "Esports Arena Live",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2050000,
+    "activity_score": 85,
+    "created_days_ago": 36,
+    "posts": [
+      "🏆 Grand finals tonight — bracket and stream link inside!",
+      "MVP of the tournament announced. 🌟 Big plays all around.",
+      "Roster shake-up news dropping soon. 👀 Stay tuned."
+    ]
+  },
+  {
+    "id": "ent_033",
+    "name": "Viral Dance Trends 💃",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1670000,
+    "activity_score": 73,
+    "created_days_ago": 2,
+    "posts": [
+      "💃 New dance challenge is taking over — try it now!",
+      "Tutorial breakdown posted for the trending steps. 🎶",
+      "Best fan reels featured this week. 🔥 You're a star!"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "slug": "word",
+  "argv": [
+    "-m",
+    "src.server"
+  ],
+  "backend_env": {
+    "RL_ENV_CURRENT_DATE": "2026-09-30T23:59:59Z",
+    "RUNTIME_CONFIG_PATH": "/app/combined/runtime-config/ms_word.yaml",
+    "RL_ENV_CONFIG_PATH": "/app/combined/runtime-config/ms_word.yaml"
+  }
+}

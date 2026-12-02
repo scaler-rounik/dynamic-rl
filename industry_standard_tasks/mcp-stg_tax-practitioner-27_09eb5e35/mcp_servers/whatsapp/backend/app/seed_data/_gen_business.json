@@ -1,0 +1,443 @@
+[
+  {
+    "id": "biz_001",
+    "name": "Stock Market Gurukul 📊",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 4820000,
+    "activity_score": 88,
+    "created_days_ago": 96,
+    "posts": [
+      "📈 Nifty closes above 24,500 — 3 banking stocks to watch this week.",
+      "🔔 Free webinar tonight 8 PM: How to read candlestick charts like a pro!",
+      "💡 Tip: Never risk more than 2% of your capital on a single trade."
+    ]
+  },
+  {
+    "id": "biz_002",
+    "name": "लूट के ऑफर 🛒",
+    "is_verified": false,
+    "follower_count": 1340000,
+    "activity_score": 79,
+    "is_featured": false,
+    "created_days_ago": 12,
+    "posts": [
+      "🔥 आज की धमाकेदार डील — टॉप ब्रांड्स पर 80% तक की छूट!",
+      "🛍️ लिमिटेड स्टॉक! जल्दी ऑर्डर करें, ऑफर रात 12 बजे खत्म।"
+    ]
+  },
+  {
+    "id": "biz_003",
+    "name": "Crypto Daily India 🪙",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2210000,
+    "activity_score": 84,
+    "created_days_ago": 41,
+    "posts": [
+      "₿ Bitcoin holds $68K — altcoin season heating up? Full breakdown inside.",
+      "⚡ Ethereum gas fees drop 40% after latest network upgrade.",
+      "📊 Top 5 coins by volume today — don't miss #3."
+    ]
+  },
+  {
+    "id": "biz_004",
+    "name": "Startup India Daily 🚀",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 670000,
+    "activity_score": 71,
+    "created_days_ago": 33,
+    "posts": [
+      "🚀 Bengaluru SaaS startup raises $12M Series A — here's how they did it.",
+      "💼 5 government schemes every founder should know about in 2026."
+    ]
+  },
+  {
+    "id": "biz_005",
+    "name": "Amazon Deals Hub",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 8900000,
+    "activity_score": 92,
+    "created_days_ago": 58,
+    "posts": [
+      "🛍️ Great Indian Sale is LIVE — up to 70% off electronics & more!",
+      "⚡ Lightning deal: Premium earbuds at lowest price ever. Grab now!",
+      "🎁 Use code SAVE10 for extra cashback on your first order today."
+    ]
+  },
+  {
+    "id": "biz_006",
+    "name": "Sasta Bazaar 💸",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 245000,
+    "activity_score": 63,
+    "created_days_ago": 5,
+    "posts": [
+      "💸 ₹199 से शुरू! किचन के बेस्ट प्रोडक्ट्स अब सस्ते में।",
+      "📦 फ्री डिलीवरी आज ही — कूपन कोड: SASTA50 लगाएं।"
+    ]
+  },
+  {
+    "id": "biz_007",
+    "name": "Real Estate Mumbai 🏙️",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 412000,
+    "activity_score": 58,
+    "created_days_ago": 74,
+    "posts": [
+      "🏙️ 2BHK in Andheri West starting ₹1.8 Cr — site visit slots open!",
+      "🔑 Ready-to-move flats in Thane with zero brokerage this month."
+    ]
+  },
+  {
+    "id": "biz_008",
+    "name": "Job Alerts India 💼",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3650000,
+    "activity_score": 90,
+    "created_days_ago": 47,
+    "posts": [
+      "💼 2,000+ IT openings posted today — apply before slots fill up!",
+      "📝 Resume tip: Quantify your achievements with numbers, not adjectives.",
+      "🏢 Top MNCs hiring freshers — full list in the channel link."
+    ]
+  },
+  {
+    "id": "biz_009",
+    "name": "Marketing Mantra 📣",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 156000,
+    "activity_score": 67,
+    "created_days_ago": 21,
+    "posts": [
+      "📣 The 3-second hook that doubled our Reels engagement — steal it!",
+      "🎯 Stop boosting posts. Here's where your ad budget actually works."
+    ]
+  },
+  {
+    "id": "biz_010",
+    "name": "Flipkart Big Deals",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 7200000,
+    "activity_score": 89,
+    "created_days_ago": 62,
+    "posts": [
+      "🛍️ Big Billion Days preview: smartphones from ₹6,999 only!",
+      "⚡ Flash sale at 12 PM — fashion under ₹499. Set your reminder.",
+      "💳 Extra 10% off with select bank cards — today only."
+    ]
+  },
+  {
+    "id": "biz_011",
+    "name": "शेयर बाज़ार टिप्स 📉",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 890000,
+    "activity_score": 76,
+    "created_days_ago": 18,
+    "posts": [
+      "📉 आज का इंट्राडे कॉल — एंट्री, टारगेट और स्टॉपलॉस अंदर।",
+      "💹 लॉन्ग टर्म के लिए 3 मल्टीबैगर स्टॉक्स पर नज़र रखें।"
+    ]
+  },
+  {
+    "id": "biz_012",
+    "name": "Tata Group Updates",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5400000,
+    "activity_score": 70,
+    "created_days_ago": 88,
+    "posts": [
+      "🏭 New EV launch announced — bookings open across 200 cities.",
+      "📈 Quarterly results beat estimates; full investor brief inside."
+    ]
+  },
+  {
+    "id": "biz_013",
+    "name": "Forex Signals Pro 💱",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 318000,
+    "activity_score": 81,
+    "created_days_ago": 27,
+    "posts": [
+      "💱 EUR/USD breakout setup — watch the 1.0850 resistance closely.",
+      "⏰ London session signals dropping in 30 mins. Stay tuned!",
+      "📊 Risk management beats luck every single time."
+    ]
+  },
+  {
+    "id": "biz_014",
+    "name": "Coupon Khazana 🎟️",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 528000,
+    "activity_score": 74,
+    "created_days_ago": 9,
+    "posts": [
+      "🎟️ 50+ working coupons for food, travel & fashion — updated daily!",
+      "🍕 Pizza buy 1 get 1 free with code TASTY — limited time."
+    ]
+  },
+  {
+    "id": "biz_015",
+    "name": "Entrepreneur Mindset 🧠",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1120000,
+    "activity_score": 69,
+    "created_days_ago": 53,
+    "posts": [
+      "🧠 The boring habit behind every 7-figure founder I've met.",
+      "💰 Bootstrapped to ₹1 Cr revenue — our exact playbook, no fluff."
+    ]
+  },
+  {
+    "id": "biz_016",
+    "name": "Nykaa Beauty Drops 💄",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2980000,
+    "activity_score": 83,
+    "created_days_ago": 36,
+    "posts": [
+      "💄 New luxe lipstick range just dropped — shades for every skin tone!",
+      "🛍️ Beauty bonanza: buy 2 get 1 free on skincare today.",
+      "✨ Free deluxe samples on orders above ₹999."
+    ]
+  },
+  {
+    "id": "biz_017",
+    "name": "मेरा बिज़नेस ग्रोथ 📊",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 97000,
+    "activity_score": 52,
+    "created_days_ago": 3,
+    "posts": [
+      "📊 छोटे बिज़नेस के लिए 5 फ्री मार्केटिंग टूल्स जो वाकई काम करते हैं।",
+      "🤝 लोकल कस्टमर कैसे बनाएं — आज का प्रैक्टिकल टिप।"
+    ]
+  },
+  {
+    "id": "biz_018",
+    "name": "Zomato Foodie Offers 🍔",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4100000,
+    "activity_score": 86,
+    "created_days_ago": 44,
+    "posts": [
+      "🍔 60% off your first 3 orders this weekend — hurry!",
+      "🌮 Free delivery on all restaurants near you till midnight.",
+      "🎉 Gold members get an extra dish on select combos today."
+    ]
+  },
+  {
+    "id": "biz_019",
+    "name": "IPO Watch India 📑",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 760000,
+    "activity_score": 78,
+    "created_days_ago": 30,
+    "posts": [
+      "📑 3 IPOs opening this week — GMP, dates & lot size breakdown.",
+      "💹 Allotment status check link + listing day strategy inside."
+    ]
+  },
+  {
+    "id": "biz_020",
+    "name": "Dhandho Daily 🪔",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 43000,
+    "activity_score": 41,
+    "created_days_ago": 2,
+    "posts": [
+      "🪔 आज का बिज़नेस आइडिया — ₹10,000 में शुरू करें होम बेकरी।",
+      "💡 कैश फ्लो मैनेज करने के 3 आसान तरीके।"
+    ]
+  },
+  {
+    "id": "biz_021",
+    "name": "ফ্রিল্যান্স আয় 💻",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 134000,
+    "activity_score": 60,
+    "created_days_ago": 15,
+    "posts": [
+      "💻 মাসে ৫০ হাজার আয়ের ৫টি ফ্রিল্যান্স স্কিল — শুরু করুন আজই!",
+      "📈 ক্লায়েন্ট পাওয়ার সহজ উপায় — পুরো গাইড লিংকে।"
+    ]
+  },
+  {
+    "id": "biz_022",
+    "name": "Mutual Fund Sahi Hai 📈",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1980000,
+    "activity_score": 72,
+    "created_days_ago": 67,
+    "posts": [
+      "📈 SIP vs lumpsum — which wins over 10 years? Real numbers inside.",
+      "💰 5 large-cap funds that quietly outperformed the index this year."
+    ]
+  },
+  {
+    "id": "biz_023",
+    "name": "Myntra Fashion Sale 👗",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3300000,
+    "activity_score": 85,
+    "created_days_ago": 39,
+    "posts": [
+      "👗 End of Reason Sale: flat 50-80% off everything trending!",
+      "👟 Sneaker fest — top brands from ₹999 only.",
+      "🛍️ New arrivals dropped — be the first to shop the looks."
+    ]
+  },
+  {
+    "id": "biz_024",
+    "name": "Property Bazaar NCR 🏠",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 287000,
+    "activity_score": 55,
+    "created_days_ago": 72,
+    "posts": [
+      "🏠 Gurugram plots near expressway — prices rising fast, book now!",
+      "🔑 Affordable 3BHK in Noida Extension with easy EMI options."
+    ]
+  },
+  {
+    "id": "biz_025",
+    "name": "Side Hustle Stack 💵",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 198000,
+    "activity_score": 66,
+    "created_days_ago": 11,
+    "posts": [
+      "💵 7 side hustles you can start this weekend with zero capital.",
+      "📲 Turn your phone into an income machine — beginner-friendly guide."
+    ]
+  },
+  {
+    "id": "biz_026",
+    "name": "Reliance Retail News",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 6100000,
+    "activity_score": 64,
+    "created_days_ago": 91,
+    "posts": [
+      "🏪 1,000 new stores planned this year — expansion map revealed.",
+      "📦 Digital commerce push: same-day delivery now in 50 more cities."
+    ]
+  },
+  {
+    "id": "biz_027",
+    "name": "தொழில் வளர்ச்சி 📊",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 88000,
+    "activity_score": 49,
+    "created_days_ago": 6,
+    "posts": [
+      "📊 சிறு வணிகர்களுக்கான 5 இலவச டிஜிட்டல் கருவிகள்!",
+      "💡 வாடிக்கையாளரை எப்படி தக்கவைப்பது — இன்றைய குறிப்பு."
+    ]
+  },
+  {
+    "id": "biz_028",
+    "name": "Gold & Silver Rates 🥇",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1450000,
+    "activity_score": 77,
+    "created_days_ago": 25,
+    "posts": [
+      "🥇 Today's gold rate up ₹420/10g — full city-wise list inside.",
+      "🥈 Silver crosses ₹95,000/kg — should you buy now? Our take."
+    ]
+  },
+  {
+    "id": "biz_029",
+    "name": "Swiggy Instamart Deals 🛵",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 2750000,
+    "activity_score": 87,
+    "created_days_ago": 1,
+    "posts": [
+      "🛵 Groceries in 10 mins — flat ₹100 off your first 5 orders!",
+      "🥦 Fresh fruits & veggies at wholesale prices this week.",
+      "⚡ Late-night cravings? Snacks delivered before midnight."
+    ]
+  },
+  {
+    "id": "biz_030",
+    "name": "Trading Wala Bhai 📲",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 624000,
+    "activity_score": 80,
+    "created_days_ago": 16,
+    "posts": [
+      "📲 Bank Nifty options strategy for expiry day — step by step.",
+      "🚦 Pre-market gap-up stocks to watch at 9:15 AM sharp."
+    ]
+  },
+  {
+    "id": "biz_031",
+    "name": "बिज़नेस फंडा 💼",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 372000,
+    "activity_score": 62,
+    "created_days_ago": 19,
+    "posts": [
+      "💼 ₹50,000 में शुरू होने वाले 6 प्रॉफिटेबल बिज़नेस आइडिया।",
+      "📊 GST और इनवॉइसिंग आसान कैसे करें — फ्री टूल लिस्ट अंदर।"
+    ]
+  },
+  {
+    "id": "biz_032",
+    "name": "AngelOne Insights 🪽",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1670000,
+    "activity_score": 73,
+    "created_days_ago": 49,
+    "posts": [
+      "🪽 Sector rotation alert: where smart money is moving this quarter.",
+      "📚 Free options trading course for beginners — enroll inside.",
+      "📈 Weekly market outlook + key levels for Nifty & Bank Nifty."
+    ]
+  },
+  {
+    "id": "biz_033",
+    "name": "Deals & Steals Today 🏷️",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1010000,
+    "activity_score": 75,
+    "created_days_ago": 4,
+    "posts": [
+      "🏷️ Today's loot: trending gadgets at unbelievable prices!",
+      "🔥 Hurry — 3 limited-stock deals expiring in the next 2 hours.",
+      "💳 Extra cashback when you pay via UPI on select stores."
+    ]
+  }
+]

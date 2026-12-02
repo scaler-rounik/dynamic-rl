@@ -1,0 +1,142 @@
+uuid = "mrl.multi_rl_clinical_ops_admin.3e45c314-903f-4cbc-8133-ac0bd164a4b2"
+
+# Single sandbox: the agent desktop (headed Chromium, Browser Use MCP) plus the mrl-clinical-ops-admin app suite, built from
+# images/persona-mrl-clinical-ops-admin. Used because the attached-environment network path timed out on every port (even for
+# xAI's own example task); the app is started by a phase-0 hook and reached as http://app -> 127.0.0.1.
+[environment]
+workspace_path = "/workspace"
+
+[environment.runtime_config.egress_config]
+default_policy = "EGRESS_POLICY_ALLOW_ALL"
+
+[environment.runtime_config.resource_config]
+# xAI's caps, from its own 400s (2026-10-11 13:11Z): cpu_mcores 8000, memory_mb 32768, disk_mb 102400
+cpu_mcores = 8000
+memory_mb = 32768
+disk_mb = 100000
+
+[[environment.mcp.endpoints]]
+id = "browser-use"
+defer_until_after_hooks = true
+
+[environment.mcp.endpoints.stdio]
+command = "/usr/local/bin/browser-use"
+args = ["--cli-mcp"]
+
+[environment.mcp.endpoints.stdio.env]
+BU_CDP_URL = "http://127.0.0.1:9222"
+BH_HOME = "/home/ubuntu/browser-harness"
+BH_AGENT_WORKSPACE = "/home/ubuntu/browser-harness/agent-workspace"
+BH_RECORD = "1"
+BH_DOMAIN_SKILLS = "0"
+BH_TAB_MARKER = "0"
+
+# Phase 0: start the app suite in this sandbox and map "app" to 127.0.0.1, then wait for the persona's health
+# check (images/persona-mrl-clinical-ops-admin/start-app.sh, generated from the task's docker-compose.yaml).
+[[pre_rollout_hooks]]
+id = "app-start"
+
+[pre_rollout_hooks.run_command_hook]
+command = "sudo /opt/task/start-app.sh"
+timeout = "1200s"
+
+[[pre_rollout_hooks]]
+id = "capture-initial-state"
+phase = 1
+
+[pre_rollout_hooks.run_command_hook]
+command = "sudo /opt/task/capture-initial.sh clinical-ops-admin json"
+timeout = "1200s"
+
+[[pre_rollout_hooks]]
+id = "start-desktop-and-browser"
+phase = 2
+
+[pre_rollout_hooks.run_command_hook]
+# The desktop supervisord writes its pid file and socket under /var/run, which xAI sandboxes drop.
+command = 'sudo sh -c "[ -e /var/run ] || ln -s /run /var/run; [ -e /var/lock ] || [ -L /var/lock ] || ln -s /run/lock /var/lock; mkdir -p /run/lock" && { /opt/task/start-desktop.sh || { echo "start-desktop failed once: restarting Chromium" >&2; pkill -x chromium; sleep 3; rm -f /home/ubuntu/chrome-profile/Singleton*; /opt/task/start-desktop.sh; }; }'
+timeout = "600s"
+
+# Initial and final app states are captured with the persona's own commands (the compose `evidence` service and the
+# task's verifier.collect), writing under /opt/task-evidence.
+[[post_rollout_hooks]]
+id = "capture-final-state"
+
+[post_rollout_hooks.run_command_hook]
+command = "sudo /opt/task/capture-final.sh clinical-ops-admin json"
+timeout = "1200s"
+
+[[conversation.openai_format.messages]]
+role = "MESSAGE_ROLE_SYSTEM"
+
+[[conversation.openai_format.messages.content]]
+text_file = "agent-instructions.md"
+
+[[conversation.openai_format.messages]]
+role = "MESSAGE_ROLE_USER"
+
+[[conversation.openai_format.messages.content]]
+text_file = "instruction.md"
+
+[[tools.matching.selectors]]
+namespaces = ["browser-use"]
+
+# Grading: the task's 6 weighted binary criteria, judged by an agentic judge over the saved app
+# snapshots; score_rubric.py computes the weighted mean of PASS verdicts (rewardkit's aggregation).
+[[scorers]]
+id = "rubric"
+scorer_strategy = "SCORER_STRATEGY_AGENTIC_JUDGE"
+environment = "SCORER_ENVIRONMENT_ROLLOUT_SANDBOX"
+script_path = "/opt/task-scorer/judge/tests/scoring/judge/score_rubric.py"
+weight = 1.0
+
+[[scorers.scorer_prompt.openai_format.messages]]
+role = "MESSAGE_ROLE_SYSTEM"
+
+[[scorers.scorer_prompt.openai_format.messages.content]]
+text_file = "scoring/judge/judge-system.md"
+
+[[scorers.scorer_prompt.openai_format.messages]]
+role = "MESSAGE_ROLE_USER"
+
+[[scorers.scorer_prompt.openai_format.messages.content]]
+text_file = "scoring/judge/judge-user.md"
+
+[[scorers.tools.matching.selectors]]
+capabilities = [
+  "AGENT_CAPABILITY_SHELL",
+  "AGENT_CAPABILITY_FILE_READ",
+  "AGENT_CAPABILITY_FILE_WRITE",
+]
+
+[[scorers.pre_scoring_hooks]]
+
+[scorers.pre_scoring_hooks.reset_directory]
+local_path = "/opt/task-scorer/judge"
+
+[[scorers.pre_scoring_hooks]]
+phase = 1
+
+[scorers.pre_scoring_hooks.write_file_hook]
+source_file = "instruction.md"
+local_path = "/opt/task-scorer/judge/tests/instruction.md"
+mode = "0644"
+owner = "root:root"
+
+[[scorers.pre_scoring_hooks]]
+phase = 1
+
+[scorers.pre_scoring_hooks.write_file_hook]
+source_tree = "scoring/judge"
+local_path = "/opt/task-scorer/judge/tests/scoring/judge"
+mode = "0755"
+owner = "root:root"
+
+[[scorers.pre_scoring_hooks]]
+phase = 1
+
+[scorers.pre_scoring_hooks.write_file_hook]
+source_tree = "scoring/common"
+local_path = "/opt/task-scorer/judge/tests/scoring/common"
+mode = "0755"
+owner = "root:root"

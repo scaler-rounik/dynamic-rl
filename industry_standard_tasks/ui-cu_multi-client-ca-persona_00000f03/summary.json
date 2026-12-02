@@ -1,0 +1,30 @@
+{
+ "task_id": "00000f03-8aa9-45cb-9edd-e031d52245ba",
+ "persona": "multi-rl-tax-practitioner",
+ "suite": "multi_rl_tax_practitioner_27",
+ "model": "vendor-latest-learnability",
+ "runs": [
+  {
+   "tag": "multi-rl-tax-practitioner-cu",
+   "mode": "screen-only",
+   "run_id": "run_54382c0de0004fada1d05452c31b370e",
+   "state": "CANCELED",
+   "xai_key": "k1"
+  }
+ ],
+ "rewards_browser_use": [],
+ "rewards_screen_only": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.09090909090909091,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "in_band_browser_use": false,
+ "in_band_screen_only": true,
+ "in_band": true,
+ "missing_artifacts": 0
+}

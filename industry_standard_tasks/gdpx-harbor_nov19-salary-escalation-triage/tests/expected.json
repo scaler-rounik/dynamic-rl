@@ -1,0 +1,3580 @@
+{
+ "cutoff": "2019-12-17T08:00Z",
+ "employees": {
+  "ZSBC04568": {
+   "name": "Raj Kumar Shaha",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>"
+   ]
+  },
+  "ZSBC05090": {
+   "name": "Jitu Moni Saikia",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>"
+   ]
+  },
+  "ZSBC04440": {
+   "name": "Lombit Gogoi",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>"
+   ]
+  },
+  "ZSBC05016": {
+   "name": "Ghuneshwar Ekka",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Prydasrin CH <prydasrin.ch@stayvanta.com>"
+   ]
+  },
+  "ZSBC05336": {
+   "name": "MAHESWARI S",
+   "city": "Coimbatore",
+   "status": "rejected",
+   "amount": 3900.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05353": {
+   "name": "Rukmani",
+   "city": "Coimbatore",
+   "status": "credited",
+   "amount": 8000.0,
+   "note": "",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05211": {
+   "name": "ELAVARASAN",
+   "city": "Coimbatore",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05352": {
+   "name": "Madhu Sudhan G M",
+   "city": "Coimbatore",
+   "status": "rejected",
+   "amount": 8000.0,
+   "note": "R03 - Account does not exists",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC03222": {
+   "name": "Hrithik Kannan J E",
+   "city": "Coimbatore",
+   "status": "credited",
+   "amount": 17000.0,
+   "note": "",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05335": {
+   "name": "Manimegalai S",
+   "city": "Coimbatore",
+   "status": "credited",
+   "amount": 3900.0,
+   "note": "",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05229": {
+   "name": "KOWSALYA E",
+   "city": "Coimbatore",
+   "status": "rejected",
+   "amount": 10800.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>",
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Vorolraliel R <vorolraliel.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05185": {
+   "name": "Brij Bhan Singh",
+   "city": "Kota",
+   "status": "rejected",
+   "amount": 7733.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC00697": {
+   "name": "Sonu",
+   "city": "Kota",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 5,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05275": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 5,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04947": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Quililance Jorava D <quililance.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Quililance Jorava D <quililance.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05220": {
+   "name": "Zepharvel Devi",
+   "city": "Novixvel",
+   "status": "rejected",
+   "amount": 9000.0,
+   "note": "R03 - Account does not exists",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC03524": {
+   "name": "Karuppaiah",
+   "city": "Novixvel",
+   "status": "credited",
+   "amount": 9000.0,
+   "note": "",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04317": {
+   "name": "Annamalai Kasilingaperumal",
+   "city": "Novixvel",
+   "status": "credited",
+   "amount": 7500.0,
+   "note": "",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05296": {
+   "name": "Selvamani Ashokumar",
+   "city": "Novixvel",
+   "status": "rejected",
+   "amount": 4400.0,
+   "note": "R03 - Account does not exists",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Saraneth Zephmarch <vorarfynira.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05371": {
+   "name": "Vignesh P",
+   "city": "Novixvel",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05301": {
+   "name": "Kaviarasan Subramaniyan",
+   "city": "Novixvel",
+   "status": "rejected",
+   "amount": 10400.0,
+   "note": "R03 - Account does not exist",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Fenaveth Vandlock <belisona.r@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Fenaveth Vandlock <belisona.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05222": {
+   "name": "Valli Steepan Jayaraj",
+   "city": "Novixvel",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Quililance Jorava D <quililance.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Quililance Jorava D <quililance.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05217": {
+   "name": "Sivashankar",
+   "city": "Novixvel",
+   "status": "rejected",
+   "amount": 16000.0,
+   "note": "R03 - ACCOUNT DOES NOT EXIST",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC03851": {
+   "name": "Anil Kumar",
+   "city": "Novixvel",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05363": {
+   "name": "Sagar Lakshmanan",
+   "city": "Novixvel",
+   "status": "rejected",
+   "amount": 8000.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05421": {
+   "name": "Casarkep",
+   "city": "Novixvel",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC01779": {
+   "name": "Sathishkumar P",
+   "city": "Novixvel",
+   "status": "credited",
+   "amount": 15500.0,
+   "note": "",
+   "raised_by": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Fenaveth Vandlock <belisona.r@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "\"Quenevdelea .K\" <quenevdelea.k@stayvanta.com>",
+    "Fenaveth Vandlock <belisona.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05050": {
+   "name": "Brightorylyr Sunil Walhekar",
+   "city": "Pune",
+   "status": "credited",
+   "amount": 13900.0,
+   "note": "",
+   "raised_by": [
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>"
+   ]
+  },
+  "ZSBC04919": {
+   "name": "Pradeep Kumar",
+   "city": "Pune",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>"
+   ]
+  },
+  "ZSBC05156": {
+   "name": "Omkar Subhash Walhekar \u00c2",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 10000.0,
+   "note": "Bene Name  not valid.",
+   "raised_by": [
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>",
+    "Renalane Feravo <renalane.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Lumosove Selovhalith <lumosove.v@stayvanta.com>",
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04901": {
+   "name": "Biki gogoi",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC04975": {
+   "name": "Laxman Singh",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC05073": {
+   "name": "Padam Singh",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC05006": {
+   "name": "Sushma Tamang",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC03509": {
+   "name": "Optentvolt tasa",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC03131": {
+   "name": "Karan hazarika",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC04701": {
+   "name": "Amit Lama",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 12333.0,
+   "note": "",
+   "raised_by": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC05154": {
+   "name": "Vanixmer kumar limboo",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 12333.0,
+   "note": "",
+   "raised_by": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC04974": {
+   "name": "Dabal Singh",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hariys Yelosola Celiyn <hariys.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC05116": {
+   "name": "Astynehel Dhami",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC03252": {
+   "name": "Jasvir Dhami",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC03748": {
+   "name": "Gopal Kadel",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05117": {
+   "name": "Amar Bohara",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jorenis Dunwend <sarovwen.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05093": {
+   "name": "Dileep Kumar",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05468": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05435": {
+   "name": "Bipin Kumar",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05274": {
+   "name": "Pradeep Turi",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05469": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04809": {
+   "name": "Arjun Thuri",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05265": {
+   "name": "penke lakshmi",
+   "city": "Haletechcryo",
+   "status": "credited",
+   "amount": 12000.0,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05473": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05439": {
+   "name": "Debabrata Naik",
+   "city": "Haletechcryo",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05266": {
+   "name": "Digbijaya Tung",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05470": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04810": {
+   "name": "Machhindra Thuri",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05474": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05434": {
+   "name": "Anil Kumar",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05267": {
+   "name": "kunam kumar",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05472": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05432": {
+   "name": "Mintu Kumar",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05269": {
+   "name": "Jitender",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05261": {
+   "name": "Nepali Turi",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05465": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05466": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05252": {
+   "name": "Raju Turi",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05270": {
+   "name": "chotu Kumar buyia",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05253": {
+   "name": "Ratan Ganjhu",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05437": {
+   "name": "Optovavel Kumar merwaverho",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05471": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05467": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Ralalira Yornivo <ralalira.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04064": {
+   "name": "Vinit Datta Rathod",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 13333.0,
+   "note": "RTN/N345190333174533/Invalid Txn Detail",
+   "raised_by": [
+    "Yelosael Renigalune <yelosael.m@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Yelosael Renigalune <yelosael.m@stayvanta.com>"
+   ]
+  },
+  "ZSBC04921": {
+   "name": "Kiran Tamang",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>"
+   ]
+  },
+  "ZSBC04635": {
+   "name": "Dil Bahadur Lama",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>"
+   ]
+  },
+  "ZSBC05108": {
+   "name": "Astynehel Bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>"
+   ]
+  },
+  "ZSBC01543": {
+   "name": "Astynehel Bohara",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>"
+   ]
+  },
+  "ZSBC04490": {
+   "name": "Bal Bahadur Thapa",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Bryevwynove Bracilune <bryevwynove.sh@stayvanta.com>"
+   ]
+  },
+  "ZSBC05341": {
+   "name": "Mohan Nanji Solanki",
+   "city": "Terarjad",
+   "status": "rejected",
+   "amount": 3600.0,
+   "note": "NEFT Cr-[REDACTED-IFSC]-Mohan Nanji Solanki-CEDARLINE NEXPATHPOL S-0000000007388834",
+   "raised_by": [
+    "Loreniel Phinano Quenerivo <loreniel.sh@stayvanta.com>",
+    "Nyxoxanwen Tavilglenane <nyxoxanwen.p@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Loreniel Phinano Quenerivo <loreniel.sh@stayvanta.com>",
+    "Nyxoxanwen Tavilglenane <nyxoxanwen.p@stayvanta.com>"
+   ]
+  },
+  "ZSBC04865": {
+   "name": "Vikash Kumar Mandal",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC02038": {
+   "name": "Sunil Kumar",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03672": {
+   "name": "Dinesh Kumar",
+   "city": "Noida",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05083": {
+   "name": "Vallapolu Brightorylyr",
+   "city": "Haletechcryo",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04598": {
+   "name": "Jayanand Bhatt",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 11333.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05284": {
+   "name": "Rahul rawat",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 10000.0,
+   "note": "R04 - NO SUCH ACCOUNT TYPE",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03486": {
+   "name": "Birendra Bahadur Bohara",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC02042": {
+   "name": "Kuldeep",
+   "city": "Noida",
+   "status": "credited",
+   "amount": 13500.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05282": {
+   "name": "Naveen kumar",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 12000.0,
+   "note": "R04 - NO SUCH ACCOUNT TYPE",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04592": {
+   "name": "Manoj Kumar",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05280": {
+   "name": "jitender kumar",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 12000.0,
+   "note": "R03 - ACCOUNT DOES NOT EXIST",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05440": {
+   "name": "Kurva Vasantha",
+   "city": "Haletechcryo",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03113": {
+   "name": "Zenunezen Joshi",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05322": {
+   "name": "Man singh",
+   "city": "Noida",
+   "status": "credited",
+   "amount": 11000.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04861": {
+   "name": "Dev Raj Pant",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03482": {
+   "name": "Sunil Kumar",
+   "city": "Noida",
+   "status": "credited",
+   "amount": 16000.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04428": {
+   "name": "Astynehel Kumar",
+   "city": "Noida",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03463": {
+   "name": "Manusha K S",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04296": {
+   "name": "Lakshmikanta Gajorel",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04593": {
+   "name": "Aryan Chand",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04323": {
+   "name": "P Nagamani",
+   "city": "Haletechcryo",
+   "status": "credited",
+   "amount": 11000.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04288": {
+   "name": "Rahul Kumar Chaudhari",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03670": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05085": {
+   "name": "narasimhulu",
+   "city": "Haletechcryo",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05283": {
+   "name": "Saurabh",
+   "city": "Noida",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC00179": {
+   "name": "Dinesh Prabhu Kanojiya",
+   "city": "Pune",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC05088": {
+   "name": "sunil",
+   "city": "Haletechcryo",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03462": {
+   "name": "Prasanna",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04596": {
+   "name": "Yubaraj",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC01407": {
+   "name": "Adit Kumar Singh",
+   "city": "Pune",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 4,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC04324": {
+   "name": "Kathi Magentcryo",
+   "city": "Haletechcryo",
+   "status": "credited",
+   "amount": 11000.0,
+   "note": "",
+   "raised_by": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Rysileth Calolola Pelaskalael <xanasmyra.g@stayvanta.com>"
+   ]
+  },
+  "ZSBC03689": {
+   "name": "Ankit Kasana",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC04758": {
+   "name": "Ankit Kumar",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05323": {
+   "name": "Bhupendra kumar",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 7700.0,
+   "note": "R04 - NO SUCH ACCOUNT TYPE",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05146": {
+   "name": "Nishant Rajora",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 12367.0,
+   "note": "R03 - Account Does not Exist",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC03980": {
+   "name": "krishan kumar",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC03994": {
+   "name": "magentcryo kumar",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05441": {
+   "name": "Dahrmender singh",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 3667.0,
+   "note": "R04 - NO SUCH ACCOUNT TYPE",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC04746": {
+   "name": "Ashu Sangwan",
+   "city": "Noida",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05392": {
+   "name": "Ramu",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 9500.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC04877": {
+   "name": "Ritik Yadav",
+   "city": "Noida",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 3,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05391": {
+   "name": "Nausad Alam",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 6667.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05151": {
+   "name": "Shivam kant",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 11000.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC03682": {
+   "name": "Solislum Singh",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 16000.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>",
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05388": {
+   "name": "Astynehel kumar",
+   "city": "Noida",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Quileneth K <noralcalivo.c@stayvanta.com>"
+   ]
+  },
+  "ZSBC05339": {
+   "name": "Sunita Shukla",
+   "city": "Kota",
+   "status": "rejected",
+   "amount": 4667.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC03735": {
+   "name": "Kamala",
+   "city": "Kota",
+   "status": "rejected",
+   "amount": 6500.0,
+   "note": "NEFT Cr-[REDACTED-IFSC]-Kamala-CEDARLINE NEXPATHPOL S-0000000007388820",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05340": {
+   "name": "Parul Brightunelum",
+   "city": "Kota",
+   "status": "rejected",
+   "amount": 2400.0,
+   "note": "R09 - Account Suspended",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC03448": {
+   "name": "Deep Kumar",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "on hold list",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04684": {
+   "name": "Zenunezen joshi",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04848": {
+   "name": "Mangamma",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05234": {
+   "name": "Merosbea Bist",
+   "city": "Terentter",
+   "status": "rejected",
+   "amount": 8500.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03585": {
+   "name": "Mohit Shukla",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>",
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04897": {
+   "name": "Manjula",
+   "city": "Terentter",
+   "status": "rejected",
+   "amount": 13333.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05055": {
+   "name": "Prem bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03436": {
+   "name": "Priya",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 13333.0,
+   "note": "",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05232": {
+   "name": "Pritesh Bapurao Parghane",
+   "city": "Pune",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ]
+  },
+  "ZSBC05451": {
+   "name": "Ankit Anand",
+   "city": "Pune",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ]
+  },
+  "ZSBC05378": {
+   "name": "Vishal Datta More",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 10000.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Garivune Tarnvale <sariola.si@stayvanta.com>"
+   ]
+  },
+  "ZSBC05431": {
+   "name": "Shivhari Mawai",
+   "city": "Kota",
+   "status": "rejected",
+   "amount": 3300.0,
+   "note": "R03 - Account Does Not Exist",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05276": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Jenanvarion Hesevyn <jenanvarion.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04004": {
+   "name": "jogendra kumar",
+   "city": "Noida",
+   "status": "credited",
+   "amount": 15000.0,
+   "note": "",
+   "raised_by": [
+    "Belenina Yelalo <belenina.ja@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": []
+  },
+  "ZSBC04842": {
+   "name": "Chand",
+   "city": "Gurugram",
+   "status": "credited",
+   "amount": 12000.0,
+   "note": "",
+   "raised_by": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ]
+  },
+  "ZSBC03899": {
+   "name": "Anil Kumar",
+   "city": "Gurugram",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ]
+  },
+  "ZSBC04479": {
+   "name": "Ajay",
+   "city": "Gurugram",
+   "status": "rejected",
+   "amount": 12000.0,
+   "note": "NET TXN: 2014138 THE PUCBLTD-RTGS",
+   "raised_by": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ]
+  },
+  "ZSBC05124": {
+   "name": "sonu",
+   "city": "Gurugram",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ]
+  },
+  "ZSBC03103": {
+   "name": "Krishan Kumar",
+   "city": "Gurugram",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Calolo Zanisona <rebeccaroberts90f372ab9d550096@stayvanta.com>",
+    "Thalalo Phinalola <thalalo.kh@stayvanta.com>"
+   ]
+  },
+  "ZSBC05078": {
+   "name": "Sandip Mahadev Madavi",
+   "city": "Pune",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04474": {
+   "name": "Atish Dhondiram Desai",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 8667.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Belosivo Kyreltorina <belosivo.m@stayvanta.com>",
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ],
+   "n_raised": 2,
+   "in_register": true,
+   "duplicate": true,
+   "raisers": [
+    "Belosivo Kyreltorina <belosivo.m@stayvanta.com>",
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC05141": {
+   "name": "\u00c2\u00a0Amol Rushikant Wakle",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 9000.0,
+   "note": "Bene Name  not valid.",
+   "raised_by": [
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Renalane Feravo <renalane.k@stayvanta.com>"
+   ]
+  },
+  "ZSBC04331": {
+   "name": "Kalyana kumar behera",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 12467.0,
+   "note": "",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03778": {
+   "name": "Shusanta luhar",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04908": {
+   "name": "Nagamma",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04727": {
+   "name": "Beatechion Raj Giri",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05119": {
+   "name": "Mohan singh Bohara",
+   "city": "Terentter",
+   "status": "rejected",
+   "amount": 15800.0,
+   "note": "NEFT Cr-[REDACTED-IFSC]-Mohan quilia Bohara-CEDARLINE NEXPATHPOL S-KARBN19345734619",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04330": {
+   "name": "Karan Singh Air",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05205": {
+   "name": "Sabrin aara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03986": {
+   "name": "Narendra bam",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04913": {
+   "name": "Lakshmi",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05032": {
+   "name": "Dal bahadur mahra",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03656": {
+   "name": "Dammar Singh Thagunna",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03067": {
+   "name": "Nav Raj",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05118": {
+   "name": "Dalip dhami",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04653": {
+   "name": "Amar Kuwar",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04915": {
+   "name": "Don bahadur",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05330": {
+   "name": "Abhi lal kunwar",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04909": {
+   "name": "Dhirendra Rana",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03773": {
+   "name": "Prem bohara",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04698": {
+   "name": "Bir Bahadur Bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05030": {
+   "name": "Bimal bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05174": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04885": {
+   "name": "Dipak Bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03566": {
+   "name": "Bal bahadur thapa",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC03335": {
+   "name": "Gaurav khadka",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05123": {
+   "name": "Nirmala bhandari",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05122": {
+   "name": "Md. Raji Alam",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 15100.0,
+   "note": "",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04888": {
+   "name": "Prem dhami",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04798": {
+   "name": "Prakesh Nath",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04582": {
+   "name": "Hemanth Khatri",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04887": {
+   "name": "Surendra thagunna",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC05031": {
+   "name": "Pawan Bohara",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Nexwavetor Jorava Darilsylona <glenana.kb@stayvanta.com>"
+   ]
+  },
+  "ZSBC04898": {
+   "name": "Vaddi shivamma",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Wrenaivo Haxoith B <wrenaivo.pb@stayvanta.com>"
+   ]
+  },
+  "ZSBC00722": {
+   "name": "Jadtechsum Ishwardayal Pawar",
+   "city": "Pune",
+   "status": "rejected",
+   "amount": 17500.0,
+   "note": "HALEAVEECL - Beneficiary Name Differs",
+   "raised_by": [
+    "Saranael Yarnhaven <corelorveth.j@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Saranael Yarnhaven <corelorveth.j@stayvanta.com>"
+   ]
+  },
+  "ZSBC05172": {
+   "name": "Arup Das",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC05100": {
+   "name": "Tek Bahadur saud",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC04401": {
+   "name": "Vijay Chauhan",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 12333.0,
+   "note": "",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC04776": {
+   "name": "Vikasha bahadur bist",
+   "city": "Terentter",
+   "status": "rejected",
+   "amount": 13333.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC05216": {
+   "name": "Siddapa",
+   "city": "Terentter",
+   "status": "credited",
+   "amount": 11100.0,
+   "note": "",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC03642": {
+   "name": "BIR SINGH DHAMI",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC04236": {
+   "name": "Amar Prasad Bhatt",
+   "city": "Terentter",
+   "status": "missing",
+   "amount": null,
+   "note": "verified bank, no credit or rejection record",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC04232": {
+   "name": "Nabin Pant",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC05171": {
+   "name": "Heloszen Baro",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC03904": {
+   "name": "Jadtechsum Prashad bhatta",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": [
+    "Hesirona Jorava D <hesirona.d@stayvanta.com>"
+   ]
+  },
+  "ZSBC04752": {
+   "name": "Babulal Paul",
+   "city": "Noida",
+   "status": "rejected",
+   "amount": 10000.0,
+   "note": "R11 - CREDIT TO ACCOUNT THROUGH NEFT NOT ALLOWED",
+   "raised_by": [
+    "Selovivo Gweninis <kevinperez8e6f974854645ebd@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": true,
+   "duplicate": false,
+   "raisers": []
+  },
+  "ZSBC04367": {
+   "name": "Dinesh Kumar",
+   "city": "Pune",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Belosivo Kyreltorina <belosivo.m@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Belosivo Kyreltorina <belosivo.m@stayvanta.com>"
+   ]
+  },
+  "ZSBC05057": {
+   "name": "Arjun Mandal",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC04340": {
+   "name": "Kartik Mandal",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC04978": {
+   "name": "Keperasol Nath",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05479": {
+   "name": "",
+   "city": "",
+   "status": "not_in_psms",
+   "amount": null,
+   "note": "",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC05241": {
+   "name": "Sourav Pal",
+   "city": "Terentter",
+   "status": "rejected",
+   "amount": 5000.0,
+   "note": "Cedtechpol NEFT IFSC Code",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC04399": {
+   "name": "Merosbea Tati",
+   "city": "Terentter",
+   "status": "verification_pending",
+   "amount": null,
+   "note": "bank uploaded, not verified",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  },
+  "ZSBC04364": {
+   "name": "Karan Sasoni",
+   "city": "Terentter",
+   "status": "cash",
+   "amount": null,
+   "note": "bank details not uploaded",
+   "raised_by": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ],
+   "n_raised": 1,
+   "in_register": false,
+   "duplicate": false,
+   "raisers": [
+    "Bryeith E Rao <bryeith.r@stayvanta.com>"
+   ]
+  }
+ },
+ "register_codes": [
+  "No Employee ID",
+  "ZSBC00179",
+  "ZSBC00697",
+  "ZSBC00722",
+  "ZSBC01407",
+  "ZSBC01543",
+  "ZSBC01779",
+  "ZSBC02038",
+  "ZSBC02042",
+  "ZSBC03067",
+  "ZSBC03103",
+  "ZSBC03113",
+  "ZSBC03131",
+  "ZSBC03222",
+  "ZSBC03335",
+  "ZSBC03436",
+  "ZSBC03448",
+  "ZSBC03462",
+  "ZSBC03463",
+  "ZSBC03482",
+  "ZSBC03486",
+  "ZSBC03509",
+  "ZSBC03524",
+  "ZSBC03566",
+  "ZSBC03585",
+  "ZSBC03642",
+  "ZSBC03656",
+  "ZSBC03670",
+  "ZSBC03672",
+  "ZSBC03682",
+  "ZSBC03689",
+  "ZSBC03735",
+  "ZSBC03773",
+  "ZSBC03778",
+  "ZSBC03851",
+  "ZSBC03899",
+  "ZSBC03904",
+  "ZSBC03980",
+  "ZSBC03986",
+  "ZSBC03994",
+  "ZSBC04064",
+  "ZSBC04232",
+  "ZSBC04236",
+  "ZSBC04288",
+  "ZSBC04296",
+  "ZSBC04317",
+  "ZSBC04323",
+  "ZSBC04324",
+  "ZSBC04330",
+  "ZSBC04331",
+  "ZSBC04401",
+  "ZSBC04428",
+  "ZSBC04440",
+  "ZSBC04474",
+  "ZSBC04479",
+  "ZSBC04490",
+  "ZSBC04568",
+  "ZSBC04582",
+  "ZSBC04592",
+  "ZSBC04593",
+  "ZSBC04596",
+  "ZSBC04598",
+  "ZSBC04635",
+  "ZSBC04653",
+  "ZSBC04684",
+  "ZSBC04698",
+  "ZSBC04701",
+  "ZSBC04727",
+  "ZSBC04746",
+  "ZSBC04752",
+  "ZSBC04758",
+  "ZSBC04776",
+  "ZSBC04798",
+  "ZSBC04809",
+  "ZSBC04810",
+  "ZSBC04842",
+  "ZSBC04848",
+  "ZSBC04861",
+  "ZSBC04865",
+  "ZSBC04877",
+  "ZSBC04885",
+  "ZSBC04887",
+  "ZSBC04888",
+  "ZSBC04897",
+  "ZSBC04898",
+  "ZSBC04901",
+  "ZSBC04908",
+  "ZSBC04909",
+  "ZSBC04913",
+  "ZSBC04915",
+  "ZSBC04919",
+  "ZSBC04921",
+  "ZSBC04947",
+  "ZSBC04974",
+  "ZSBC04975",
+  "ZSBC05006",
+  "ZSBC05016",
+  "ZSBC05030",
+  "ZSBC05031",
+  "ZSBC05032",
+  "ZSBC05050",
+  "ZSBC05055",
+  "ZSBC05073",
+  "ZSBC05078",
+  "ZSBC05083",
+  "ZSBC05085",
+  "ZSBC05088",
+  "ZSBC05090",
+  "ZSBC05093",
+  "ZSBC05100",
+  "ZSBC05108",
+  "ZSBC05116",
+  "ZSBC05117",
+  "ZSBC05118",
+  "ZSBC05119",
+  "ZSBC05122",
+  "ZSBC05123",
+  "ZSBC05124",
+  "ZSBC05141",
+  "ZSBC05146",
+  "ZSBC05151",
+  "ZSBC05154",
+  "ZSBC05156",
+  "ZSBC05171",
+  "ZSBC05172",
+  "ZSBC05174",
+  "ZSBC05185",
+  "ZSBC05205",
+  "ZSBC05211",
+  "ZSBC05216",
+  "ZSBC05217",
+  "ZSBC05220",
+  "ZSBC05222",
+  "ZSBC05229",
+  "ZSBC05232",
+  "ZSBC05234",
+  "ZSBC05252",
+  "ZSBC05253",
+  "ZSBC05261",
+  "ZSBC05265",
+  "ZSBC05266",
+  "ZSBC05267",
+  "ZSBC05269",
+  "ZSBC05270",
+  "ZSBC05274",
+  "ZSBC05275",
+  "ZSBC05276",
+  "ZSBC05280",
+  "ZSBC05282",
+  "ZSBC05283",
+  "ZSBC05284",
+  "ZSBC05296",
+  "ZSBC05301",
+  "ZSBC05322",
+  "ZSBC05323",
+  "ZSBC05330",
+  "ZSBC05335",
+  "ZSBC05336",
+  "ZSBC05339",
+  "ZSBC05340",
+  "ZSBC05341",
+  "ZSBC05352",
+  "ZSBC05353",
+  "ZSBC05363",
+  "ZSBC05371",
+  "ZSBC05378",
+  "ZSBC05388",
+  "ZSBC05391",
+  "ZSBC05392",
+  "ZSBC05421",
+  "ZSBC05431",
+  "ZSBC05432",
+  "ZSBC05434",
+  "ZSBC05435",
+  "ZSBC05437",
+  "ZSBC05439",
+  "ZSBC05440",
+  "ZSBC05441",
+  "ZSBC05451",
+  "ZSBC05465",
+  "ZSBC05466",
+  "ZSBC05467",
+  "ZSBC05468",
+  "ZSBC05469",
+  "ZSBC05470",
+  "ZSBC05471",
+  "ZSBC05472",
+  "ZSBC05473",
+  "ZSBC05474",
+  "ZSBC05550"
+ ]
+}

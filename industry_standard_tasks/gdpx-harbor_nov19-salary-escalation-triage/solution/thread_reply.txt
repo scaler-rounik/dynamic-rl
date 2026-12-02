@@ -1,0 +1,17 @@
+Subject: Re: Issues and Escalation for November Month-To be send in this email thread
+
+Hi All,
+
+We have gone through every escalation on this thread up to this morning (199 staff, 15 of them raised by more than one person) against payroll's credited file, the BCS rejection file, the PSMS dump of 5 Dec and the hold list. Attached is the consolidated list; summary:
+
+- Credited on 10 Dec: 23 staff. Salary is already in the account; please check with the staff and the bank statement before re-escalating.
+- Bank rejection on 10 Dec: 37 staff. The bank returned the transfer (wrong IFSC / account name mismatch / account does not exist). City SPOCs: send the corrected IFSC and account number on the bank-rejection form today; payroll will re-process in the next run.
+- Cash / inhouse agency payout: 31 staff. Bank details were never uploaded in PSMS, so the salary went out as cash through the area manager. Please collect from the AM; upload bank details in PSMS to move them to bank from December.
+- Not on November PSMS: 16 staff. Either not onboarded for November, exited, or joined in December. No payout can be released until the PSMS record is corrected; please raise the onboarding/exit correction separately.
+- Held - bank verification pending: 62 staff. Bank details uploaded but not verified (or on the 28 Nov hold list). Payroll is releasing these as verification completes; we will share the credit confirmation on this thread.
+- Missing - no credit or rejection record: 30 staff. Bank verified, nothing in either payroll file. These are with payroll for an explanation and re-run; ETA after today's 11 am call.
+
+Please do not raise the same staff again on this thread; if a name above is wrong, reply with the employee code.
+
+Thanks & Regards,
+Operations

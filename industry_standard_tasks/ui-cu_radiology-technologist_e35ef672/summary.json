@@ -1,0 +1,30 @@
+{
+ "task_id": "e35ef672-d1d7-466d-a6ee-7bb26b2b2959",
+ "persona": "multi-rl-radiology-technologist",
+ "suite": "multi_rl_radiology_technologist",
+ "model": "vendor-latest-learnability",
+ "runs": [
+  {
+   "tag": "multi-rl-radiology-technologist-cu",
+   "mode": "screen-only",
+   "run_id": "run_f3fe3d504c5845a5a8f633cdf47c72a6",
+   "state": "CANCELED",
+   "xai_key": "k1"
+  }
+ ],
+ "rewards_browser_use": [],
+ "rewards_screen_only": [
+  0.16666666666666666,
+  0.3333333333333333,
+  0.16666666666666666,
+  1.0,
+  0.16666666666666666,
+  0.16666666666666666,
+  0.16666666666666666,
+  0.3333333333333333
+ ],
+ "in_band_browser_use": false,
+ "in_band_screen_only": true,
+ "in_band": true,
+ "missing_artifacts": 0
+}

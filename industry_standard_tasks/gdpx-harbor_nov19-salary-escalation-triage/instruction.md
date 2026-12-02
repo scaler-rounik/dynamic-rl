@@ -1,0 +1,3 @@
+The November salary escalation thread has gone out of control, sixty-odd replies since the 12th and the same names coming back from different people. It's the 17th, I'm on with payroll at eleven and I need one clean list before that: every staff raised on that thread, who raised them, and what actually happened to their November salary. Payroll's credited and rejection files are on the thread, the PSMS dump went out with the bank verification mail on the 5th, and the hold list is on the final-check thread. Everything's in /app/workspace/inbox. Flag the ones raised more than once, and give me counts by outcome and by city so I can read them out.
+
+Workbook plus the reply you'd post on the thread, in /app/workspace/deliverables.

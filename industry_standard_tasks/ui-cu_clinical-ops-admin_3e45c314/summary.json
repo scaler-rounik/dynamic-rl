@@ -1,0 +1,30 @@
+{
+ "task_id": "3e45c314-903f-4cbc-8133-ac0bd164a4b2",
+ "persona": "multi-rl-clinical-ops-admin",
+ "suite": "multi_rl_clinical_ops_admin",
+ "model": "vendor-latest-learnability",
+ "runs": [
+  {
+   "tag": "multi-rl-clinical-ops-admin-bu",
+   "mode": "browser-use",
+   "run_id": "run_1839e3a969f04d3d8e0cb796c7b512de",
+   "state": "SUCCEEDED",
+   "xai_key": "k1"
+  }
+ ],
+ "rewards_browser_use": [
+  0.5,
+  0.6666666666666666,
+  1.0,
+  1.0,
+  1.0,
+  0.6666666666666666,
+  1.0,
+  1.0
+ ],
+ "rewards_screen_only": [],
+ "in_band_browser_use": true,
+ "in_band_screen_only": false,
+ "in_band": true,
+ "missing_artifacts": 0
+}

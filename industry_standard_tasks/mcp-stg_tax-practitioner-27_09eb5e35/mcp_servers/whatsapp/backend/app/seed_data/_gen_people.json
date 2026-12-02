@@ -1,0 +1,449 @@
+[
+  {
+    "id": "ppl_001",
+    "name": "Riya Kapoor 💕",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 8200000,
+    "activity_score": 88,
+    "created_days_ago": 42,
+    "posts": [
+      "✨ New vlog dropping tonight at 8 — set your reminders!",
+      "💬 Ask me anything this weekend, drop it below 👇",
+      "🌸 Behind-the-scenes from today's shoot coming soon"
+    ]
+  },
+  {
+    "id": "ppl_002",
+    "name": "मोटिवेशन का सफर",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 145000,
+    "activity_score": 71,
+    "created_days_ago": 5,
+    "posts": [
+      "🌅 आज का सकारात्मक विचार पोस्ट कर दिया है, ज़रूर पढ़ें",
+      "🔥 छोटे कदम भी बड़ी मंज़िल तक ले जाते हैं"
+    ]
+  },
+  {
+    "id": "ppl_003",
+    "name": "Tech with Aarav",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2300000,
+    "activity_score": 79,
+    "created_days_ago": 18,
+    "posts": [
+      "📱 Quick tip: free up storage in under a minute, full guide live now",
+      "⚙️ New gadget unboxing is up — link in the channel",
+      "💡 Dropping a hidden-feature thread later today"
+    ]
+  },
+  {
+    "id": "ppl_004",
+    "name": "Daily Glow ✨",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 56000,
+    "activity_score": 63,
+    "created_days_ago": 3,
+    "posts": [
+      "🌟 A tiny reminder: you are doing better than you think",
+      "💫 Fresh affirmation posted, save it for tough days"
+    ]
+  },
+  {
+    "id": "ppl_005",
+    "name": "Comedy King Rohit 😂",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4700000,
+    "activity_score": 92,
+    "created_days_ago": 31,
+    "posts": [
+      "🤣 New skit is live and it's a chaotic one!",
+      "🎤 Doing a live comedy session Friday night, see you there",
+      "😅 Bloopers reel coming this weekend"
+    ]
+  },
+  {
+    "id": "ppl_006",
+    "name": "Sneha Vlogs",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 28000,
+    "activity_score": 48,
+    "created_days_ago": 67,
+    "posts": [
+      "🎬 Today's daily vlog is up, took you along to the market!",
+      "☕ Morning routine video coming tomorrow"
+    ]
+  },
+  {
+    "id": "ppl_007",
+    "name": "ज़िंदगी के रंग",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 312000,
+    "activity_score": 74,
+    "created_days_ago": 22,
+    "posts": [
+      "🌈 आज की नई कहानी पढ़ने के लिए चैनल खोलें",
+      "💖 दिल को छू लेने वाली बातें यहाँ रोज़ मिलेंगी",
+      "🌻 आपकी राय बहुत मायने रखती है, नीचे लिखें"
+    ]
+  },
+  {
+    "id": "ppl_008",
+    "name": "Fitness Coach Vikram 💪",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1800000,
+    "activity_score": 85,
+    "created_days_ago": 12,
+    "posts": [
+      "🏋️ 15-minute home workout posted — no equipment needed",
+      "🥗 Meal-prep guide for the week is live",
+      "💧 Daily reminder: hydrate before you caffeinate"
+    ]
+  },
+  {
+    "id": "ppl_009",
+    "name": "Priya's Diary 🌷",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 9400,
+    "activity_score": 35,
+    "created_days_ago": 89,
+    "posts": [
+      "📖 Wrote a little something about new beginnings today",
+      "🌷 Sharing my favorite tea spot photos soon"
+    ]
+  },
+  {
+    "id": "ppl_010",
+    "name": "Study with Ananya 📚",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 670000,
+    "activity_score": 80,
+    "created_days_ago": 9,
+    "posts": [
+      "📝 New revision notes posted for this week's topics",
+      "⏰ Live study session at 6 PM, bring your books",
+      "🎯 Quick exam-strategy thread coming up"
+    ]
+  },
+  {
+    "id": "ppl_011",
+    "name": "Karan Beats 🎧",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 134000,
+    "activity_score": 69,
+    "created_days_ago": 26,
+    "posts": [
+      "🎶 New original beat just dropped, give it a listen!",
+      "🎹 Studio session highlights posted"
+    ]
+  },
+  {
+    "id": "ppl_012",
+    "name": "ਪੰਜਾਬੀ ਤੜਕਾ",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 421000,
+    "activity_score": 77,
+    "created_days_ago": 15,
+    "posts": [
+      "🌾 ਅੱਜ ਦੀ ਨਵੀਂ ਪੋਸਟ ਚੈਨਲ 'ਤੇ ਲਾਈਵ ਹੈ",
+      "🎉 ਤੁਹਾਡੇ ਪਿਆਰ ਲਈ ਦਿਲੋਂ ਸ਼ੁਕਰੀਆ",
+      "🔥 ਨਵਾਂ ਵੀਡੀਓ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ"
+    ]
+  },
+  {
+    "id": "ppl_013",
+    "name": "Mindset Mantra",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 88000,
+    "activity_score": 60,
+    "created_days_ago": 1,
+    "posts": [
+      "🧠 Today's mindset note: progress over perfection, always",
+      "🌱 Small habit challenge starts tomorrow, join in!"
+    ]
+  },
+  {
+    "id": "ppl_014",
+    "name": "Meera Travels 🌍",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3400000,
+    "activity_score": 83,
+    "created_days_ago": 38,
+    "posts": [
+      "✈️ New destination guide is live — you'll want to visit!",
+      "📸 Sharing my hidden-gem photo dump tonight",
+      "🗺️ Budget travel tips thread coming this week"
+    ]
+  },
+  {
+    "id": "ppl_015",
+    "name": "Cooking with Maa 🍲",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 198000,
+    "activity_score": 72,
+    "created_days_ago": 53,
+    "posts": [
+      "🥘 Today's home-style recipe is up, super easy to follow",
+      "🍛 Sunday special dish coming soon, stay tuned"
+    ]
+  },
+  {
+    "id": "ppl_016",
+    "name": "Aman Singh Official",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 12500000,
+    "activity_score": 90,
+    "created_days_ago": 60,
+    "posts": [
+      "🎥 Big announcement video drops tomorrow morning!",
+      "🙏 Crossed a huge milestone today, thank you all",
+      "💬 AMA session this Sunday, get your questions ready"
+    ]
+  },
+  {
+    "id": "ppl_017",
+    "name": "नटखट किस्से",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 67000,
+    "activity_score": 55,
+    "created_days_ago": 44,
+    "posts": [
+      "😄 आज का मज़ेदार किस्सा पोस्ट कर दिया है",
+      "🤭 हँसी का डबल डोज़ जल्दी आ रहा है"
+    ]
+  },
+  {
+    "id": "ppl_018",
+    "name": "Zoya Beauty 💄",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 540000,
+    "activity_score": 76,
+    "created_days_ago": 7,
+    "posts": [
+      "💋 New 5-minute makeup look is live, perfect for mornings",
+      "🛍️ Affordable skincare haul posted",
+      "✨ Glow-up routine coming this weekend"
+    ]
+  },
+  {
+    "id": "ppl_019",
+    "name": "Dev the Storyteller 📖",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 920000,
+    "activity_score": 81,
+    "created_days_ago": 20,
+    "posts": [
+      "📜 New short story posted — a twist you won't see coming",
+      "🎙️ Narrated audio version drops tonight",
+      "✍️ Tell me which character you want next, vote below"
+    ]
+  },
+  {
+    "id": "ppl_020",
+    "name": "Quote Corner",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 23000,
+    "activity_score": 42,
+    "created_days_ago": 78,
+    "posts": [
+      "🖊️ Fresh original line for your day: keep showing up",
+      "🌟 New collection of thoughts posted, save your favorite"
+    ]
+  },
+  {
+    "id": "ppl_021",
+    "name": "Kavya Dance 💃",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 760000,
+    "activity_score": 78,
+    "created_days_ago": 11,
+    "posts": [
+      "💃 New choreography reel is up, try it and tag me!",
+      "🎵 Step-by-step tutorial coming this week"
+    ]
+  },
+  {
+    "id": "ppl_022",
+    "name": "தமிழ் மோட்டிவேஷன்",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 156000,
+    "activity_score": 66,
+    "created_days_ago": 33,
+    "posts": [
+      "🌅 இன்றைய உத்வேக சிந்தனை பதிவிடப்பட்டது",
+      "🔥 உங்கள் கனவை நோக்கி ஒவ்வொரு நாளும் ஒரு படி",
+      "🙏 உங்கள் ஆதரவுக்கு நன்றி"
+    ]
+  },
+  {
+    "id": "ppl_023",
+    "name": "Ishaan Gaming 🎮",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5600000,
+    "activity_score": 94,
+    "created_days_ago": 27,
+    "posts": [
+      "🎮 Going live in 30 minutes — ranked grind tonight!",
+      "🏆 New highlights montage just posted",
+      "👾 Giveaway details dropping tomorrow, don't miss it"
+    ]
+  },
+  {
+    "id": "ppl_024",
+    "name": "Simran Speaks",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 41000,
+    "activity_score": 51,
+    "created_days_ago": 96,
+    "posts": [
+      "🎙️ New episode on self-belief is live, give it a listen",
+      "💭 What topic should I cover next? Comment below"
+    ]
+  },
+  {
+    "id": "ppl_025",
+    "name": "Baba Ka Gyaan 🙏",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 289000,
+    "activity_score": 64,
+    "created_days_ago": 49,
+    "posts": [
+      "🕉️ आज का ज्ञान चैनल पर साझा किया है, शांति से पढ़ें",
+      "🪔 जीवन को सरल बनाने की एक छोटी सलाह आज"
+    ]
+  },
+  {
+    "id": "ppl_026",
+    "name": "Naina Art 🎨",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 73000,
+    "activity_score": 58,
+    "created_days_ago": 14,
+    "posts": [
+      "🎨 New sketch reveal is up, took me hours but worth it!",
+      "🖌️ Speed-painting timelapse coming soon"
+    ]
+  },
+  {
+    "id": "ppl_027",
+    "name": "Captain Arjun ✈️",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3100000,
+    "activity_score": 82,
+    "created_days_ago": 36,
+    "posts": [
+      "✈️ Cockpit view from today's flight just posted!",
+      "🌤️ Answering your aviation questions this Friday",
+      "🛫 New behind-the-scenes series starts next week"
+    ]
+  },
+  {
+    "id": "ppl_028",
+    "name": "Daily Doodles ✏️",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 15800,
+    "activity_score": 39,
+    "created_days_ago": 4,
+    "posts": [
+      "✏️ Today's tiny doodle is up, hope it makes you smile",
+      "🖍️ Starting a 30-day drawing series this week"
+    ]
+  },
+  {
+    "id": "ppl_029",
+    "name": "Anjali's Kitchen Secrets",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 612000,
+    "activity_score": 75,
+    "created_days_ago": 23,
+    "posts": [
+      "🍳 Secret masala recipe finally revealed in today's post!",
+      "🥧 Easy dessert hack coming this weekend",
+      "👩‍🍳 Drop your recipe requests below 👇"
+    ]
+  },
+  {
+    "id": "ppl_030",
+    "name": "हँसी का तड़का 😆",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1100000,
+    "activity_score": 87,
+    "created_days_ago": 2,
+    "posts": [
+      "😆 नया मज़ेदार वीडियो लाइव है, दोस्तों को भेजना मत भूलना!",
+      "🤣 आज शाम एक और धमाकेदार पोस्ट आ रही है"
+    ]
+  },
+  {
+    "id": "ppl_031",
+    "name": "Lakshya Motivation 🚀",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 27000000,
+    "activity_score": 96,
+    "created_days_ago": 71,
+    "posts": [
+      "🚀 New session on discipline is live — watch before bed!",
+      "🔥 Daily push: your future self is counting on today",
+      "🙏 Grateful for this incredible community, thank you"
+    ]
+  },
+  {
+    "id": "ppl_032",
+    "name": "Tara Lifestyle 🌸",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 248000,
+    "activity_score": 70,
+    "created_days_ago": 17,
+    "posts": [
+      "🌸 New morning-routine reel is up, calm and cozy vibes",
+      "🛋️ Home makeover post coming tomorrow",
+      "💌 Sharing my favorite little wins this week"
+    ]
+  },
+  {
+    "id": "ppl_033",
+    "name": "Cricket Fan Club 🏏",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1950000,
+    "activity_score": 84,
+    "created_days_ago": 6,
+    "posts": [
+      "🏏 Match-day predictions posted — agree or disagree?",
+      "🔥 Best moments reel is live, relive the thrill!",
+      "📊 Player stats breakdown coming up tonight"
+    ]
+  }
+]

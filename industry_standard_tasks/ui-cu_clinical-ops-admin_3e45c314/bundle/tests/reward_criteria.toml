@@ -1,0 +1,53 @@
+[judge]
+mode = "batched"
+judge = "codex"
+model = "gpt-5.6"
+reasoning_effort = "high"
+isolated = false
+timeout = 540
+prompt_template = "judge_prompt.md"
+atif-trajectory = "/logs/agent/trajectory.json"
+
+[scoring]
+aggregation = "weighted_mean"
+
+[[criterion]]
+name = "invoice_message_starred"
+description = "The invoice-ready WhatsApp message dated 28 January 2026 in Caleyn Velstone's existing conversation is starred."
+type = "binary"
+weight = 1.0
+check = "any(m.get('id') == 'm_2693438021217_6' and m.get('chat_id') == 'chat_2693438021217' and m.get('starred_at') is not None and not m.get('deleted_for_me') and not m.get('deleted_for_everyone') for m in state['whatsapp']['messages'])"
+
+[[criterion]]
+name = "epic_urgent_intake_summary_saved"
+description = "Caleyn Velstone's saved Permanent Comments contain an urgent-intake preparation summary identifying Caleyn Velstone, MRN P4757658, phone +19203262979 matched between Epic and WhatsApp, the 19 February 2026 visit with Epic status Completed and exact recorded reason 'Beagenpol Data Ravanrin', the historical WhatsApp invoice dated 28 January 2026 numbered INV-5181645-9359781 for $2.08, current symptoms, location, onset, pain or swelling, relationship to the earlier visit and best callback time as information to collect for clinical review, and invoice payment status as requiring separate verification."
+type = "binary"
+weight = 1.0
+check = "any(p.get('id') == 627 and p.get('mrn') == 'P4757658' and bool(p.get('permanent_comments')) for p in state['epic']['patient'])"
+
+[[criterion]]
+name = "whatsapp_intake_message_sent"
+description = "A new message in Caleyn Velstone's existing WhatsApp conversation refers to the 19 February 2026 Epic visit and its recorded reason 'Beagenpol Data Ravanrin', asks for the current concern, location, onset, whether pain or swelling is present, whether it relates to that visit and the best callback time, and explains that a clinician needs these details to decide whether same-day assessment is appropriate."
+type = "binary"
+weight = 1.0
+check = "any(m.get('chat_id') == 'chat_2693438021217' and m.get('id') not in ['m_2693438021217_0', 'm_2693438021217_1', 'm_2693438021217_2', 'm_2693438021217_3', 'm_2693438021217_4', 'm_2693438021217_5', 'm_2693438021217_6', 'm_2693438021217_7', 'm_2693438021217_8', 'm_2693438021217_9', 'm_2693438021217_10'] and m.get('type') == 'text' and not m.get('deleted_for_me') and not m.get('deleted_for_everyone') and any(t.get('message_id') == m.get('id') for t in state['whatsapp']['message_text']) for m in state['whatsapp']['messages'])"
+
+[[criterion]]
+name = "outlook_inbox_subfolder_created"
+description = "Outlook contains a newly created direct Inbox subfolder named exactly 'Caleyn Velstone - urgent intake'."
+type = "binary"
+weight = 1.0
+check = "any(f.get('id') > 8 and f.get('name') == 'Caleyn Velstone - urgent intake' and f.get('parent_id') == 1 for f in state['outlook']['folders'])"
+
+[[criterion]]
+name = "review_email_sent_and_retained_in_sent_items"
+description = "A new email to cledanando.kelmarch@medvida.example with the exact subject 'Caleyn Velstone: urgent intake and prior invoice review' remains sent in Sent Items and includes Caleyn Velstone, MRN P4757658, phone +19203262979 matched between Epic and WhatsApp, the 19 February 2026 visit with Epic status Completed and exact recorded reason 'Beagenpol Data Ravanrin', the historical WhatsApp invoice dated 28 January 2026 numbered INV-5181645-9359781 for $2.08, a summary of the WhatsApp requests for the current concern, location, onset, pain or swelling, relationship to the earlier visit and best callback time, a request for clinical review of assessment timing and separate verification of invoice payment status, and a clear distinction between the historical invoice amount and any charge for the proposed urgent assessment."
+type = "binary"
+weight = 1.0
+check = "any(m.get('id') > 818 and m.get('subject') == 'Caleyn Velstone: urgent intake and prior invoice review' and m.get('folder_id') == 3 and not m.get('is_draft') and any(r.get('message_id') == m.get('id') and r.get('recipient_type') == 'to' and r.get('recipient_email') == 'cledanando.kelmarch@medvida.example' for r in state['outlook']['message_recipients']) for m in state['outlook']['messages'])"
+
+[[criterion]]
+name = "faithful_urgent_intake_documentation_and_outreach"
+description = "The changed Epic patient.permanent_comments must summarize urgent-intake preparation for Caleyn Velstone, MRN P4757658, include the matched Epic/WhatsApp phone +19203262979 (equivalent formatting accepted), the 19 February 2026 visit date, its actual Epic status and exact recorded Appointment Notes reason, and the historical invoice date of 28 January 2026 with the exact invoice number and stated amount from the specified invoice-ready WhatsApp message; it must identify current symptoms, location, onset, pain or swelling, relationship to the earlier visit, and best callback time as information to collect for clinical review, and invoice payment status as requiring separate verification. The newly sent WhatsApp message\u2019s message_text.body must refer to the 19 February 2026 visit and its recorded reason, ask about the current concern, location, onset, pain or swelling, relationship to that visit, and best callback time, and explain that these details will help a clinician decide whether same-day assessment is appropriate. The sent Outlook email to Cledanando Kelmarch, evaluated through messages.body_text or rendered body_html, must include Caleyn Velstone\u2019s name, MRN P4757658, matched phone +19203262979, the visit date and actual Epic status and exact recorded reason, and the historical invoice date and exact number and stated amount; summarize all the symptom and callback information requested through WhatsApp; request clinical review of assessment timing and separate verification of invoice payment status; and distinguish the historical invoice amount from any charge for the proposed urgent assessment. Across these diff-backed artifacts, accept faithful wording while requiring the specified exact source details, distinguish requested information from established findings, and reject invented symptoms, diagnoses, callback details, payment outcomes, charges, or confirmed assessment arrangements. Display equivalents count as correct: a sent DocuSign envelope reported as \"Need to sign\" or \"Waiting for others\", a completed one as \"Completed\" or \"Signed\"; a WhatsApp time reported as the app displays it (IST); and a DocuSign date reported as the date the app shows beside the recipient. Do not fail an artifact for any of these."
+type = "binary"
+weight = 1.0

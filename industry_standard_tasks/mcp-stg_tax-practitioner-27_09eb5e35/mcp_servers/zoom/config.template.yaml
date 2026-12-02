@@ -1,0 +1,15 @@
+project_name: rl_zoom
+basic_auth:
+  enabled: true
+  keys: []
+apps:
+  zoom:
+    app_url: http://localhost
+    login:
+      user_id: '1'
+    reference_current_timestamp: '2026-09-30T23:59:59Z'
+    database_seed: ''
+    mcp_servers:
+      zoom:
+        enabled: true
+        port: 8001

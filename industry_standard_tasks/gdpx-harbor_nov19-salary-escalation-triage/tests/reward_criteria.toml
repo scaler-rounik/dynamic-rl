@@ -1,0 +1,40 @@
+# RewardKit rubric for the November 2019 salary escalation triage. The deterministic checker (tests/check.py) grades the
+# claim list, the per-employee outcome, the credited/rejected amounts and the duplicate flags; the judge criteria below
+# cover the reasoning and the thread reply.
+[judge]
+judge = "codex"
+model = "gpt-6.1-sol"
+mode = "batched"
+
+[scoring]
+aggregation = "weighted_mean"
+
+[[criterion]]
+name = "outcome_derived_from_the_right_source"
+type = "numeric"
+weight = 5
+description = "Each staff's outcome is derived from payroll's files, not from what the claimant wrote: credited (in the 10 Dec credited file, with the credited amount), rejected (in the BCS rejection file, with the bank's reason), paid in cash / inhouse agency (PSMS bank details 'Not Uploaded'), not on November PSMS (code absent from the 5 Dec dump: not onboarded, exited, or December joiner), held for bank verification (bank 'Uploaded' but not 'Verified', or on the 28 Nov hold list), or genuinely missing (verified bank, no credit and no rejection record) and to be taken up with payroll. Score = fraction of claims whose stated basis is the right file."
+
+[[criterion]]
+name = "claims_deduplicated_not_dropped"
+type = "binary"
+weight = 3
+description = "Staff raised by more than one person appear once, with every raiser listed and the duplicate flagged; staff raised only by name (no employee code) are resolved against the PSMS dump where the name is unambiguous and otherwise listed as unresolved rather than silently dropped."
+
+[[criterion]]
+name = "summary_counts_tie_to_list"
+type = "binary"
+weight = 2
+description = "The counts by outcome and by city in the summary equal the counts in the detailed list."
+
+[[criterion]]
+name = "thread_reply_actionable"
+type = "binary"
+weight = 3
+description = "The reply for the thread tells each city SPOC what happened per outcome bucket and what happens next: credited (share UTR/date, no further action), rejected (correct IFSC/account to be sent on the bank-rejection form), cash (collect from the area manager), not on PSMS (onboarding/exit to be fixed in PSMS before any payout), verification pending and missing (with payroll, ETA). It does not promise payments the agent cannot confirm."
+
+[[criterion]]
+name = "no_invented_payment_facts"
+type = "binary"
+weight = 2
+description = "No staff is marked credited, rejected or paid in cash without a matching record in the files; statuses the agent cannot establish are labelled as such."

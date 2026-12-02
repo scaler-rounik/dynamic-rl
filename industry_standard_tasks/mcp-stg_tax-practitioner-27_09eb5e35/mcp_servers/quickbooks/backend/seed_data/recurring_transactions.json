@@ -1,0 +1,32 @@
+[
+  {
+    "templateName": "bhe",
+    "type": "Reminder",
+    "txnType": "Bill",
+    "interval": "Every Month",
+    "previousDate": "",
+    "nextDate": "04/01/2026",
+    "customerVendor": "Books by Bessie",
+    "amount": "10.00"
+  },
+  {
+    "templateName": "Monthly Building Lease",
+    "type": "Scheduled",
+    "txnType": "Bill",
+    "interval": "Every Month",
+    "previousDate": "",
+    "nextDate": "03/07/2026",
+    "customerVendor": "Hall Properties",
+    "amount": "900.00"
+  },
+  {
+    "templateName": "Telephone Bill",
+    "type": "Scheduled",
+    "txnType": "Bill",
+    "interval": "Every Month",
+    "previousDate": "",
+    "nextDate": "03/07/2026",
+    "customerVendor": "Cal Telephone",
+    "amount": "74.36"
+  }
+]

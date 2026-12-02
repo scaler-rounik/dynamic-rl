@@ -1,0 +1,578 @@
+[
+  {
+    "date": "2/13/26",
+    "type": "Invoice",
+    "number": "1037",
+    "customer": "Sonnenschein Family Store",
+    "memo": "",
+    "amount": "$362.07",
+    "status": "Due in 3 days"
+  },
+  {
+    "date": "2/13/26",
+    "type": "Invoice",
+    "number": "1036",
+    "customer": "Freeman Sporting Goods:0969 Ocean View Road",
+    "memo": "",
+    "amount": "$477.50",
+    "status": "Due in 3 days"
+  },
+  {
+    "date": "2/13/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Freeman Sporting Goods:0969 Ocean View Road",
+    "memo": "",
+    "amount": "$387.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/13/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Cool Cars",
+    "memo": "",
+    "amount": "$1,675.52",
+    "status": "Closed"
+  },
+  {
+    "date": "2/13/26",
+    "type": "Invoice",
+    "number": "1035",
+    "customer": "Mark Cho",
+    "memo": "",
+    "amount": "$314.28",
+    "status": "Due in 3 days"
+  },
+  {
+    "date": "2/12/26",
+    "type": "Invoice",
+    "number": "1034",
+    "customer": "Rondonuwu Fruit and Vegi",
+    "memo": "",
+    "amount": "$78.60",
+    "status": "Due in 2 days"
+  },
+  {
+    "date": "2/12/26",
+    "type": "Invoice",
+    "number": "1033",
+    "customer": "Geeta Kalapatapu",
+    "memo": "",
+    "amount": "$629.10",
+    "status": "Due in 2 days"
+  },
+  {
+    "date": "2/12/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "",
+    "amount": "$220.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/12/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$81.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Invoice",
+    "number": "1023",
+    "customer": "Red Rock Diner",
+    "memo": "",
+    "amount": "$70.00",
+    "status": "Due tomorrow"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Refund",
+    "number": "1020",
+    "customer": "Pye's Cakes",
+    "memo": "",
+    "amount": "\u2212$87.50",
+    "status": "Paid"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Invoice",
+    "number": "1019",
+    "customer": "Sushi by Katsuyuki",
+    "memo": "",
+    "amount": "$80.00",
+    "status": "Due tomorrow"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Time Charge",
+    "number": "",
+    "customer": "Rondonuwu Fruit and Vegi",
+    "memo": "Garden Lighting",
+    "amount": "$45.00",
+    "status": "Converted"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Time Charge",
+    "number": "",
+    "customer": "Rondonuwu Fruit and Vegi",
+    "memo": "Tree and Shrub Trimming",
+    "amount": "$30.00",
+    "status": "Converted"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Invoice",
+    "number": "1015",
+    "customer": "Paulsen Medical Supplies",
+    "memo": "",
+    "amount": "$954.75",
+    "status": "Due tomorrow"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Payment",
+    "number": "2064",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$103.55",
+    "status": "Closed"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Sales Receipt",
+    "number": "1011",
+    "customer": "Pye's Cakes",
+    "memo": "",
+    "amount": "$78.75",
+    "status": "Paid"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Invoice",
+    "number": "1010",
+    "customer": "Weiskopf Consulting",
+    "memo": "",
+    "amount": "$375.00",
+    "status": "Due tomorrow"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Freeman Sporting Goods:55 Twin Lane",
+    "memo": "",
+    "amount": "$50.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Payment",
+    "number": "5421",
+    "customer": "John Melton",
+    "memo": "",
+    "amount": "$300.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/11/26",
+    "type": "Payment",
+    "number": "6552",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "",
+    "amount": "$108.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Estimate",
+    "number": "1001",
+    "customer": "Sonnenschein Family Store",
+    "memo": "",
+    "amount": "$362.07",
+    "status": "Closed"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Invoice",
+    "number": "1032",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$414.72",
+    "status": "Due today"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Time Charge",
+    "number": "",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "Custom Design",
+    "amount": "$375.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Charge",
+    "number": "1",
+    "customer": "Video Games by Dan",
+    "memo": "",
+    "amount": "$75.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Charge",
+    "number": "1",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$75.00",
+    "status": "Converted"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Charge",
+    "number": "1",
+    "customer": "Video Games by Dan",
+    "memo": "",
+    "amount": "$300.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Invoice",
+    "number": "1009",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$103.55",
+    "status": "Paid"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Billable Expense Charge",
+    "number": "",
+    "customer": "Travis Waldron",
+    "memo": "Lumber with no markup",
+    "amount": "$103.55",
+    "status": "Converted"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Invoice",
+    "number": "1001",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "Front yard, hedges, and sidewalks",
+    "amount": "$108.00",
+    "status": "Paid"
+  },
+  {
+    "date": "2/9/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Sushi by Katsuyuki",
+    "memo": "",
+    "amount": "$80.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/9/26",
+    "type": "Estimate",
+    "number": "1002",
+    "customer": "Paulsen Medical Supplies",
+    "memo": "",
+    "amount": "$1,005.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/9/26",
+    "type": "Sales Receipt",
+    "number": "1014",
+    "customer": "Diego Rodriguez",
+    "memo": "",
+    "amount": "$140.00",
+    "status": "Paid"
+  },
+  {
+    "date": "2/9/26",
+    "type": "Estimate",
+    "number": "1003",
+    "customer": "Red Rock Diner",
+    "memo": "",
+    "amount": "$70.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/8/26",
+    "type": "Sales Receipt",
+    "number": "1003",
+    "customer": "Dylan Sollfrank",
+    "memo": "",
+    "amount": "$337.50",
+    "status": "Paid"
+  },
+  {
+    "date": "2/6/26",
+    "type": "Payment",
+    "number": "1886",
+    "customer": "Cool Cars",
+    "memo": "",
+    "amount": "$694.00",
+    "status": "Closed"
+  },
+  {
+    "date": "2/4/26",
+    "type": "Invoice",
+    "number": "1018",
+    "customer": "Sushi by Katsuyuki",
+    "memo": "",
+    "amount": "$80.00",
+    "status": "Overdue 6 days"
+  },
+  {
+    "date": "2/4/26",
+    "type": "Invoice",
+    "number": "1005",
+    "customer": "Freeman Sporting Goods:55 Twin Lane",
+    "memo": "",
+    "amount": "$54.00",
+    "status": "Overdue 6 days, Partially paid, $4.00 due"
+  },
+  {
+    "date": "2/1/26",
+    "type": "Invoice",
+    "number": "1013",
+    "customer": "Travis Waldron",
+    "memo": "",
+    "amount": "$81.00",
+    "status": "Paid"
+  },
+  {
+    "date": "2/1/26",
+    "type": "Estimate",
+    "number": "1004",
+    "customer": "Geeta Kalapatapu",
+    "memo": "",
+    "amount": "$582.50",
+    "status": "Closed"
+  },
+  {
+    "date": "2/1/26",
+    "type": "Invoice",
+    "number": "1004",
+    "customer": "Cool Cars",
+    "memo": "",
+    "amount": "$2,369.52",
+    "status": "Paid"
+  },
+  {
+    "date": "1/30/26",
+    "type": "Invoice",
+    "number": "1012",
+    "customer": "Shara Barnett:Barnett Design",
+    "memo": "",
+    "amount": "$274.50",
+    "status": "Overdue 11 days"
+  },
+  {
+    "date": "1/28/26",
+    "type": "Invoice",
+    "number": "1017",
+    "customer": "Sushi by Katsuyuki",
+    "memo": "",
+    "amount": "$80.00",
+    "status": "Paid"
+  },
+  {
+    "date": "1/27/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "Created by QB Online to link credits to charges.",
+    "amount": "$0.00",
+    "status": "Closed"
+  },
+  {
+    "date": "1/27/26",
+    "type": "Credit Memo",
+    "number": "1026",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "",
+    "amount": "\u2212$100.00",
+    "status": "Applied"
+  },
+  {
+    "date": "1/22/26",
+    "type": "Invoice",
+    "number": "1022",
+    "customer": "Jeff's Jalopies",
+    "memo": "",
+    "amount": "$81.00",
+    "status": "Overdue 19 days"
+  },
+  {
+    "date": "1/22/26",
+    "type": "Invoice",
+    "number": "1021",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "",
+    "amount": "$459.00",
+    "status": "Overdue 19 days, Partially paid, $239.00 due"
+  },
+  {
+    "date": "1/21/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "Amy claims the pest control did not occur",
+    "amount": "$105.00",
+    "status": "Closed"
+  },
+  {
+    "date": "1/19/26",
+    "type": "Sales Receipt",
+    "number": "1008",
+    "customer": "Kate Whelan",
+    "memo": "",
+    "amount": "$225.00",
+    "status": "Paid"
+  },
+  {
+    "date": "1/19/26",
+    "type": "Invoice",
+    "number": "1007",
+    "customer": "John Melton",
+    "memo": "",
+    "amount": "$750.00",
+    "status": "Overdue 22 days, Partially paid, $450.00 due"
+  },
+  {
+    "date": "1/19/26",
+    "type": "Payment",
+    "number": "5664",
+    "customer": "Freeman Sporting Goods:55 Twin Lane",
+    "memo": "",
+    "amount": "$86.40",
+    "status": "Closed"
+  },
+  {
+    "date": "1/17/26",
+    "type": "Payment",
+    "number": "",
+    "customer": "Dukes Basketball Camp",
+    "memo": "",
+    "amount": "$460.40",
+    "status": "Closed"
+  },
+  {
+    "date": "1/5/26",
+    "type": "Invoice",
+    "number": "1006",
+    "customer": "Freeman Sporting Goods:55 Twin Lane",
+    "memo": "",
+    "amount": "$86.40",
+    "status": "Paid"
+  },
+  {
+    "date": "12/27/25",
+    "type": "Invoice",
+    "number": "1029",
+    "customer": "Dukes Basketball Camp",
+    "memo": "",
+    "amount": "$460.40",
+    "status": "Paid"
+  },
+  {
+    "date": "12/27/25",
+    "type": "Invoice",
+    "number": "1028",
+    "customer": "Freeman Sporting Goods:55 Twin Lane",
+    "memo": "",
+    "amount": "$81.00",
+    "status": "Overdue 45 days"
+  },
+  {
+    "date": "12/27/25",
+    "type": "Invoice",
+    "number": "1027",
+    "customer": "Bill's Windsurf Shop",
+    "memo": "",
+    "amount": "$85.00",
+    "status": "Overdue 45 days"
+  },
+  {
+    "date": "12/27/25",
+    "type": "Invoice",
+    "number": "1025",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "",
+    "amount": "$205.00",
+    "status": "Paid"
+  },
+  {
+    "date": "12/26/25",
+    "type": "Invoice",
+    "number": "1016",
+    "customer": "Kookies by Kathy",
+    "memo": "",
+    "amount": "$75.00",
+    "status": "Overdue 46 days"
+  },
+  {
+    "date": "2/10/26",
+    "type": "Charge",
+    "number": "",
+    "customer": "Amy's Bird Sanctuary",
+    "memo": "Delayed charge for landscaping materials",
+    "amount": "$275.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/5/26",
+    "type": "Charge",
+    "number": "",
+    "customer": "Cool Cars",
+    "memo": "Rock fountain installation charge",
+    "amount": "$350.00",
+    "status": "Open"
+  },
+  {
+    "date": "1/28/26",
+    "type": "Charge",
+    "number": "",
+    "customer": "Diego Rodriguez",
+    "memo": "Design consultation delayed charge",
+    "amount": "$150.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/12/26",
+    "type": "Credit",
+    "number": "",
+    "customer": "Freeman Sporting Goods:0969 Ocean View Road",
+    "memo": "Delayed credit for returned pump",
+    "amount": "$15.00",
+    "status": "Open"
+  },
+  {
+    "date": "2/8/26",
+    "type": "Credit",
+    "number": "",
+    "customer": "Dukes Basketball Camp",
+    "memo": "Delayed credit for overcharge on installation",
+    "amount": "$50.00",
+    "status": "Open"
+  },
+  {
+    "date": "1/20/26",
+    "type": "Credit",
+    "number": "",
+    "customer": "Sonnenschein Family Store",
+    "memo": "Credit for damaged goods",
+    "amount": "$75.00",
+    "status": "Open"
+  }
+]

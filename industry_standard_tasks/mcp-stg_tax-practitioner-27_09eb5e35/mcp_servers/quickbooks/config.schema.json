@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "rl_quickbooks runtime configuration",
+  "description": "Contract for config.yaml \u2014 the single external interface for runtime behaviour. Validated at startup; a config that does not conform refuses to boot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_name",
+    "basic_auth",
+    "apps"
+  ],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "description": "Human-readable name of the runtime (global).",
+      "minLength": 1,
+      "default": "rl_quickbooks"
+    },
+    "control_hub_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Runtime-control-hub base URL the app self-registers with (multi-RL). Empty string = disabled."
+    },
+    "basic_auth": {
+      "type": "object",
+      "description": "GLOBAL HTTP gate \u2014 one for the whole runtime. 'keys' is required when 'enabled' is true; while the gate is off it may be omitted, and the built-in development credentials stand in (they are inert).",
+      "additionalProperties": false,
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "keys": {
+          "type": "array",
+          "description": "Accepted credentials as base64(username:password).",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+            "minLength": 4
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          },
+          "then": {
+            "required": [
+              "keys"
+            ]
+          }
+        }
+      ]
+    },
+    "apps": {
+      "type": "object",
+      "description": "Per-app settings, keyed by app name. Single-app runtimes have one entry; multi-app runtimes add siblings, each with its own login/app_url/mcp_servers.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "login"
+        ],
+        "properties": {
+          "app_url": {
+            "type": "string",
+            "description": "Public origin this deployment is reached at; exported as APP_URL so MCP links and the generated .mcp.json use it. Empty string means links follow each request's Host header.",
+            "anyOf": [
+              {
+                "const": ""
+              },
+              {
+                "type": "string",
+                "format": "uri"
+              }
+            ]
+          },
+          "login": {
+            "type": "object",
+            "description": "The acting session for this app. user_id must exist in the seeded database.",
+            "additionalProperties": false,
+            "required": [
+              "user_id"
+            ],
+            "properties": {
+              "user_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Seeded users.id the runtime acts as."
+              }
+            }
+          },
+          "reference_current_timestamp": {
+            "type": "string",
+            "description": "Freezes the clock so time-dependent results are reproducible. Empty string means real system time.",
+            "anyOf": [
+              {
+                "const": ""
+              },
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}[Tt]\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?([Zz]|[+-]\\d{2}:\\d{2})$"
+              }
+            ]
+          },
+          "database_seed": {
+            "type": "string",
+            "description": "Absolute path to a seed SQLite database copied over the working DB at startup. Empty string means the image-baked database. A relative path is rejected: it would resolve against whatever working directory the service happened to start in.",
+            "anyOf": [
+              {
+                "const": ""
+              },
+              {
+                "type": "string",
+                "pattern": "^/.+"
+              }
+            ]
+          },
+          "mcp_servers": {
+            "type": "object",
+            "description": "This app's MCP surfaces, keyed by declared server name. Only enable/port are runtime-configurable; the route and transport are fixed in the image.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "port"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535,
+                  "description": "Port the surface binds; nginx upstream is retargeted to it."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

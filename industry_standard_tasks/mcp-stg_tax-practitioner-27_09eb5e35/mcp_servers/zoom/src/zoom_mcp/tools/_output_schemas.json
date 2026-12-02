@@ -1,0 +1,990 @@
+{
+  "create_new_file_with_markdown": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string",
+        "description": "The newly created file id."
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  },
+  "get_file_content": {
+    "type": "object",
+    "properties": {
+      "file_name": {
+        "type": "string",
+        "description": "The name of the document file."
+      },
+      "file_content": {
+        "type": "string",
+        "description": "The document file content in Markdown format."
+      }
+    }
+  },
+  "get_meeting_assets": {
+    "type": "object",
+    "properties": {
+      "meeting_uuid": {
+        "type": "string",
+        "description": "The meeting's universally unique identifier (UUID)."
+      },
+      "meeting_number": {
+        "type": "integer",
+        "description": "The meeting number.",
+        "format": "int64"
+      },
+      "original_meeting_number": {
+        "type": "integer",
+        "description": "The meeting original number. If the meeting is scheduled with a PMI, this field returns the original meeting number; the `meeting_number` field returns the PMI.",
+        "format": "int64"
+      },
+      "topic": {
+        "type": "string",
+        "description": "The meeting topic."
+      },
+      "start_time": {
+        "type": "string",
+        "description": "The meeting's start time. GMT Format"
+      },
+      "end_time": {
+        "type": "string",
+        "description": "The meeting's end time. GMT Format"
+      },
+      "timezone": {
+        "type": "string",
+        "description": "The meeting's timezone."
+      },
+      "meeting_type": {
+        "type": "integer",
+        "description": "The type of meeting.\n* `1` - An instant meeting. \n* `2` - A scheduled meeting. \n* `3` - A recurring meeting with no fixed time. \n* `4` - A personal room.\n* `8` - A recurring meeting with fixed time. ",
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "default": "2"
+      },
+      "original_meeting_type": {
+        "type": "integer",
+        "description": "The type of original meeting.\n* `1` - An instant meeting. \n* `2` - A scheduled meeting. \n* `3` - A recurring meeting with no fixed time. \n* `4` - A personal room.\n* `8` - A recurring meeting with fixed time. ",
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "default": "2"
+      },
+      "occurrence_id": {
+        "type": "string",
+        "description": "Occurrence ID. The unique identifier for an occurrence of a recurring meeting."
+      },
+      "deep_url": {
+        "type": "string",
+        "description": "A deep link URL that allows users to view meeting insights with Zoom AI Companion."
+      },
+      "meeting_summary": {
+        "type": "object",
+        "description": "The meeting summary.",
+        "properties": {
+          "quick_recap": {
+            "type": "string",
+            "description": "The summary quick recap."
+          },
+          "summary": {
+            "type": "string",
+            "description": "The summary content."
+          },
+          "next_steps": {
+            "type": "array",
+            "description": "The next steps.",
+            "items": {
+              "type": "string",
+              "description": "The next step."
+            }
+          },
+          "has_permission": {
+            "type": "boolean",
+            "description": "Whether the current user has permission to access the meeting summary.\r\n\r\nNote: Even when `has_summary` is `true`, summary content fields (such as `quick_recap`, `summary`, `next_steps`, etc.) will only be returned if `has_permission` is also `true`. If `has_permission` is `false`, only the status fields (`has_summary` and `has_permission`) will be included in the response."
+          },
+          "has_summary": {
+            "type": "boolean",
+            "description": "Whether the meeting has an AI-generated summary available.\r\n\r\nNote: A value of `true` indicates that a summary exists for this meeting, but does not guarantee access. The actual summary content will only be returned if `has_permission` is also `true`. Check both fields to determine whether summary data can be displayed to the user."
+          },
+          "summary_plain_text": {
+            "type": "string",
+            "description": "The complete meeting summary in plain text format."
+          },
+          "summary_markdown": {
+            "type": "string",
+            "description": "The complete meeting summary in markdown format."
+          },
+          "summary_doc_url": {
+            "type": "string",
+            "description": "The URL to view the full summary document in Zoom Docs.",
+            "format": "uri"
+          },
+          "summary_web_url": {
+            "type": "string",
+            "description": "The URL to view the full summary document in Zoom Zoom Web Portal.",
+            "format": "uri"
+          }
+        }
+      },
+      "recording": {
+        "type": "object",
+        "description": "The meeting recording.",
+        "properties": {
+          "processing": {
+            "type": "boolean",
+            "description": "Indicates whether the meeting recording is still being processed."
+          },
+          "play_url": {
+            "type": "string",
+            "description": "The URL where the recording file can be opened and played."
+          },
+          "preview_url": {
+            "type": "string",
+            "description": "The URL of a preview image representing the recording (thumbnail)."
+          },
+          "duration": {
+            "type": "integer",
+            "description": "The duration of the meeting's recording in minutes."
+          },
+          "cdn_urls": {
+            "type": "array",
+            "description": "A list of CDN URLs where the recording can be accessed and played.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "has_permission": {
+            "type": "boolean",
+            "description": "Whether the current user has permission to access the meeting recording.\r\n\r\nNote: Even when `has_summary` is `true`, summary content fields (such as `quick_recap`, `summary`, `next_steps`, etc.) will only be returned if `has_permission` is also `true`. If `has_permission` is `false`, only the status fields (`has_summary` and `has_permission`) will be included in the response."
+          },
+          "has_recording": {
+            "type": "boolean",
+            "description": "Whether the meeting has an recording available.\r\n\r\nNote: A value of `true` indicates that a summary exists for this meeting, but does not guarantee access. The actual summary content will only be returned if `has_permission` is also `true`. Check both fields to determine whether summary data can be displayed to the user."
+          },
+          "transcripts": {
+            "type": "array",
+            "description": "The collection of transcript contents of this record",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timeline": {
+                  "type": "array",
+                  "description": "The recorded transcript content is in array format.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "description": "The node content of this transcript contains the timestamp and content relative to the start of the recording."
+                      },
+                      "ts": {
+                        "type": "string",
+                        "description": "Start time of speech - relative to the start time of the current recording segment"
+                      },
+                      "end_ts": {
+                        "type": "string",
+                        "description": "End time of speech - relative to the start time of the current recording segment"
+                      }
+                    }
+                  },
+                  "maxItems": 99999
+                }
+              }
+            },
+            "maxItems": 99999
+          },
+          "summaries": {
+            "type": "array",
+            "description": "The collection of summary contents of this record",
+            "items": {
+              "type": "object",
+              "properties": {
+                "total_items": {
+                  "type": "number",
+                  "description": "Total number of chapters in this recording segment"
+                },
+                "overall_summary": {
+                  "type": "string",
+                  "description": "A summary of this recording segment."
+                },
+                "items": {
+                  "type": "array",
+                  "description": "This record fragment data",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "Tags for this chapter"
+                      },
+                      "summary": {
+                        "type": "string",
+                        "description": "Content of this chapter"
+                      }
+                    }
+                  },
+                  "maxItems": 99999
+                }
+              }
+            },
+            "maxItems": 99999
+          }
+        }
+      },
+      "whiteboards": {
+        "type": "array",
+        "description": "A list of whiteboards associated with the meeting.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "whiteboard_id": {
+              "type": "string",
+              "description": "The unique identifier of the whiteboard."
+            },
+            "whiteboard_name": {
+              "type": "string",
+              "description": "The name of the whiteboard."
+            },
+            "whiteboard_url": {
+              "type": "string",
+              "description": "The URL where the whiteboard can be accessed."
+            },
+            "source": {
+              "type": "integer",
+              "description": "The source of the whiteboard:\n`1` - shared during the meeting.\n`2` - bound to the meeting when it was created.\n`3` - shared via in-meeting chat."
+            }
+          }
+        }
+      },
+      "docs": {
+        "type": "array",
+        "description": "A list of Zoom Docs associated with the meeting.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "doc_id": {
+              "type": "string",
+              "description": "The unique identifier of the Zoom Doc."
+            },
+            "doc_name": {
+              "type": "string",
+              "description": "The name of the Zoom Doc."
+            },
+            "doc_url": {
+              "type": "string",
+              "description": "The URL where the Zoom Doc can be accessed."
+            },
+            "source": {
+              "type": "integer",
+              "description": "The source of the Zoom Doc:\n`1` - shared during the meeting.\n`2` - bound to the meeting when it was created.\n`3` - shared via in-meeting chat."
+            }
+          }
+        }
+      },
+      "agenda_doc": {
+        "type": "object",
+        "description": "The meeting agenda document.",
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "The unique identifier of the agenda document."
+          },
+          "doc_name": {
+            "type": "string",
+            "description": "The name of the agenda document."
+          },
+          "doc_url": {
+            "type": "string",
+            "description": "The URL where the agenda document can be accessed."
+          }
+        }
+      },
+      "meeting_transcript": {
+        "type": "object",
+        "properties": {
+          "primary_language": {
+            "type": "string",
+            "example": "The meeting aic transcript language"
+          },
+          "transcript_items": {
+            "type": "array",
+            "description": "The meeting aic transcript text items",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "description": "the transcript sentence",
+                  "example": "alex hu: Welcome back to natural reader. We're excited to introduce a new era and ai audio with the release of our brand, new hd. Pro voices. These aren't just any voices. They're powered by the newest ai technology to sound incredibly natural and humanlike."
+                },
+                "start": {
+                  "type": "string",
+                  "description": "the transcript start time",
+                  "example": "00:00:56.550"
+                },
+                "end": {
+                  "type": "string",
+                  "description": "the transcript end time",
+                  "example": "00:01:11.647"
+                }
+              },
+              "description": "The meeting aic transcript text item"
+            }
+          }
+        },
+        "description": "The meeting aic transcript"
+      },
+      "my_notes": {
+        "type": "object",
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "description": "The note file id",
+            "example": "aSgn1XuFSBSiy5-RUmpIPg"
+          },
+          "file_link": {
+            "type": "string",
+            "description": "The  note link",
+            "example": "https://docs.zoomdev.us/doc/aSgn1XuFSBSiy5-RUmpIPg"
+          },
+          "content_markdown": {
+            "type": "string",
+            "description": "The markdown format notes info",
+            "example": "markdown info"
+          },
+          "transcript": {
+            "type": "object",
+            "properties": {
+              "primary_language": {
+                "type": "string",
+                "example": "The meeting aic transcript language"
+              },
+              "transcript_items": {
+                "type": "array",
+                "description": "The meeting aic transcript text items",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "description": "the transcript sentence",
+                      "example": "alex hu: Welcome back to natural reader. We're excited to introduce a new era and ai audio with the release of our brand, new hd. Pro voices. These aren't just any voices. They're powered by the newest ai technology to sound incredibly natural and humanlike."
+                    },
+                    "start": {
+                      "type": "string",
+                      "description": "the transcript start time",
+                      "example": "00:00:56.550"
+                    },
+                    "end": {
+                      "type": "string",
+                      "description": "the transcript end time",
+                      "example": "00:01:11.647"
+                    }
+                  },
+                  "description": "The meeting aic transcript text item"
+                }
+              }
+            },
+            "description": "The my notes transcript"
+          }
+        },
+        "description": "The  user my notes "
+      }
+    }
+  },
+  "get_recording_resource": {
+    "type": "object",
+    "properties": {
+      "transcripts": {
+        "type": "array",
+        "description": "The collection of transcript contents of this record",
+        "items": {
+          "type": "object",
+          "properties": {
+            "timeline": {
+              "type": "array",
+              "description": "The recorded transcript content is in array format.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "The node content of this transcript contains the timestamp and content relative to the start of the recording."
+                  },
+                  "ts": {
+                    "type": "string",
+                    "description": "Start time of speech - relative to the start time of the current recording segment"
+                  },
+                  "end_ts": {
+                    "type": "string",
+                    "description": "End time of speech - relative to the start time of the current recording segment"
+                  }
+                }
+              },
+              "maxItems": 99999
+            }
+          }
+        },
+        "maxItems": 99999
+      },
+      "summaries": {
+        "type": "array",
+        "description": "The collection of summary contents of this record",
+        "items": {
+          "type": "object",
+          "properties": {
+            "total_items": {
+              "type": "number",
+              "description": "Total number of chapters in this recording segment"
+            },
+            "overall_summary": {
+              "type": "string",
+              "description": "A summary of this recording segment."
+            },
+            "items": {
+              "type": "array",
+              "description": "This record fragment data",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "description": "Tags for this chapter"
+                  },
+                  "summary": {
+                    "type": "string",
+                    "description": "Content of this chapter"
+                  }
+                }
+              },
+              "maxItems": 99999
+            }
+          }
+        },
+        "maxItems": 99999
+      },
+      "next_steps": {
+        "type": "array",
+        "description": "The collection of nextstep contents of this record",
+        "items": {
+          "type": "object",
+          "properties": {
+            "total_items": {
+              "type": "number",
+              "description": "The number of nextsteps for this recording segment"
+            },
+            "items": {
+              "type": "array",
+              "description": "The number of next-step content nodes in this recording fragment, which is in array format.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "The next step content of this recording segment"
+                  }
+                }
+              },
+              "maxItems": 99999
+            }
+          }
+        },
+        "maxItems": 99999
+      },
+      "play_urls": {
+        "type": "array",
+        "description": "This record contains a collection of playback URLs. If the content is empty, then the playback UI does not need to be rendered.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "urls": {
+              "type": "array",
+              "description": "recording resource cdn play links",
+              "items": {
+                "type": "string",
+                "description": "CDN playback link for this recording clip"
+              },
+              "maxItems": 99999
+            },
+            "play_time": {
+              "type": "integer",
+              "description": "This indicates how many seconds the recording should start playing."
+            }
+          }
+        },
+        "maxItems": 99999
+      }
+    }
+  },
+  "recordings_list": {
+    "type": "object",
+    "properties": {
+      "from": {
+        "type": "string",
+        "description": "The start date."
+      },
+      "to": {
+        "type": "string",
+        "description": "The end date."
+      },
+      "next_page_token": {
+        "type": "string",
+        "description": "The next page token paginates through a large set of results. A next page token returns whenever the set of available results exceeds the current page size. The expiration period for this token is 15 minutes."
+      },
+      "page_count": {
+        "type": "integer",
+        "description": "The number of pages returned for the request made."
+      },
+      "page_size": {
+        "type": "integer",
+        "description": "The number of records returned within a single API call.",
+        "default": "30",
+        "maximum": 300
+      },
+      "total_records": {
+        "type": "integer",
+        "description": "The number of all records available across pages."
+      },
+      "meetings": {
+        "type": "array",
+        "description": "List of recordings.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "integer",
+              "description": "Meeting duration."
+            },
+            "id": {
+              "type": "integer",
+              "description": "Meeting Number - also known as the meeting number."
+            },
+            "recording_count": {
+              "type": "integer",
+              "description": "Number of recording files returned in the response of this API call. This includes the `recording_files` and  `participant_audio_files` files."
+            },
+            "start_time": {
+              "type": "string",
+              "description": "The time when the meeting started."
+            },
+            "topic": {
+              "type": "string",
+              "description": "Meeting topic."
+            },
+            "uuid": {
+              "type": "string",
+              "description": "Recording MeetingId. The `meetingId` value is not in numeric format; it is typically displayed as a unique identifier for this record. Example format: `0xK6tAEbRYKbM3z1qDCDEA==`"
+            },
+            "recording_play_passcode": {
+              "type": "string",
+              "description": "The cloud recording's passcode to be used in the URL. \nInclude fields in the response. The password field requires the user role of the authorized account to enable the **View Recording Content** permission to be returned.\nThis recording's passcode can be directly spliced in `play_url` or `share_url` with `?pwd=` to access and play. For example, 'https://zoom.us/rec/share/**************?pwd=yNYIS408EJygs7rE5vVsJwXIz4-VW7MH'. If you want to use this field, please contact Zoom support."
+            }
+          }
+        }
+      }
+    }
+  },
+  "search_meetings": {
+    "type": "object",
+    "description": "Response model for meetings search API.",
+    "properties": {
+      "next_page_token": {
+        "type": "string",
+        "description": "Use the next page token to paginate through large result sets. A next page token will be returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes."
+      },
+      "page_size": {
+        "type": "integer",
+        "description": "The number of records returned with a single API call. Maximum is 300, default is 50."
+      },
+      "from_server": {
+        "type": "boolean",
+        "description": "Whether the data is returned from server. Default is `true`."
+      },
+      "meetings": {
+        "type": "array",
+        "description": "List of meeting objects.",
+        "items": {
+          "type": "object",
+          "description": "Meeting item for meetings search API.",
+          "properties": {
+            "meeting_uuid": {
+              "type": "string",
+              "description": "Unique key used to identify a meeting in search results. When `meeting_category` = history, this is the meeting UUID. When `meeting_category` != history, this is the meeting number."
+            },
+            "meeting_number": {
+              "type": "integer",
+              "description": "The meeting number. For non-PMI meetings, this is always the original meeting number. For meetings scheduled with PMI, when `meeting_category` != history, this field returns the original meeting number, but when `meeting_category` = history, this field returns the PMI number."
+            },
+            "original_meeting_number": {
+              "type": "integer",
+              "description": "The original meeting number. For non-PMI meetings, this is always null. For meetings scheduled with PMI, this field returns the original meeting number."
+            },
+            "master_event_id": {
+              "type": "string",
+              "description": "The meeting event's unique key."
+            },
+            "join_url": {
+              "type": "string",
+              "description": "The join meeting URL."
+            },
+            "meeting_category": {
+              "type": "string",
+              "description": "The meeting's category in the context of search results.\n\n* `history` - a historical meeting.\n* `scheduled_upcoming` - a scheduled upcoming meeting, where the current time is later than the scheduled end time.\n* `schedule_expired` - a scheduled meeting with time expired, where the current time is greater than or equal to scheduled end time.",
+              "enum": [
+                "history",
+                "scheduled_upcoming",
+                "schedule_expired"
+              ]
+            },
+            "topic": {
+              "type": "string",
+              "description": "The meeting topic."
+            },
+            "meeting_type": {
+              "type": "string",
+              "description": "The meeting type.\n\n* `instant_meeting` - An instant meeting.\n* `one_time_meeting` - A scheduled meeting.\n* recurring_meeting - A recurring meeting with fixed time.\n* `no_fixed_meeting` - A recurring meeting with no fixed time.\n* `pmi_meeting` - A personal room meeting.\n* `one_time_webinar` - A one-time webinar.\n* `recurring_webinar` - A recurring webinar with fixed time.\n* `no_fixed_webinar` - A recurring webinar with no fixed time.",
+              "enum": [
+                "INSTANT_MEETING",
+                "ONE_TIME_MEETING",
+                "RECURRING_MEETING",
+                "NO_FIXED_MEETING",
+                "PMI_MEETING",
+                "ONE_TIME_WEBINAR",
+                "RECURRING_WEBINAR",
+                "NO_FIXED_WEBINAR"
+              ]
+            },
+            "original_meeting_type": {
+              "type": "string",
+              "description": "The original type of the meeting before any PMI-related transformation.",
+              "enum": [
+                "INSTANT_MEETING",
+                "ONE_TIME_MEETING",
+                "RECURRING_MEETING",
+                "NO_FIXED_MEETING",
+                "PMI_MEETING",
+                "ONE_TIME_WEBINAR",
+                "RECURRING_WEBINAR",
+                "NO_FIXED_WEBINAR"
+              ]
+            },
+            "schedule_start_time": {
+              "type": "string",
+              "description": "The scheduled start time of the meeting as configured when the meeting was created. This is the planned start time and may be different from the actual start time when the meeting was held."
+            },
+            "schedule_end_time": {
+              "type": "string",
+              "description": "The scheduled end time of the meeting as configured when the meeting was created. This is the planned end time and may be different from the actual end time when the meeting was held."
+            },
+            "meeting_start_time": {
+              "type": "string",
+              "description": "The actual start time when the meeting was held. This field is populated only when `meeting_category` = history. For upcoming meetings, this field is null or omitted."
+            },
+            "meeting_end_time": {
+              "type": "string",
+              "description": "The actual end time when the meeting was held. This field is populated only when `meeting_category` = history. For upcoming meetings, this field is null or omitted."
+            },
+            "host_name": {
+              "type": "string",
+              "description": "The meeting host's name."
+            },
+            "host_email": {
+              "type": "string",
+              "description": "The meeting host's email."
+            },
+            "attendees": {
+              "type": "array",
+              "description": "The list of attendees in this meeting, if available for the given category.",
+              "items": {
+                "type": "object",
+                "description": "Attendee item for meetings search API.",
+                "properties": {
+                  "user_name": {
+                    "type": "string",
+                    "description": "The attendee's user name."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "The attendee's email."
+                  }
+                }
+              }
+            },
+            "attendee_size": {
+              "type": "integer",
+              "description": "The total number of attendees in the meeting, if available."
+            },
+            "panelist": {
+              "type": "array",
+              "description": "The list of panelist in this webinar, if available for the given category.",
+              "items": {
+                "type": "object",
+                "description": "Panelist item for meetings search API.",
+                "properties": {
+                  "user_name": {
+                    "type": "string",
+                    "description": "The panelist's user name."
+                  },
+                  "email": {
+                    "type": "string",
+                    "description": "The panelist's email."
+                  }
+                }
+              }
+            },
+            "recurrence": {
+              "type": "integer",
+              "description": "Whether this meeting is a recurring meeting. 1-Yes, 0-No."
+            },
+            "occurrence_time": {
+              "type": "integer",
+              "description": "Timestamp for single meeting occurrence."
+            },
+            "meeting_roles": {
+              "type": "array",
+              "description": "Current user's role for this meeting. If the user is the host return null, if the user is not the host return either `invitee` or `attendee.`",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "invitee",
+                  "attendee",
+                  "panelist",
+                  "alternative-host",
+                  "assistant",
+                  "host"
+                ]
+              }
+            },
+            "has_summary": {
+              "type": "boolean",
+              "description": "Whether this meeting has a generated summary available."
+            },
+            "has_summary_permission": {
+              "type": "boolean",
+              "description": "Whether the current user has permission to view the meeting summary."
+            },
+            "has_transcript": {
+              "type": "boolean",
+              "description": "Whether this meeting has a transcript available."
+            },
+            "has_transcript_permission": {
+              "type": "boolean",
+              "description": "Whether the current user has permission to view the meeting transcript."
+            },
+            "has_recording": {
+              "type": "boolean",
+              "description": "Whether this meeting has a generated recording available."
+            },
+            "is_zoomevents": {
+              "type": "boolean",
+              "description": "Whether this meeting is a Zoom event."
+            },
+            "has_external_user": {
+              "type": "boolean",
+              "description": "Whether this meeting has external users."
+            },
+            "guests_can_see_other_guests": {
+              "type": "boolean",
+              "description": "Whether guests can see other guests."
+            },
+            "guests_can_invite_others": {
+              "type": "boolean",
+              "description": "Whether guests can invite others."
+            },
+            "relevance_score": {
+              "type": "number",
+              "description": "The relevance score of this meeting in the search results. A higher score means the meeting is considered more relevant to the search query. Results are typically sorted in descending order of this score by the underlying search engine."
+            }
+          }
+        }
+      }
+    }
+  },
+  "search_zoom": {
+    "type": "object",
+    "properties": {
+      "data": {
+        "type": "array",
+        "description": "List of search result items. Each item's shape is determined by its `entity_type` — either `chat` or `zoom_doc`.",
+        "items": {
+          "anyOf": [
+            {
+              "title": "ChatResponseEntity",
+              "type": "object",
+              "properties": {
+                "entity_type": {
+                  "type": "string",
+                  "description": "The source type of this result. Always `chat` for Zoom Chat results.",
+                  "enum": [
+                    "chat"
+                  ]
+                },
+                "hsession_id": {
+                  "type": "string",
+                  "description": "Globally unique identifier for the chat channel or direct message session."
+                },
+                "channel_name": {
+                  "type": "string",
+                  "description": "Display name of the chat channel. For direct messages, this is typically the other participant's name."
+                },
+                "message_list": {
+                  "type": "array",
+                  "description": "List of messages from this channel that matched the search query. Each item represents a top-level message and may include threaded replies under `comments`.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "message_id": {
+                        "type": "string",
+                        "description": "Globally unique identifier for this message."
+                      },
+                      "thread_id": {
+                        "type": "string",
+                        "description": "Identifier of the thread this message belongs to. For a top-level message, this equals the `message_id` of the thread's first message."
+                      },
+                      "message": {
+                        "type": "string",
+                        "description": "The plain-text content of the message."
+                      },
+                      "send_user": {
+                        "type": "string",
+                        "description": "Display name of the user who sent this message."
+                      },
+                      "created_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "The time when this message was originally sent, in ISO 8601 UTC format."
+                      },
+                      "modified_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "The time when this message was last edited, in ISO 8601 UTC format. Equals `created_time` if the message has never been edited."
+                      },
+                      "comments": {
+                        "type": "array",
+                        "description": "Threaded replies to this message. Empty array if no replies exist.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "message_id": {
+                              "type": "string",
+                              "description": "Globally unique identifier for this reply message."
+                            },
+                            "thread_id": {
+                              "type": "string",
+                              "description": "Identifier of the parent thread this reply belongs to."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "The plain-text content of the reply."
+                            },
+                            "send_user": {
+                              "type": "string",
+                              "description": "Display name of the user who sent this reply."
+                            },
+                            "created_time": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "The time when this reply was originally sent, in ISO 8601 UTC format."
+                            },
+                            "modified_time": {
+                              "type": "string",
+                              "format": "date-time",
+                              "description": "The time when this reply was last edited, in ISO 8601 UTC format. Equals `created_time` if the reply has never been edited."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "title": "ZoomDocResponseEntity",
+              "type": "object",
+              "properties": {
+                "entity_type": {
+                  "type": "string",
+                  "description": "The source type of this result. Matches the values accepted by the `search_entities[].entity_type` request field.",
+                  "enum": [
+                    "zoom_doc"
+                  ]
+                },
+                "file_id": {
+                  "type": "string",
+                  "description": "The unique identifier of the Zoom Doc."
+                },
+                "file_type": {
+                  "type": "string",
+                  "description": "The content type of this document entry. Use this field to distinguish between regular documents, folders, whiteboards, recordings, and other Zoom Doc variants.",
+                  "enum": [
+                    "doc",
+                    "space",
+                    "folder",
+                    "sheet",
+                    "database",
+                    "clips",
+                    "presentation",
+                    "shortcut",
+                    "classicDoc",
+                    "whiteboard",
+                    "recording",
+                    "notes",
+                    "summary",
+                    "unspecified",
+                    "form",
+                    "page"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The display title of the Zoom Doc."
+                },
+                "ancestors": {
+                  "type": "array",
+                  "description": "An ordered list of parent folder IDs representing the full ancestor hierarchy from the root to the immediate parent of this document. The first element is the root-level ancestor.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "link": {
+                  "type": "string",
+                  "description": "The direct URL to open this Zoom Doc in the browser."
+                },
+                "create_time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "The time when this document was created, in ISO 8601 UTC format."
+                },
+                "modify_time": {
+                  "type": "string",
+                  "format": "date-time",
+                  "description": "The time when this document was last modified, in ISO 8601 UTC format."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

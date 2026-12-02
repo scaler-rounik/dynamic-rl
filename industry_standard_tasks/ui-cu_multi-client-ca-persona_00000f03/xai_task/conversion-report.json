@@ -1,0 +1,18 @@
+{
+ "task_id": "00000f03-8aa9-45cb-9edd-e031d52245ba.cu",
+ "suite": "multi_rl_tax_practitioner_27_cu",
+ "source": "/home/coder/xai_v3/tasks/multi_rl_tax_practitioner_27/00000f03-8aa9-45cb-9edd-e031d52245ba",
+ "task_name": "subjective/multi-client-ca-persona-00000f03",
+ "persona": "mrl-tax-practitioner-27-cu",
+ "uuid": "mrl.multi_rl_tax_practitioner_27_cu.00000f03-8aa9-45cb-9edd-e031d52245ba",
+ "criteria": 11,
+ "evidence_dir": "multi-client-ca-persona",
+ "capture": [
+  "scoped",
+  "adobe_acrobat,ms_excel"
+ ],
+ "agent_timeout_seconds": 10800,
+ "verifier_timeout_seconds": 4200,
+ "converter": "mrl_convert.py",
+ "at": "2026-10-16T19:37:01+05:30"
+}

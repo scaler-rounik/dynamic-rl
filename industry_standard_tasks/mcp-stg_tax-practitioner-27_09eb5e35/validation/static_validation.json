@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "task_count": 30,
+  "current_rubric_criteria": 1939,
+  "world_count": 1,
+  "server_count": 10,
+  "agent_servers": 9,
+  "grader_servers": 1,
+  "sol_runs": 90,
+  "gemini_runs": 240,
+  "original_app_tool_count": 404,
+  "instruction_and_rubric_preservation": "passed",
+  "world_archive_limits_paths_and_hash": "passed",
+  "trace_archive_hash": "passed",
+  "public_bounded_dependencies": "passed",
+  "task_world_server_join_keys": "passed",
+  "credential_scan": "passed",
+  "trace_files_scanned": 3727,
+  "local_model_calls": 0
+}

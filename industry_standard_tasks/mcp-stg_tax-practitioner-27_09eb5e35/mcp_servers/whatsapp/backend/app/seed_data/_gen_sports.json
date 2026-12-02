@@ -1,0 +1,464 @@
+[
+  {
+    "id": "spo_001",
+    "name": "Premier League Daily",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 184000000,
+    "activity_score": 96,
+    "created_days_ago": 88,
+    "posts": [
+      "⚽ Full time! What a comeback at the death — match report dropping next.",
+      "📊 Top scorer race is heating up. Who's your golden boot pick?",
+      "🔥 Matchday 28 fixtures are out. Mark your calendars!"
+    ]
+  },
+  {
+    "id": "spo_002",
+    "name": "FC Barcelona",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 122000000,
+    "activity_score": 94,
+    "created_days_ago": 102,
+    "posts": [
+      "🔵🔴 Visca Barça! Three points secured at Camp Nou tonight.",
+      "📸 Behind the scenes from today's training session.",
+      "🎟️ Tickets for the next home clash are now live."
+    ]
+  },
+  {
+    "id": "spo_003",
+    "name": "Manchester United",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 96000000,
+    "activity_score": 90,
+    "created_days_ago": 71,
+    "posts": [
+      "👹 A hard-fought draw away from home. We go again Saturday.",
+      "⏱️ Late winner in stoppage time! Old Trafford erupts.",
+      "🩺 Injury update on the squad ahead of the derby."
+    ]
+  },
+  {
+    "id": "spo_004",
+    "name": "क्रिकेट समाचार",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4200000,
+    "activity_score": 82,
+    "created_days_ago": 19,
+    "posts": [
+      "🏏 टीम इंडिया ने सीरीज़ अपने नाम की! बधाई हो।",
+      "📰 आज के मैच का पूरा स्कोरकार्ड अगली पोस्ट में।",
+      "🔥 कौन बनेगा सीरीज़ का प्लेयर ऑफ़ द सीरीज़?"
+    ]
+  },
+  {
+    "id": "spo_005",
+    "name": "BCCI Updates",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 28000000,
+    "activity_score": 88,
+    "created_days_ago": 45,
+    "posts": [
+      "🏏 Squad announced for the upcoming series — thoughts?",
+      "🇮🇳 Toss update: we've won and chosen to bat first.",
+      "🏆 Trophy secured! What a series from the boys."
+    ]
+  },
+  {
+    "id": "spo_006",
+    "name": "NBA Courtside",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 67000000,
+    "activity_score": 91,
+    "created_days_ago": 63,
+    "posts": [
+      "🏀 Triple-double alert! Numbers from tonight's thriller inside.",
+      "🔥 Buzzer beater wins it at the horn. Replay coming up.",
+      "📈 Playoff seeding shake-up after last night's results."
+    ]
+  },
+  {
+    "id": "spo_007",
+    "name": "Cricket Addictor Hub",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5600000,
+    "activity_score": 79,
+    "created_days_ago": 12,
+    "posts": [
+      "🏏 Century stand at the crease — partnership of the day!",
+      "📊 Net run rate scenarios for the semi-final spot explained.",
+      "🎯 Bowler picks up a five-wicket haul. Spell of the tournament?"
+    ]
+  },
+  {
+    "id": "spo_008",
+    "name": "Liverpool FC",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 89000000,
+    "activity_score": 89,
+    "created_days_ago": 77,
+    "posts": [
+      "🔴 You'll Never Walk Alone — another big night at Anfield.",
+      "⚽ Two goals, three points, and a clean sheet. Perfect day.",
+      "🗓️ Next up: a midweek European fixture. Bring it on."
+    ]
+  },
+  {
+    "id": "spo_009",
+    "name": "F1 Pit Wall",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 31000000,
+    "activity_score": 87,
+    "created_days_ago": 34,
+    "posts": [
+      "🏎️ Pole position locked in qualifying! Lights out tomorrow.",
+      "🔧 Pit stop strategy decided the race today. Breakdown soon.",
+      "🏁 Chequered flag! A nail-biting finish to the Grand Prix."
+    ]
+  },
+  {
+    "id": "spo_010",
+    "name": "Tennis Baseline",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 8700000,
+    "activity_score": 76,
+    "created_days_ago": 23,
+    "posts": [
+      "🎾 Match point saved! Into a deciding set we go.",
+      "🏆 Final confirmed — two giants set to clash this Sunday.",
+      "💪 Five-set epic on Centre Court. What a battle."
+    ]
+  },
+  {
+    "id": "spo_011",
+    "name": "खेल जगत",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1900000,
+    "activity_score": 68,
+    "created_days_ago": 5,
+    "posts": [
+      "🏅 भारत ने ओलंपिक में एक और पदक जीता!",
+      "⚽ आज रात बड़ा मुकाबला — आपकी भविष्यवाणी क्या है?",
+      "📺 लाइव कवरेज शाम 7 बजे से शुरू।"
+    ]
+  },
+  {
+    "id": "spo_012",
+    "name": "Bayern München",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 58000000,
+    "activity_score": 85,
+    "created_days_ago": 66,
+    "posts": [
+      "🔴⚪ Mia san mia! Another commanding win at the Allianz.",
+      "⚽ Hat-trick hero steals the show tonight.",
+      "🎫 Members' presale for the cup tie opens tomorrow."
+    ]
+  },
+  {
+    "id": "spo_013",
+    "name": "Fantasy League Edge",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 340000,
+    "activity_score": 64,
+    "created_days_ago": 8,
+    "posts": [
+      "📋 Gameweek tips: captain picks and differentials inside.",
+      "💸 Price changes tonight — sort your transfers early!",
+      "🔥 Top-scoring XI of the week revealed. Did you have them?"
+    ]
+  },
+  {
+    "id": "spo_014",
+    "name": "தமிழ் விளையாட்டு",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 720000,
+    "activity_score": 61,
+    "created_days_ago": 17,
+    "posts": [
+      "🏏 அணி வெற்றி பெற்றது! வாழ்த்துக்கள்.",
+      "⚽ இன்றைய போட்டியின் முக்கிய தருணங்கள்.",
+      "🏆 கோப்பை யார் வெல்வார்கள்? உங்கள் கருத்து?"
+    ]
+  },
+  {
+    "id": "spo_015",
+    "name": "Cricket Legends Fans",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 14000000,
+    "activity_score": 83,
+    "created_days_ago": 29,
+    "posts": [
+      "🏏 Another classy ton from the King! Vintage stuff.",
+      "🔥 That cover drive though. Pure timing.",
+      "👑 Player of the match, yet again. Take a bow."
+    ]
+  },
+  {
+    "id": "spo_016",
+    "name": "La Liga Center",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 42000000,
+    "activity_score": 86,
+    "created_days_ago": 54,
+    "posts": [
+      "⚽ El Clásico build-up begins now. Who takes the bragging rights?",
+      "📊 Jornada highlights and standings update inside.",
+      "🌟 Goal of the weekend candidates — vote now!"
+    ]
+  },
+  {
+    "id": "spo_017",
+    "name": "Boxing Ringside",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 510000,
+    "activity_score": 58,
+    "created_days_ago": 3,
+    "posts": [
+      "🥊 Title fight confirmed! Tale of the tape coming soon.",
+      "💥 What a knockout in the seventh round. Replay inside.",
+      "📅 Fight night card finalized. Main event at 11 PM."
+    ]
+  },
+  {
+    "id": "spo_018",
+    "name": "Kabaddi Kings",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 96000,
+    "activity_score": 47,
+    "created_days_ago": 2,
+    "posts": [
+      "🤼 Super raid! Three points in one move. What a play.",
+      "🏆 Playoffs locked. The defending champs are through.",
+      "🔥 All-rounder of the night puts on a masterclass."
+    ]
+  },
+  {
+    "id": "spo_019",
+    "name": "Juventus FC",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 49000000,
+    "activity_score": 81,
+    "created_days_ago": 73,
+    "posts": [
+      "⚪⚫ Fino alla fine! A gritty away victory tonight.",
+      "⚽ Solid defensive display earns us a clean sheet.",
+      "🎟️ Home tickets for the derby now available."
+    ]
+  },
+  {
+    "id": "spo_020",
+    "name": "Olympic Spirit",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 23000000,
+    "activity_score": 72,
+    "created_days_ago": 41,
+    "posts": [
+      "🥇 Gold medal moment! History made on the track today.",
+      "🏊 World record shattered in the pool. Incredible.",
+      "🎌 Medal tally update after day five of competition."
+    ]
+  },
+  {
+    "id": "spo_021",
+    "name": "মোহনবাগান সমর্থক",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 180000,
+    "activity_score": 55,
+    "created_days_ago": 6,
+    "posts": [
+      "⚽ জয় মোহনবাগান! দারুণ একটা ম্যাচ আজ।",
+      "🟢🔴 ডার্বি জিতলাম! গর্বিত সমর্থকরা।",
+      "🏆 লিগ টেবিলে আমরা শীর্ষে। চলো এগিয়ে যাই।"
+    ]
+  },
+  {
+    "id": "spo_022",
+    "name": "Golf Fairway",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 270000,
+    "activity_score": 49,
+    "created_days_ago": 38,
+    "posts": [
+      "⛳ Eagle on the 18th to seal the win! Stunning finish.",
+      "🏌️ Leaderboard tight heading into the final round.",
+      "🌟 Hole-in-one of the tournament — must see."
+    ]
+  },
+  {
+    "id": "spo_023",
+    "name": "Paris Saint-Germain",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 71000000,
+    "activity_score": 88,
+    "created_days_ago": 59,
+    "posts": [
+      "🔵🔴 Ici c'est Paris! Three points at the Parc des Princes.",
+      "⚽ Brace from the front man lights up the night.",
+      "📸 Matchday gallery is up — check it out."
+    ]
+  },
+  {
+    "id": "spo_024",
+    "name": "ESPN Cricket Wire",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 11000000,
+    "activity_score": 84,
+    "created_days_ago": 26,
+    "posts": [
+      "🏏 Toss, teams and pitch report — everything you need.",
+      "📊 Powerplay analysis: who controlled the first ten overs?",
+      "🔥 Death-overs masterclass seals the chase tonight."
+    ]
+  },
+  {
+    "id": "spo_025",
+    "name": "Hockey India Pulse",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2400000,
+    "activity_score": 67,
+    "created_days_ago": 21,
+    "posts": [
+      "🏑 Penalty corner converted! We lead at half-time.",
+      "🇮🇳 Semi-final spot secured after a thrilling win.",
+      "⚡ Field goal in the dying seconds wins it!"
+    ]
+  },
+  {
+    "id": "spo_026",
+    "name": "Chelsea FC",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 63000000,
+    "activity_score": 80,
+    "created_days_ago": 68,
+    "posts": [
+      "🔵 KTBFFH! A dominant home win at the Bridge.",
+      "⚽ Academy graduate scores on his full debut. Future is bright.",
+      "🩺 Latest team news ahead of the weekend clash."
+    ]
+  },
+  {
+    "id": "spo_027",
+    "name": "Blue Jersey Army",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 16000000,
+    "activity_score": 82,
+    "created_days_ago": 32,
+    "posts": [
+      "🏏 Helicopter shot for six! Captain Cool does it again.",
+      "🧤 Lightning-quick stumping behind the stumps. Genius.",
+      "💛 Finishing the game in style. Vintage Mahi."
+    ]
+  },
+  {
+    "id": "spo_028",
+    "name": "Athletics Track Talk",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 88000,
+    "activity_score": 43,
+    "created_days_ago": 4,
+    "posts": [
+      "🏃 Season's best in the 100m heats today!",
+      "🥇 National record falls in the long jump. Wow.",
+      "📅 Finals schedule for the weekend is out now."
+    ]
+  },
+  {
+    "id": "spo_029",
+    "name": "ক্রিকেট বাংলা",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1300000,
+    "activity_score": 62,
+    "created_days_ago": 15,
+    "posts": [
+      "🏏 দুর্দান্ত সেঞ্চুরি! ম্যাচ আমাদের নিয়ন্ত্রণে।",
+      "📰 আজকের ম্যাচের সম্পূর্ণ স্কোরকার্ড পরের পোস্টে।",
+      "🔥 কে হবেন ম্যান অফ দ্য ম্যাচ?"
+    ]
+  },
+  {
+    "id": "spo_030",
+    "name": "Sports Today Live",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 9400000,
+    "activity_score": 90,
+    "created_days_ago": 0,
+    "posts": [
+      "📺 Breaking: a blockbuster transfer is reportedly done. Details soon.",
+      "⚡ Live scores across football, cricket and tennis right now.",
+      "🔥 Headline of the day — you won't believe this result."
+    ]
+  },
+  {
+    "id": "spo_031",
+    "name": "WWE Slam Zone",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 620000,
+    "activity_score": 53,
+    "created_days_ago": 7,
+    "posts": [
+      "🤼 Title changed hands in a brutal main event last night!",
+      "🔥 Shocking return at the end of the show. Did you see it?",
+      "📅 Next pay-per-view card is stacked. Predictions?"
+    ]
+  },
+  {
+    "id": "spo_032",
+    "name": "मराठी क्रीडा",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 240000,
+    "activity_score": 50,
+    "created_days_ago": 11,
+    "posts": [
+      "🏏 आपल्या संघाने सामना जिंकला! अभिनंदन.",
+      "⚽ आजच्या सामन्यातील महत्त्वाचे क्षण.",
+      "🏆 अंतिम सामना कोण जिंकेल? तुमचं मत?"
+    ]
+  },
+  {
+    "id": "spo_033",
+    "name": "Inter Miami CF",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 38000000,
+    "activity_score": 78,
+    "created_days_ago": 49,
+    "posts": [
+      "🩷🖤 What a night in Miami — full time win secured!",
+      "⚽ Free-kick wizardry settles a tight contest.",
+      "🎟️ Tickets for the next home match are selling fast."
+    ]
+  }
+]

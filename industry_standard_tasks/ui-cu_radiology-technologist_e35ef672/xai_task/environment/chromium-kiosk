@@ -1,0 +1,3 @@
+# Sourced by /usr/bin/chromium (Debian launcher, /etc/chromium.d/*) in `tools: cu` personas: full screen, no address
+# bar or tab strip, so the computer-use agent can only work the pages it is shown.
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --kiosk --start-fullscreen --window-position=0,0"

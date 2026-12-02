@@ -1,0 +1,23 @@
+{
+  "command": "uv",
+  "args": [
+    "run",
+    "--no-sync",
+    "python",
+    "scripts/lifecycle.py",
+    "serve"
+  ],
+  "env": {
+    "MCP_PORT": "7207",
+    "MCP_TRANSPORT": "http",
+    "APP_FS_ROOT": "/filesystem",
+    "STATE_LOCATION": "/.apps_data/acrobat",
+    "BACKEND_PORT": "5007",
+    "RL_ENV_CURRENT_DATE": "2026-09-30T23:59:59Z",
+    "MCP_TOOL_PROFILE": "tasks",
+    "UV_PYTHON_DOWNLOADS": "automatic"
+  },
+  "setup_command": "set -e; mkdir -p \"${STATE_LOCATION}\"; chmod 700 \"${STATE_LOCATION}\"; uv sync --python 3.13 --all-extras; uv sync --project backend --python 3.13 --all-extras",
+  "populate_command": "set -e; uv run --no-sync python scripts/lifecycle.py populate",
+  "snapshot_hook": "set -e; uv run --no-sync python scripts/lifecycle.py snapshot"
+}

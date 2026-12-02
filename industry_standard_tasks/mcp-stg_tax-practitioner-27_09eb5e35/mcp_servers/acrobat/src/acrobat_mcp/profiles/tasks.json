@@ -1,0 +1,40 @@
+{
+  "profile": "tasks",
+  "tools": [
+    "list_files",
+    "get_file",
+    "get_file_content",
+    "get_file_page_image",
+    "list_folders",
+    "list_recent_items",
+    "list_shared_with_me_files",
+    "get_pdf_annotations",
+    "add_text_box_annotation",
+    "get_pdf_text",
+    "get_pdf_text_blocks",
+    "get_pdf_edits",
+    "get_fill_sign_placements",
+    "list_saved_signatures",
+    "get_current_user",
+    "list_users",
+    "list_comments",
+    "add_comment",
+    "list_agreements",
+    "get_agreement",
+    "get_draft_agreement_for_file",
+    "send_agreement_for_signature",
+    "prefill_agreement_field",
+    "cancel_agreement",
+    "send_agreement_reminder",
+    "list_agreement_templates"
+  ],
+  "kept_writing_tools": {
+    "send_agreement_for_signature": "Sending a document for e-signature is the app's headline action; a task can ask for it and a rubric can check that nothing was sent.",
+    "cancel_agreement": "Cancelling an agreement that is out for signature: the decision that ends a sent agreement.",
+    "send_agreement_reminder": "Reminding a recipient who has not signed is something sent to an outside person; a rubric can check that nobody was chased.",
+    "add_comment": "Posting a comment on a document is how a user leaves a remark for colleagues; a rubric can check that nothing was posted.",
+    "add_text_box_annotation": "Writing a note onto a page of a document: the annotation that carries the user's own words.",
+    "prefill_agreement_field": "Filling in a field of an agreement on the sender's side before it goes out."
+  },
+  "rule": "Acrobat is not where task deliverables are made (those are always a new Word document or a new Excel workbook), so its tasks profile is every read-only tool (annotation readOnlyHint true), because evidence is read from every app, plus at most six writing tools: the app's primary user actions, the ones a task could plausibly ask for or a rubric could check were not done, namely sending an agreement for signature, cancelling one or reminding its recipient, adding a comment or a note to a document, and filling in agreement fields. Administration, settings, bulk and housekeeping tools, and anything that only re-arranges existing data, are left out. A reading tool is never dropped to make room."
+}

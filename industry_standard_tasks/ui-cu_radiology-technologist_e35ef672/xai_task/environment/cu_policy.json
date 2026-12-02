@@ -1,0 +1,23 @@
+{
+  "URLBlocklist": [
+    "*",
+    "javascript://*",
+    "file://*",
+    "chrome://*",
+    "chrome-extension://*",
+    "view-source:*",
+    "data:*"
+  ],
+  "URLAllowlist": [
+    "app",
+    "localhost",
+    "127.0.0.1",
+    "about:blank"
+  ],
+  "DeveloperToolsAvailability": 2,
+  "BrowserGuestModeEnabled": false,
+  "IncognitoModeAvailability": 1,
+  "PasswordManagerEnabled": false,
+  "BookmarkBarEnabled": false,
+  "TranslateEnabled": false
+}

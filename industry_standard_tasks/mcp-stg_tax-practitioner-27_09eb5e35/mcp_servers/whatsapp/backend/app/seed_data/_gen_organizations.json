@@ -1,0 +1,448 @@
+[
+  {
+    "id": "org_001",
+    "name": "ISRO Bharat",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 48200000,
+    "activity_score": 91,
+    "created_days_ago": 96,
+    "posts": [
+      "🚀 Launch window confirmed for next month — live coverage on all platforms.",
+      "🛰️ New earth-observation satellite cleared final pre-flight checks.",
+      "🌌 Watch our scientists answer your questions in this week's AMA."
+    ]
+  },
+  {
+    "id": "org_002",
+    "name": "शिक्षा मंत्रालय",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 12750000,
+    "activity_score": 84,
+    "created_days_ago": 110,
+    "posts": [
+      "📚 नई स्कॉलरशिप पोर्टल अब लाइव — आज ही आवेदन करें।",
+      "🏫 स्कूलों के लिए डिजिटल लर्निंग गाइडलाइन जारी की गई।"
+    ]
+  },
+  {
+    "id": "org_003",
+    "name": "UNICEF India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 6400000,
+    "activity_score": 78,
+    "created_days_ago": 73,
+    "posts": [
+      "🧒 Every child deserves clean water — see our new field report.",
+      "💉 Routine immunization drives expand to 40 more districts.",
+      "📣 Volunteer sign-ups open for the winter outreach program."
+    ]
+  },
+  {
+    "id": "org_004",
+    "name": "IIT Delhi Official",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2150000,
+    "activity_score": 72,
+    "created_days_ago": 58,
+    "posts": [
+      "🎓 Admissions for the new M.Tech cohort close this Friday.",
+      "🔬 Our robotics lab unveils a low-cost prosthetic arm."
+    ]
+  },
+  {
+    "id": "org_005",
+    "name": "स्वच्छ भारत मिशन",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 9850000,
+    "activity_score": 80,
+    "created_days_ago": 64,
+    "posts": [
+      "🧹 इस सप्ताह 500+ गांव खुले में शौच से मुक्त घोषित।",
+      "♻️ कचरा पृथक्करण अभियान शहरों में शुरू किया गया।",
+      "🌳 स्वच्छता ही सेवा सप्ताह में भाग लें।"
+    ]
+  },
+  {
+    "id": "org_006",
+    "name": "Akshaya Patra Foundation",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1820000,
+    "activity_score": 69,
+    "created_days_ago": 41,
+    "posts": [
+      "🍛 We served our 4 billionth meal this morning — thank you all!",
+      "🏫 New kitchen opens to feed 50,000 more children daily."
+    ]
+  },
+  {
+    "id": "org_007",
+    "name": "Anna University",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 980000,
+    "activity_score": 61,
+    "created_days_ago": 88,
+    "posts": [
+      "📝 Semester results are now published on the student portal.",
+      "🏆 Our team wins the national hackathon for clean-energy tech.",
+      "📅 Convocation ceremony scheduled — registration link inside."
+    ]
+  },
+  {
+    "id": "org_008",
+    "name": "Tata Trusts",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3400000,
+    "activity_score": 74,
+    "created_days_ago": 52,
+    "posts": [
+      "💧 Reviving 200 traditional water bodies across three states.",
+      "🩺 Mobile cancer-screening units reach rural communities."
+    ]
+  },
+  {
+    "id": "org_009",
+    "name": "नीति आयोग",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5600000,
+    "activity_score": 76,
+    "created_days_ago": 99,
+    "posts": [
+      "📊 नया सतत विकास सूचकांक रिपोर्ट जारी किया गया।",
+      "🤝 राज्यों के साथ नवाचार साझेदारी पर बैठक संपन्न।",
+      "💡 आकांक्षी जिलों में प्रगति के आंकड़े देखें।"
+    ]
+  },
+  {
+    "id": "org_010",
+    "name": "Khan Academy India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4100000,
+    "activity_score": 83,
+    "created_days_ago": 17,
+    "posts": [
+      "🎓 New free math series for Class 9 is now live — start learning!",
+      "📈 Track your progress with our redesigned dashboard.",
+      "🌐 Lessons now available in five regional languages."
+    ]
+  },
+  {
+    "id": "org_011",
+    "name": "Goonj NGO",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 760000,
+    "activity_score": 58,
+    "created_days_ago": 35,
+    "posts": [
+      "👕 Your old clothes built a new village school roof — see how.",
+      "🌊 Flood-relief kits dispatched to affected families overnight."
+    ]
+  },
+  {
+    "id": "org_012",
+    "name": "भारतीय रेल",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 28900000,
+    "activity_score": 87,
+    "created_days_ago": 105,
+    "posts": [
+      "🚆 नई वंदे भारत सेवा अगले सप्ताह से शुरू होगी।",
+      "🎟️ त्योहार स्पेशल ट्रेनों की बुकिंग अब खुली है।",
+      "🛤️ 100% विद्युतीकरण लक्ष्य की ओर एक और कदम।"
+    ]
+  },
+  {
+    "id": "org_013",
+    "name": "Smile Foundation",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1340000,
+    "activity_score": 66,
+    "created_days_ago": 27,
+    "posts": [
+      "😊 25,000 children returned to school through our education drive.",
+      "🚑 Health camps screened 10,000 patients this quarter."
+    ]
+  },
+  {
+    "id": "org_014",
+    "name": "IISc Bengaluru",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1670000,
+    "activity_score": 71,
+    "created_days_ago": 47,
+    "posts": [
+      "🔬 Researchers develop a faster, cheaper water-purification membrane.",
+      "🎓 PhD fellowship applications open for the upcoming session.",
+      "🧪 Open Day returns — register to tour our labs."
+    ]
+  },
+  {
+    "id": "org_015",
+    "name": "डिजिटल इंडिया",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 14300000,
+    "activity_score": 82,
+    "created_days_ago": 79,
+    "posts": [
+      "📱 अब 50 करोड़ नागरिक डिजिटल सेवाओं से जुड़े।",
+      "🔐 नई साइबर सुरक्षा जागरूकता मुहिम शुरू।"
+    ]
+  },
+  {
+    "id": "org_016",
+    "name": "WWF India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2480000,
+    "activity_score": 70,
+    "created_days_ago": 60,
+    "posts": [
+      "🐅 Tiger numbers rise again in three key reserves — great news!",
+      "🌍 Join Earth Hour and switch off for our planet.",
+      "🐘 New corridor secures safe passage for migrating elephants."
+    ]
+  },
+  {
+    "id": "org_017",
+    "name": "Pratham Education",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 890000,
+    "activity_score": 63,
+    "created_days_ago": 33,
+    "posts": [
+      "📖 Our annual learning survey is out — read the key findings.",
+      "✏️ Hybrid learning centers expand to 200 new villages."
+    ]
+  },
+  {
+    "id": "org_018",
+    "name": "आयुष मंत्रालय",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 7200000,
+    "activity_score": 77,
+    "created_days_ago": 91,
+    "posts": [
+      "🧘 अंतरराष्ट्रीय योग दिवस की तैयारियां शुरू।",
+      "🌿 आयुर्वेद आधारित वेलनेस केंद्रों का विस्तार।",
+      "💚 निःशुल्क ऑनलाइन योग सत्र में शामिल हों।"
+    ]
+  },
+  {
+    "id": "org_019",
+    "name": "CSIR India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3050000,
+    "activity_score": 75,
+    "created_days_ago": 68,
+    "posts": [
+      "⚗️ New affordable diagnostic kit gets regulatory approval.",
+      "🔋 Indigenous battery technology hits a major efficiency milestone."
+    ]
+  },
+  {
+    "id": "org_020",
+    "name": "Teach For India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1120000,
+    "activity_score": 64,
+    "created_days_ago": 22,
+    "posts": [
+      "🍎 Applications for the next Fellowship cohort are now open!",
+      "🌟 Meet the alumni building schools across the country.",
+      "📣 Info session this weekend — reserve your spot."
+    ]
+  },
+  {
+    "id": "org_021",
+    "name": "தமிழ்நாடு கல்வித் துறை",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4300000,
+    "activity_score": 73,
+    "created_days_ago": 84,
+    "posts": [
+      "📚 புதிய பாடத்திட்டம் அடுத்த கல்வியாண்டில் அறிமுகம்.",
+      "🎓 இலவச கணினி பயிற்சி வகுப்புகள் தொடங்குகின்றன."
+    ]
+  },
+  {
+    "id": "org_022",
+    "name": "Infosys Foundation",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2670000,
+    "activity_score": 72,
+    "created_days_ago": 49,
+    "posts": [
+      "🏥 New rural hospital wing inaugurated for maternal care.",
+      "💻 STEM labs gifted to 500 government schools this year.",
+      "📚 Library grant program now accepting applications."
+    ]
+  },
+  {
+    "id": "org_023",
+    "name": "CRY Child Rights",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1480000,
+    "activity_score": 67,
+    "created_days_ago": 38,
+    "posts": [
+      "🧒 Help us end child labour — your support changes lives.",
+      "📜 New report on child nutrition released today."
+    ]
+  },
+  {
+    "id": "org_024",
+    "name": "ভারত সরকার তথ্য বিভাগ",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3900000,
+    "activity_score": 71,
+    "created_days_ago": 102,
+    "posts": [
+      "📰 নতুন নাগরিক পরিষেবা পোর্টাল এখন উপলব্ধ।",
+      "🔔 সরকারি প্রকল্পের সর্বশেষ আপডেট পান।",
+      "📢 সচেতনতা প্রচারে অংশগ্রহণ করুন।"
+    ]
+  },
+  {
+    "id": "org_025",
+    "name": "BYJU'S Future School",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5200000,
+    "activity_score": 68,
+    "created_days_ago": 56,
+    "posts": [
+      "🎒 New coding curriculum for young learners launches this week.",
+      "📊 Live workshops on science fundamentals — free to join."
+    ]
+  },
+  {
+    "id": "org_026",
+    "name": "Helpage India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 640000,
+    "activity_score": 55,
+    "created_days_ago": 29,
+    "posts": [
+      "👵 Mobile healthcare vans reach 100,000 elders this year.",
+      "💙 Sponsor a grandparent and bring dignity to old age."
+    ]
+  },
+  {
+    "id": "org_027",
+    "name": "MIT Open Learning",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 8900000,
+    "activity_score": 81,
+    "created_days_ago": 71,
+    "posts": [
+      "🎓 Three new free certificate tracks just went live.",
+      "🧠 Watch this week's lecture on machine learning ethics.",
+      "🌐 OpenCourseWare crosses 3,000 published courses."
+    ]
+  },
+  {
+    "id": "org_028",
+    "name": "Doordarshan National",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 11200000,
+    "activity_score": 79,
+    "created_days_ago": 93,
+    "posts": [
+      "📺 Catch the special documentary premiere this Saturday.",
+      "🎙️ New regional news bulletins added across channels."
+    ]
+  },
+  {
+    "id": "org_029",
+    "name": "Wikimedia Foundation",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3700000,
+    "activity_score": 70,
+    "created_days_ago": 65,
+    "posts": [
+      "📚 Free knowledge for everyone — support the annual fund drive.",
+      "✍️ Edit-a-thon brings 5,000 new articles in regional languages.",
+      "🌍 Celebrating volunteers behind the world's encyclopedia."
+    ]
+  },
+  {
+    "id": "org_030",
+    "name": "विज्ञान प्रसार",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1290000,
+    "activity_score": 62,
+    "created_days_ago": 44,
+    "posts": [
+      "🔭 इस सप्ताह आकाश में दुर्लभ खगोलीय घटना देखें।",
+      "🧬 विज्ञान फिल्म महोत्सव की प्रविष्टियां आमंत्रित।"
+    ]
+  },
+  {
+    "id": "org_031",
+    "name": "Rotary Club India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1010000,
+    "activity_score": 60,
+    "created_days_ago": 19,
+    "posts": [
+      "🩸 Mega blood-donation drive collects 8,000 units this weekend.",
+      "🌱 Tree-plantation goal of one million saplings achieved!",
+      "🤝 New community service grants announced for local clubs."
+    ]
+  },
+  {
+    "id": "org_032",
+    "name": "Coursera For Campus",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 2300,
+    "activity_score": 41,
+    "created_days_ago": 4,
+    "posts": [
+      "🎓 Pilot program brings industry certificates to 12 colleges.",
+      "📅 Sign-up window for partner institutions closes soon."
+    ]
+  },
+  {
+    "id": "org_033",
+    "name": "ग्राम विकास सेवा संस्था",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1450,
+    "activity_score": 34,
+    "created_days_ago": 2,
+    "posts": [
+      "🌾 गांवों में जैविक खेती प्रशिक्षण शिविर शुरू।",
+      "💧 स्वच्छ जल परियोजना के लिए स्वयंसेवक चाहिए।",
+      "📋 नई सदस्यता के लिए पंजीकरण खुला है।"
+    ]
+  }
+]

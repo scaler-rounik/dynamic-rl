@@ -1,0 +1,19 @@
+{
+  "results": [
+    {
+      "server": "excel",
+      "fresh_root_restore": "passed",
+      "repeat_populate": "passed",
+      "database_bytes_unchanged": true,
+      "asset_payloads_verified": 0
+    },
+    {
+      "server": "acrobat",
+      "fresh_root_restore": "passed",
+      "repeat_populate": "passed",
+      "database_bytes_unchanged": true,
+      "asset_payloads_verified": 1959
+    }
+  ],
+  "passed": true
+}

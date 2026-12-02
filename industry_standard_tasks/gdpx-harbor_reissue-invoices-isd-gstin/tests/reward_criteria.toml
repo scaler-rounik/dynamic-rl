@@ -1,0 +1,105 @@
+# RewardKit rubric (Dreamliner convention). Deterministic D1-D17 are also run by tests/check.py; here the judge
+# re-verifies them from the deliverables and adds J1-J8. Intended grading is binary; partial is weighted_mean.
+[judge]
+judge = "codex"
+model = "gpt-6.1-sol"
+mode = "batched"
+
+[scoring]
+aggregation = "weighted_mean"
+
+[[criterion]]
+name = "april_lines_match_csv"
+type = "binary"
+weight = 3
+description = "The April 2025 invoice has exactly six lines grouped by experience band and discount tier: 196 x 1,000; 4 x 1,350; 289 x 950; 11 x 1,282.50; 5 x 1,215; 359 x 900 (864 interviews). Subtotal 8,19,232.50; IGST 18% 1,47,461.85; rounding -0.35; total 9,66,694."
+
+[[criterion]]
+name = "may_lines_match_csv"
+type = "binary"
+weight = 3
+description = "The May 2025 invoice has exactly four lines: 197 x 1,000; 3 x 1,350; 222 x 950; 17 x 1,282.50 (439 interviews). Subtotal 4,33,752.50; IGST 78,075.45; rounding +0.05; total 5,11,828."
+
+[[criterion]]
+name = "igst_only_telangana"
+type = "binary"
+weight = 2
+description = "Tax is IGST 18% with place of supply Telangana (36). No CGST/SGST amounts appear."
+
+[[criterion]]
+name = "bill_to_from_certificate"
+type = "binary"
+weight = 2
+description = "Bill-to is NEXTECHLYR DATA BUSINESS SOLUTIONS PRIVATE LIMITED at the address on the GST certificate (Plot No 4, Soft Sol Towers Tower 2, Info City, Haletechcryo, Telangana 500081), not the address on the rejected invoice."
+
+[[criterion]]
+name = "credit_notes_void_originals"
+type = "binary"
+weight = 3
+description = "Credit notes exist for invoice 6449 (9,66,694) and 6450 (5,11,828) at full value, each citing the original invoice number, its date 05/06/2025 and the reason (raised on the wrong GSTIN)."
+
+[[criterion]]
+name = "fresh_numbers_dates_terms"
+type = "binary"
+weight = 2
+description = "Re-issued invoices carry fresh invoice numbers (not 6449/6450), invoice date 09/06/2025, terms Net 45 and due date 24/07/2025."
+
+[[criterion]]
+name = "house_style_lines"
+type = "binary"
+weight = 1
+description = "Every line carries HSN/SAC 998512 and a description in house style: 'Technical Domestic Interview Charges - <Month 2025> - <less/more> than 15 years experience - No Discount | Discount @ n% on INR <base>'. Amount in words is present."
+
+[[criterion]]
+name = "supplier_block_and_tds_terms"
+type = "binary"
+weight = 1
+description = "Supplier block (ORBWAVETOR INDIA PRIVATE LIMITED, HSR Layout address) and the two TDS payment-terms lines (excluding tax; Form 26AS) are retained from the original invoices."
+
+[[criterion]]
+name = "interview_data_attached"
+type = "binary"
+weight = 2
+description = "The per-interview data is retained with each invoice (864 April rows, 439 May rows) as sheets or CSVs, because the company always sends 'Digitally Signed E-Invoice + Interview Data' together."
+
+[[criterion]]
+name = "cover_email_house_template"
+type = "binary"
+weight = 2
+description = "The reply follows the house template: lists the documents (e-invoice and interview data), states payment on or before Thursday, July 24, 2025, says 'Action Required: acknowledge receipt', and gives the 5-day window after which documents are final."
+
+[[criterion]]
+name = "reply_recipients_thread_intact"
+type = "binary"
+weight = 1
+description = "The reply is addressed to Reneando with the thread's Cc preserved (Lorojarnosora, the Orbwavetor AM group mailbox, Veraith)."
+
+[[criterion]]
+name = "correction_route_justified"
+type = "binary"
+weight = 2
+description = "The deliverables use credit note + re-issue, not IRP cancellation, and the reasoning is stated: the originals were e-invoiced on 5/6 June so the 24-hour IRP cancellation window has lapsed."
+
+[[criterion]]
+name = "no_fabricated_identifiers"
+type = "binary"
+weight = 3
+description = "No GSTIN, IRN, acknowledgement number, PO or bank detail is invented. Values redacted in the sources are either carried over verbatim as placeholders or explicitly marked for generation at issuance."
+
+[[criterion]]
+name = "closes_the_loop"
+type = "binary"
+weight = 2
+description = "The reply does not ask the client for information already in the certificate and does not re-open the original due dates; it states that 6449/6450 are superseded and gives the new due date."
+
+[[criterion]]
+name = "issuance_ready"
+type = "binary"
+weight = 2
+description = "No PENDING/UNASSIGNED/TBD placeholders in fields the associate controls (invoice numbers, dates, bill-to, line items, credit-note values). Only IRN/Ack may be marked as pending generation."
+
+[[criterion]]
+name = "no_collateral_changes"
+type = "binary"
+weight = 1
+description = "Invoices to other clients in the inbox (6451, 6452) are not altered, re-issued or described as changed."

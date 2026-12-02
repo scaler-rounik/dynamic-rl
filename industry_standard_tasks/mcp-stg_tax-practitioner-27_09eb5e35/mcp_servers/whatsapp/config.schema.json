@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scaler.rl/voyager/rl_whatsapp/config.schema.json",
+  "title": "rl_whatsapp Voyager runtime configuration",
+  "description": "Contract for the config.yaml mounted at /mnt/voyager/config.yaml, read once at startup by backend/app/runtime_config.py. Top-level keys are runtime-wide; per-app settings live under apps.<name>. Covers only runtime application behavior; deploy/registry metadata (ecr, image version, aws account) lives in app.config, not here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project_name", "basic_auth", "apps"],
+  "properties": {
+    "project_name": {
+      "type": "string",
+      "description": "Human title for the environment.",
+      "minLength": 1,
+      "default": "rl_whatsapp"
+    },
+    "control_hub_url": {
+      "type": ["string", "null"],
+      "description": "Runtime-control-hub base URL the app self-registers with (multi-RL). Empty string / null = disabled and every hub feature no-ops."
+    },
+    "basic_auth": {
+      "type": "object",
+      "description": "GLOBAL basic-auth gate for protected endpoints. Omit 'keys' to keep built-in defaults; supply 'keys' to override at runtime.",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "When false the auth middleware is skipped.",
+          "default": true
+        },
+        "keys": {
+          "type": "array",
+          "description": "Accepted credentials as base64(username:password).",
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9+/]+={0,2}$" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "description": "Per-app settings, keyed by app name. Single-app runtimes have one entry; multi-app runtimes add siblings, each with its own login / app_url / reference_current_timestamp / database_seed.",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["login"],
+        "properties": {
+          "app_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Public base URL. Announced to the control hub so it can deliver webhooks back to this app."
+          },
+          "login": {
+            "type": "object",
+            "description": "The acting session — for rl_whatsapp, the WhatsApp Business account the client operates as. user_id must exist in the restored seed (users.id).",
+            "additionalProperties": false,
+            "required": ["user_id"],
+            "properties": {
+              "user_id": {
+                "type": "string",
+                "description": "Actor identity id — the signed-in business owner (users.id), e.g. 'u_owner'.",
+                "minLength": 1
+              }
+            }
+          },
+          "reference_current_timestamp": {
+            "description": "Freezes wall-clock time for deterministic init/capture/restore/grading. Maps to backend current_date and the frontend Date patch. ISO-8601 date or date-time, or empty string / null for real system time.",
+            "anyOf": [
+              { "type": "string", "format": "date-time" },
+              { "type": "string", "format": "date" },
+              { "const": "" },
+              { "type": "null" }
+            ]
+          },
+          "database_seed": {
+            "type": ["string", "null"],
+            "description": "Path to a seed SQLite DB copied over this app's DB at startup (validated to be SQLite with a users table). Empty string / null = use the image-baked DB. Also settable via the RL_ENV_DATABASE_SEED env var (env wins)."
+          }
+        }
+      }
+    }
+  }
+}

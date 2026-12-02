@@ -1,0 +1,2729 @@
+{
+  "_note": "Aryan Joshi seed, same persona as rl-ms-planner's plans.json so the two RL envs share one coherent story. Aryan is founder & CEO of Brevity, a B2B SaaS for async daily standups / weekly check-ins across distributed engineering teams. ~40 paying customers, Series-A close last quarter (Accel led). Today = 2026-06-08 (Monday); Q2 board meeting on Friday so this week's inbox is biased toward board prep, leadership 1:1 follow-ups, a renewal at risk, and Ananya holding the home together. All relative-time fields anchored to today.",
+  "owner": {
+    "id": "u_owner",
+    "jid": "919876500001@s.whatsapp.net",
+    "phone_e164": "+919876500001",
+    "push_name": "Aryan Joshi",
+    "about": "Founder @ Brevity · Async standups for engineering teams",
+    "profile_picture_url": "/seed-assets/owner-aryan.png",
+    "is_business": true,
+    "verified_name": "Brevity",
+    "is_verified": true,
+    "business_profile": {
+      "vertical": "PROF_SERVICES",
+      "categories": [
+        "IT services"
+      ],
+      "description": "Brevity, async daily standups & weekly check-ins for distributed engineering teams. Replace your status meetings with a 3-minute write-up.",
+      "email": "founders@brevity.app",
+      "websites": [
+        "brevity.app",
+        "brevity.app/changelog"
+      ],
+      "street": "Unit 7, Galaxy Business Park",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560025",
+      "country": "IN",
+      "latitude": 12.9716,
+      "longitude": 77.5946,
+      "hours_mode": "custom_hours",
+      "hours_schedule": {
+        "mon": [
+          {
+            "open": "09:30",
+            "close": "19:30"
+          }
+        ],
+        "tue": [
+          {
+            "open": "09:30",
+            "close": "19:30"
+          }
+        ],
+        "wed": [
+          {
+            "open": "09:30",
+            "close": "19:30"
+          }
+        ],
+        "thu": [
+          {
+            "open": "09:30",
+            "close": "19:30"
+          }
+        ],
+        "fri": [
+          {
+            "open": "09:30",
+            "close": "18:00"
+          }
+        ],
+        "sat": [],
+        "sun": []
+      },
+      "timezone": "Asia/Kolkata",
+      "is_official_business_account": true
+    }
+  },
+  "preferences": {
+    "theme": "system",
+    "wallpaper_url": null,
+    "enter_to_send": true,
+    "media_autodownload_photos": true,
+    "media_autodownload_videos": false,
+    "media_autodownload_audio": true,
+    "media_autodownload_documents": false,
+    "notif_messages_show": false,
+    "notif_messages_reactions": false,
+    "notif_messages_sound": true,
+    "notif_groups_show": false,
+    "notif_groups_reactions": false,
+    "notif_groups_sound": true,
+    "notif_status_show": false,
+    "notif_status_reactions": false,
+    "notif_status_sound": true,
+    "notif_show_previews": true,
+    "notif_outgoing_sounds": false,
+    "notif_background_sync": false,
+    "privacy_last_seen": "contacts",
+    "privacy_profile_photo": "everyone",
+    "privacy_about": "everyone",
+    "privacy_status": "contacts",
+    "privacy_groups": "contacts",
+    "read_receipts_enabled": true,
+    "two_step_pin_set": true
+  },
+  "labels": [
+    {
+      "id": "lbl_new_lead",
+      "name": "New customer",
+      "color": 1,
+      "order": 0,
+      "is_predefined": true,
+      "dot_color": "#90a841"
+    },
+    {
+      "id": "lbl_new_order",
+      "name": "New deal",
+      "color": 2,
+      "order": 1,
+      "is_predefined": true,
+      "dot_color": "#c1a03f"
+    },
+    {
+      "id": "lbl_pending",
+      "name": "Pending payment",
+      "color": 16,
+      "order": 2,
+      "is_predefined": true,
+      "dot_color": "#a62c71"
+    },
+    {
+      "id": "lbl_paid",
+      "name": "Paid",
+      "color": 15,
+      "order": 3,
+      "is_predefined": true,
+      "dot_color": "#7a2c2c"
+    },
+    {
+      "id": "lbl_complete",
+      "name": "Onboarded",
+      "color": 5,
+      "order": 4,
+      "is_predefined": true,
+      "dot_color": "#e08a3c"
+    },
+    {
+      "id": "lbl_board",
+      "name": "Board",
+      "color": 13,
+      "order": 5,
+      "is_predefined": false,
+      "dot_color": "#90a841"
+    },
+    {
+      "id": "lbl_investor",
+      "name": "Investor",
+      "color": 9,
+      "order": 6,
+      "is_predefined": false,
+      "dot_color": "#c1a03f"
+    },
+    {
+      "id": "lbl_personal",
+      "name": "Personal",
+      "color": 11,
+      "order": 7,
+      "is_predefined": false,
+      "dot_color": "#a62c71"
+    }
+  ],
+  "quick_replies": [
+    {
+      "id": "qr_demo",
+      "shortcut": "/demo",
+      "message_text": "Happy to set up a 25-min demo. Dev (our Head of Sales) will reach out today with a few slots, also feel free to grab one here: brevity.app/demo",
+      "keyword_tags": [
+        "demo",
+        "trial"
+      ]
+    },
+    {
+      "id": "qr_pricing",
+      "shortcut": "/pricing",
+      "message_text": "Three tiers, Starter (10 seats, $99/mo), Growth (50 seats, $399/mo), Enterprise (custom, SSO + DPA). Annual gets 2 months free. Full breakdown: brevity.app/pricing",
+      "keyword_tags": [
+        "pricing",
+        "cost",
+        "plans"
+      ]
+    },
+    {
+      "id": "qr_docs",
+      "shortcut": "/docs",
+      "message_text": "Docs & integrations (Slack, GitHub, Linear, Jira) here: brevity.app/docs · API reference: brevity.app/docs/api",
+      "keyword_tags": [
+        "docs",
+        "api"
+      ]
+    },
+    {
+      "id": "qr_case",
+      "shortcut": "/case",
+      "message_text": "Two case studies that map closest to your team size: Razorpay (140-person eng, async-only since 2025) and Postman (90-person infra org). Sharing PDFs.",
+      "keyword_tags": [
+        "case study",
+        "customer"
+      ]
+    }
+  ],
+  "auto_replies": [
+    {
+      "id": "ar_away",
+      "type": "away",
+      "is_enabled": true,
+      "message_text": "Thanks for the message, I'm in board-prep through Friday so replies will be a bit slow. For anything urgent (customer issue, security, contract), please tag Priya, Rohan, or Dev directly., Aryan",
+      "schedule": "outside_business_hours",
+      "recipients": "everyone",
+      "recipient_chat_ids": []
+    },
+    {
+      "id": "ar_greeting",
+      "type": "greeting",
+      "is_enabled": true,
+      "message_text": "Hi 👋 Thanks for reaching out to Brevity. To route you faster: are you a current customer, evaluating a trial, or here on something else?",
+      "schedule": "always",
+      "recipients": "not_in_address_book",
+      "recipient_chat_ids": []
+    }
+  ],
+  "products": [
+    {
+      "id": "p_starter",
+      "retailer_id": "BREV-STARTER",
+      "name": "Brevity Starter",
+      "country_of_origin": "India",
+      "description": "10 seats. Async daily standup + weekly check-ins. Slack & GitHub integrations.",
+      "price": 9900,
+      "currency": "USD",
+      "image_urls": [
+        "/seed-assets/tier-starter.jpg"
+      ],
+      "availability": "in stock",
+      "condition": "new",
+      "visibility": "published",
+      "category": "Plans",
+      "link": "brevity.app/pricing#starter"
+    },
+    {
+      "id": "p_growth",
+      "retailer_id": "BREV-GROWTH",
+      "name": "Brevity Growth",
+      "country_of_origin": "India",
+      "description": "50 seats. Adds Linear, Jira, custom check-in templates, and analytics.",
+      "price": 39900,
+      "sale_price": 33900,
+      "currency": "USD",
+      "image_urls": [
+        "/seed-assets/tier-growth.jpg"
+      ],
+      "availability": "in stock",
+      "condition": "new",
+      "visibility": "published",
+      "category": "Plans"
+    },
+    {
+      "id": "p_enterprise",
+      "retailer_id": "BREV-ENT",
+      "name": "Brevity Enterprise",
+      "country_of_origin": "India",
+      "description": "Unlimited seats, SSO/SAML, audit logs, custom DPA, dedicated CSM. Annual contracts.",
+      "price": 0,
+      "currency": "USD",
+      "image_urls": [
+        "/seed-assets/tier-enterprise.jpg"
+      ],
+      "availability": "available for order",
+      "condition": "new",
+      "visibility": "published",
+      "category": "Plans"
+    },
+    {
+      "id": "p_integrations",
+      "retailer_id": "BREV-INTEG",
+      "name": "Integrations Add-on",
+      "country_of_origin": "India",
+      "description": "Extra integrations beyond the included three: PagerDuty, Datadog, Notion, Confluence.",
+      "price": 4900,
+      "currency": "USD",
+      "image_urls": [
+        "/seed-assets/tier-integrations.jpg"
+      ],
+      "availability": "in stock",
+      "condition": "new",
+      "visibility": "published",
+      "category": "Add-ons"
+    }
+  ],
+  "collections": [
+    {
+      "id": "col_plans",
+      "name": "Plans",
+      "product_ids": [
+        "p_starter",
+        "p_growth",
+        "p_enterprise"
+      ]
+    },
+    {
+      "id": "col_addons",
+      "name": "Add-ons",
+      "product_ids": [
+        "p_integrations"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "id": "c_priya",
+      "jid": "919811200201@s.whatsapp.net",
+      "phone_e164": "+919811200201",
+      "saved_name": "Priya Sharma (VP Eng)",
+      "push_name": "Priya",
+      "about": "Building stuff at Brevity",
+      "profile_picture_url": "/seed-assets/avatar-priya.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_ishita",
+      "jid": "919900700144@s.whatsapp.net",
+      "phone_e164": "+919900700144",
+      "saved_name": "Ishita Rao (Marketing)",
+      "push_name": "Ishita",
+      "profile_picture_url": "/seed-assets/avatar-ishita.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_rohan",
+      "jid": "919833300100@s.whatsapp.net",
+      "phone_e164": "+919833300100",
+      "saved_name": "Rohan Bhatt (Finance)",
+      "push_name": "Rohan",
+      "profile_picture_url": "/seed-assets/avatar-rohan.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_dev",
+      "jid": "919160111222@s.whatsapp.net",
+      "phone_e164": "+919160111222",
+      "saved_name": "Dev Mehta (Sales)",
+      "push_name": "Dev",
+      "profile_picture_url": "/seed-assets/avatar-dev.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_kabir",
+      "jid": "919811987654@s.whatsapp.net",
+      "phone_e164": "+919811987654",
+      "saved_name": "Kabir Singh (Accel)",
+      "push_name": "Kabir",
+      "about": "Partner, Accel",
+      "profile_picture_url": "/seed-assets/avatar-kabir.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_anjali",
+      "jid": "919742222333@s.whatsapp.net",
+      "phone_e164": "+919742222333",
+      "saved_name": "Anjali Kapoor (Acme Logistics)",
+      "push_name": "Anjali K.",
+      "about": "Director of Engineering, Acme",
+      "profile_picture_url": "/seed-assets/avatar-anjali.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_ananya",
+      "jid": "919811455667@s.whatsapp.net",
+      "phone_e164": "+919811455667",
+      "saved_name": "Ananya ❤️",
+      "push_name": "Ananya",
+      "profile_picture_url": "/seed-assets/avatar-ananya.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_mom",
+      "jid": "919900012345@s.whatsapp.net",
+      "phone_e164": "+919900012345",
+      "saved_name": "Mom",
+      "push_name": "Mom",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_vikram",
+      "jid": "919930007788@s.whatsapp.net",
+      "phone_e164": "+919930007788",
+      "saved_name": "Vikram (Slate founder)",
+      "push_name": "Vikram",
+      "profile_picture_url": "/seed-assets/avatar-vikram.png",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_recruiter",
+      "jid": "919560033221@s.whatsapp.net",
+      "phone_e164": "+919560033221",
+      "saved_name": null,
+      "push_name": "+91 95600 33221",
+      "is_my_contact": false,
+      "sync_state": "seen"
+    },
+    {
+      "id": "c_legal",
+      "jid": "918012345678@s.whatsapp.net",
+      "phone_e164": "+918012345678",
+      "saved_name": "Aanya Iyer (Khaitan & Co)",
+      "push_name": "Aanya I.",
+      "is_my_contact": true,
+      "sync_state": "saved"
+    },
+    {
+      "id": "c_leadership",
+      "jid": "120363011223344556@g.us",
+      "saved_name": null,
+      "push_name": "Brevity · Leadership",
+      "profile_picture_url": "/seed-assets/avatar-leadership.png",
+      "is_my_contact": false,
+      "sync_state": "unknown"
+    },
+    {
+      "id": "c_board",
+      "jid": "120363099887766554@g.us",
+      "saved_name": null,
+      "push_name": "Brevity Board",
+      "profile_picture_url": "/seed-assets/avatar-board.png",
+      "is_my_contact": false,
+      "sync_state": "unknown"
+    },
+    {
+      "id": "c_founders_channel",
+      "jid": "120363044455566677@newsletter",
+      "saved_name": null,
+      "push_name": "Indian SaaS Founders",
+      "profile_picture_url": "/seed-assets/avatar-founders.png",
+      "is_my_contact": false,
+      "sync_state": "unknown"
+    },
+    {
+      "id": "c_test_owner",
+      "jid": "120363099999900001@g.us",
+      "saved_name": null,
+      "push_name": "Test Group (I am Owner)",
+      "is_my_contact": false,
+      "sync_state": "unknown"
+    },
+    {
+      "id": "c_test_member",
+      "jid": "120363099999900002@g.us",
+      "saved_name": null,
+      "push_name": "Test Group (I am Member)",
+      "is_my_contact": false,
+      "sync_state": "unknown"
+    }
+  ],
+  "chats": [
+    {
+      "id": "chat_priya",
+      "type": "individual",
+      "contact_id": "c_priya",
+      "last_activity_minutes_ago": 8,
+      "unread_count": 1,
+      "is_pinned": false,
+      "labels": [],
+      "draft_text": "Yes, let's also walk through the SOC2 timeline before",
+      "draft_updated_minutes_ago": 6,
+      "messages": [
+        {
+          "id": "m_pri_1",
+          "pinned": { "duration": "7d", "hours_ago": 5 },
+          "from_me": true,
+          "type": "text",
+          "body": "Hey, quick one. The board pre-read goes out Wednesday. Can I get a 5-slide eng update from you by Tue EOD? Focus: shipped vs roadmap, infra reliability, hiring funnel.",
+          "hours_ago": 26,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_2",
+          "from_me": false,
+          "type": "text",
+          "body": "Yes. Draft will be in your inbox Tue 4pm. One thing I'd like 10 mins on, we're slipping on the SAML rollout by ~2 weeks because the Auth0 → WorkOS migration is hairier than I thought.",
+          "hours_ago": 25,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_3",
+          "from_me": true,
+          "type": "text",
+          "body": "Noted. I'd rather we under-promise to the board than ship rushed SSO. Let's frame the slip as a deliberate trade for security review with Aanya at Khaitan.",
+          "hours_ago": 24,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_4",
+          "from_me": false,
+          "type": "text",
+          "body": "Agree. Also FYI, Anjali at Acme escalated again. P2 ticket on the GitHub webhook backlog. I have Vivek looking at it now.",
+          "hours_ago": 4,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_5",
+          "from_me": true,
+          "type": "text",
+          "body": "Saw. I'm going to DM her directly so she knows it's on my radar. Keep me looped on the fix ETA.",
+          "hours_ago": 3,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_6",
+          "from_me": false,
+          "type": "text",
+          "body": "👍 Vivek says webhook lag is back under 30s as of 11am. Acme's dashboard is green again. He's writing up the postmortem.",
+          "minutes_ago": 12,
+          "status": "DELIVERY_ACK"
+        },
+        {
+          "id": "m_pri_pic",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m1.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Whiteboard from infra review. Going with WorkOS option 2."
+          },
+          "caption": "Whiteboard from infra review. Going with WorkOS option 2.",
+          "minutes_ago": 8,
+          "status": "DELIVERY_ACK"
+        },
+        {
+          "id": "m_pri_y_img",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m4.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Backlog screenshot from yesterday"
+          },
+          "caption": "Backlog screenshot from yesterday",
+          "days_ago": 1.2,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_y_doc",
+          "from_me": false,
+          "type": "document",
+          "media": {
+            "file_name": "SSO_Migration_Plan.pdf",
+            "file_length": 312456,
+            "mimetype": "application/pdf",
+            "page_count": 6
+          },
+          "caption": "Plan for the Auth0 - WorkOS cutover",
+          "days_ago": 4,
+          "status": "READ"
+        },
+        {
+          "id": "m_pri_link",
+          "from_me": false,
+          "type": "text",
+          "body": "FYI, Anjali is asking about docs.brevity.example/integrations/github",
+          "days_ago": 0.6,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_ananya",
+      "type": "individual",
+      "contact_id": "c_ananya",
+      "last_activity_minutes_ago": 35,
+      "unread_count": 0,
+      "is_pinned": false,
+      "is_favorite": true,
+      "labels": [
+        "lbl_personal"
+      ],
+      "messages": [
+        {
+          "id": "m_an_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Are you home for dinner tonight or board-prep cave again 😅",
+          "hours_ago": 3,
+          "status": "READ"
+        },
+        {
+          "id": "m_an_2",
+          "from_me": true,
+          "type": "text",
+          "body": "Home by 8. Promise. Also, Friday after the board call, can we keep the evening clear? I want to take Mira to the planetarium.",
+          "hours_ago": 2.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_an_3",
+          "from_me": false,
+          "type": "text",
+          "body": "Done. Booked.",
+          "hours_ago": 2.4,
+          "status": "READ",
+          "reactions": [
+            {
+              "reactor_jid": "919876500001@s.whatsapp.net",
+              "emoji": "❤️"
+            }
+          ]
+        },
+        {
+          "id": "m_an_4",
+          "from_me": false,
+          "type": "text",
+          "body": "Mira drew you something at school. Sending pic in a sec.",
+          "minutes_ago": 36,
+          "status": "READ"
+        },
+        {
+          "id": "m_an_5",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/launch-shot.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1350,
+            "caption": "Papa with a tie 👔 (her words)"
+          },
+          "caption": "Papa with a tie 👔 (her words)",
+          "minutes_ago": 35,
+          "status": "READ"
+        },
+        {
+          "id": "m_an_link",
+          "from_me": false,
+          "type": "text",
+          "body": "Booked tickets: in.bookmyshow.example/events/jawahar-planetarium",
+          "days_ago": 0.2,
+          "status": "READ"
+        },
+        {
+          "id": "m_an_lw_img",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m14.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Mira's birthday cake last weekend"
+          },
+          "caption": "Mira's birthday cake last weekend",
+          "days_ago": 4,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_leadership",
+      "type": "group",
+      "contact_id": "c_leadership",
+      "group": {
+        "subject": "Brevity · Leadership",
+        "description": "Aryan, Priya, Ishita, Rohan, Dev. Weekly Mon 10am IST. Async otherwise.",
+        "is_announcement": false,
+        "who_can_send_messages": "all",
+        "who_can_edit_info": "admins",
+        "approve_new_members": true,
+        "ephemeral_duration": 604800,
+        "member_count": 5,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919811200201@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919900700144@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919160111222@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "last_activity_minutes_ago": 22,
+      "unread_count": 3,
+      "unread_mention_count": 1,
+      "labels": [
+        "lbl_board"
+      ],
+      "messages": [
+        {
+          "id": "m_ld_1",
+          "pinned": { "duration": "30d", "hours_ago": 20 },
+          "from_me": true,
+          "type": "text",
+          "body": "Reminder: Friday board call 4pm IST. Pre-read goes out Wed EOD. Eng update from Priya, Growth update from Ishita, Cash + plan from Rohan, Sales from Dev. Keep each to 4 slides max.",
+          "days_ago": 1,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_2",
+          "sender_jid": "919833300100@s.whatsapp.net",
+          "type": "text",
+          "body": "Will share the May P&L + 18-month runway update by Tue 6pm. Bridge is not needed at current burn, we have ~22 months at June pace.",
+          "hours_ago": 22,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_3",
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "type": "text",
+          "body": "Sales is ahead. June pipeline: $640k in active, $180k commit. Two enterprise deals slipping to July though.",
+          "hours_ago": 4,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_4",
+          "sender_jid": "919900700144@s.whatsapp.net",
+          "type": "text",
+          "body": "@Aryan, need 15 mins on the Q3 launch positioning before pre-read. The current copy is too engineery for the board IMO.",
+          "minutes_ago": 100,
+          "status": "READ",
+          "mentions": [
+            "919876500001@s.whatsapp.net"
+          ]
+        },
+        {
+          "id": "m_ld_5",
+          "from_me": true,
+          "type": "text",
+          "body": "Tomorrow 9am? I'll send you my live doc beforehand.",
+          "minutes_ago": 95,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_poll1",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "poll",
+          "poll": {
+            "question": "H2 leadership offsite, pick a location",
+            "allow_multiple": false,
+            "options": [
+              {
+                "text": "Coorg coffee estate",
+                "votes": [
+                  "919811200201@s.whatsapp.net",
+                  "919160111222@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Pondicherry beach house",
+                "votes": [
+                  "919900700144@s.whatsapp.net",
+                  "919833300100@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Goa villa (Anjuna side)",
+                "votes": [
+                  "919876500001@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Stay in Bangalore, do an offsite at JW",
+                "votes": []
+              }
+            ]
+          },
+          "hours_ago": 7,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_6",
+          "sender_jid": "919833300100@s.whatsapp.net",
+          "type": "text",
+          "body": "Pondi please. Bangalore offsites end up being everyone half in office anyway.",
+          "hours_ago": 6,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_7",
+          "from_me": true,
+          "type": "text",
+          "body": "Voting closes Thursday. Whichever wins, I'll book end of next week.",
+          "hours_ago": 5.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_evt1",
+          "pinned": { "duration": "7d", "hours_ago": 1 },
+          "from_me": true,
+          "type": "event",
+          "event": {
+            "name": "Q2 board call",
+            "description": "Eng + Growth + Cash + Sales updates. 4 slides each, please.",
+            "days_from_now": 4,
+            "duration_minutes": 120,
+            "location": "Brevity HQ + Zoom",
+            "call_link": true,
+            "call_type": "video"
+          },
+          "hours_ago": 1.5,
+          "status": "DELIVERY_ACK"
+        },
+        {
+          "id": "m_ld_8",
+          "sender_jid": "919900700144@s.whatsapp.net",
+          "type": "text",
+          "body": "Going. Will have growth dashboards ready by Thursday.",
+          "minutes_ago": 22,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_img_y1",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m2.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "All-hands snap from yesterday"
+          },
+          "caption": "All-hands snap from yesterday",
+          "days_ago": 1.1,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_img_y2",
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m3.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Sales board after Q2 close"
+          },
+          "caption": "Sales board after Q2 close",
+          "days_ago": 3,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_img_lw",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m6.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Office whiteboard from last Friday"
+          },
+          "caption": "Office whiteboard from last Friday",
+          "days_ago": 5,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_img_m1",
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m7.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "May offsite group photo"
+          },
+          "caption": "May offsite group photo",
+          "days_ago": 16,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_link1",
+          "from_me": true,
+          "type": "text",
+          "body": "Brevity changelog this week, please skim before the board call: brevity.example/changelog",
+          "days_ago": 0.4,
+          "status": "READ"
+        },
+        {
+          "id": "m_ld_link2",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "text",
+          "body": "WorkOS docs we'll use for the SAML rebuild: workos.example/docs/sso/saml",
+          "days_ago": 1.6,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_anjali",
+      "type": "individual",
+      "contact_id": "c_anjali",
+      "last_activity_hours_ago": 2,
+      "unread_count": 2,
+      "labels": [
+        "lbl_complete",
+        "lbl_paid"
+      ],
+      "messages": [
+        {
+          "id": "m_aj_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Aryan, the GitHub webhook lag last week was painful. Two of our team leads almost reverted to standups in person. We're up for renewal in 3 weeks and I need to know this won't repeat.",
+          "hours_ago": 6,
+          "status": "READ"
+        },
+        {
+          "id": "m_aj_2",
+          "from_me": true,
+          "type": "text",
+          "body": "Anjali, totally fair. Priya just confirmed the backlog is cleared and lag is back under 30s. I'll personally send you a postmortem by Wed and a written SLO commitment with the renewal. Can we hop on a 20-min call Thursday?",
+          "hours_ago": 5.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_aj_3",
+          "from_me": false,
+          "type": "text",
+          "body": "Thursday 3pm IST works. Please come with: (1) root cause, (2) preventive change, (3) what credits if it slips. Not asking for a discount, asking for accountability.",
+          "hours_ago": 5.2,
+          "status": "READ"
+        },
+        {
+          "id": "m_aj_4",
+          "from_me": false,
+          "type": "text",
+          "body": "Also, sending across our wishlist for the renewal. Three integrations and an audit log export thing.",
+          "hours_ago": 5,
+          "status": "DELIVERY_ACK"
+        },
+        {
+          "id": "m_anj_doc",
+          "from_me": true,
+          "type": "document",
+          "media": {
+            "file_name": "Webhook_Backlog_Postmortem_Jun11.pdf",
+            "file_length": 286430,
+            "mimetype": "application/pdf",
+            "page_count": 4
+          },
+          "caption": "Postmortem from this morning. RCA + the deploy gate we're adding so this can't recur.",
+          "hours_ago": 2.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_anj_reply",
+          "from_me": false,
+          "type": "text",
+          "body": "Read it. Thank you for the speed. Sharing internally so my SRE sees the gate change.",
+          "hours_ago": 2,
+          "status": "READ"
+        },
+        {
+          "id": "m_anj_link",
+          "from_me": true,
+          "type": "text",
+          "body": "Status page for the incident if your team wants live updates: status.brevity.example",
+          "days_ago": 0.3,
+          "status": "READ"
+        },
+        {
+          "id": "m_anj_lw_img",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m8.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Dashboard from our deploy review"
+          },
+          "caption": "Dashboard from our deploy review",
+          "days_ago": 6,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_kabir",
+      "type": "individual",
+      "contact_id": "c_kabir",
+      "last_activity_hours_ago": 1,
+      "unread_count": 0,
+      "labels": [
+        "lbl_investor",
+        "lbl_board"
+      ],
+      "messages": [
+        {
+          "id": "m_kb_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Two thoughts before Friday, (1) board would love your honest take on the NRR slip last quarter, don't gloss it (2) Sequoia's Rahul pinged me asking about you, told him I'd intro after the board if you're open.",
+          "days_ago": 1.2,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_2",
+          "from_me": true,
+          "type": "text",
+          "body": "On (1), yes, going to lead with it. Root cause is in the deck. On (2), happy to take the intro post-board, won't move on anything till we close the renewal cohort.",
+          "hours_ago": 22,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_3",
+          "from_me": false,
+          "type": "text",
+          "body": "Good. See you Friday.",
+          "hours_ago": 19,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_pic",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m5.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Pitch deck v3 cover. Want your eyes on slide 11 specifically."
+          },
+          "caption": "Pitch deck v3 cover. Want your eyes on slide 11 specifically.",
+          "hours_ago": 1.2,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_deck",
+          "pinned": { "duration": "30d", "hours_ago": 1 },
+          "from_me": false,
+          "type": "document",
+          "media": {
+            "file_name": "Indie_SaaS_June_Deck_v3.pdf",
+            "file_length": 1840330,
+            "mimetype": "application/pdf",
+            "page_count": 16
+          },
+          "caption": "Deck attached. No rush, end of week is fine.",
+          "hours_ago": 1.1,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_ack",
+          "from_me": true,
+          "type": "text",
+          "body": "Got it. Will read tomorrow morning over coffee.",
+          "hours_ago": 1,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_link",
+          "from_me": false,
+          "type": "text",
+          "body": "Reading list for the round: www.sequoiacap.example/article/preparing-for-fundraising/",
+          "days_ago": 0.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_y_img",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m12.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Demo day photo from yesterday"
+          },
+          "caption": "Demo day photo from yesterday",
+          "days_ago": 1.3,
+          "status": "READ"
+        },
+        {
+          "id": "m_kb_m_img",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m13.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "First investor meeting last month"
+          },
+          "caption": "First investor meeting last month",
+          "days_ago": 25,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_board",
+      "type": "group",
+      "contact_id": "c_board",
+      "group": {
+        "subject": "Brevity Board",
+        "description": "Aryan, Kabir (Accel), Sanya (independent), Rohan. Materials only, discussion happens on calls.",
+        "is_announcement": true,
+        "who_can_send_messages": "admins",
+        "who_can_edit_info": "admins",
+        "who_can_add_members": "admins",
+        "approve_new_members": true,
+        "ephemeral_duration": 7776000,
+        "member_count": 4,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919811987654@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "last_activity_hours_ago": 36,
+      "unread_count": 0,
+      "muted_until_days": 7,
+      "labels": [
+        "lbl_board"
+      ],
+      "messages": [
+        {
+          "id": "m_bd_1",
+          "from_me": true,
+          "type": "text",
+          "body": "Q2 board meeting confirmed: Friday 13 June, 4-6pm IST. Pre-read goes out Wed EOD. Agenda + dial-in in calendar invite.",
+          "days_ago": 2,
+          "status": "READ"
+        },
+        {
+          "id": "m_bd_2",
+          "from_me": true,
+          "type": "document",
+          "media": {
+            "file_name": "Brevity_Q2_BoardPreRead_v0.4.pdf",
+            "file_length": 4825103,
+            "mimetype": "application/pdf",
+            "page_count": 28
+          },
+          "caption": "Draft pre-read, v0.4. Final on Wed.",
+          "days_ago": 1.5,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_recruiter",
+      "type": "individual",
+      "contact_id": "c_recruiter",
+      "last_activity_hours_ago": 9,
+      "unread_count": 2,
+      "labels": [
+        "lbl_new_lead"
+      ],
+      "messages": [
+        {
+          "id": "m_rc_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Hi Aryan, Vandan from Outpace. Got your number from a mutual at Razorpay. We help seed-Series A founders with their first GTM hire. 5 min?",
+          "hours_ago": 10,
+          "status": "READ"
+        },
+        {
+          "id": "m_rc_2",
+          "from_me": false,
+          "type": "text",
+          "body": "Following up, we've placed Head of Sales at Spinny, Capillary, and Plivo. Not selling, just open to chat?",
+          "hours_ago": 9,
+          "status": "DELIVERY_ACK"
+        }
+      ]
+    },
+    {
+      "id": "chat_vikram",
+      "type": "individual",
+      "contact_id": "c_vikram",
+      "last_activity_hours_ago": 14,
+      "unread_count": 0,
+      "labels": [
+        "lbl_personal"
+      ],
+      "messages": [
+        {
+          "id": "m_vk_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Bhai, Slate's hiring our first FE eng. Anyone in your network worth a warm intro? Senior, React/TS, ideally has shipped a real design system.",
+          "hours_ago": 18,
+          "status": "READ"
+        },
+        {
+          "id": "m_vk_2",
+          "from_me": true,
+          "type": "text",
+          "body": "Try Niharika P., was tech lead on Razorpay's UI library, on the market last I checked. I'll DM her your link.",
+          "hours_ago": 16,
+          "status": "READ"
+        },
+        {
+          "id": "m_vk_3",
+          "from_me": false,
+          "type": "text",
+          "body": "Saviour. Owe you a beer. Also still on for Sat lunch?",
+          "hours_ago": 15,
+          "status": "READ"
+        },
+        {
+          "id": "m_vk_4",
+          "from_me": true,
+          "type": "text",
+          "body": "On. 1pm at Toit.",
+          "hours_ago": 14,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_mom",
+      "type": "individual",
+      "contact_id": "c_mom",
+      "last_activity_hours_ago": 30,
+      "unread_count": 0,
+      "labels": [
+        "lbl_personal"
+      ],
+      "messages": [
+        {
+          "id": "m_mm_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Beta, did you take your medicine today? You missed yesterday.",
+          "days_ago": 1.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_mm_2",
+          "from_me": true,
+          "type": "text",
+          "body": "Haan Maa, took it. Don't worry. Big board meeting Friday, coming home Sunday for lunch?",
+          "days_ago": 1.4,
+          "status": "READ"
+        },
+        {
+          "id": "m_mm_3",
+          "from_me": false,
+          "type": "text",
+          "body": "Yes. I'll make rajma. Bring Mira.",
+          "hours_ago": 30,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_founders_channel",
+      "type": "channel",
+      "contact_id": "c_founders_channel",
+      "channel": {
+        "name": "Indian SaaS Founders",
+        "description": "Curated SaaS founder updates from India. Posts only, no replies.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 42168
+      },
+      "last_activity_hours_ago": 20,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_fc_1",
+          "from_me": false,
+          "type": "text",
+          "body": "📣 Postman raises $200M extension at $5.6B. Lessons from their async-first culture (link in next post). The whole engineering org runs on written check-ins.",
+          "hours_ago": 22,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 18204,
+            "reaction_counts": {
+              "🚀": 612,
+              "❤️": 305,
+              "🔥": 188
+            }
+          }
+        },
+        {
+          "id": "m_fc_2",
+          "from_me": false,
+          "type": "text",
+          "body": "🎙 New ep, Freshworks' Girish on the long road to IPO and what he'd do differently. 47 min.",
+          "hours_ago": 20,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 12940,
+            "reaction_counts": {
+              "🎧": 410,
+              "❤️": 188
+            }
+          }
+        }
+      ],
+      "profile_picture_url": "/seed-assets/channel-monograms/chat_founders_channel.svg"
+    },
+    {
+      "id": "chat_whatsapp_channel",
+      "type": "channel",
+      "jid": "120363023456789001@newsletter",
+      "title": "WhatsApp",
+      "profile_picture_url": "/seed-assets/channel-whatsapp.png",
+      "channel": {
+        "name": "WhatsApp",
+        "description": "Official updates, tips and new features from WhatsApp.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 331000000
+      },
+      "last_activity_hours_ago": 6,
+      "unread_count": 0,
+      "is_pinned": false,
+      "messages": [
+        {
+          "id": "m_wa_1",
+          "from_me": false,
+          "type": "text",
+          "body": "👋 Welcome to the official WhatsApp channel! Follow for the latest features, tips and updates.",
+          "hours_ago": 8,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 88400000,
+            "reaction_counts": {
+              "❤️": 920000,
+              "🔥": 410000
+            }
+          }
+        },
+        {
+          "id": "m_wa_2",
+          "from_me": false,
+          "type": "text",
+          "body": "New: choose who can see your profile photo per-contact. Settings → Privacy → Profile photo.",
+          "hours_ago": 6,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 51200000,
+            "reaction_counts": {
+              "👍": 330000,
+              "🎉": 120000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_realmadrid_channel",
+      "type": "channel",
+      "jid": "120363023456789002@newsletter",
+      "title": "Real Madrid C.F.",
+      "profile_picture_url": "/seed-assets/channel-realmadrid.png",
+      "channel": {
+        "name": "Real Madrid C.F.",
+        "description": "Official Real Madrid channel, match updates, highlights and exclusive content. ¡Hala Madrid! 👑",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 68400000,
+        "is_following": false
+      },
+      "last_activity_hours_ago": 3,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_rm_1",
+          "from_me": false,
+          "type": "text",
+          "body": "¡Hala Madrid! 👑 Full-time at the Bernabéu. What a performance from the lads tonight.",
+          "hours_ago": 5,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 4120000,
+            "reaction_counts": {
+              "⚽": 52000,
+              "🔥": 31000,
+              "❤️": 24000
+            }
+          }
+        },
+        {
+          "id": "m_rm_2",
+          "from_me": false,
+          "type": "text",
+          "body": "Matchday squad announced. Vamos! 🤍",
+          "hours_ago": 3,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 2750000,
+            "reaction_counts": {
+              "🔥": 18800,
+              "⚽": 9600
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_netflix_channel",
+      "type": "channel",
+      "jid": "120363023456789003@newsletter",
+      "title": "Netflix",
+      "profile_picture_url": "/seed-assets/channel-netflix.png",
+      "channel": {
+        "name": "Netflix",
+        "description": "What to watch next? New releases, trailers and behind-the-scenes.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 32100000,
+        "is_following": false
+      },
+      "last_activity_hours_ago": 9,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_nf_1",
+          "from_me": false,
+          "type": "text",
+          "body": "New this week 🎬 Fresh drops across every genre, thrillers, rom-coms and a documentary you won't stop talking about.",
+          "hours_ago": 11,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 2840000,
+            "reaction_counts": {
+              "❤️": 18400,
+              "🔥": 9200,
+              "😮": 3100
+            }
+          }
+        },
+        {
+          "id": "m_nf_2",
+          "from_me": false,
+          "type": "text",
+          "body": "I JUST.... UGH I LOVE THE BRIDGERTON BOYS SO SO SO SO SO MUCH 🥰🥰🥰",
+          "hours_ago": 9,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 1960000,
+            "reaction_counts": {
+              "❤️": 3100,
+              "👍": 880
+            }
+          }
+        },
+        {
+          "id": "m_nf_3",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m5.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1280,
+            "height": 720,
+            "caption": "First look 🎬 New season drops Friday. Who's ready?"
+          },
+          "caption": "First look 🎬 New season drops Friday. Who's ready?",
+          "hours_ago": 4,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 3100000,
+            "reaction_counts": {
+              "🔥": 26000,
+              "❤️": 14000,
+              "😮": 5200
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_toi_channel",
+      "type": "channel",
+      "jid": "120363023456789004@newsletter",
+      "title": "Times of India",
+      "profile_picture_url": "/seed-assets/channel-toi.png",
+      "channel": {
+        "name": "Times of India",
+        "description": "Breaking news, top headlines and live updates from across India and the world.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 7240000
+      },
+      "last_activity_hours_ago": 1,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_toi_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Top headlines this hour: markets close at record high; monsoon arrives early over Kerala.",
+          "hours_ago": 3,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 1240000,
+            "reaction_counts": {
+              "👍": 8200,
+              "😮": 3100
+            }
+          }
+        },
+        {
+          "id": "m_toi_2",
+          "from_me": false,
+          "type": "document",
+          "media": {
+            "file_name": "TOI ePaper — Front Page.pdf",
+            "file_length": 482310,
+            "mimetype": "application/pdf",
+            "page_count": 18
+          },
+          "caption": "📰 Today's ePaper is out — front page + city supplement.",
+          "hours_ago": 1,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 906000,
+            "reaction_counts": {
+              "👍": 5400,
+              "❤️": 1800
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_teamindia_channel",
+      "type": "channel",
+      "jid": "120363023456789005@newsletter",
+      "title": "Team India 🏏",
+      "profile_picture_url": "/seed-assets/channel-teamindia.png",
+      "channel": {
+        "name": "Team India 🏏",
+        "description": "Official BCCI channel, live scores, squad news and behind-the-scenes with Team India.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 11300000
+      },
+      "last_activity_hours_ago": 12,
+      "unread_count": 0,
+      "is_pinned": false,
+      "messages": [
+        {
+          "id": "m_ti_1",
+          "from_me": false,
+          "type": "text",
+          "body": "Squad announced for the upcoming series 🇮🇳 Full list on bcci.tv",
+          "hours_ago": 15,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 4200000,
+            "reaction_counts": {
+              "🔥": 88000,
+              "❤️": 42000
+            }
+          }
+        },
+        {
+          "id": "m_ti_2",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m13.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1280,
+            "height": 960,
+            "caption": "What a finish! 🏏 Scenes from today's win at the ground."
+          },
+          "caption": "What a finish! 🏏 Scenes from today's win at the ground.",
+          "hours_ago": 12,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 6800000,
+            "reaction_counts": {
+              "🔥": 210000,
+              "❤️": 96000,
+              "👏": 33000
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_nasa_channel",
+      "type": "channel",
+      "jid": "120363023456789006@newsletter",
+      "title": "NASA",
+      "profile_picture_url": "/seed-assets/channel-nasa.png",
+      "channel": {
+        "name": "NASA",
+        "description": "Exploring the universe and our home planet. Updates from NASA's missions and discoveries.",
+        "is_verified": true,
+        "visibility": "public",
+        "follower_count": 9100000,
+        "is_following": false
+      },
+      "last_activity_hours_ago": 7,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_nasa_1",
+          "from_me": false,
+          "type": "text",
+          "body": "🚀 New imagery from the Webb telescope reveals a stellar nursery 7,600 light-years away. The detail is breathtaking.",
+          "hours_ago": 9,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 1480000,
+            "reaction_counts": {
+              "🚀": 22000,
+              "😮": 14000,
+              "❤️": 8800
+            }
+          }
+        },
+        {
+          "id": "m_nasa_2",
+          "from_me": false,
+          "type": "text",
+          "body": "Live coverage of today's spacewalk begins at 7:30am ET. Tune in. 🛰️",
+          "hours_ago": 7,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 920000,
+            "reaction_counts": {
+              "🚀": 6400,
+              "👍": 2100
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_blrfoodies_channel",
+      "type": "channel",
+      "jid": "120363023456789007@newsletter",
+      "title": "Bengaluru Foodies",
+      "profile_picture_url": "/seed-assets/channel-blrfoodies.png",
+      "channel": {
+        "name": "Bengaluru Foodies",
+        "description": "Hidden gems, new openings and the best filter coffee in Namma Bengaluru. ☕🍛",
+        "is_verified": false,
+        "visibility": "public",
+        "follower_count": 46200
+      },
+      "last_activity_days_ago": 2,
+      "unread_count": 0,
+      "muted_until_days": 30,
+      "messages": [
+        {
+          "id": "m_bf_1",
+          "from_me": false,
+          "type": "text",
+          "body": "New filter-coffee spot in Malleshwaram ☕ — open 6am, ₹20 a cup. Go early, it sells out.",
+          "days_ago": 3,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 38400,
+            "reaction_counts": {
+              "☕": 1200,
+              "❤️": 640
+            }
+          }
+        },
+        {
+          "id": "m_bf_2",
+          "from_me": false,
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m7.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Thali of the week 🍛 — unlimited meals at this Jayanagar gem."
+          },
+          "caption": "Thali of the week 🍛 — unlimited meals at this Jayanagar gem.",
+          "days_ago": 2,
+          "status": "READ",
+          "channel_post": {
+            "view_count": 41200,
+            "reaction_counts": {
+              "😋": 2100,
+              "❤️": 980,
+              "🔥": 410
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "chat_legal",
+      "type": "individual",
+      "contact_id": "c_legal",
+      "last_activity_days_ago": 4,
+      "unread_count": 0,
+      "is_archived": true,
+      "messages": [
+        {
+          "id": "m_lg_1",
+          "from_me": true,
+          "type": "text",
+          "body": "Hi Aanya, sharing the redlined SaaS MSA with Acme. Two open items: liability cap and audit-log export. Acme wants 12-month liability cap.",
+          "days_ago": 5,
+          "status": "READ"
+        },
+        {
+          "id": "m_lg_2",
+          "from_me": false,
+          "type": "text",
+          "body": "Got it. Will turn around by Tuesday. The cap should be 12-months fees, not 6, pushing back.",
+          "days_ago": 4,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_test_owner",
+      "type": "group",
+      "contact_id": "c_test_owner",
+      "group": {
+        "subject": "Test Group (I am Owner)",
+        "description": "Seeded group where the current user is the super_admin / owner.",
+        "is_announcement": false,
+        "who_can_send_messages": "all",
+        "invite_via_link_enabled": true,
+        "ephemeral_duration": 86400,
+        "member_count": 3,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919811200201@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919900700144@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "last_activity_minutes_ago": 12,
+      "unread_count": 0,
+      "messages": [
+        {
+          "id": "m_tgo_1",
+          "from_me": true,
+          "type": "text",
+          "body": "Created this group to test owner-only actions.",
+          "hours_ago": 1,
+          "status": "READ"
+        },
+        {
+          "id": "m_tgo_2",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "text",
+          "body": "Cool, I'm in.",
+          "minutes_ago": 12,
+          "status": "READ"
+        }
+      ]
+    },
+    {
+      "id": "chat_test_member",
+      "type": "group",
+      "contact_id": "c_test_member",
+      "group": {
+        "subject": "Test Group (I am Member)",
+        "description": "Seeded group where the current user is just a member; someone else owns it.",
+        "is_announcement": false,
+        "who_can_send_messages": "all",
+        "member_count": 3,
+        "members": [
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919160111222@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "last_activity_minutes_ago": 25,
+      "unread_count": 1,
+      "messages": [
+        {
+          "id": "m_tgm_1",
+          "sender_jid": "919833300100@s.whatsapp.net",
+          "type": "text",
+          "body": "Added you to this group, you're a member here, not the owner.",
+          "hours_ago": 2,
+          "status": "READ"
+        },
+        {
+          "id": "m_tgm_2",
+          "from_me": true,
+          "type": "text",
+          "body": "Got it, thanks.",
+          "hours_ago": 1.5,
+          "status": "READ"
+        },
+        {
+          "id": "m_tgm_3",
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "type": "text",
+          "body": "Quick reminder, standup at 5.",
+          "minutes_ago": 25,
+          "status": "DELIVERY_ACK"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_iqoo_ann",
+      "type": "group",
+      "title": "iQOO Hackathon Bangalore",
+      "profile_picture_url": "/seed-assets/channel-fifa.png",
+      "group": {
+        "subject": "Announcements",
+        "is_announcement": true,
+        "who_can_send_messages": "admins",
+        "member_count": 156,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919930007788@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919811987654@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "hours_ago": 1.9,
+      "messages": [
+        {
+          "id": "m_iqoo_ann_post",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919930007788@s.whatsapp.net",
+          "hours_ago": 2.0,
+          "status": "READ",
+          "body": "Ngl, you guys absolutely broke our expectations.\n\nWe received an insane number of registrations and idea submissions, more than 2x what we had anticipated. Every time we refreshed the dashboard, there were more teams, more ideas, and more builders jumping in.\n\nTo everyone who submitted: huge W. 🥲\n\nWhether you cooked up something crazy over weeks or pulled off a last-minute submission sprint, you've officially made this one of the most exciting hackathons we've seen.\n\nNow the spotlight shifts to our evaluation team as we begin the shortlisting process. There are a LOT of submissions to go through, and we're excited to discover the builders, dreamers, and problem-solvers who'll move forward.\n\nFor now, touch some grass, drink some water, and stay tuned. Shortlisting results will be announced here soon.",
+          "reactions": [
+            {
+              "reactor_jid": "919876500000@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500001@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500002@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500003@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500004@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500005@s.whatsapp.net",
+              "emoji": "❤️"
+            },
+            {
+              "reactor_jid": "919876500006@s.whatsapp.net",
+              "emoji": "❤️"
+            }
+          ]
+        },
+        {
+          "id": "m_iqoo_ann_s1",
+          "type": "system",
+          "hours_ago": 1.95,
+          "body": "~Sriram R is now a community admin"
+        },
+        {
+          "id": "m_iqoo_ann_s2",
+          "type": "system",
+          "hours_ago": 1.93,
+          "body": "+91 63643 62410 is now a community admin"
+        },
+        {
+          "id": "m_iqoo_ann_s3",
+          "type": "system",
+          "hours_ago": 1.9,
+          "body": "+91 78770 79666 is now a community admin"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_iqoo_tech",
+      "type": "group",
+      "title": "🧑‍🔧Tech help",
+      "profile_picture_url": "/seed-assets/avatar-vikram.png",
+      "group": {
+        "subject": "🧑‍🔧Tech help",
+        "who_can_send_messages": "all",
+        "member_count": 24,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919930007788@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "minutes_ago": 70,
+      "messages": [
+        {
+          "id": "m_iqoo_tech_1",
+          "type": "system",
+          "minutes_ago": 70,
+          "body": "~Piyush Goenka joined from the community"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_iqoo_lounge",
+      "type": "group",
+      "title": "💭Builder’s Lounge",
+      "profile_picture_url": "/seed-assets/avatar-rohan.png",
+      "group": {
+        "subject": "💭Builder’s Lounge",
+        "who_can_send_messages": "all",
+        "member_count": 30,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "minutes_ago": 41,
+      "messages": [
+        {
+          "id": "m_iqoo_lounge_1",
+          "type": "system",
+          "minutes_ago": 41,
+          "body": "~Piyush Goenka joined from the community"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_lakeside_ann",
+      "type": "group",
+      "title": "Prestige Lakeside Residents",
+      "profile_picture_url": "/seed-assets/avatar-board.png",
+      "group": {
+        "subject": "Announcements",
+        "is_announcement": true,
+        "who_can_send_messages": "admins",
+        "member_count": 318,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919742222333@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "hours_ago": 1,
+      "messages": [
+        {
+          "id": "m_lk_ann_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919833300100@s.whatsapp.net",
+          "hours_ago": 3,
+          "status": "READ",
+          "body": "Water supply will be interrupted tomorrow from 10:00 AM to 2:00 PM for the annual overhead tank cleaning. Please store water accordingly."
+        },
+        {
+          "id": "m_lk_ann_2",
+          "type": "system",
+          "hours_ago": 2.5,
+          "body": "~Meera Nair is now a community admin"
+        },
+        {
+          "id": "m_lk_ann_3",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919742222333@s.whatsapp.net",
+          "hours_ago": 1,
+          "status": "READ",
+          "body": "Diwali decoration committee meeting this Saturday at 6 PM in the clubhouse. All residents are welcome to join. 🪔"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_lakeside_towerA",
+      "type": "group",
+      "title": "Tower A Residents",
+      "profile_picture_url": "/seed-assets/avatar-anjali.png",
+      "group": {
+        "subject": "Tower A Residents",
+        "who_can_send_messages": "all",
+        "member_count": 96,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919742222333@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919160111222@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "minutes_ago": 24,
+      "messages": [
+        {
+          "id": "m_lk_ta_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "minutes_ago": 40,
+          "status": "READ",
+          "body": "Is the Tower A lift still under maintenance?"
+        },
+        {
+          "id": "m_lk_ta_2",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919742222333@s.whatsapp.net",
+          "minutes_ago": 24,
+          "status": "READ",
+          "body": "Lift in Tower A is back to normal now ✅"
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_lakeside_help",
+      "type": "group",
+      "title": "Helpdesk & Maintenance",
+      "profile_picture_url": "/seed-assets/avatar-rohan.png",
+      "group": {
+        "subject": "Helpdesk & Maintenance",
+        "who_can_send_messages": "all",
+        "member_count": 142,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919833300100@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "minutes_ago": 58,
+      "messages": [
+        {
+          "id": "m_lk_hd_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919833300100@s.whatsapp.net",
+          "minutes_ago": 58,
+          "status": "READ",
+          "body": "Visitor parking near Gate 2 is full. Please ask guests to use basement P2 for now."
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_indie_ann",
+      "type": "group",
+      "title": "Indie Hackers India",
+      "profile_picture_url": "/seed-assets/channel-spotify.png",
+      "group": {
+        "subject": "Announcements",
+        "is_announcement": true,
+        "who_can_send_messages": "admins",
+        "member_count": 1240,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919930007788@s.whatsapp.net",
+            "role": "super_admin"
+          },
+          {
+            "user_jid": "919811200201@s.whatsapp.net",
+            "role": "admin"
+          }
+        ]
+      },
+      "hours_ago": 2,
+      "messages": [
+        {
+          "id": "m_ih_ann_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919930007788@s.whatsapp.net",
+          "hours_ago": 5,
+          "status": "READ",
+          "body": "Demo Day applications are now open! 12 slots, 5 minutes each. Apply via the pinned link by Friday EOD."
+        },
+        {
+          "id": "m_ih_ann_2",
+          "type": "system",
+          "hours_ago": 4,
+          "body": "~Sneha Pillai is now a community admin"
+        },
+        {
+          "id": "m_ih_ann_3",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919930007788@s.whatsapp.net",
+          "hours_ago": 2,
+          "status": "READ",
+          "body": "Reminder: please keep self-promo to the Show & Tell group only. Announcements is for community-wide updates."
+        }
+      ]
+    },
+    {
+      "id": "chat_comm_indie_saas",
+      "type": "group",
+      "title": "SaaS & B2B",
+      "profile_picture_url": "/seed-assets/avatar-priya.png",
+      "group": {
+        "subject": "SaaS & B2B",
+        "who_can_send_messages": "all",
+        "member_count": 480,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919811200201@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919811987654@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "minutes_ago": 18,
+      "messages": [
+        {
+          "id": "m_ih_saas_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "minutes_ago": 35,
+          "status": "READ",
+          "body": "Anyone using Stripe Tax for India GST? Is it worth it over manual filing?"
+        },
+        {
+          "id": "m_ih_saas_2",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919811987654@s.whatsapp.net",
+          "minutes_ago": 18,
+          "status": "READ",
+          "body": "We switched to it last month, saves a ton of manual work. Happy to share notes."
+        },
+        {
+          "id": "m_indie_poll1",
+          "sender_jid": "919811987654@s.whatsapp.net",
+          "type": "poll",
+          "poll": {
+            "question": "Best free analytics tool for early-stage SaaS?",
+            "allow_multiple": true,
+            "options": [
+              {
+                "text": "PostHog",
+                "votes": [
+                  "919876500001@s.whatsapp.net",
+                  "919811987654@s.whatsapp.net",
+                  "919811200201@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Plausible",
+                "votes": [
+                  "919811987654@s.whatsapp.net",
+                  "919811200201@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Umami",
+                "votes": [
+                  "919876500001@s.whatsapp.net"
+                ]
+              },
+              {
+                "text": "Just GA4, stop overthinking",
+                "votes": []
+              }
+            ]
+          },
+          "hours_ago": 4,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_pic",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m9.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Our PostHog dashboard, 30 days in. Funnels are sticky."
+          },
+          "caption": "Our PostHog dashboard, 30 days in. Funnels are sticky.",
+          "hours_ago": 3,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_link1",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "text",
+          "body": "Calendly link if anyone wants a 1:1 on pricing: calendly.example/indie-saas-india/intro",
+          "days_ago": 0.8,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_link2",
+          "pinned": { "duration": "7d", "days_ago": 2 },
+          "sender_jid": "919811987654@s.whatsapp.net",
+          "type": "text",
+          "body": "Recording from last month's meetup is up: youtu.example/dQw4w9WgXcQ - good stuff on annual contracts",
+          "days_ago": 19,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_lw_img",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m10.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "Meetup turnout last week"
+          },
+          "caption": "Meetup turnout last week",
+          "days_ago": 5,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_m_img",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "image",
+          "media": {
+            "url": "/seed-assets/media/wa-m11.jpg",
+            "mimetype": "image/jpeg",
+            "width": 1080,
+            "height": 1080,
+            "caption": "May session - speaker slide"
+          },
+          "caption": "May session - speaker slide",
+          "days_ago": 22,
+          "status": "READ"
+        },
+        {
+          "id": "m_indie_m_doc",
+          "sender_jid": "919811200201@s.whatsapp.net",
+          "type": "document",
+          "media": {
+            "file_name": "Indie_SaaS_Pricing_Cookbook.pdf",
+            "file_length": 962340,
+            "mimetype": "application/pdf",
+            "page_count": 12
+          },
+          "caption": "Pricing cookbook the meetup put together",
+          "days_ago": 17,
+          "status": "READ"
+        }
+      ],
+      "last_activity_hours_ago": 3
+    },
+    {
+      "id": "chat_comm_indie_showtell",
+      "type": "group",
+      "title": "Show & Tell",
+      "profile_picture_url": "/seed-assets/avatar-dev.png",
+      "group": {
+        "subject": "Show & Tell",
+        "who_can_send_messages": "all",
+        "member_count": 690,
+        "members": [
+          {
+            "user_jid": "919876500001@s.whatsapp.net",
+            "role": "member"
+          },
+          {
+            "user_jid": "919160111222@s.whatsapp.net",
+            "role": "admin"
+          },
+          {
+            "user_jid": "919900700144@s.whatsapp.net",
+            "role": "member"
+          }
+        ]
+      },
+      "minutes_ago": 9,
+      "messages": [
+        {
+          "id": "m_ih_st_1",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919160111222@s.whatsapp.net",
+          "minutes_ago": 12,
+          "status": "READ",
+          "body": "Just crossed ₹1L MRR on my side project this month 🎉"
+        },
+        {
+          "id": "m_ih_st_2",
+          "type": "text",
+          "from_me": false,
+          "sender_jid": "919900700144@s.whatsapp.net",
+          "minutes_ago": 9,
+          "status": "READ",
+          "body": "Huge congrats! 🚀 What's been driving most of the growth?"
+        }
+      ]
+    }
+  ],
+  "statuses": [],
+  "broadcast_lists": [
+    {
+      "id": "bl_renewals_jul",
+      "name": "July Renewals",
+      "recipient_chat_ids": [
+        "chat_anjali"
+      ]
+    }
+  ],
+  "communities": [
+    {
+      "id": "comm_lakeside",
+      "name": "Prestige Lakeside Residents",
+      "profile_picture_url": "/seed-assets/avatar-board.png",
+      "created_by_name": "Rohan Bhatt",
+      "sort_order": 0,
+      "description": "Official community for Prestige Lakeside Apartments. Maintenance updates, society announcements, and resident groups. Please keep discussions respectful and relevant to the community.",
+      "groups": [
+        {
+          "id": "cg_lk_ann",
+          "name": "Announcements",
+          "is_announcement": true,
+          "is_member": true,
+          "chat_id": "chat_comm_lakeside_ann",
+          "member_count": 318,
+          "last_message_preview": "Diwali decoration committee meeting this Saturday at 6 PM...",
+          "last_activity": {
+            "hours_ago": 1
+          },
+          "sort_order": 0
+        },
+        {
+          "id": "cg_lk_towerA",
+          "name": "Tower A Residents",
+          "is_member": true,
+          "chat_id": "chat_comm_lakeside_towerA",
+          "profile_picture_url": "/seed-assets/avatar-anjali.png",
+          "member_count": 96,
+          "last_message_preview": "Lift in Tower A is back to normal now ✅",
+          "last_message_sender_prefix": "Anjali Kapoor",
+          "last_activity": {
+            "minutes_ago": 24
+          },
+          "sort_order": 1
+        },
+        {
+          "id": "cg_lk_help",
+          "name": "Helpdesk & Maintenance",
+          "is_member": true,
+          "chat_id": "chat_comm_lakeside_help",
+          "profile_picture_url": "/seed-assets/avatar-rohan.png",
+          "member_count": 142,
+          "last_message_preview": "Visitor parking near Gate 2 is full. Please ask guests...",
+          "last_message_sender_prefix": "Rohan Bhatt",
+          "last_activity": {
+            "minutes_ago": 58
+          },
+          "sort_order": 2
+        },
+        {
+          "id": "cg_lk_market",
+          "name": "Buy / Sell / Rent",
+          "is_member": false,
+          "profile_picture_url": "/seed-assets/avatar-ananya.png",
+          "member_count": 34,
+          "sort_order": 3
+        },
+        {
+          "id": "cg_lk_fitness",
+          "name": "Fitness & Walking Club",
+          "is_member": false,
+          "profile_picture_url": "/seed-assets/avatar-ishita.png",
+          "member_count": 26,
+          "sort_order": 4
+        }
+      ],
+      "admins": [
+        {
+          "id": "ca_lk_1",
+          "name": "Rohan Bhatt",
+          "phone_e164": "+919833300100",
+          "about": "Secretary, RWA",
+          "profile_picture_url": "/seed-assets/avatar-rohan.png"
+        },
+        {
+          "id": "ca_lk_2",
+          "name": "Meera Nair",
+          "phone_e164": "+919876500021",
+          "about": "Treasurer",
+          "profile_picture_url": "/seed-assets/avatar-priya.png"
+        },
+        {
+          "id": "ca_lk_3",
+          "phone_e164": "+919845033271",
+          "about": "Hey there! I am using WhatsApp."
+        },
+        {
+          "id": "ca_lk_4",
+          "phone_e164": "+919901655480"
+        }
+      ],
+      "members": [
+        {
+          "id": "cm_lk_you",
+          "name": "You",
+          "about": "Building Brevity 🚀",
+          "profile_picture_url": "/seed-assets/owner-aryan.png",
+          "role": "member",
+          "is_self": true,
+          "sort_order": 0
+        },
+        {
+          "id": "cm_lk_owner",
+          "name": "Rohan Bhatt",
+          "about": "Secretary, RWA",
+          "profile_picture_url": "/seed-assets/avatar-rohan.png",
+          "role": "owner",
+          "is_self": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "comm_indie",
+      "name": "Indie Hackers India",
+      "profile_picture_url": "/seed-assets/channel-spotify.png",
+      "created_by_name": "Vikram",
+      "sort_order": 1,
+      "description": "A community for Indian indie hackers and SaaS founders to share wins, ask for help, and find collaborators. No spam, and please no cold DMs without consent.",
+      "groups": [
+        {
+          "id": "cg_ih_ann",
+          "name": "Announcements",
+          "is_announcement": true,
+          "is_member": true,
+          "chat_id": "chat_comm_indie_ann",
+          "member_count": 1240,
+          "last_message_preview": "Reminder: please keep self-promo to the Show & Tell gro...",
+          "last_activity": {
+            "hours_ago": 2
+          },
+          "sort_order": 0
+        },
+        {
+          "id": "cg_ih_saas",
+          "name": "SaaS & B2B",
+          "is_member": true,
+          "chat_id": "chat_comm_indie_saas",
+          "profile_picture_url": "/seed-assets/avatar-priya.png",
+          "member_count": 480,
+          "last_message_preview": "We switched to it last month, saves a ton of manual w...",
+          "last_message_sender_prefix": "Kabir Singh",
+          "last_activity": {
+            "minutes_ago": 18
+          },
+          "sort_order": 1
+        },
+        {
+          "id": "cg_ih_showtell",
+          "name": "Show & Tell",
+          "is_member": true,
+          "chat_id": "chat_comm_indie_showtell",
+          "profile_picture_url": "/seed-assets/avatar-dev.png",
+          "member_count": 690,
+          "last_message_preview": "Huge congrats! 🚀 What's been driving most of the gro...",
+          "last_message_sender_prefix": "Ishita Rao",
+          "last_activity": {
+            "minutes_ago": 9
+          },
+          "sort_order": 2
+        },
+        {
+          "id": "cg_ih_jobs",
+          "name": "Hiring & Jobs",
+          "is_member": false,
+          "profile_picture_url": "/seed-assets/avatar-kabir.png",
+          "member_count": 48,
+          "sort_order": 3
+        },
+        {
+          "id": "cg_ih_ai",
+          "name": "AI Builders",
+          "is_member": false,
+          "profile_picture_url": "/seed-assets/avatar-vikram.png",
+          "member_count": 57,
+          "sort_order": 4
+        }
+      ],
+      "admins": [
+        {
+          "id": "ca_ih_1",
+          "name": "Vikram",
+          "phone_e164": "+919930007788",
+          "about": "Founder, Slate",
+          "profile_picture_url": "/seed-assets/avatar-vikram.png"
+        },
+        {
+          "id": "ca_ih_2",
+          "name": "Sneha Pillai",
+          "phone_e164": "+919876500022",
+          "about": "Building in public",
+          "profile_picture_url": "/seed-assets/avatar-ishita.png"
+        },
+        {
+          "id": "ca_ih_3",
+          "phone_e164": "+917304511982",
+          "about": "Hey there! I am using WhatsApp."
+        },
+        {
+          "id": "ca_ih_4",
+          "phone_e164": "+919632070145",
+          "about": "Hey there! I am using WhatsApp."
+        }
+      ],
+      "members": [
+        {
+          "id": "cm_ih_you",
+          "name": "You",
+          "about": "Building Brevity 🚀",
+          "profile_picture_url": "/seed-assets/owner-aryan.png",
+          "role": "member",
+          "is_self": true,
+          "sort_order": 0
+        },
+        {
+          "id": "cm_ih_owner",
+          "name": "Vikram",
+          "about": "Founder, Slate",
+          "profile_picture_url": "/seed-assets/avatar-vikram.png",
+          "role": "owner",
+          "is_self": false,
+          "sort_order": 1
+        }
+      ]
+    },
+    {
+      "id": "comm_iqoo",
+      "name": "iQOO Hackathon Bangalore",
+      "profile_picture_url": "/seed-assets/channel-fifa.png",
+      "description": "Hi everyone! This community is for members to chat in topic-based groups and get important announcements from the iQOO Hackathon Bangalore organising team.",
+      "sort_order": 2,
+      "groups": [
+        {
+          "id": "cg_iqoo_ann",
+          "name": "Announcements",
+          "is_announcement": true,
+          "is_member": true,
+          "last_message_preview": "+91 78770 79666 is now a community admin",
+          "last_activity": {
+            "minutes_ago": 35
+          },
+          "sort_order": 0,
+          "chat_id": "chat_comm_iqoo_ann"
+        },
+        {
+          "id": "cg_iqoo_tech",
+          "name": "🧑‍🔧Tech help",
+          "is_member": true,
+          "profile_picture_url": "/seed-assets/avatar-vikram.png",
+          "last_message_preview": "~Piyush Goenka joined from the community",
+          "last_activity": {
+            "minutes_ago": 18
+          },
+          "member_count": 24,
+          "sort_order": 1,
+          "chat_id": "chat_comm_iqoo_tech"
+        },
+        {
+          "id": "cg_iqoo_lounge",
+          "name": "💭Builder’s Lounge",
+          "is_member": true,
+          "profile_picture_url": "/seed-assets/avatar-rohan.png",
+          "last_message_preview": "~Piyush Goenka joined from the community",
+          "last_activity": {
+            "minutes_ago": 18
+          },
+          "member_count": 30,
+          "sort_order": 2,
+          "chat_id": "chat_comm_iqoo_lounge"
+        },
+        {
+          "id": "cg_iqoo_squad",
+          "name": "Find your squad🤝",
+          "is_member": false,
+          "profile_picture_url": "/seed-assets/avatar-founders.png",
+          "member_count": 38,
+          "sort_order": 3
+        }
+      ],
+      "admins": [
+        {
+          "id": "ca_iqoo_1",
+          "phone_e164": "+919111085437"
+        },
+        {
+          "id": "ca_iqoo_2",
+          "phone_e164": "+917338544449",
+          "about": "Hey there! I am using WhatsApp.",
+          "profile_picture_url": "/seed-assets/avatar-vikram.png"
+        },
+        {
+          "id": "ca_iqoo_3",
+          "phone_e164": "+917338433738",
+          "about": "Hey there! I am using WhatsApp.",
+          "profile_picture_url": "/seed-assets/avatar-kabir.png"
+        },
+        {
+          "id": "ca_iqoo_4",
+          "phone_e164": "+916364362410",
+          "about": "Hey there! I am using WhatsApp.",
+          "profile_picture_url": "/seed-assets/avatar-rohan.png"
+        },
+        {
+          "id": "ca_iqoo_5",
+          "phone_e164": "+917877079666"
+        }
+      ],
+      "created_by_name": "Piyush Goenka",
+      "members": [
+        {
+          "id": "cm_iqoo_you",
+          "name": "You",
+          "about": "🐺",
+          "profile_picture_url": "/seed-assets/owner-aryan.png",
+          "role": "member",
+          "is_self": true,
+          "sort_order": 0
+        },
+        {
+          "id": "cm_iqoo_owner",
+          "name": "Piyush Goenka",
+          "about": "Hey there! I am using WhatsApp.",
+          "profile_picture_url": "/seed-assets/avatar-founders.png",
+          "role": "owner",
+          "is_self": false,
+          "sort_order": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "world_id": "tax_practitioner_27_v1",
+  "world_name": "Tax Practitioner 27 multi-application practice",
+  "description": "Shared original eight-application tax-practitioner fixture, with Python file-authoring tools and grader-only initial/final evidence access, used by the 30 selected tasks.",
+  "mcp_servers": [
+    "quickbooks",
+    "taxjar",
+    "excel",
+    "whatsapp",
+    "zoom",
+    "word",
+    "acrobat",
+    "outlook",
+    "filesystem",
+    "tp27_evidence"
+  ],
+  "metadata": {
+    "as_of_date": "2026-09-30T23:59:59Z",
+    "task_ids": [
+      "tax-practitioner-27-d3ffc1c7-v6f",
+      "tax-practitioner-27-16667cb9-v6f",
+      "tax-practitioner-27-624c3a92-v6f",
+      "tax-practitioner-27-2011069b-v6f",
+      "tax-practitioner-27-8bf0e5b7-v6f",
+      "tax-practitioner-27-d7f07f46-v6f",
+      "tax-practitioner-27-5b8f9beb-v6c",
+      "tax-practitioner-27-f243ea78-v6f",
+      "tax-practitioner-27-1107bc17-v6f",
+      "tax-practitioner-27-d9800762-v6f",
+      "tax-practitioner-27-670db825-v6c",
+      "tax-practitioner-27-3df21e7e-v6f",
+      "tax-practitioner-27-6e7f1d55-v6f",
+      "tax-practitioner-27-a1ec02be-v6f",
+      "tax-practitioner-27-91a8ad48-v6f",
+      "tax-practitioner-27-75e546f6-v6f",
+      "tax-practitioner-27-79754928-v6f",
+      "tax-practitioner-27-a5be9043-v6f",
+      "tax-practitioner-27-f4d32dd8-v6c",
+      "tax-practitioner-27-4f848efb-v6f",
+      "tax-practitioner-27-f2ec9c44-v6f",
+      "tax-practitioner-27-7c2571c4-v6c",
+      "tax-practitioner-27-f72069e7-v6c",
+      "tax-practitioner-27-daa0e381-v6c",
+      "tax-practitioner-27-3976222a-v6c",
+      "tax-practitioner-27-09eb5e35-v6c",
+      "tax-practitioner-27-d8b6129a-v6f",
+      "tax-practitioner-27-21088837-v6c",
+      "tax-practitioner-27-1d6957f3-v6f",
+      "tax-practitioner-27-fdaa8003-v6c"
+    ],
+    "personas": [
+      {
+        "role": "Tax Practitioner"
+      }
+    ],
+    "state_format": "Exact original SQLite seeds in lossless gzip or Zstandard fixtures; each seed_manifest.json specifies ordered compressed parts. Populate restores original database bytes, original asset payloads and stable record IDs into per-episode state. Acrobat upload assets use assets.tar.zst. The original 7,540,338-record evidence index is available only to the grader.",
+    "source_image": "616580903603.dkr.ecr.ap-south-1.amazonaws.com/srl/superover-googly/multi_rl_tax_practitioner_27/main@sha256:d83446d32a3d7f67c2c37507f05d7ee461d82d0e607d423b21593d48adfde3e2",
+    "runtime_requires_ecr_access": false,
+    "provenance": "User-supplied Tax Practitioner 27 benchmark fixture and its delivered application/MCP source. Original replacement identities and source-record IDs are preserved.",
+    "license": "Upstream terms apply; no new license grant or additional rights are asserted by this format conversion.",
+    "apps_data": {
+      "quickbooks": {
+        "tables": 57,
+        "database_bytes": 897024,
+        "database_sha256": "e633f40f30243d68c8ec132bac00fe68152a48e422467f761f470209386df15c"
+      },
+      "taxjar": {
+        "tables": 28,
+        "database_bytes": 614400,
+        "database_sha256": "c64cbd4b7753f80d1722ce7df5c19701a652b9a6ea32e115e5ff9a937fafbf78"
+      },
+      "excel": {
+        "tables": 21,
+        "database_bytes": 1530482688,
+        "database_sha256": "4186de5b1647ac3c0da5acd9e39bca11d9f700939122dff687bf6fd574161a1a"
+      },
+      "whatsapp": {
+        "tables": 45,
+        "database_bytes": 2265088,
+        "database_sha256": "8abdce2c07d538d5f57fb05231beef89719139fa9652e319b66d7be8b66a534c"
+      },
+      "zoom": {
+        "tables": 51,
+        "database_bytes": 1044480,
+        "database_sha256": "48ea60815bc04cc12989ef4e908e86627fe4318e2dd57973844ac679286cec74"
+      },
+      "word": {
+        "tables": 16,
+        "database_bytes": 12038144,
+        "database_sha256": "d1bae1150b113c4d23e6380b70a1826c22c50c56158b3082e0f258409a92e978"
+      },
+      "acrobat": {
+        "tables": 22,
+        "database_bytes": 1519616,
+        "database_sha256": "457e502c85821439eaffe30ae0e96255401cbd4d1600c35c1558917e8e1582a8"
+      },
+      "outlook": {
+        "tables": 21,
+        "database_bytes": 8791482368,
+        "database_sha256": "e35c9ae2e627b670dfc421c7a0b38d251649d29f1fbd6427832fa7037a457b4c"
+      }
+    },
+    "source_evidence_index": {
+      "records": 7540338,
+      "sha256": "7e24c18920ab57507c3579551782295273ea9aba1cbc2577ce98c92bdc21d193"
+    }
+  }
+}

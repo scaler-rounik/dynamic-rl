@@ -1,0 +1,23 @@
+target-version = "py313"
+line-length = 100
+src = ["app"]
+
+[lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E203", "E266", "E501"]
+
+[lint.flake8-bugbear]
+extend-immutable-calls = [
+  "fastapi.Depends",
+  "fastapi.Query",
+  "fastapi.Path",
+  "fastapi.Body",
+  "fastapi.Header",
+  "fastapi.Cookie",
+  "fastapi.File",
+  "fastapi.Form",
+  "fastapi.Security",
+]
+
+[format]
+quote-style = "double"

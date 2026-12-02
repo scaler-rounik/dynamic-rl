@@ -1,0 +1,3 @@
+#!/bin/sh
+# The app service's compose health check.
+curl -sf -o /dev/null --max-time 20 http://localhost:80/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8081/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8082/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8083/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8084/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8085/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8086/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8087/api/health && curl -sf -o /dev/null --max-time 20 http://localhost:8088/api/health || exit 1

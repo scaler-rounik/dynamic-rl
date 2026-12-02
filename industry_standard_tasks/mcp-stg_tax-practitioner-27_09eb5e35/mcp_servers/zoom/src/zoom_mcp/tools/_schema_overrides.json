@@ -1,0 +1,297 @@
+{
+  "create_new_file_with_markdown": {
+    "description": "Creates a new doc from Markdown content.\n\nThe Markdown content is limited to 100 KB in size.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file_name": {
+          "type": "string",
+          "description": "The name of the file."
+        },
+        "parent_id": {
+          "type": "string",
+          "description": "The ID of the parent file. The newly created file will become a child of this parent. If this parameter is omitted, the file will be placed under **My Docs**. Use `root` to represent the top-level folder of the current user. Folders can only be created under **My Docs**, a shared folder, or another folder."
+        },
+        "content": {
+          "type": "string",
+          "description": "Markdown formatted content. This cannot be empty."
+        }
+      },
+      "required": [
+        "content"
+      ]
+    }
+  },
+  "get_file_content": {
+    "description": "Retrieves the file name and full file content in Markdown format.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "description": "The unique identifier of the document file."
+        }
+      },
+      "required": [
+        "fileId"
+      ]
+    }
+  },
+  "get_meeting_assets": {
+    "description": "Retrieve all available assets for a specific Zoom meeting, including the meeting summary, cloud recording, whiteboards, Zoom Docs, and the meeting's agenda document.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "meetingId": {
+          "type": "string",
+          "description": "The meeting identifier. This field accepts either a UUID-format meeting ID or a numeric meeting number. Prefer passing the UUID-format meeting ID when available. Before invoking the API, the meetingId must be double-encoded; otherwise, the request may fail. If users provide natural language (e.g., 'last meeting'), use searchMeetings to resolve the correct meetingId. Numeric meeting numbers return assets for the latest meeting instance, while UUIDs return assets for the specific occurrence."
+        }
+      },
+      "required": [
+        "meetingId"
+      ]
+    }
+  },
+  "get_recording_resource": {
+    "description": "Returns the resource information corresponding to the recording, such as transcript, summary, next step, and the corresponding playback link.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "meetingId": {
+          "type": "string",
+          "description": "The original meetingId is not a pure number, but rather a format similar to atsXxhSEQWit9t+U02HXNQ==. The parameters in this format need to be double-encoded (/docs/api/using-zoom-apis/#meeting-id-and-uuid) to obtain the UUID before making an API request."
+        },
+        "types": {
+          "type": "string"
+        },
+        "raw_passcode": {
+          "type": "string",
+          "description": "The plaintext passcode for playing the recording. Up to 10 characters, containing lowercase letters, digits, special characters (e.g., !, @, #), or sometimes all digits."
+        },
+        "encode_passcode": {
+          "type": "string",
+          "description": "The encrypted passcode used for playing the recording. It is an encoded string typically appended to the recording’s share link as the pwd parameter."
+        },
+        "clip_num": {
+          "type": "integer"
+        },
+        "play_time": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "meetingId"
+      ]
+    }
+  },
+  "recordings_list": {
+    "description": "Lists all [cloud recordings](https://support.zoom.us/hc/en-us/articles/203741855-Cloud-Recording) for a user.  \n\nFor user-level apps, pass the [`me` value](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#the-me-keyword) instead of the `userId` parameter.  To access a user's passcode protected cloud recording, send the user's [OAuth access token](https://developers.zoom.us/docs/integrations/oauth/) as a bearer token in the authorization header.  \n\nExample:  `curl -H \"Authorization: Bearer <ACCESS_TOKEN>\" https://{{base-domain}}/rec/archive/download/xyz`  \n\n**Prerequisites:**  \n* Must have a Pro or a higher plan.  \n* Must enable Cloud Recording on the user's account. Learn more about [enabling cloud recordings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0063923) and [managing cloud recording settings](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0065362).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "page_size": {
+          "type": "integer",
+          "default": "30",
+          "maximum": 300
+        },
+        "next_page_token": {
+          "type": "string"
+        },
+        "mc": {
+          "type": "string",
+          "default": "false"
+        },
+        "trash": {
+          "type": "boolean",
+          "default": "false"
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "trash_type": {
+          "type": "string",
+          "default": "meeting_recordings"
+        },
+        "meeting_id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "userId"
+      ]
+    }
+  },
+  "search_meetings": {
+    "description": "Search for meetings using query keywords and optional date range filters. Returns paginated results with meeting details including topic, host, attendees, and availability of transcripts, summaries, or recordings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string",
+          "description": "Search query keyword to filter meetings by topic, agenda, or other meeting content."
+        },
+        "meeting_number": {
+          "type": "integer",
+          "description": "The search query keyword to filter meetings by meeting number."
+        },
+        "from": {
+          "type": "string",
+          "description": "The start date for filtering meetings in UTC datetime format, such as `2024-01-01T00:00:00Z`."
+        },
+        "to": {
+          "type": "string",
+          "description": "The end date for filtering meetings in UTC datetime format, such as `2024-12-31T23:59:59Z`."
+        },
+        "include_zoom_my_notes": {
+          "type": "boolean",
+          "description": "Whether to include Zoom Notes in the search results."
+        },
+        "page_size": {
+          "type": "integer",
+          "default": "50",
+          "minimum": 1,
+          "maximum": 300,
+          "description": "The number of records returned within a single API call. The maximum value is 300 and the default value is 50."
+        },
+        "next_page_token": {
+          "type": "string",
+          "description": "Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes."
+        }
+      },
+      "required": []
+    }
+  },
+  "search_zoom": {
+    "description": "The Zoom Unified Search API enables clients to query across Zoom Meetings, Chats, and Zoom Docs.",
+    "inputSchema": {
+      "type": "object",
+      "required": [
+        "search_entities"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "nullable": true,
+          "description": "Keyword or phrase to search across the selected sources. Supports partial matching. If omitted, all accessible records are returned subject to the `page_size` limit."
+        },
+        "page_size": {
+          "type": "integer",
+          "description": "Maximum number of results to return in a single response.",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 100
+        },
+        "search_entities": {
+          "type": "array",
+          "nullable": false,
+          "description": "Restricts the search to one or more specific source types, with optional filters for each source (such as time ranges, channel names, or document categories). Each element is discriminated by `entity_type`. Supported values: `chat`, `zoom_doc`.",
+          "items": {
+            "anyOf": [
+              {
+                "title": "ChatSearchEntity",
+                "type": "object",
+                "required": [
+                  "entity_type"
+                ],
+                "properties": {
+                  "entity_type": {
+                    "type": "string",
+                    "description": "Discriminator field identifying this as a chat search entity.",
+                    "enum": [
+                      "chat"
+                    ]
+                  },
+                  "filters": {
+                    "type": "object",
+                    "description": "Optional filters to narrow the chat message search results by specific sessions, channel names, time range, or read status. When omitted, no filtering is applied and all accessible messages are returned.",
+                    "properties": {
+                      "hsession_ids": {
+                        "type": "array",
+                        "nullable": true,
+                        "description": "Optional list of chat session IDs to restrict the search to specific channels or direct message sessions.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "channel_names": {
+                        "type": "array",
+                        "description": "Optional list of channel display names to restrict the search to specific chat channels or direct message sessions.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "from": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "Start of the time range for filtering chat messages by send time (ISO 8601 UTC). Only messages sent on or after this time are returned."
+                      },
+                      "to": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "End of the time range for filtering chat messages by send time (ISO 8601 UTC). Only messages sent on or before this time are returned."
+                      },
+                      "unread": {
+                        "type": "boolean",
+                        "description": "When true, restricts results to channels or sessions containing unread messages only. When false or omitted, all messages are returned regardless of read status."
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "title": "ZoomDocSearchEntity",
+                "type": "object",
+                "required": [
+                  "entity_type"
+                ],
+                "properties": {
+                  "entity_type": {
+                    "type": "string",
+                    "description": "Discriminator field identifying this as a Zoom Doc search entity.",
+                    "enum": [
+                      "zoom_doc"
+                    ]
+                  },
+                  "filters": {
+                    "type": "object",
+                    "description": "Optional filter to narrow the Zoom Doc search results by document view. When omitted, no filtering is applied and all accessible documents are returned.",
+                    "properties": {
+                      "doc_view": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Specifies the document category to search within. Accepted values: `recent` — recently visited documents; `my_docs` — documents in the namespace of the current user; `shared_with_me` — documents shared with the current user; `starred` — documents marked as starred by the current user; `notes` — the notes created by the current user.",
+                        "enum": [
+                          "recent",
+                          "my_docs",
+                          "shared_with_me",
+                          "starred",
+                          "notes"
+                        ]
+                      },
+                      "from": {
+                        "type": "string",
+                        "description": "Start of the time range for filtering documents by last modified time (ISO 8601 UTC). Only documents last modified on or after this time are returned.",
+                        "format": "date-time"
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "End of the time range for filtering documents by last modified time (ISO 8601 UTC). Only documents last modified on or before this time are returned.",
+                        "format": "date-time"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

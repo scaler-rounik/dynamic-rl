@@ -1,0 +1,98 @@
+[
+  {"name": "Bob's Burger Joint", "companyName": "", "phone": "", "email": "", "openBalance": "$0.00"},
+  {
+    "name": "Books by Bessie", "companyName": "Books by Bessie", "phone": "(650) 555-7745", "email": "Books@Intuit.com", "openBalance": "$0.00",
+    "street_address_1": "15 Main St.", "city": "Palo Alto", "state": "CA", "zip_code": "94303",
+    "terms": "Net 30", "default_category": "Office Expenses"
+  },
+  {
+    "name": "Brosnahan Insurance Agency", "companyName": "Brosnahan Insurance Agency", "phone": "(650) 555-9912", "email": "", "openBalance": "$241.23",
+    "first_name": "Nick", "last_name": "Brosnahan",
+    "street_address_1": "P.O. Box 5", "city": "Middlefield", "state": "CA", "zip_code": "94482",
+    "terms": "Net 30", "default_category": "Insurance",
+    "routing_number": "021000021", "bank_account_number": "48201593667"
+  },
+  {
+    "name": "Cal Telephone", "companyName": "Cal Telephone", "phone": "(650) 555-1616", "email": "", "openBalance": "$0.00",
+    "street_address_1": "10 Main St.", "city": "Palo Alto", "state": "CA", "zip_code": "94303",
+    "terms": "Due on receipt", "default_category": "Telephone"
+  },
+  {
+    "name": "Chin's Gas and Oil", "companyName": "Chin's Gas and Oil", "phone": "", "email": "", "openBalance": "$0.00",
+    "street_address_1": "987 Shoreline Hwy.", "city": "Mill Valley", "state": "CA", "zip_code": "94941",
+    "terms": "Due on receipt", "default_category": "Fuel"
+  },
+  {"name": "Cigna Health Care", "companyName": "Cigna Health Care", "phone": "(520) 555-9874", "email": "", "openBalance": "$0.00"},
+  {
+    "name": "Computers by Jenni", "companyName": "Computers by Jenni", "phone": "(650) 555-8721", "email": "Msfixit@Intuit.com", "openBalance": "$0.00",
+    "street_address_1": "12 Main St.", "city": "Palo Alto", "state": "CA", "zip_code": "94303",
+    "terms": "Net 30", "default_category": "Computer Repairs"
+  },
+  {
+    "name": "Diego's Road Warrior Bodyshop", "companyName": "Diego's Road Warrior Bodyshop", "phone": "", "email": "", "openBalance": "$755.00",
+    "street_address_1": "29 El Camino Real", "city": "Menlo Park", "state": "CA", "zip_code": "94025",
+    "terms": "Net 30", "default_category": "Maintenance and Repair"
+  },
+  {"name": "EDD", "companyName": "EDD", "phone": "", "email": "", "openBalance": "$0.00"},
+  {
+    "name": "Ellis Equipment Rental", "companyName": "Ellis Equipment Rental", "phone": "(650) 555-3333", "email": "Rental@intuit.com", "openBalance": "$0.00",
+    "street_address_1": "500 Industrial Way", "city": "Redwood City", "state": "CA", "zip_code": "94063",
+    "terms": "Due on receipt", "default_category": "Equipment Rental"
+  },
+  {"name": "Fidelity", "companyName": "Fidelity", "phone": "", "email": "", "openBalance": "$0.00"},
+  {
+    "name": "Hall Properties", "companyName": "Hall Properties", "phone": "(973) 555-3827", "email": "", "openBalance": "$0.00",
+    "street_address_1": "110 Park Ave.", "city": "Parsippany", "state": "NJ", "zip_code": "07054",
+    "terms": "Net 30", "default_category": "Rent or Lease"
+  },
+  {
+    "name": "Hicks Hardware", "companyName": "Hicks Hardware", "phone": "(650) 554-1973", "email": "", "openBalance": "$0.00",
+    "street_address_1": "56 Main St.", "city": "Bayshore", "state": "CA", "zip_code": "94326",
+    "terms": "Net 15", "default_category": "Job Materials",
+    "routing_number": "122000247", "bank_account_number": "78541029334"
+  },
+  {
+    "name": "Lee Advertising", "companyName": "Lee Advertising", "phone": "(650) 554-4622", "email": "", "openBalance": "$0.00",
+    "street_address_1": "200 University Ave.", "city": "Palo Alto", "state": "CA", "zip_code": "94301",
+    "terms": "Net 30", "default_category": "Advertising"
+  },
+  {"name": "Mahoney Mugs", "companyName": "Mahoney Mugs", "phone": "", "email": "", "openBalance": "$0.00"},
+  {"name": "Met Life Dental", "companyName": "Met Life Dental", "phone": "", "email": "", "openBalance": "$0.00"},
+  {"name": "National Eye Care", "companyName": "National Eye Care", "phone": "(800) 555-5555", "email": "Nateyecare@intuit.com, pauliejones15@intuit.com", "openBalance": "$0.00"},
+  {
+    "name": "Norton Lumber and Building Materials", "companyName": "Norton Lumber and Building Materials", "phone": "(650) 363-6578", "email": "Materials@intuit.com", "openBalance": "$205.00",
+    "street_address_1": "100 Elm St.", "city": "Middlefield", "state": "CA", "zip_code": "94303",
+    "terms": "Net 30", "default_category": "Job Materials",
+    "routing_number": "121000248", "bank_account_number": "30057412886"
+  },
+  {
+    "name": "Pam Seitz", "companyName": "Pam Seitz, CPA", "phone": "(650) 557-8855", "email": "SeitzCPA@noemail.com", "openBalance": "$0.00",
+    "street_address_1": "88 Willow Rd.", "city": "Menlo Park", "state": "CA", "zip_code": "94025",
+    "terms": "Due on receipt", "default_category": "Accounting"
+  },
+  {
+    "name": "PG&E", "companyName": "PG&E", "phone": "(888) 555-9465", "email": "utilities@noemail.com", "openBalance": "$86.44",
+    "street_address_1": "77 Beale St.", "city": "San Francisco", "state": "CA", "zip_code": "94105",
+    "terms": "Net 30", "default_category": "Utilities",
+    "routing_number": "121000358", "bank_account_number": "65203817450"
+  },
+  {
+    "name": "Robertson & Associates", "companyName": "Robertson & Associates", "phone": "(650) 557-1111", "email": "", "openBalance": "$315.00",
+    "street_address_1": "36 Elm St.", "city": "Bayshore", "state": "CA", "zip_code": "94326",
+    "terms": "Net 15", "default_category": "Legal & Professional Fees",
+    "routing_number": "071000013", "bank_account_number": "92145603718"
+  },
+  {"name": "Squeaky Kleen Car Wash", "companyName": "", "phone": "", "email": "", "openBalance": "$0.00"},
+  {
+    "name": "Tania's Nursery", "companyName": "Tania's Nursery", "phone": "(886) 554-2265", "email": "plantqueen@taniasnursery.com", "openBalance": "$0.00",
+    "street_address_1": "44 Green St.", "city": "Palo Alto", "state": "CA", "zip_code": "94303",
+    "terms": "Net 15", "default_category": "Plants and Soil"
+  },
+  {
+    "name": "Tim Philip Masonry", "companyName": "Tim Philip Masonry", "phone": "(800) 556-1254", "email": "tim.philip@timphilipmasonry.com", "openBalance": "$0.00",
+    "street_address_1": "65 Ocean Ave.", "city": "Half Moon Bay", "state": "CA", "zip_code": "94019",
+    "terms": "Net 15", "default_category": "Cost of Labor"
+  },
+  {"name": "Tony Rondonuwu", "companyName": "", "phone": "", "email": "tonyrjr@intuit.com", "openBalance": "$0.00"},
+  {"name": "United States Treasury", "companyName": "", "phone": "(888) 555-6454", "email": "taxesaregreat@intuit.com", "openBalance": "$0.00"}
+]

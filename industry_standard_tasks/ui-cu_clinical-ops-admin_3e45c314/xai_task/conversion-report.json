@@ -1,0 +1,18 @@
+{
+ "task_id": "3e45c314-903f-4cbc-8133-ac0bd164a4b2",
+ "suite": "multi_rl_clinical_ops_admin",
+ "source": "/home/coder/xai_v3/tasks/multi_rl_clinical_ops_admin/3e45c314-903f-4cbc-8133-ac0bd164a4b2",
+ "task_name": "trapdoor/clinical-ops-admin-3e45c314",
+ "persona": "mrl-clinical-ops-admin",
+ "uuid": "mrl.multi_rl_clinical_ops_admin.3e45c314-903f-4cbc-8133-ac0bd164a4b2",
+ "criteria": 6,
+ "evidence_dir": "clinical-ops-admin",
+ "capture": [
+  "json",
+  ""
+ ],
+ "agent_timeout_seconds": 12000,
+ "verifier_timeout_seconds": 4200,
+ "converter": "mrl_convert.py",
+ "at": "2026-10-17T01:19:55+05:30"
+}

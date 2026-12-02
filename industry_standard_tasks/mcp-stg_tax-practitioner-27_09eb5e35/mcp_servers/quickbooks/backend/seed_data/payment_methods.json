@@ -1,0 +1,9 @@
+[
+  {"name": "American Express", "is_credit_card": true},
+  {"name": "Cash", "is_credit_card": false},
+  {"name": "Check", "is_credit_card": false},
+  {"name": "Diners Club", "is_credit_card": true},
+  {"name": "Discover", "is_credit_card": true},
+  {"name": "MasterCard", "is_credit_card": true},
+  {"name": "Visa", "is_credit_card": true}
+]

@@ -1,0 +1,118 @@
+{
+  "_comment": "Trips sit inside the company's existing data window (2025-10 .. 2026-03) and never after app.config current_date (2026-03-12). Destinations are real seeded customers/vendors. 'automatic' status = auto-tracked but not yet reviewed.",
+  "vehicles": [
+    {
+      "name": "2022 Ford Transit",
+      "year": "2022",
+      "make": "Ford",
+      "model": "Transit",
+      "ownership": "Owned"
+    },
+    {
+      "name": "2019 Chevy Silverado",
+      "year": "2019",
+      "make": "Chevrolet",
+      "model": "Silverado",
+      "ownership": "Leased"
+    }
+  ],
+  "trips": [
+    {
+      "tripDate": "2026-03-11",
+      "distance": 24.6,
+      "purpose": "business",
+      "status": "reviewed",
+      "fromLocation": "Office",
+      "toLocation": "Amy's Bird Sanctuary",
+      "description": "On-site landscaping estimate",
+      "vehicleName": "2022 Ford Transit",
+      "isRoundTrip": true
+    },
+    {
+      "tripDate": "2026-03-09",
+      "distance": 12.4,
+      "purpose": "business",
+      "status": "reviewed",
+      "fromLocation": "Office",
+      "toLocation": "Bill's Windsurf Shop",
+      "description": "Delivery",
+      "vehicleName": "2022 Ford Transit",
+      "isRoundTrip": false
+    },
+    {
+      "tripDate": "2026-03-05",
+      "distance": 18.3,
+      "purpose": "business",
+      "status": "automatic",
+      "fromLocation": "Office",
+      "toLocation": "Freeman Sporting Goods",
+      "vehicleName": "2019 Chevy Silverado",
+      "isRoundTrip": false
+    },
+    {
+      "tripDate": "2026-03-02",
+      "distance": 38.2,
+      "purpose": "business",
+      "status": "reviewed",
+      "fromLocation": "Warehouse",
+      "toLocation": "Cool Cars",
+      "description": "Pick up sprinkler parts",
+      "vehicleName": "2019 Chevy Silverado",
+      "isRoundTrip": true
+    },
+    {
+      "tripDate": "2026-02-24",
+      "distance": 8.1,
+      "purpose": "personal",
+      "status": "reviewed",
+      "fromLocation": "Office",
+      "toLocation": "Home",
+      "description": "Personal errand",
+      "vehicleName": "2019 Chevy Silverado",
+      "isRoundTrip": false
+    },
+    {
+      "tripDate": "2026-02-17",
+      "distance": 52.7,
+      "purpose": "business",
+      "status": "reviewed",
+      "fromLocation": "Office",
+      "toLocation": "Sonnenschein Family Store",
+      "description": "Quarterly maintenance visit",
+      "vehicleName": "2022 Ford Transit",
+      "isRoundTrip": true
+    },
+    {
+      "tripDate": "2026-02-06",
+      "distance": 15.9,
+      "purpose": "business",
+      "status": "automatic",
+      "fromLocation": "Office",
+      "toLocation": "Hall Properties",
+      "vehicleName": "2022 Ford Transit",
+      "isRoundTrip": false
+    },
+    {
+      "tripDate": "2026-01-20",
+      "distance": 31.4,
+      "purpose": "business",
+      "status": "reviewed",
+      "fromLocation": "Office",
+      "toLocation": "Norton Lumber and Building Materials",
+      "description": "Supplies pickup",
+      "vehicleName": "2022 Ford Transit",
+      "isRoundTrip": false
+    },
+    {
+      "tripDate": "2026-01-08",
+      "distance": 9.6,
+      "purpose": "personal",
+      "status": "reviewed",
+      "fromLocation": "Home",
+      "toLocation": "Office",
+      "description": "Commute",
+      "vehicleName": "2019 Chevy Silverado",
+      "isRoundTrip": false
+    }
+  ]
+}

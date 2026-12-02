@@ -1,0 +1,1476 @@
+{
+	"info": {
+		"name": "MS Word Backend API - Complete Test Suite",
+		"description": "Complete API testing collection for MS Word-like backend with all endpoints including authentication and soft delete features",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api",
+			"type": "string"
+		},
+		{
+			"key": "user_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "user_id_2",
+			"value": "2",
+			"type": "string"
+		},
+		{
+			"key": "document_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "block_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "comment_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "share_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "bookmark_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "version_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "link_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "link_token",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "0. Authentication",
+			"item": [
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.test('Login successful', function () {",
+									"        pm.expect(jsonData.message).to.eql('Login successful');",
+									"        pm.expect(jsonData.user).to.have.property('id');",
+									"    });",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"secretpassword\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "login"]
+						},
+						"description": "⚠️ Development endpoint only - does not return JWT token yet"
+					}
+				}
+			]
+		},
+		{
+			"name": "1. Users",
+			"item": [
+				{
+					"name": "Create User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('user_id', jsonData.id);",
+									"    pm.test('User created successfully', function () {",
+									"        pm.expect(jsonData.email).to.eql('john@example.com');",
+									"    });",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"john@example.com\",\n  \"name\": \"John Doe\",\n  \"password\": \"secretpassword\",\n  \"avatar_url\": \"https://example.com/avatar.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": ["{{base_url}}"],
+							"path": ["users"]
+						},
+						"description": "Create a new user. Password will be hashed automatically. If a soft-deleted user with same email exists, it will be restored and updated."
+					}
+				},
+				{
+					"name": "Create Second User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('user_id_2', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"jane@example.com\",\n  \"name\": \"Jane Smith\",\n  \"password\": \"anotherpassword\",\n  \"avatar_url\": \"https://example.com/jane-avatar.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": ["{{base_url}}"],
+							"path": ["users"]
+						}
+					}
+				},
+				{
+					"name": "List Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users?skip=0&limit=10&include_deleted=false",
+							"host": ["{{base_url}}"],
+							"path": ["users"],
+							"query": [
+								{"key": "skip", "value": "0"},
+								{"key": "limit", "value": "10"},
+								{"key": "include_deleted", "value": "false", "description": "Set to true to include soft-deleted users"}
+							]
+						},
+						"description": "List all users with pagination. By default, soft-deleted users are excluded."
+					}
+				},
+				{
+					"name": "Search Users (for @mentions)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/search?query=john&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["users", "search"],
+							"query": [
+								{"key": "query", "value": "john", "description": "Search by name or email (case-insensitive)"},
+								{"key": "limit", "value": "10", "description": "Maximum results (1-50)"}
+							]
+						},
+						"description": "Search users by name or email. Used for @mention autocomplete. Only returns non-deleted users. Example: search for 'john' to find users with 'john' in their name or email."
+					}
+				},
+				{
+					"name": "List Users (Include Deleted)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users?skip=0&limit=10&include_deleted=true",
+							"host": ["{{base_url}}"],
+							"path": ["users"],
+							"query": [
+								{"key": "skip", "value": "0"},
+								{"key": "limit", "value": "10"},
+								{"key": "include_deleted", "value": "true"}
+							]
+						},
+						"description": "List all users including soft-deleted ones"
+					}
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get User by Email",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/email/john@example.com",
+							"host": ["{{base_url}}"],
+							"path": ["users", "email", "john@example.com"]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Updated\",\n  \"avatar_url\": \"https://example.com/new-avatar.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update User Password",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"password\": \"newsecretpassword\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						},
+						"description": "Update user password. Password will be automatically hashed."
+					}
+				},
+				{
+					"name": "Soft Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}"]
+						},
+						"description": "Soft delete a user. User is marked as deleted but not removed from database. Can be restored later."
+					}
+				},
+				{
+					"name": "Restore Deleted User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}/restore",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}", "restore"]
+						},
+						"description": "Restore a soft-deleted user. Sets is_deleted=false and deleted_at=null."
+					}
+				},
+				{
+					"name": "Permanently Delete User",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users/{{user_id}}/permanent",
+							"host": ["{{base_url}}"],
+							"path": ["users", "{{user_id}}", "permanent"]
+						},
+						"description": "⚠️ DANGER: Permanently delete user from database. This action cannot be undone!"
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Documents",
+			"item": [
+				{
+					"name": "Create Document",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('document_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"My First Document\",\n  \"owner_id\": {{user_id}},\n  \"folder_id\": null,\n  \"document_metadata\": \"{\\\"tags\\\": [\\\"important\\\"]}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents",
+							"host": ["{{base_url}}"],
+							"path": ["documents"]
+						},
+						"description": "Create a new document. Note: field is 'document_metadata' not 'metadata_'"
+					}
+				},
+				{
+					"name": "List Documents",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents?skip=0&limit=10",
+							"host": ["{{base_url}}"],
+							"path": ["documents"],
+							"query": [
+								{"key": "skip", "value": "0"},
+								{"key": "limit", "value": "10"}
+							]
+						}
+					}
+				},
+				{
+					"name": "List Documents by Owner",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/owner/{{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "owner", "{{user_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Document with Blocks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/with-blocks",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "with-blocks"]
+						},
+						"description": "Get document with all its blocks eagerly loaded"
+					}
+				},
+				{
+					"name": "Update Document",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Updated Document Title\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Last Accessed",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/access",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "access"]
+						},
+						"description": "Update the last_accessed_at timestamp for a document"
+					}
+				},
+				{
+					"name": "Soft Delete Document",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}?deleted_by={{user_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}"],
+							"query": [
+								{"key": "deleted_by", "value": "{{user_id}}", "description": "User ID who is deleting the document"}
+							]
+						},
+						"description": "Soft delete a document. Document is marked as deleted but not removed."
+					}
+				},
+				{
+					"name": "Duplicate Document (Create a Copy)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/duplicate?new_title=Copy of My Document",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "duplicate"],
+							"query": [
+								{"key": "new_owner_id", "value": "{{user_id}}", "description": "Owner of the new document (optional)", "disabled": true},
+								{"key": "new_title", "value": "Copy of My Document", "description": "Title for the new document (optional)"}
+							]
+						},
+						"description": "Create a complete copy of a document including all its blocks. Useful for templates, backups, or creating variants."
+					}
+				},
+				{
+					"name": "Export Document (JSON)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/export?include_blocks=true&include_comments=false&include_metadata=true",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "export"],
+							"query": [
+								{"key": "include_blocks", "value": "true", "description": "Include block content"},
+								{"key": "include_comments", "value": "false", "description": "Include comments"},
+								{"key": "include_metadata", "value": "true", "description": "Include document metadata"}
+							]
+						},
+						"description": "Export document as JSON format with all content, blocks, and optionally comments. Use this for backups or migration."
+					}
+				},
+				{
+					"name": "Get Document Settings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Get document layout/page settings including page size, margins, orientation, columns, page color, and border settings."
+					}
+				},
+				{
+					"name": "Update Document Settings",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"margin_top\": \"1\\\"\",\n  \"margin_bottom\": \"1\\\"\",\n  \"margin_left\": \"1\\\"\",\n  \"margin_right\": \"1\\\"\",\n  \"orientation\": \"portrait\",\n  \"page_size_name\": \"Letter\",\n  \"page_width\": \"8.5\\\"\",\n  \"page_height\": \"11\\\"\",\n  \"columns\": 1,\n  \"page_color\": \"#ffffff\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Update document layout/page settings. Supports partial updates - only provided fields will be updated.\n\nAvailable settings:\n- Page size: page_width, page_height, page_size_name (e.g., 'Letter', 'A4')\n- Margins: margin_top, margin_bottom, margin_left, margin_right (e.g., '1\"')\n- Orientation: 'portrait' or 'landscape'\n- Columns: columns (1, 2, or 3), column_spacing\n- Page color: page_color (hex color like '#ffffff')\n- Page border: page_border_style ('Box', 'Shadow', '3D', 'Custom', 'None'), page_border_weight, page_border_line_style ('solid', 'dashed', 'dotted', 'double'), page_border_color"
+					}
+				},
+				{
+					"name": "Update Margins Only",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"margin_top\": \"0.5\\\"\",\n  \"margin_bottom\": \"0.5\\\"\",\n  \"margin_left\": \"0.5\\\"\",\n  \"margin_right\": \"0.5\\\"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Update only the margins. Example: Narrow margins preset."
+					}
+				},
+				{
+					"name": "Update Page Size Only",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"page_size_name\": \"A4\",\n  \"page_width\": \"8.27\\\"\",\n  \"page_height\": \"11.69\\\"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Update only the page size. Example: A4 paper size."
+					}
+				},
+				{
+					"name": "Update Orientation Only",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orientation\": \"landscape\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Update only the orientation to landscape."
+					}
+				},
+				{
+					"name": "Update Columns Only",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"columns\": 2,\n  \"column_spacing\": \"0.5\\\"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/documents/{{document_id}}/settings",
+							"host": ["{{base_url}}"],
+							"path": ["documents", "{{document_id}}", "settings"]
+						},
+						"description": "Update only the column settings. Example: 2 columns with 0.5 inch spacing."
+					}
+				}
+			]
+		},
+		{
+			"name": "2a. Document Links (Shareable Links)",
+			"item": [
+				{
+					"name": "Create Shareable Link",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('link_token', jsonData.link_token);",
+									"    pm.collectionVariables.set('link_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"created_by\": {{user_id}},\n  \"permission\": \"view\",\n  \"expires_at\": null\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/links",
+							"host": ["{{base_url}}"],
+							"path": ["links"]
+						},
+						"description": "Create a shareable link for a document. Link token is automatically generated. Set expires_at for time-limited links."
+					}
+				},
+				{
+					"name": "List Links by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/document/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["links", "document", "{{document_id}}"]
+						},
+						"description": "Get all shareable links for a document"
+					}
+				},
+				{
+					"name": "Validate Link (Public)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/validate/{{link_token}}",
+							"host": ["{{base_url}}"],
+							"path": ["links", "validate", "{{link_token}}"]
+						},
+						"description": "Validate a shareable link token. This is a public endpoint that checks if link is valid, active, and not expired."
+					}
+				},
+				{
+					"name": "Get Link Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/{{link_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["links", "{{link_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Deactivate Link",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/{{link_id}}/deactivate",
+							"host": ["{{base_url}}"],
+							"path": ["links", "{{link_id}}", "deactivate"]
+						},
+						"description": "Temporarily deactivate a shareable link (can be reactivated later)"
+					}
+				},
+				{
+					"name": "Activate Link",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/{{link_id}}/activate",
+							"host": ["{{base_url}}"],
+							"path": ["links", "{{link_id}}", "activate"]
+						},
+						"description": "Reactivate a deactivated shareable link"
+					}
+				},
+				{
+					"name": "Delete Link",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/links/{{link_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["links", "{{link_id}}"]
+						},
+						"description": "Permanently delete a shareable link"
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Blocks",
+			"item": [
+				{
+					"name": "Create Block",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('block_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"block_type\": \"paragraph\",\n  \"block_index\": 0,\n  \"page_number\": 1,\n  \"content\": \"{\\\"text\\\": \\\"Hello World! This is my first paragraph.\\\"}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/blocks",
+							"host": ["{{base_url}}"],
+							"path": ["blocks"]
+						}
+					}
+				},
+				{
+					"name": "List Blocks by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/blocks/document/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "document", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Block",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/blocks/{{block_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "{{block_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Block Content",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/blocks/{{block_id}}/content",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "{{block_id}}", "content"]
+						},
+						"description": "Get just the content field of a block"
+					}
+				},
+				{
+					"name": "Get Block Versions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/blocks/{{block_id}}/versions",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "{{block_id}}", "versions"]
+						},
+						"description": "Get version history for a block"
+					}
+				},
+				{
+					"name": "Update Block",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"{\\\"text\\\": \\\"Updated paragraph content!\\\"}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/blocks/{{block_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "{{block_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Soft Delete Block",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/blocks/{{block_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["blocks", "{{block_id}}"]
+						},
+						"description": "Soft delete a block (sets is_deleted=true)"
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Comments",
+			"item": [
+				{
+					"name": "Create Comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('comment_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"user_id\": {{user_id}},\n  \"content\": \"This needs review!\",\n  \"position_data\": \"{\\\"start\\\": 10, \\\"end\\\": 20}\",\n  \"block_id\": {{block_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": ["{{base_url}}"],
+							"path": ["comments"]
+						},
+						"description": "Create a comment. Response now includes full user details in mentions array (id, name, email, avatar_url) so username changes are automatically reflected."
+					}
+				},
+				{
+					"name": "Create Reply Comment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"user_id\": {{user_id_2}},\n  \"content\": \"I agree, let's discuss this!\",\n  \"parent_comment_id\": {{comment_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": ["{{base_url}}"],
+							"path": ["comments"]
+						},
+						"description": "Create a reply to an existing comment"
+					}
+				},
+				{
+					"name": "Create Comment with Mentions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"user_id\": {{user_id}},\n  \"content\": \"Hey @user2, can you review this section?\",\n  \"position_data\": \"{\\\"start\\\": 50, \\\"end\\\": 100}\",\n  \"block_id\": {{block_id}},\n  \"mentioned_user_ids\": [{{user_id_2}}]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": ["{{base_url}}"],
+							"path": ["comments"]
+						},
+						"description": "Create a comment mentioning another user. Response includes full user details in mentions:\n\n```json\n{\n  \"mentions\": [\n    {\n      \"id\": 5,\n      \"entity_type\": \"user\",\n      \"entity_id\": 2,\n      \"user\": {\n        \"id\": 2,\n        \"name\": \"John Doe\",\n        \"email\": \"john@example.com\",\n        \"avatar_url\": \"https://example.com/avatar.jpg\"\n      }\n    }\n  ]\n}\n```\n\nThis ensures username changes are automatically reflected when fetching comments."
+					}
+				},
+				{
+					"name": "Create Comment with Multiple Mentions",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"user_id\": {{user_id}},\n  \"content\": \"@user2 and @user3, please check this!\",\n  \"block_id\": {{block_id}},\n  \"mentioned_user_ids\": [{{user_id_2}}, 3]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": ["{{base_url}}"],
+							"path": ["comments"]
+						},
+						"description": "Create a comment mentioning multiple users at once. Each mention includes full user details (name, email, avatar) that stay current even if usernames change."
+					}
+				},
+				{
+					"name": "List Comments by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/document/{{document_id}}?include_resolved=false",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "document", "{{document_id}}"],
+							"query": [
+								{"key": "include_resolved", "value": "false", "description": "Set to true to include resolved comments"}
+							]
+						},
+						"description": "List all top-level comments for a document (excludes replies)"
+					}
+				},
+				{
+					"name": "List Comments by Block",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/block/{{block_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "block", "{{block_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Comments Where User is Mentioned",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/mentions/user/{{user_id_2}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "mentions", "user", "{{user_id_2}}"]
+						},
+						"description": "Get all comments where a specific user is mentioned. Useful for notification systems."
+					}
+				},
+				{
+					"name": "Get Comment with Replies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}"]
+						},
+						"description": "Get a comment with all its replies"
+					}
+				},
+				{
+					"name": "Update Comment",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"content\": \"Updated comment text\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Resolve Comment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}/resolve",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}", "resolve"]
+						},
+						"description": "Mark a comment as resolved"
+					}
+				},
+				{
+					"name": "Unresolve Comment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}/unresolve",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}", "unresolve"]
+						},
+						"description": "Mark a comment as unresolved"
+					}
+				},
+				{
+					"name": "Delete Comment",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments/{{comment_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["comments", "{{comment_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Document Shares",
+			"item": [
+				{
+					"name": "Create Share",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('share_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"shared_with_user_id\": {{user_id_2}},\n  \"permission\": \"edit\",\n  \"shared_by\": {{user_id}}\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/shares",
+							"host": ["{{base_url}}"],
+							"path": ["shares"]
+						},
+						"description": "Share a document with another user. Permissions: view, edit, comment"
+					}
+				},
+				{
+					"name": "List Shares by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shares/document/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["shares", "document", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "List Shares by User",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shares/user/{{user_id_2}}",
+							"host": ["{{base_url}}"],
+							"path": ["shares", "user", "{{user_id_2}}"]
+						},
+						"description": "Get all documents shared with a specific user"
+					}
+				},
+				{
+					"name": "Get Share",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shares/{{share_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["shares", "{{share_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Share Permission",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"permission\": \"view\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/shares/{{share_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["shares", "{{share_id}}"]
+						},
+						"description": "Update sharing permissions"
+					}
+				},
+				{
+					"name": "Delete Share",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shares/{{share_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["shares", "{{share_id}}"]
+						},
+						"description": "Revoke document sharing"
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Bookmarks",
+			"item": [
+				{
+					"name": "Create Bookmark",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('bookmark_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"name\": \"Important Section\",\n  \"target_data\": \"{\\\"block_id\\\": {{block_id}}, \\\"position\\\": 100}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/bookmarks",
+							"host": ["{{base_url}}"],
+							"path": ["bookmarks"]
+						}
+					}
+				},
+				{
+					"name": "List Bookmarks by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/bookmarks/document/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["bookmarks", "document", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Bookmark",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/bookmarks/{{bookmark_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["bookmarks", "{{bookmark_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Bookmark",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Updated Bookmark Name\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/bookmarks/{{bookmark_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["bookmarks", "{{bookmark_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Bookmark",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/bookmarks/{{bookmark_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["bookmarks", "{{bookmark_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Document Versions",
+			"item": [
+				{
+					"name": "Create Version",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set('version_id', jsonData.id);",
+									"}"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"document_id\": {{document_id}},\n  \"created_by\": {{user_id}},\n  \"description\": \"Initial version\",\n  \"is_auto_save\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/versions",
+							"host": ["{{base_url}}"],
+							"path": ["versions"]
+						}
+					}
+				},
+				{
+					"name": "List Versions by Document",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/versions/document/{{document_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["versions", "document", "{{document_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Latest Version",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/versions/document/{{document_id}}/latest",
+							"host": ["{{base_url}}"],
+							"path": ["versions", "document", "{{document_id}}", "latest"]
+						}
+					}
+				},
+				{
+					"name": "Get Version",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/versions/{{version_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["versions", "{{version_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Version",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/versions/{{version_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["versions", "{{version_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. State Management",
+			"item": [
+				{
+					"name": "Export State",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/state",
+							"host": ["{{base_url}}"],
+							"path": ["state"]
+						},
+						"description": "Export complete database state as JSON"
+					}
+				},
+				{
+					"name": "Import State",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"dummy_rl_env_mock_table\": []\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/state",
+							"host": ["{{base_url}}"],
+							"path": ["state"]
+						},
+						"description": "Import/restore database state from JSON"
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Health Check",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/health",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["health"]
+						},
+						"description": "Check if the API is running"
+					}
+				},
+				{
+					"name": "API Docs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/docs",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8000",
+							"path": ["docs"]
+						},
+						"description": "Open Swagger/OpenAPI documentation"
+					}
+				}
+			]
+		}
+	]
+}

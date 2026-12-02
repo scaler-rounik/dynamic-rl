@@ -1,0 +1,12 @@
+project_name: rl_whatsapp
+control_hub_url: ''
+basic_auth:
+  enabled: true
+  keys: []
+apps:
+  whatsapp:
+    app_url: http://localhost
+    login:
+      user_id: u_owner
+    reference_current_timestamp: '2026-09-30T23:59:59Z'
+    database_seed: ''

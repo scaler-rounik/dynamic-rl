@@ -1,0 +1,37 @@
+{
+  "profile": "tasks",
+  "tools": [
+    "get_app_status",
+    "get_business_profile",
+    "get_notification_preferences",
+    "list_users",
+    "list_nexus_states",
+    "list_available_states_for_nexus",
+    "add_nexus_state",
+    "get_state_settings",
+    "update_state_payment_schedule",
+    "update_state_license",
+    "list_filings",
+    "get_filing",
+    "list_filing_states",
+    "list_pay_periods",
+    "record_filing",
+    "update_filing",
+    "list_csv_imports",
+    "get_csv_import_failed_rows",
+    "list_transactions",
+    "get_transaction",
+    "get_dashboard",
+    "get_sales_tax_report",
+    "get_economic_nexus_insights",
+    "get_detailed_analysis_report"
+  ],
+  "kept_writing_tools": {
+    "record_filing": "The app's central user action (Filing history, Record a filing); shipped rubrics check that no filing was recorded for the period under review.",
+    "update_filing": "Correcting a recorded filing's amount, discount or date; shipped rubrics name filing records whose amount, filing date and period must stay as they were.",
+    "add_nexus_state": "Adding a state to the nexus footprint, the first step of registering in a new state; a task can ask for it and a rubric can check it was not done.",
+    "update_state_payment_schedule": "Changing a state's filing schedule; shipped rubrics protect a state's filing_frequency and scheduled_frequency_on.",
+    "update_state_license": "A state's registration details (State Tax ID, license effective date): the per-state setting a registration ends in, and the one the Add State form does not save itself; shipped rubrics protect a state's state_tax_id."
+  },
+  "rule": "TaxJar is not where task deliverables are made: the tasks read evidence here and deliver a new Word document or Excel workbook, and a few rubrics check restraint, that nothing was recorded or changed in this app. The profile is therefore every tool annotated read-only (readOnlyHint true), all 19 of them, plus at most 5 writing tools: the app's primary user actions, the ones a task could plausibly ask for or a rubric could check were not done (recording a filing, changing a state's filing schedule or registration settings, adding a nexus state). Left out are administration and account settings (business profile, addresses, notification preferences, team invitations), bulk and housekeeping tools, removals and undo actions, and anything that only re-arranges existing data. The app has no tool that imports transactions, so none is listed. Reading tools are never dropped to make room."
+}

@@ -1,0 +1,31 @@
+display_id,task_id,task_name,world_id,task_file,sol_runs,gemini_runs,sol_mean,gemini_mean_original_rubric
+T01,tax-practitioner-27-d3ffc1c7-v6f,Kryixbea book-to-tax review point resolution,tax_practitioner_27_v1,tasks/tax-practitioner-27-d3ffc1c7-v6f.json,3,8,0.6269,0.2658125
+T02,tax-practitioner-27-16667cb9-v6f,Brightarnexix closure decision and completion gates,tax_practitioner_27_v1,tasks/tax-practitioner-27-16667cb9-v6f.json,3,8,0.7124333333333334,0.335425
+T03,tax-practitioner-27-624c3a92-v6f,Brightarnexix extension-estimate payment review,tax_practitioner_27_v1,tasks/tax-practitioner-27-624c3a92-v6f.json,3,8,0.7276,0.2924125
+T04,tax-practitioner-27-2011069b-v6f,Kryixbea closure responsibility controls,tax_practitioner_27_v1,tasks/tax-practitioner-27-2011069b-v6f.json,3,8,0.7278,0.2950375
+T05,tax-practitioner-27-8bf0e5b7-v6f,Synovapolova return approval handoff,tax_practitioner_27_v1,tasks/tax-practitioner-27-8bf0e5b7-v6f.json,3,8,0.7598666666666667,0.400075
+T06,tax-practitioner-27-d7f07f46-v6f,Polancemer transaction tax diligence,tax_practitioner_27_v1,tasks/tax-practitioner-27-d7f07f46-v6f.json,3,8,0.7782,0.41085
+T07,tax-practitioner-27-5b8f9beb-v6c,Brightarnexix review clearance record,tax_practitioner_27_v1,tasks/tax-practitioner-27-5b8f9beb-v6c.json,3,8,0.7803,0.3608
+T08,tax-practitioner-27-f243ea78-v6f,Polancemer wind-down approvals and completion plan,tax_practitioner_27_v1,tasks/tax-practitioner-27-f243ea78-v6f.json,3,8,0.7926333333333333,0.3559375
+T09,tax-practitioner-27-1107bc17-v6f,Astisvan state obligations evidence review,tax_practitioner_27_v1,tasks/tax-practitioner-27-1107bc17-v6f.json,3,8,0.8126666666666666,0.41118750000000004
+T10,tax-practitioner-27-d9800762-v6f,Zoremi subsidiary closure and compliance handoff,tax_practitioner_27_v1,tasks/tax-practitioner-27-d9800762-v6f.json,3,8,0.8196333333333333,0.396475
+T11,tax-practitioner-27-670db825-v6c,SS/AV return-approval handoff,tax_practitioner_27_v1,tasks/tax-practitioner-27-670db825-v6c.json,3,8,0.8275,0.3272375
+T12,tax-practitioner-27-3df21e7e-v6f,Brightarnexix amendment review clearance,tax_practitioner_27_v1,tasks/tax-practitioner-27-3df21e7e-v6f.json,3,8,0.8347666666666667,0.41135
+T13,tax-practitioner-27-6e7f1d55-v6f,Riripusefl closure responsibilities and approvals,tax_practitioner_27_v1,tasks/tax-practitioner-27-6e7f1d55-v6f.json,3,8,0.8349,0.390225
+T14,tax-practitioner-27-a1ec02be-v6f,Cryopathver transaction tax diligence,tax_practitioner_27_v1,tasks/tax-practitioner-27-a1ec02be-v6f.json,3,8,0.8378333333333333,0.3538625
+T15,tax-practitioner-27-91a8ad48-v6f,Kryancevan wind-down successor handoff,tax_practitioner_27_v1,tasks/tax-practitioner-27-91a8ad48-v6f.json,3,8,0.84,0.392275
+T16,tax-practitioner-27-75e546f6-v6f,Brightarnexix estimated-tax support review,tax_practitioner_27_v1,tasks/tax-practitioner-27-75e546f6-v6f.json,3,8,0.8409333333333333,0.3450875
+T17,tax-practitioner-27-79754928-v6f,Kryixbea annual book-to-tax reconciliation,tax_practitioner_27_v1,tasks/tax-practitioner-27-79754928-v6f.json,3,8,0.8424333333333334,0.4334625
+T18,tax-practitioner-27-a5be9043-v6f,Brightarnexix engagement handoff,tax_practitioner_27_v1,tasks/tax-practitioner-27-a5be9043-v6f.json,3,8,0.8435666666666667,0.4065375
+T19,tax-practitioner-27-f4d32dd8-v6c,Brightarnexix payment-input challenge,tax_practitioner_27_v1,tasks/tax-practitioner-27-f4d32dd8-v6c.json,3,8,0.8528,0.37395
+T20,tax-practitioner-27-4f848efb-v6f,Brightarnexix estimated-tax input review,tax_practitioner_27_v1,tasks/tax-practitioner-27-4f848efb-v6f.json,3,8,0.8538666666666667,0.39842500000000003
+T21,tax-practitioner-27-f2ec9c44-v6f,Brightarnexix short-period tax reconciliation,tax_practitioner_27_v1,tasks/tax-practitioner-27-f2ec9c44-v6f.json,3,8,0.8543000000000001,0.3752625
+T22,tax-practitioner-27-7c2571c4-v6c,Providence return review resolution,tax_practitioner_27_v1,tasks/tax-practitioner-27-7c2571c4-v6c.json,3,8,0.8688333333333333,0.4080625
+T23,tax-practitioner-27-f72069e7-v6c,Kryixbea transaction tax balance diligence,tax_practitioner_27_v1,tasks/tax-practitioner-27-f72069e7-v6c.json,3,8,0.8712,0.423325
+T24,tax-practitioner-27-daa0e381-v6c,Kryixbea software-services tax advice,tax_practitioner_27_v1,tasks/tax-practitioner-27-daa0e381-v6c.json,3,8,0.8751,0.430225
+T25,tax-practitioner-27-3976222a-v6c,Brightarnexix transaction tax diligence,tax_practitioner_27_v1,tasks/tax-practitioner-27-3976222a-v6c.json,3,8,0.8763666666666666,0.3969375
+T26,tax-practitioner-27-09eb5e35-v6c,Brightarnexix cost-control reconciliation,tax_practitioner_27_v1,tasks/tax-practitioner-27-09eb5e35-v6c.json,3,8,0.8770333333333333,0.3810125
+T27,tax-practitioner-27-d8b6129a-v6f,Project Compass transaction review clearance,tax_practitioner_27_v1,tasks/tax-practitioner-27-d8b6129a-v6f.json,3,8,0.8918333333333333,0.36605
+T28,tax-practitioner-27-21088837-v6c,Brightarnexix New York account response,tax_practitioner_27_v1,tasks/tax-practitioner-27-21088837-v6c.json,3,8,0.8935333333333333,0.4224
+T29,tax-practitioner-27-1d6957f3-v6f,BUA closure completion plan,tax_practitioner_27_v1,tasks/tax-practitioner-27-1d6957f3-v6f.json,3,8,0.9196,0.3950125
+T30,tax-practitioner-27-fdaa8003-v6c,First Traxel state obligation decisions,tax_practitioner_27_v1,tasks/tax-practitioner-27-fdaa8003-v6c.json,3,8,0.9245666666666666,0.390125

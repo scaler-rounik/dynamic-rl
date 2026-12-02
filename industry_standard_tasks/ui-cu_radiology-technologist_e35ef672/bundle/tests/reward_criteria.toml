@@ -1,0 +1,48 @@
+[judge]
+mode = "batched"
+judge = "codex"
+model = "gpt-5.6-sol"
+# NO model_reasoning_effort -- rewardkit's JudgeTomlConfig is extra_forbidden.
+isolated = false
+timeout = 540
+prompt_template = "judge_prompt.md"
+atif-trajectory = "/logs/agent/trajectory.json"
+
+[scoring]
+aggregation = "weighted_mean"
+
+[[criterion]]
+name = "pacs_liver_lesion"
+description = "The Liver report for PACS accession ACCOP99482366326 contains a lesion in Couinaud segment 7 measuring 1.2 cm with diagnostic Indeterminate."
+type = "binary"
+weight = 1.0
+
+[[criterion]]
+name = "closeout_records"
+description = "A top-level Outlook folder named 'Radiology no-shows 16 January 2026' exists; report_status_ref!B4 in the Radiologist exports Excel workbook holds 'No-show closeout 16 January 2026'; the existing Box folder Radiologist exports is named 'Radiologist exports: 16 January 2026 closeout'; and a top-level DocuSign envelope folder named 'Radiology rebooking records 16 January 2026' exists."
+type = "binary"
+weight = 1.0
+
+[[criterion]]
+name = "teams_closeout_and_folders"
+description = "A new post in the ris-pacs-support channel conveys the final no-show closeout acknowledgement and includes the exact folder names 'Radiology no-shows 16 January 2026', 'Radiologist exports: 16 January 2026 closeout', and 'Radiology rebooking records 16 January 2026'."
+type = "binary"
+weight = 1.0
+
+[[criterion]]
+name = "teams_excel_marker"
+description = "The new ris-pacs-support post identifies the Radiologist exports workbook, the report_status_ref sheet, cell B4, and its marker 'No-show closeout 16 January 2026'."
+type = "binary"
+weight = 1.0
+
+[[criterion]]
+name = "teams_pacs_study_and_segment"
+description = "The new ris-pacs-support post conveys that Feniris Irvstead's RR-CT CHEST Plain-1 PACS study dated 5 August 2025 was updated with a lesion in segment 7."
+type = "binary"
+weight = 1.0
+
+[[criterion]]
+name = "teams_lesion_details_and_uid"
+description = "The new ris-pacs-support post states that the PACS lesion measures 1.2 cm and has diagnostic Indeterminate, and associates Gweneando Mardhurst's RR-CT BRAIN Plain-2 with Study Instance UID 2.25.315537715433233757961885541092101841197."
+type = "binary"
+weight = 1.0

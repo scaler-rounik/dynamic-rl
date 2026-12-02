@@ -1,0 +1,836 @@
+{
+  "servers": [
+    {
+      "name": "quickbooks",
+      "tools": 75,
+      "tool_names": [
+        "get_backend_status",
+        "search_records",
+        "get_company_info",
+        "list_payment_methods",
+        "list_payment_terms",
+        "list_customer_types",
+        "list_tax_rates",
+        "get_dashboard",
+        "list_customers",
+        "get_customer",
+        "create_customer",
+        "update_customer",
+        "list_vendors",
+        "get_vendor",
+        "list_vendor_transactions",
+        "create_vendor",
+        "update_vendor",
+        "list_customer_notes",
+        "list_vendor_notes",
+        "list_contractors",
+        "get_contractor",
+        "update_contractor",
+        "list_employees",
+        "get_employee",
+        "list_sales_transactions",
+        "get_sales_summary",
+        "get_sales_transaction",
+        "get_invoice",
+        "get_estimate",
+        "get_credit_memo",
+        "get_refund_receipt",
+        "get_sales_receipt",
+        "create_invoice",
+        "update_invoice",
+        "create_credit_memo",
+        "void_sales_transaction",
+        "list_open_invoices",
+        "get_receive_payment",
+        "record_receive_payment",
+        "list_statements",
+        "create_statements",
+        "list_expense_transactions",
+        "list_transactions",
+        "get_transaction",
+        "list_open_bills",
+        "create_expense",
+        "write_check",
+        "create_bill",
+        "pay_bills",
+        "list_bank_accounts",
+        "list_bank_transactions",
+        "get_bank_transaction",
+        "categorize_bank_transaction",
+        "list_bank_rules",
+        "get_bank_rule",
+        "list_accounts",
+        "get_account",
+        "get_account_register",
+        "get_reconciliation_status",
+        "get_reconciliation",
+        "list_reconciliations",
+        "list_items",
+        "get_item",
+        "list_categories",
+        "list_vehicles",
+        "list_trips",
+        "get_mileage_summary",
+        "list_time_activities",
+        "list_tasks",
+        "list_recurring_transactions",
+        "get_recurring_transaction",
+        "list_recurring_reminders",
+        "get_workspace_settings",
+        "run_report",
+        "get_audit_log"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_payment_methods"
+    },
+    {
+      "name": "taxjar",
+      "tools": 24,
+      "tool_names": [
+        "get_app_status",
+        "get_business_profile",
+        "get_notification_preferences",
+        "list_users",
+        "list_nexus_states",
+        "list_available_states_for_nexus",
+        "add_nexus_state",
+        "get_state_settings",
+        "update_state_payment_schedule",
+        "update_state_license",
+        "list_filings",
+        "get_filing",
+        "list_filing_states",
+        "list_pay_periods",
+        "record_filing",
+        "update_filing",
+        "list_csv_imports",
+        "get_csv_import_failed_rows",
+        "list_transactions",
+        "get_transaction",
+        "get_dashboard",
+        "get_sales_tax_report",
+        "get_economic_nexus_insights",
+        "get_detailed_analysis_report"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_users"
+    },
+    {
+      "name": "excel",
+      "tools": 90,
+      "tool_names": [
+        "check_backend_connection",
+        "list_workbooks",
+        "get_workbook",
+        "list_users",
+        "list_folders",
+        "move_workbook_to_folder",
+        "create_workbook",
+        "rename_workbook",
+        "delete_workbook",
+        "duplicate_workbook",
+        "list_sheets",
+        "get_sheet",
+        "create_sheet",
+        "rename_sheet",
+        "delete_sheet",
+        "duplicate_sheet",
+        "hide_sheet",
+        "unhide_sheet",
+        "move_sheet",
+        "freeze_panes",
+        "freeze_top_row",
+        "freeze_first_column",
+        "unfreeze_panes",
+        "read_cells",
+        "find_cells",
+        "set_cell_value",
+        "set_cell_formula",
+        "set_cell_values",
+        "clear_cells",
+        "format_cells",
+        "set_row_height",
+        "set_column_width",
+        "hide_rows",
+        "unhide_rows",
+        "insert_rows",
+        "insert_columns",
+        "list_comments",
+        "create_comment",
+        "resolve_comment",
+        "unresolve_comment",
+        "list_notes",
+        "set_note",
+        "delete_note",
+        "list_conditional_formatting_rules",
+        "list_named_ranges",
+        "list_shares",
+        "list_share_links",
+        "share_workbook",
+        "update_share_permission",
+        "revoke_share",
+        "create_share_link",
+        "delete_share_link",
+        "list_versions",
+        "restore_version",
+        "list_sheet_objects",
+        "list_styles",
+        "create_table",
+        "rename_table",
+        "apply_table_style",
+        "set_table_style_options",
+        "resize_table",
+        "convert_table_to_range",
+        "delete_table",
+        "remove_duplicates",
+        "set_filter",
+        "filter_column",
+        "clear_filters",
+        "read_pivot_table",
+        "create_pivot_table",
+        "update_pivot_table_fields",
+        "delete_pivot_table",
+        "rename_pivot_table",
+        "move_pivot_table",
+        "set_pivot_table_style",
+        "filter_pivot_table",
+        "sort_pivot_table",
+        "insert_shape",
+        "set_shape_text",
+        "insert_slicer",
+        "set_slicer_selection",
+        "delete_slicer",
+        "update_slicer",
+        "insert_chart",
+        "update_chart",
+        "delete_chart",
+        "duplicate_chart",
+        "move_chart_to_sheet",
+        "set_data_validation",
+        "clear_data_validation",
+        "check_cell_input"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_workbooks"
+    },
+    {
+      "name": "whatsapp",
+      "tools": 39,
+      "tool_names": [
+        "list_chats",
+        "get_chat",
+        "list_messages",
+        "search_messages",
+        "get_message",
+        "list_starred_messages",
+        "send_text_message",
+        "delete_message_for_everyone",
+        "forward_messages",
+        "list_message_attachments",
+        "read_message_attachment",
+        "get_message_attachment",
+        "list_contacts",
+        "get_contact",
+        "start_chat_with_contact",
+        "list_blocked_contacts",
+        "list_group_members",
+        "list_group_member_changes",
+        "list_channels",
+        "discover_channels",
+        "list_channel_admin_invites",
+        "list_communities",
+        "get_community",
+        "list_labels",
+        "list_broadcast_audiences",
+        "get_broadcast_audience",
+        "list_broadcasts",
+        "get_broadcast",
+        "list_catalogue_products",
+        "get_catalogue_product",
+        "list_catalogue_collections",
+        "list_quick_replies",
+        "get_status_feed",
+        "get_status_privacy",
+        "list_status_viewers",
+        "get_privacy_settings",
+        "get_notification_settings",
+        "get_chat_settings",
+        "get_my_profile"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_chats"
+    },
+    {
+      "name": "zoom",
+      "tools": 35,
+      "tool_names": [
+        "get_meeting_assets",
+        "get_recording_resource",
+        "recordings_list",
+        "search_meetings",
+        "search_zoom",
+        "check_backend_status",
+        "list_meetings",
+        "get_meeting",
+        "list_trashed_meetings",
+        "list_meeting_templates",
+        "search_users",
+        "list_field_options",
+        "schedule_meeting",
+        "update_meeting",
+        "delete_meeting",
+        "join_meeting",
+        "list_meeting_participants",
+        "list_chat_messages",
+        "send_chat_message",
+        "get_host_tools",
+        "get_breakout_session",
+        "list_surveys",
+        "get_survey",
+        "list_meeting_polls",
+        "get_meeting_survey",
+        "list_recordings",
+        "get_recording",
+        "get_recording_transcript",
+        "list_transcripts",
+        "get_transcript",
+        "download_recording_video",
+        "list_summaries",
+        "get_summary",
+        "edit_summary_section",
+        "get_my_profile"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "search_meetings"
+    },
+    {
+      "name": "word",
+      "tools": 75,
+      "tool_names": [
+        "get_document_text",
+        "get_document_info",
+        "get_document_outline",
+        "list_available_documents",
+        "add_heading",
+        "add_paragraph",
+        "add_table",
+        "add_page_break",
+        "delete_paragraph",
+        "search_and_replace",
+        "insert_header_near_text",
+        "insert_numbered_list_near_text",
+        "insert_line_or_paragraph_near_text",
+        "replace_paragraph_block_below_header",
+        "format_text",
+        "format_table_cell_text",
+        "format_all_occurrences",
+        "get_paragraph_text",
+        "find_text_in_document",
+        "create_comment",
+        "reply_to_comment",
+        "get_all_comments",
+        "get_comments_by_author",
+        "get_comments_for_paragraph",
+        "list_documents",
+        "list_users",
+        "get_document_structure",
+        "get_paragraph_formatting",
+        "get_table",
+        "get_document_settings",
+        "list_comments",
+        "list_bookmarks",
+        "list_stock_images",
+        "list_editor_options",
+        "list_document_versions",
+        "get_document_version",
+        "create_new_document",
+        "rename_document",
+        "duplicate_document",
+        "delete_document",
+        "apply_text_formatting",
+        "set_paragraph_alignment",
+        "set_paragraph_shading",
+        "set_line_spacing",
+        "set_paragraph_borders",
+        "apply_text_style",
+        "set_line_number_suppression",
+        "convert_to_list",
+        "set_checklist_item_checked",
+        "set_table_style",
+        "set_table_cell_shading",
+        "insert_table_row",
+        "insert_table_column",
+        "delete_table_row",
+        "delete_table_column",
+        "insert_table",
+        "insert_link",
+        "insert_emoji",
+        "insert_stock_image",
+        "insert_bookmark",
+        "insert_symbol",
+        "insert_text",
+        "add_list",
+        "replace_text",
+        "set_page_margins",
+        "set_page_orientation",
+        "set_page_size",
+        "set_page_color",
+        "set_page_border",
+        "set_line_numbering",
+        "add_comment_on_text",
+        "edit_comment",
+        "resolve_comment",
+        "unresolve_comment",
+        "delete_comment"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_available_documents"
+    },
+    {
+      "name": "acrobat",
+      "tools": 26,
+      "tool_names": [
+        "list_files",
+        "get_file",
+        "get_file_content",
+        "get_file_page_image",
+        "list_folders",
+        "list_recent_items",
+        "list_shared_with_me_files",
+        "get_pdf_annotations",
+        "add_text_box_annotation",
+        "get_pdf_text",
+        "get_pdf_text_blocks",
+        "get_pdf_edits",
+        "get_fill_sign_placements",
+        "list_saved_signatures",
+        "get_current_user",
+        "list_users",
+        "list_comments",
+        "add_comment",
+        "list_agreements",
+        "get_agreement",
+        "get_draft_agreement_for_file",
+        "send_agreement_for_signature",
+        "prefill_agreement_field",
+        "cancel_agreement",
+        "send_agreement_reminder",
+        "list_agreement_templates"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_files"
+    },
+    {
+      "name": "outlook",
+      "tools": 40,
+      "tool_names": [
+        "check_backend_connection",
+        "get_profile",
+        "list_folders",
+        "list_messages",
+        "search_messages",
+        "get_message",
+        "get_conversation",
+        "search_contacts",
+        "list_recent_searches",
+        "get_attachment",
+        "send_email",
+        "reply_to_message",
+        "forward_message",
+        "save_draft",
+        "update_draft",
+        "send_draft",
+        "delete_draft",
+        "mark_as_read",
+        "mark_as_unread",
+        "flag_message",
+        "pin_message",
+        "categorize_message",
+        "remove_category_from_message",
+        "snooze_message",
+        "unsnooze_message",
+        "move_message",
+        "copy_message",
+        "archive_message",
+        "delete_message",
+        "restore_message",
+        "report_junk",
+        "create_folder",
+        "list_categories",
+        "create_category",
+        "list_signatures",
+        "create_signature",
+        "list_mail_rules",
+        "create_mail_rule",
+        "get_settings",
+        "list_setting_options"
+      ],
+      "initialize_and_discovery": "passed",
+      "representative_read": "list_folders"
+    },
+    {
+      "name": "filesystem",
+      "tools": 5,
+      "tool_names": [
+        "list_files",
+        "read_file",
+        "write_file",
+        "run_python",
+        "view_image"
+      ],
+      "initialize_and_discovery": "passed"
+    },
+    {
+      "name": "tp27_evidence",
+      "tools": 4,
+      "tool_names": [
+        "database_schema",
+        "query_database",
+        "list_deliverables",
+        "inspect_deliverable"
+      ],
+      "initialize_and_discovery": "passed"
+    }
+  ],
+  "source_task_read_checks": [
+    {
+      "display_id": "T01",
+      "task_id": "tax-practitioner-27-d3ffc1c7-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Kryixbea"
+      },
+      "passed": true,
+      "response_sha256": "9e1fedecd0c805587aa188e0fe56283e3852ccc41e1adf417dca22e9f9f661e7"
+    },
+    {
+      "display_id": "T02",
+      "task_id": "tax-practitioner-27-16667cb9-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T03",
+      "task_id": "tax-practitioner-27-624c3a92-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T04",
+      "task_id": "tax-practitioner-27-2011069b-v6f",
+      "app": "acrobat",
+      "tool": "get_pdf_text",
+      "arguments": {
+        "file_id": "fcfa9d0b-3923-59ff-864d-b0d462da3013"
+      },
+      "passed": true,
+      "response_sha256": "46f24e126c76b876dc54a6f765b3e599993a955fc8c1e9c0e198405f8cb43df5"
+    },
+    {
+      "display_id": "T05",
+      "task_id": "tax-practitioner-27-8bf0e5b7-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Synovapolova"
+      },
+      "passed": true,
+      "response_sha256": "33831d299263d2b2346821cc36c0ad55f8325cb25b325810653c9b2dd0e386f8"
+    },
+    {
+      "display_id": "T06",
+      "task_id": "tax-practitioner-27-d7f07f46-v6f",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "25"
+      },
+      "passed": true,
+      "response_sha256": "8fd47a6c75249ae53c09c3fbcb322bbde4429958986fa0f0cc499c7406991c72"
+    },
+    {
+      "display_id": "T07",
+      "task_id": "tax-practitioner-27-5b8f9beb-v6c",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "45"
+      },
+      "passed": true,
+      "response_sha256": "439434b1fd7565a7a3c4d240465dd1b06b24e85e2981563b34c71b43e53d2c2e"
+    },
+    {
+      "display_id": "T08",
+      "task_id": "tax-practitioner-27-f243ea78-v6f",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "Proposal_HELENTWREN_US Winding Up"
+      },
+      "passed": true,
+      "response_sha256": "e00dbe0ab2ca8d634e4bb2ba7f192c63875f6a96c4e00120bb0596bb616de50b"
+    },
+    {
+      "display_id": "T09",
+      "task_id": "tax-practitioner-27-1107bc17-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Astisvan"
+      },
+      "passed": true,
+      "response_sha256": "bb48b423a3b8b263101da8b4761e2254ca21a0c4b6f1e3d32eef33d1b96d49a3"
+    },
+    {
+      "display_id": "T10",
+      "task_id": "tax-practitioner-27-d9800762-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Zoremi"
+      },
+      "passed": true,
+      "response_sha256": "c818196f2731eda2a41cc4b40edd3f2b6de7efba9ef79ba8ce60ecf22c081e2d"
+    },
+    {
+      "display_id": "T11",
+      "task_id": "tax-practitioner-27-670db825-v6c",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Vexovazen"
+      },
+      "passed": true,
+      "response_sha256": "24803b080b4fab87982182a3f2457e8bd9d3182163002fb1cc16e2bcfccc6b08"
+    },
+    {
+      "display_id": "T12",
+      "task_id": "tax-practitioner-27-3df21e7e-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T13",
+      "task_id": "tax-practitioner-27-6e7f1d55-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Riripusefl"
+      },
+      "passed": true,
+      "response_sha256": "0cdde8facf4cc58b1f2daa17a7f1064dd62e60b78acb10826807ebd556a095ed"
+    },
+    {
+      "display_id": "T14",
+      "task_id": "tax-practitioner-27-a1ec02be-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Cryopathver"
+      },
+      "passed": true,
+      "response_sha256": "009fe85d883a6fb126bf909aadcd23bb07a31a2a287f4befe322e912ceaf8f83"
+    },
+    {
+      "display_id": "T15",
+      "task_id": "tax-practitioner-27-91a8ad48-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Kryancevan"
+      },
+      "passed": true,
+      "response_sha256": "616724d156a808c4c6fd02d7c4c4d365c1bc70e32ed70816640ad91ac666a34f"
+    },
+    {
+      "display_id": "T16",
+      "task_id": "tax-practitioner-27-75e546f6-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T17",
+      "task_id": "tax-practitioner-27-79754928-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Kryixbea"
+      },
+      "passed": true,
+      "response_sha256": "9e1fedecd0c805587aa188e0fe56283e3852ccc41e1adf417dca22e9f9f661e7"
+    },
+    {
+      "display_id": "T18",
+      "task_id": "tax-practitioner-27-a5be9043-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "detail": "full",
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "f01a32bda2acd0e321963694b232a14a99bc1a4f2ef164ae265baf6bdb9a93f9"
+    },
+    {
+      "display_id": "T19",
+      "task_id": "tax-practitioner-27-f4d32dd8-v6c",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T20",
+      "task_id": "tax-practitioner-27-4f848efb-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T21",
+      "task_id": "tax-practitioner-27-f2ec9c44-v6f",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T22",
+      "task_id": "tax-practitioner-27-7c2571c4-v6c",
+      "app": "acrobat",
+      "tool": "get_pdf_text",
+      "arguments": {
+        "file_id": "d8fde71d-e2ab-5897-9feb-d46fa3f7609b"
+      },
+      "passed": true,
+      "response_sha256": "901453b11bf3fadcd97c43f3532fe11ddfd9e80cf4f7dc7df3564118c0b514e7"
+    },
+    {
+      "display_id": "T23",
+      "task_id": "tax-practitioner-27-f72069e7-v6c",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "Project Brinovex - Tax Diligence Agenda - 09.02.2026 (with comments)"
+      },
+      "passed": true,
+      "response_sha256": "47427bb9862cfdb20ce32ac55ffe27ab9bd36e7ea59c3be929841f1b00e35de2"
+    },
+    {
+      "display_id": "T24",
+      "task_id": "tax-practitioner-27-daa0e381-v6c",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Kryixbea"
+      },
+      "passed": true,
+      "response_sha256": "9e1fedecd0c805587aa188e0fe56283e3852ccc41e1adf417dca22e9f9f661e7"
+    },
+    {
+      "display_id": "T25",
+      "task_id": "tax-practitioner-27-3976222a-v6c",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "131"
+      },
+      "passed": true,
+      "response_sha256": "d112c5bb14d13acb23f0b1a583461e9409a545ea5bda358c1306143f329e1969"
+    },
+    {
+      "display_id": "T26",
+      "task_id": "tax-practitioner-27-09eb5e35-v6c",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Brightarnexix"
+      },
+      "passed": true,
+      "response_sha256": "fe46d2c4fe9f79476477a47c3119ad611c1b995f166080e84a943071692c0797"
+    },
+    {
+      "display_id": "T27",
+      "task_id": "tax-practitioner-27-d8b6129a-v6f",
+      "app": "acrobat",
+      "tool": "get_pdf_text",
+      "arguments": {
+        "file_id": "b8fe17eb-08a7-5fe0-a1b1-685e74eafe38"
+      },
+      "passed": true,
+      "response_sha256": "06d70863aa50930ae89a23023f387898900309b6e5c55e062fd063ef8d1cfd4c"
+    },
+    {
+      "display_id": "T28",
+      "task_id": "tax-practitioner-27-21088837-v6c",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "78"
+      },
+      "passed": true,
+      "response_sha256": "0ff8ef0b4385e3098b8461de1195e2ce072bca9451892c99d9eefa48ef765eb9"
+    },
+    {
+      "display_id": "T29",
+      "task_id": "tax-practitioner-27-1d6957f3-v6f",
+      "app": "word",
+      "tool": "get_document_text",
+      "arguments": {
+        "filename": "125"
+      },
+      "passed": true,
+      "response_sha256": "f4aa7c605140c8be7cb10897924f6d71a70f1b63473b2dd72cb540b1d8430ae5"
+    },
+    {
+      "display_id": "T30",
+      "task_id": "tax-practitioner-27-fdaa8003-v6c",
+      "app": "outlook",
+      "tool": "search_messages",
+      "arguments": {
+        "query": "Traxel"
+      },
+      "passed": true,
+      "response_sha256": "def5c06c86ced6f371ce66317cbfbdf8cd6abb40750a4f44d91699676877a0e1"
+    }
+  ],
+  "new_model_rollouts": 0,
+  "original_app_tool_count": 404,
+  "workspace_file_authoring_and_private_state_boundary": "passed",
+  "original_docx_xlsx_parser_and_formula_roundtrip": "passed",
+  "mcp_write_and_initial_final_evidence_separation": "passed",
+  "original_source_evidence_index_record_ids": "passed",
+  "privileged_api_authentication": "passed",
+  "passed": true
+}

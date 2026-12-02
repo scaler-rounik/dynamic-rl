@@ -1,0 +1,14 @@
+project_name: rl_adobe_acrobat
+control_hub_url: ''
+frontend: nextjs
+environment: development
+basic_auth:
+  enabled: true
+  keys: []
+apps:
+  adobe_acrobat:
+    app_url: http://localhost
+    login:
+      user_id: user_default
+    reference_current_timestamp: '2026-09-30T23:59:59Z'
+    database_seed: ''

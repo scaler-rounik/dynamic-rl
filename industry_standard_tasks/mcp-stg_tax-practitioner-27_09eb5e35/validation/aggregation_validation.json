@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "historical_grades_reproduced": 330,
+  "synthetic_contract_controls": 4,
+  "missing_or_duplicate_verdicts_raise": true,
+  "semantic_model_judging_performed": false
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40">
+  <defs>
+    <linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FEDA75"/>
+      <stop offset="25%" style="stop-color:#FA7E1E"/>
+      <stop offset="50%" style="stop-color:#D62976"/>
+      <stop offset="75%" style="stop-color:#962FBF"/>
+      <stop offset="100%" style="stop-color:#4F5BD5"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="40" fill="url(#ig)" rx="4"/>
+  <text x="60" y="26" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Instagram</text>
+</svg>

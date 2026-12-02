@@ -1,0 +1,447 @@
+[
+  {
+    "id": "life_001",
+    "name": "FitFuel Daily",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 8400000,
+    "activity_score": 91,
+    "created_days_ago": 3,
+    "posts": [
+      "💪 No-equipment full body burn in just 15 minutes. Try it today!",
+      "🥤 3 post-workout shakes that actually taste good. Recipe below 👇",
+      "🔥 Day 7 of the squat challenge — how are your legs holding up?"
+    ]
+  },
+  {
+    "id": "life_002",
+    "name": "घरेलू नुस्खे और टिप्स",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3200000,
+    "activity_score": 78,
+    "created_days_ago": 22,
+    "posts": [
+      "🍋 दाग-धब्बों के लिए नींबू और बेकिंग सोडा का जादू आजमाएं!",
+      "🌿 खांसी-जुकाम में अदरक-तुलसी की चाय सबसे असरदार है ☕"
+    ]
+  },
+  {
+    "id": "life_003",
+    "name": "Wanderlust Trails",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1850000,
+    "activity_score": 84,
+    "created_days_ago": 9,
+    "posts": [
+      "✈️ Found a hidden beach in Goa with zero crowds. Pin this spot! 📍",
+      "🎒 Pack light: my 5-day Himalaya trek list weighs under 7kg.",
+      "🌄 Sunrise at Spiti Valley is unreal — add it to your bucket list."
+    ]
+  },
+  {
+    "id": "life_004",
+    "name": "Spoken English Roadmap",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 920000,
+    "activity_score": 69,
+    "created_days_ago": 41,
+    "posts": [
+      "🗣️ Stop saying 'I am agree' — the correct phrase is 'I agree'. ✅",
+      "📚 Learn 5 new phrasal verbs every morning. Today: 'put off', 'call off'."
+    ]
+  },
+  {
+    "id": "life_005",
+    "name": "Mehndi Magic by Anaya",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2100000,
+    "activity_score": 73,
+    "created_days_ago": 17,
+    "posts": [
+      "🌺 Easy bridal mehndi design you can do at home. Step-by-step 👆",
+      "🤚 Minimal henna trend for 2026 — less is more this season!",
+      "✨ Tip: add eucalyptus oil for darker, longer-lasting stains."
+    ]
+  },
+  {
+    "id": "life_006",
+    "name": "Glow & Grace Beauty",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4600000,
+    "activity_score": 87,
+    "created_days_ago": 5,
+    "posts": [
+      "💄 The 3-product everyday makeup routine that takes 4 minutes.",
+      "🧴 Double cleansing changed my skin — here's how to do it right.",
+      "🌙 Never skip SPF, even indoors. Your future skin will thank you ☀️"
+    ]
+  },
+  {
+    "id": "life_007",
+    "name": "Desi Kitchen Stories",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5700000,
+    "activity_score": 82,
+    "created_days_ago": 12,
+    "posts": [
+      "🍛 Restaurant-style dal makhani secret: slow cook it overnight!",
+      "🫓 Soft phulkas every time — the trick is in the dough resting time."
+    ]
+  },
+  {
+    "id": "life_008",
+    "name": "Minimalist Living Co.",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 340000,
+    "activity_score": 58,
+    "created_days_ago": 63,
+    "posts": [
+      "🧹 Declutter one drawer a day for 30 days — your space will transform.",
+      "📦 The one-in-one-out rule keeps clutter from coming back. Try it!"
+    ]
+  },
+  {
+    "id": "life_009",
+    "name": "योग और ध्यान",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1450000,
+    "activity_score": 71,
+    "created_days_ago": 28,
+    "posts": [
+      "🧘 सुबह 10 मिनट का सूर्य नमस्कार पूरे दिन ऊर्जा देता है।",
+      "🌬️ अनुलोम-विलोम से तनाव कम करें — आज से शुरू करें!"
+    ]
+  },
+  {
+    "id": "life_010",
+    "name": "Street Food Hunter",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 6800000,
+    "activity_score": 89,
+    "created_days_ago": 2,
+    "posts": [
+      "🌮 Best ₹50 chaat in Delhi — this stall has a 30-minute queue!",
+      "🍜 Late-night ramen spot in Mumbai that locals keep secret 🤫",
+      "🥟 Momos hack: ask for the spicy schezwan chutney on the side."
+    ]
+  },
+  {
+    "id": "life_011",
+    "name": "Lens & Light Photography",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 780000,
+    "activity_score": 66,
+    "created_days_ago": 35,
+    "posts": [
+      "📷 Golden hour is 1 hour after sunrise — set that alarm!",
+      "🌆 Shoot in RAW: you'll thank yourself during editing.",
+      "🎞️ Rule of thirds isn't a rule, it's a starting point. Break it boldly."
+    ]
+  },
+  {
+    "id": "life_012",
+    "name": "Wellness With Riya",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2900000,
+    "activity_score": 77,
+    "created_days_ago": 19,
+    "posts": [
+      "🌱 Drink water before coffee — your body wakes up gently this way.",
+      "😴 Screen-free 30 minutes before bed = deeper sleep. Try tonight!"
+    ]
+  },
+  {
+    "id": "life_013",
+    "name": "DIY Home Hacks",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1100000,
+    "activity_score": 72,
+    "created_days_ago": 8,
+    "posts": [
+      "🔨 Fix a squeaky door with a drop of olive oil. No tools needed!",
+      "🪴 Turn old jars into hanging planters — full tutorial coming up.",
+      "💡 Warm bulbs make any room feel 10x cozier. Swap them out!"
+    ]
+  },
+  {
+    "id": "life_014",
+    "name": "Trendy Threads Fashion",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3900000,
+    "activity_score": 85,
+    "created_days_ago": 6,
+    "posts": [
+      "👗 5 ways to style one white shirt — from office to date night.",
+      "👜 Capsule wardrobe basics every closet needs this year."
+    ]
+  },
+  {
+    "id": "life_015",
+    "name": "ਪੰਜਾਬੀ ਰਸੋਈ",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1670000,
+    "activity_score": 74,
+    "created_days_ago": 31,
+    "posts": [
+      "🍲 ਸਰੋਂ ਦਾ ਸਾਗ ਤੇ ਮੱਕੀ ਦੀ ਰੋਟੀ — ਸਰਦੀਆਂ ਦਾ ਅਸਲੀ ਸੁਆਦ!",
+      "🧈 ਘਰ ਦਾ ਚਿੱਟਾ ਮੱਖਣ ਬਣਾਉਣ ਦਾ ਆਸਾਨ ਤਰੀਕਾ।"
+    ]
+  },
+  {
+    "id": "life_016",
+    "name": "Self-Improvement Lab",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 560000,
+    "activity_score": 61,
+    "created_days_ago": 47,
+    "posts": [
+      "🎯 The 2-minute rule: if it takes less than 2 mins, do it now.",
+      "📖 Read 10 pages a day = 12+ books a year. Small habits win.",
+      "🧠 Journal one win every night. Confidence compounds."
+    ]
+  },
+  {
+    "id": "life_017",
+    "name": "Backpacker Budget Tips",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 430000,
+    "activity_score": 64,
+    "created_days_ago": 54,
+    "posts": [
+      "🚆 Book sleeper trains to save on both stay and travel. Genius hack!",
+      "🏨 Hostels with free breakfast cut your daily budget in half."
+    ]
+  },
+  {
+    "id": "life_018",
+    "name": "Yummy Veg Recipes",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 7300000,
+    "activity_score": 88,
+    "created_days_ago": 4,
+    "posts": [
+      "🥗 5-minute paneer bhurji that even beginners can nail. Save this!",
+      "🍅 Restaurant-style tomato soup with one secret ingredient: roasted garlic.",
+      "🌶️ Meal-prep 3 sabzis in 30 minutes. Weeknight dinners sorted!"
+    ]
+  },
+  {
+    "id": "life_019",
+    "name": "Iron & Will Gym",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2400000,
+    "activity_score": 90,
+    "created_days_ago": 1,
+    "posts": [
+      "🏋️ Progressive overload is the only thing that builds muscle. Period.",
+      "🥩 Hit your protein: aim for 1.6g per kg of bodyweight daily.",
+      "😤 Rest days ARE training days. Recovery builds the gains."
+    ]
+  },
+  {
+    "id": "life_020",
+    "name": "Skincare Simplified",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1980000,
+    "activity_score": 79,
+    "created_days_ago": 15,
+    "posts": [
+      "🧴 Niacinamide + sunscreen = the cheapest glow-up combo. Start here.",
+      "💧 Slugging at night fixed my dry winter skin. Try a thin layer."
+    ]
+  },
+  {
+    "id": "life_021",
+    "name": "தமிழ் சமையல்",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 890000,
+    "activity_score": 70,
+    "created_days_ago": 26,
+    "posts": [
+      "🍛 பெருங்காயம் சேர்த்த சாம்பார் — அம்மா செய்த அதே சுவை!",
+      "☕ பெர்பெக்ட் ஃபில்டர் காபிக்கு டிகாஷன் ரகசியம் இதோ."
+    ]
+  },
+  {
+    "id": "life_022",
+    "name": "Solo Travel Diaries",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1320000,
+    "activity_score": 81,
+    "created_days_ago": 11,
+    "posts": [
+      "🧳 Solo for the first time? Start with a city you can navigate easily.",
+      "📱 Always share your live location with one trusted person. Stay safe!",
+      "🌍 Eating alone gets easier — bring a book and enjoy the moment."
+    ]
+  },
+  {
+    "id": "life_023",
+    "name": "Bake It Better",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 670000,
+    "activity_score": 68,
+    "created_days_ago": 38,
+    "posts": [
+      "🎂 Room-temp eggs and butter = fluffier cakes every time. Trust me!",
+      "🍪 Chill cookie dough for 30 mins to stop them spreading flat."
+    ]
+  },
+  {
+    "id": "life_024",
+    "name": "Mindful Mornings",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1560000,
+    "activity_score": 75,
+    "created_days_ago": 7,
+    "posts": [
+      "🌅 No phone for the first 20 minutes after waking. Game changer.",
+      "🍵 Sip warm water with lemon to gently kickstart digestion."
+    ]
+  },
+  {
+    "id": "life_025",
+    "name": "Style Sutra",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2750000,
+    "activity_score": 83,
+    "created_days_ago": 13,
+    "posts": [
+      "👠 Match your belt to your shoes — instant put-together look.",
+      "🧥 Invest in tailoring, not labels. Fit beats brand every time.",
+      "🪡 Roll your sleeves to add effortless polish to any shirt."
+    ]
+  },
+  {
+    "id": "life_026",
+    "name": "हेल्दी रेसिपीज़ हिंदी",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1240000,
+    "activity_score": 72,
+    "created_days_ago": 20,
+    "posts": [
+      "🥗 ओट्स चीला बनाएं — हाई प्रोटीन और सिर्फ 10 मिनट में तैयार!",
+      "🍵 ग्रीन टी में दालचीनी डालें, मेटाबॉलिज्म बूस्ट करें।"
+    ]
+  },
+  {
+    "id": "life_027",
+    "name": "English Fluency Hub",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3100000,
+    "activity_score": 76,
+    "created_days_ago": 24,
+    "posts": [
+      "🗣️ Replace 'very good' with 'excellent', 'brilliant', 'outstanding'.",
+      "✍️ Practice tip: narrate your day out loud in English for 5 minutes.",
+      "📝 'Their', 'there', 'they're' — master these three and sound fluent."
+    ]
+  },
+  {
+    "id": "life_028",
+    "name": "Camera Craft",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 510000,
+    "activity_score": 63,
+    "created_days_ago": 50,
+    "posts": [
+      "📸 Lower your ISO at noon, raise it indoors. Light decides everything.",
+      "🌃 Use a tripod for night shots — even your phone looks pro."
+    ]
+  },
+  {
+    "id": "life_029",
+    "name": "HomeChef Express",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 9200000,
+    "activity_score": 92,
+    "created_days_ago": 0,
+    "posts": [
+      "🍳 One-pan 15-minute dinner ideas for busy weeknights. Save all 5!",
+      "🧄 Freeze ginger-garlic paste in ice trays — cook faster forever.",
+      "🥘 Restaurant gravy base you can batch and store for a week."
+    ]
+  },
+  {
+    "id": "life_030",
+    "name": "Trek The Himalayas",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 980000,
+    "activity_score": 80,
+    "created_days_ago": 16,
+    "posts": [
+      "🏔️ Best beginner trek in India: Triund. Doable in a single day!",
+      "🥾 Break in your boots two weeks before any trek. Blisters ruin trips."
+    ]
+  },
+  {
+    "id": "life_031",
+    "name": "Beauty Bar Babe",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 1430000,
+    "activity_score": 74,
+    "created_days_ago": 29,
+    "posts": [
+      "💅 At-home gel manicure that lasts two weeks. Full steps incoming!",
+      "💆 Scalp massage with rosemary oil = visibly thicker hair in weeks.",
+      "👁️ Curl lashes BEFORE mascara, never after. Tiny tip, big difference."
+    ]
+  },
+  {
+    "id": "life_032",
+    "name": "Garden Grow Guide",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 290000,
+    "activity_score": 56,
+    "created_days_ago": 72,
+    "posts": [
+      "🌱 Grow coriander from seeds in 3 weeks on any sunny windowsill.",
+      "🪴 Water in the morning, not at night — fewer fungus problems."
+    ]
+  },
+  {
+    "id": "life_033",
+    "name": "Daily Dose of Calm",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 22000000,
+    "activity_score": 86,
+    "created_days_ago": 10,
+    "posts": [
+      "🌊 Box breathing: in 4, hold 4, out 4, hold 4. Calm in 60 seconds.",
+      "📵 Try a 'no notifications' hour today. Your mind needs the quiet.",
+      "🙏 Gratitude before bed rewires your brain for positivity. Start tonight."
+    ]
+  }
+]

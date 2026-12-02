@@ -1,0 +1,161 @@
+[
+  {
+    "date": "03/04/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Norton Lumber and Building Materials",
+    "category": "--Split--",
+    "total": "$205.00",
+    "memo": "Lumber for deck project",
+    "class_name": "Construction",
+    "location": "Mountain View",
+    "due_date": "04/03/2026"
+  },
+  {
+    "date": "03/04/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Robertson & Associates",
+    "category": "Legal & Professional Fees:Accounting",
+    "total": "$315.00",
+    "memo": "Monthly retainer",
+    "location": "San Francisco",
+    "due_date": "04/01/2026"
+  },
+  {
+    "date": "03/02/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Diego's Road Warrior Bodyshop",
+    "category": "Maintenance and Repair:Equipment Repairs",
+    "total": "$755.00",
+    "memo": "Truck body repair",
+    "location": "San Jose",
+    "due_date": "03/30/2026"
+  },
+  {
+    "date": "03/01/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Norton Lumber and Building Materials",
+    "category": "Job Expenses:Job Materials:Decks and Patios",
+    "total": "$103.55",
+    "memo": "Plywood and 2x4s",
+    "class_name": "Construction",
+    "location": "Mountain View",
+    "due_date": "03/29/2026"
+  },
+  {
+    "date": "02/25/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Brosnahan Insurance Agency",
+    "category": "Insurance",
+    "total": "$241.23",
+    "memo": "Workers comp quarterly",
+    "due_date": "03/25/2026"
+  },
+  {
+    "date": "02/25/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Brosnahan Insurance Agency",
+    "category": "Miscellaneous",
+    "total": "$2,000.00",
+    "paid": true,
+    "memo": "Annual general liability",
+    "due_date": "03/25/2026"
+  },
+  {
+    "date": "02/18/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Books by Bessie",
+    "category": "Legal & Professional Fees:Accounting",
+    "total": "$75.00",
+    "paid": true,
+    "memo": "Office supply order",
+    "due_date": "03/19/2026"
+  },
+  {
+    "date": "02/17/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Tim Philip Masonry",
+    "category": "Miscellaneous",
+    "total": "$666.00",
+    "paid": true,
+    "memo": "Stone wall installation",
+    "class_name": "Construction",
+    "location": "Palo Alto",
+    "due_date": "03/19/2026"
+  },
+  {
+    "date": "02/16/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "PG&E",
+    "category": "Utilities:Gas and Electric",
+    "total": "$114.09",
+    "paid": true,
+    "memo": "Jan electric bill",
+    "location": "San Jose",
+    "due_date": "03/16/2026"
+  },
+  {
+    "date": "02/16/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Hall Properties",
+    "category": "Rent or Lease",
+    "total": "$900.00",
+    "paid": true,
+    "memo": "Feb office rent",
+    "location": "San Jose",
+    "due_date": "02/20/2026"
+  },
+  {
+    "date": "02/16/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Cal Telephone",
+    "category": "Utilities:Telephone",
+    "total": "$74.36",
+    "paid": true,
+    "memo": "Jan phone service",
+    "location": "San Jose",
+    "due_date": "03/16/2026"
+  },
+  {
+    "date": "01/26/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Hicks Hardware",
+    "category": "Miscellaneous",
+    "total": "$250.00"
+  },
+  {
+    "date": "01/18/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "PG&E",
+    "category": "Utilities:Gas and Electric",
+    "total": "$86.44"
+  },
+  {
+    "date": "01/17/2026",
+    "type": "Bill",
+    "number": "",
+    "payee": "Cal Telephone",
+    "category": "Utilities:Telephone",
+    "total": "$56.50"
+  },
+  {
+    "date": "10/31/2025",
+    "type": "Bill",
+    "number": "",
+    "payee": "Robertson & Associates",
+    "category": "Legal & Professional Fees:Lawyer",
+    "total": "$300.00"
+  }
+]

@@ -1,0 +1,713 @@
+[
+  {
+    "name": "Checking",
+    "accountType": "Bank",
+    "detailType": "Checking",
+    "quickBooksBalance": "$1,201.00",
+    "bankBalance": "-$3,621.93",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Savings",
+    "accountType": "Bank",
+    "detailType": "Savings",
+    "quickBooksBalance": "$800.00",
+    "bankBalance": "$200.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Accounts Receivable (A/R)",
+    "accountType": "Accounts receivable (A/R)",
+    "detailType": "Accounts Receivable (A/R)",
+    "quickBooksBalance": "$5,281.52",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Inventory Asset",
+    "accountType": "Other Current Assets",
+    "detailType": "Inventory",
+    "quickBooksBalance": "$596.25",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Prepaid Expenses",
+    "accountType": "Other Current Assets",
+    "detailType": "Prepaid Expenses",
+    "quickBooksBalance": "$0.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Uncategorized Asset",
+    "accountType": "Other Current Assets",
+    "detailType": "Other Current Assets",
+    "quickBooksBalance": "$0.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Undeposited Funds",
+    "accountType": "Other Current Assets",
+    "detailType": "Undeposited Funds",
+    "quickBooksBalance": "$2,062.52",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Truck",
+    "accountType": "Fixed Assets",
+    "detailType": "Vehicles",
+    "quickBooksBalance": "$13,495.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Depreciation",
+    "accountType": "Fixed Assets",
+    "detailType": "Accumulated Depreciation",
+    "quickBooksBalance": "$0.00",
+    "balanceType": "Balance Sheet",
+    "isSubAccount": true,
+    "parentName": "Truck",
+    "parentType": "Fixed Assets"
+  },
+  {
+    "name": "Original Cost",
+    "accountType": "Fixed Assets",
+    "detailType": "Vehicles",
+    "quickBooksBalance": "$13,495.00",
+    "balanceType": "Balance Sheet",
+    "isSubAccount": true,
+    "parentName": "Truck",
+    "parentType": "Fixed Assets"
+  },
+  {
+    "name": "Accounts Payable (A/P)",
+    "accountType": "Accounts payable (A/P)",
+    "detailType": "Accounts Payable (A/P)",
+    "quickBooksBalance": "$1,602.67",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Mastercard",
+    "accountType": "Credit Card",
+    "detailType": "Credit Card",
+    "quickBooksBalance": "$157.72",
+    "bankBalance": "-$304.96",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Visa",
+    "accountType": "Credit Card",
+    "detailType": "Credit Card",
+    "quickBooksBalance": "$0.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Arizona Dept. of Revenue Payable",
+    "accountType": "Other Current Liabilities",
+    "detailType": "Global Tax Payable",
+    "quickBooksBalance": "$0.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Board of Equalization Payable",
+    "accountType": "Other Current Liabilities",
+    "detailType": "Global Tax Payable",
+    "quickBooksBalance": "$370.94",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Loan Payable",
+    "accountType": "Other Current Liabilities",
+    "detailType": "Other Current Liabilities",
+    "quickBooksBalance": "$4,000.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Notes Payable",
+    "accountType": "Long Term Liabilities",
+    "detailType": "Other Long Term Liabilities",
+    "quickBooksBalance": "$25,000.00",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Opening Balance Equity",
+    "accountType": "Equity",
+    "detailType": "Opening Balance Equity",
+    "quickBooksBalance": "-$9,337.50",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Retained Earnings",
+    "accountType": "Equity",
+    "detailType": "Retained Earnings",
+    "quickBooksBalance": "",
+    "balanceType": "Balance Sheet"
+  },
+  {
+    "name": "Billable Expense Income",
+    "accountType": "Income",
+    "detailType": "Service/Fee Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Design income",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Discounts given",
+    "accountType": "Income",
+    "detailType": "Discounts/Refunds Given",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Fees Billed",
+    "accountType": "Income",
+    "detailType": "Service/Fee Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Landscaping Services",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Job Materials",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Landscaping Services",
+    "parentType": "Income"
+  },
+  {
+    "name": "Decks and Patios",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials",
+    "parentType": "Income"
+  },
+  {
+    "name": "Fountains and Garden Lighting",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials",
+    "parentType": "Income"
+  },
+  {
+    "name": "Plants and Soil",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials",
+    "parentType": "Income"
+  },
+  {
+    "name": "Sprinklers and Drip Systems",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials",
+    "parentType": "Income"
+  },
+  {
+    "name": "Labor",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Landscaping Services",
+    "parentType": "Income"
+  },
+  {
+    "name": "Installation",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Labor",
+    "parentType": "Income"
+  },
+  {
+    "name": "Maintenance and Repair",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Labor",
+    "parentType": "Income"
+  },
+  {
+    "name": "Other Income",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Pest Control Services",
+    "accountType": "Income",
+    "detailType": "Other Primary Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Refunds-Allowances",
+    "accountType": "Income",
+    "detailType": "Discounts/Refunds Given",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Sales of Product Income",
+    "accountType": "Income",
+    "detailType": "Sales of Product Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Services",
+    "accountType": "Income",
+    "detailType": "Service/Fee Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Unapplied Cash Payment Income",
+    "accountType": "Income",
+    "detailType": "Unapplied Cash Payment Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Uncategorized Income",
+    "accountType": "Income",
+    "detailType": "Service/Fee Income",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Cost of Goods Sold",
+    "accountType": "Cost of Goods Sold",
+    "detailType": "Supplies & Materials - COGS",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Advertising",
+    "accountType": "Expenses",
+    "detailType": "Advertising/Promotional",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Automobile",
+    "accountType": "Expenses",
+    "detailType": "Auto",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Fuel",
+    "accountType": "Expenses",
+    "detailType": "Auto",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Automobile",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Bank Charges",
+    "accountType": "Expenses",
+    "detailType": "Bank Charges",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Commissions & fees",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Disposal Fees",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Dues & Subscriptions",
+    "accountType": "Expenses",
+    "detailType": "Dues & subscriptions",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Equipment Rental",
+    "accountType": "Expenses",
+    "detailType": "Equipment Rental",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Insurance",
+    "accountType": "Expenses",
+    "detailType": "Insurance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Workers Compensation",
+    "accountType": "Expenses",
+    "detailType": "Insurance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Insurance",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Job Expenses",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Cost of Labor",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Expenses",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Job Expenses:Installation",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Expenses",
+    "parentType": "Expenses",
+    "displayName": "Installation"
+  },
+  {
+    "name": "Job Expenses:Maintenance and Repairs",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Expenses",
+    "parentType": "Expenses",
+    "displayName": "Maintenance and Repairs"
+  },
+  {
+    "name": "Job Expenses:Equipment Rental",
+    "accountType": "Expenses",
+    "detailType": "Equipment Rental",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Expenses",
+    "parentType": "Expenses",
+    "displayName": "Equipment Rental"
+  },
+  {
+    "name": "Job Materials:Expenses",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "displayName": "Job Materials",
+    "isSubAccount": true,
+    "parentName": "Job Expenses",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Job Materials:Decks and Patios",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials:Expenses",
+    "parentType": "Expenses",
+    "displayName": "Decks and Patios"
+  },
+  {
+    "name": "Job Materials:Fountain and Garden Lighting",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials:Expenses",
+    "parentType": "Expenses",
+    "displayName": "Fountain and Garden Lighting"
+  },
+  {
+    "name": "Job Materials:Plants and Soil",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials:Expenses",
+    "parentType": "Expenses",
+    "displayName": "Plants and Soil"
+  },
+  {
+    "name": "Job Materials:Sprinklers and Drip Systems",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Job Materials:Expenses",
+    "parentType": "Expenses",
+    "displayName": "Sprinklers and Drip Systems"
+  },
+  {
+    "name": "Permits",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Legal & Professional Fees",
+    "accountType": "Expenses",
+    "detailType": "Legal & Professional Fees",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Accounting",
+    "accountType": "Expenses",
+    "detailType": "Legal & Professional Fees",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Legal & Professional Fees",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Bookkeeper",
+    "accountType": "Expenses",
+    "detailType": "Legal & Professional Fees",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Legal & Professional Fees",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Lawyer",
+    "accountType": "Expenses",
+    "detailType": "Legal & Professional Fees",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Legal & Professional Fees",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Maintenance and Repair:Expenses",
+    "accountType": "Expenses",
+    "detailType": "Repair & Maintenance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "displayName": "Maintenance and Repair"
+  },
+  {
+    "name": "Building Repairs",
+    "accountType": "Expenses",
+    "detailType": "Repair & Maintenance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Maintenance and Repair:Expenses",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Computer Repairs",
+    "accountType": "Expenses",
+    "detailType": "Repair & Maintenance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Maintenance and Repair:Expenses",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Equipment Repairs",
+    "accountType": "Expenses",
+    "detailType": "Repair & Maintenance",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Maintenance and Repair:Expenses",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Meals and Entertainment",
+    "accountType": "Expenses",
+    "detailType": "Entertainment Meals",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Office Expenses",
+    "accountType": "Expenses",
+    "detailType": "Office/General Administrative Expenses",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Promotional",
+    "accountType": "Expenses",
+    "detailType": "Advertising/Promotional",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Purchases",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Rent or Lease",
+    "accountType": "Expenses",
+    "detailType": "Rent or Lease of Buildings",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Stationery & Printing",
+    "accountType": "Expenses",
+    "detailType": "Office/General Administrative Expenses",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Taxes & Licenses",
+    "accountType": "Expenses",
+    "detailType": "Taxes Paid",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Travel",
+    "accountType": "Expenses",
+    "detailType": "Travel",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Travel Meals",
+    "accountType": "Expenses",
+    "detailType": "Travel Meals",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Uncategorized Expense",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Utilities",
+    "accountType": "Expenses",
+    "detailType": "Utilities",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Telephone",
+    "accountType": "Expenses",
+    "detailType": "Utilities",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss",
+    "isSubAccount": true,
+    "parentName": "Utilities",
+    "parentType": "Expenses"
+  },
+  {
+    "name": "Ask My Accountant",
+    "accountType": "Other Expense",
+    "detailType": "Other Miscellaneous Expense",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Miscellaneous",
+    "accountType": "Other Expense",
+    "detailType": "Other Miscellaneous Expense",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Interest Earned",
+    "accountType": "Other Income",
+    "detailType": "Interest Earned",
+    "quickBooksBalance": "",
+    "balanceType": "Profit & Loss"
+  },
+  {
+    "name": "Maintenance and Repairs",
+    "accountType": "Expenses",
+    "detailType": "Other Miscellaneous Service Cost",
+    "quickBooksBalance": "",
+    "bankBalance": "",
+    "balanceType": "Profit & Loss",
+    "parentAccount": "Cost of Labor"
+  },
+  {
+    "name": "Equipment Rental (Job)",
+    "accountType": "Expenses",
+    "detailType": "Equipment Rental",
+    "quickBooksBalance": "",
+    "bankBalance": "",
+    "balanceType": "Profit & Loss",
+    "parentAccount": "Job Expenses"
+  },
+  {
+    "name": "Fountain and Garden Lighting",
+    "accountType": "Expenses",
+    "detailType": "Supplies & Materials",
+    "quickBooksBalance": "",
+    "bankBalance": "",
+    "balanceType": "Profit & Loss",
+    "parentAccount": "Job Materials"
+  }
+]

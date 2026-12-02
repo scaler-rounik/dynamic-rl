@@ -1,0 +1,4827 @@
+openapi: 3.1.0
+info:
+  title: MS Word Backend API
+  description: "\n        ## \U0001F4DD Collaborative Document Editing Platform API\n        \n        A production-ready\
+    \ RESTful API for building collaborative document editing applications,\n        similar to Microsoft Word Online or Google\
+    \ Docs.\n        \n        ### ✨ Key Features\n        \n        - **\U0001F465 User Management**: Complete user lifecycle\
+    \ with soft delete support\n        - **\U0001F4C4 Document Management**: Create, edit, share, and version documents\n\
+    \        - **\U0001F9F1 Block-Based Content**: Granular content management with deduplication\n        - **\U0001F4AC\
+    \ Comments & Mentions**: Rich commenting system with @mentions\n        - **\U0001F517 Shareable Links**: Generate time-limited,\
+    \ permission-based sharing links\n        - **\U0001F4CA Version Control**: Track document and block-level changes\n \
+    \       - **\U0001F516 Bookmarks**: Navigate large documents efficiently\n        - **\U0001F510 Access Control**: Fine-grained\
+    \ permission management\n        \n        ### \U0001F512 Security\n        \n        ⚠️ **Development Mode**: Current\
+    \ authentication is simplified for development.\n        For production deployment, implement JWT token-based authentication.\n\
+    \        \n        ### \U0001F4DA Documentation\n        \n        - **Interactive API Docs**: [Swagger UI](/docs)\n \
+    \       - **Alternative Docs**: [ReDoc](/redoc)\n        - **OpenAPI Spec**: [JSON](/openapi.json) | [YAML](./openapi.yaml)\n\
+    \        \n        ### \U0001F680 Getting Started\n        \n        1. Create a user account via `POST /api/users`\n\
+    \        2. Login via `POST /api/auth/login`\n        3. Create a document via `POST /api/documents`\n        4. Start\
+    \ collaborating!\n        \n        ### \U0001F4DE Support\n        \n        For issues, questions, or feature requests,\
+    \ please contact the development team.\n        "
+  termsOfService: https://yourcompany.com/terms
+  contact:
+    name: API Support Team
+    url: https://github.com/yourorg/ms-word-api
+    email: support@msword-api.com
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  version: 1.0.0
+servers:
+- url: https://api.msword.com
+  description: Production server
+- url: https://staging-api.msword.com
+  description: Staging server
+- url: http://localhost:8000
+  description: Local development server
+paths:
+  /health:
+    get:
+      tags:
+      - health
+      summary: Health
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Health Health Get
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+  /api/auth/login:
+    post:
+      tags:
+      - authentication
+      summary: Login
+      description: 'Authenticate user with email and password.
+
+
+        ⚠️ SECURITY WARNING: This endpoint is for development/testing only!
+
+
+        This endpoint returns user data directly without proper session management
+
+        or JWT tokens. DO NOT use this in production without implementing:
+
+        - JWT token generation and validation
+
+        - Refresh token mechanism
+
+        - Token expiration and revocation
+
+        - Secure token storage (httpOnly cookies or secure headers)
+
+
+        Returns user information if credentials are valid.
+
+        In production, this should return a JWT token instead.'
+      operationId: login_api_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users:
+    get:
+      tags:
+      - users
+      summary: List Users
+      description: List all users with pagination.
+      operationId: list_users_api_users_get
+      parameters:
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      - name: include_deleted
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Include Deleted
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - users
+      summary: Create User
+      description: 'Create a new user.
+
+
+        If a soft-deleted user with the same email exists, it will be restored
+
+        and updated with the new data instead of creating a duplicate.'
+      operationId: create_user_api_users_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users/search:
+    get:
+      tags:
+      - users
+      summary: Search Users
+      description: 'Search users by name or email (case-insensitive).
+
+
+        Used for @mention autocomplete in comments.
+
+        Only returns non-deleted users.
+
+
+        Example: GET /api/users/search?query=john
+
+        Returns users with "john" in their name or email.'
+      operationId: search_users_api_users_search_get
+      parameters:
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          description: Search query for name or email
+          title: Query
+        description: Search query for name or email
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 50
+          minimum: 1
+          description: Maximum number of results
+          default: 10
+          title: Limit
+        description: Maximum number of results
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users/{user_id}:
+    get:
+      tags:
+      - users
+      summary: Get User
+      description: Get a user by ID.
+      operationId: get_user_api_users__user_id__get
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - users
+      summary: Update User
+      description: Update a user.
+      operationId: update_user_api_users__user_id__patch
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - users
+      summary: Delete User
+      description: Soft delete a user.
+      operationId: delete_user_api_users__user_id__delete
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete User Api Users  User Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users/email/{email}:
+    get:
+      tags:
+      - users
+      summary: Get User By Email
+      description: Get a user by email.
+      operationId: get_user_by_email_api_users_email__email__get
+      parameters:
+      - name: email
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Email
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users/{user_id}/restore:
+    post:
+      tags:
+      - users
+      summary: Restore User
+      description: Restore a soft-deleted user.
+      operationId: restore_user_api_users__user_id__restore_post
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/users/{user_id}/permanent:
+    delete:
+      tags:
+      - users
+      summary: Permanently Delete User
+      description: Permanently delete a user from database.
+      operationId: permanently_delete_user_api_users__user_id__permanent_delete
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Permanently Delete User Api Users  User Id  Permanent Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents:
+    get:
+      tags:
+      - documents
+      summary: List Documents
+      description: List all documents with pagination and optional filtering.
+      operationId: list_documents_api_documents_get
+      parameters:
+      - name: owner_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Owner Id
+      - name: include_deleted
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Include Deleted
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - documents
+      summary: Create Document
+      description: Create a new document.
+      operationId: create_document_api_documents_post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/shared/{user_id}:
+    get:
+      tags:
+      - documents
+      summary: List Shared Documents
+      description: List documents shared with a user.
+      operationId: list_shared_documents_api_documents_shared__user_id__get
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}:
+    get:
+      tags:
+      - documents
+      summary: Get Document
+      description: Get a document by ID.
+      operationId: get_document_api_documents__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - documents
+      summary: Update Document
+      description: Update a document.
+      operationId: update_document_api_documents__document_id__patch
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - documents
+      summary: Delete Document
+      description: Permanently delete a document.
+      operationId: delete_document_api_documents__document_id__delete
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Document Api Documents  Document Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/with-blocks:
+    get:
+      tags:
+      - documents
+      summary: Get Document With Blocks
+      description: Get a document with all its blocks.
+      operationId: get_document_with_blocks_api_documents__document_id__with_blocks_get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentWithBlocksResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/access:
+    post:
+      tags:
+      - documents
+      summary: Update Last Accessed
+      description: Update the last accessed time for a document.
+      operationId: update_last_accessed_api_documents__document_id__access_post
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/delete:
+    post:
+      tags:
+      - documents
+      summary: Soft Delete Document
+      description: Soft delete a document.
+      operationId: soft_delete_document_api_documents__document_id__delete_post
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: deleted_by
+        in: query
+        required: true
+        schema:
+          type: integer
+          title: Deleted By
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/restore:
+    post:
+      tags:
+      - documents
+      summary: Restore Document
+      description: Restore a soft-deleted document.
+      operationId: restore_document_api_documents__document_id__restore_post
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/duplicate:
+    post:
+      tags:
+      - documents
+      summary: Duplicate Document
+      description: 'Create a copy of an existing document with all its blocks.
+
+
+        This is useful for:
+
+        - Creating templates
+
+        - Duplicating documents for different users
+
+        - Making backups before major edits'
+      operationId: duplicate_document_api_documents__document_id__duplicate_post
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: new_owner_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          description: Owner of the new document (defaults to original owner)
+          title: New Owner Id
+        description: Owner of the new document (defaults to original owner)
+      - name: new_title
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          description: Title for the new document (defaults to 'Copy of {original}')
+          title: New Title
+        description: Title for the new document (defaults to 'Copy of {original}')
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/documents/{document_id}/export:
+    get:
+      tags:
+      - documents
+      summary: Export Document
+      description: 'Export document as JSON format.
+
+
+        This endpoint returns the complete document structure including:
+
+        - Document metadata (title, owner, timestamps)
+
+        - All blocks (if include_blocks=true)
+
+        - All comments (if include_comments=true)
+
+
+        Use this for:
+
+        - Backing up documents
+
+        - Exporting to other formats
+
+        - Document migration'
+      operationId: export_document_api_documents__document_id__export_get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: include_blocks
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: Include block content
+          default: true
+          title: Include Blocks
+        description: Include block content
+      - name: include_comments
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: Include comments
+          default: false
+          title: Include Comments
+        description: Include comments
+      - name: include_metadata
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: Include document metadata
+          default: true
+          title: Include Metadata
+        description: Include document metadata
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Export Document Api Documents  Document Id  Export Get
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/blocks/document/{document_id}:
+    get:
+      tags:
+      - blocks
+      summary: List Blocks By Document
+      description: List all blocks for a document.
+      operationId: list_blocks_by_document_api_blocks_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: include_deleted
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Include Deleted
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/blocks/{block_id}:
+    get:
+      tags:
+      - blocks
+      summary: Get Block
+      description: Get a block by ID.
+      operationId: get_block_api_blocks__block_id__get
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - blocks
+      summary: Update Block
+      description: Update a block.
+      operationId: update_block_api_blocks__block_id__patch
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - blocks
+      summary: Delete Block
+      description: Delete a block (soft or hard delete).
+      operationId: delete_block_api_blocks__block_id__delete
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      - name: soft_delete
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: true
+          title: Soft Delete
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Block Api Blocks  Block Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/blocks/{block_id}/content:
+    get:
+      tags:
+      - blocks
+      summary: Get Block Content
+      description: Get the full content for a block from the content store.
+      operationId: get_block_content_api_blocks__block_id__content_get
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  anyOf:
+                  - type: string
+                  - type: 'null'
+                title: Response Get Block Content Api Blocks  Block Id  Content Get
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/blocks/{block_id}/versions:
+    get:
+      tags:
+      - blocks
+      summary: Get Block Versions
+      description: Get version history for a block.
+      operationId: get_block_versions_api_blocks__block_id__versions_get
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Get Block Versions Api Blocks  Block Id  Versions Get
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/blocks:
+    post:
+      tags:
+      - blocks
+      summary: Create Block
+      description: Create a new block.
+      operationId: create_block_api_blocks_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/document/{document_id}:
+    get:
+      tags:
+      - comments
+      summary: List Comments By Document
+      description: List all comments for a document.
+      operationId: list_comments_by_document_api_comments_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: include_resolved
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Include Resolved
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/block/{block_id}:
+    get:
+      tags:
+      - comments
+      summary: List Comments By Block
+      description: List all comments for a specific block.
+      operationId: list_comments_by_block_api_comments_block__block_id__get
+      parameters:
+      - name: block_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Block Id
+      - name: include_resolved
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: Include Resolved
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/user/{user_id}:
+    get:
+      tags:
+      - comments
+      summary: List Comments By User
+      description: List all comments created by a user.
+      operationId: list_comments_by_user_api_comments_user__user_id__get
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/mentions/user/{user_id}:
+    get:
+      tags:
+      - comments
+      summary: List Comments Mentioning User
+      description: List all comments where a user is mentioned.
+      operationId: list_comments_mentioning_user_api_comments_mentions_user__user_id__get
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/{comment_id}:
+    get:
+      tags:
+      - comments
+      summary: Get Comment
+      description: Get a comment by ID with its replies.
+      operationId: get_comment_api_comments__comment_id__get
+      parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Comment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentWithRepliesResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - comments
+      summary: Update Comment
+      description: Update a comment.
+      operationId: update_comment_api_comments__comment_id__patch
+      parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Comment Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - comments
+      summary: Delete Comment
+      description: Delete a comment.
+      operationId: delete_comment_api_comments__comment_id__delete
+      parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Comment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Comment Api Comments  Comment Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments:
+    post:
+      tags:
+      - comments
+      summary: Create Comment
+      description: Create a new comment.
+      operationId: create_comment_api_comments_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/{comment_id}/resolve:
+    post:
+      tags:
+      - comments
+      summary: Resolve Comment
+      description: Resolve a comment.
+      operationId: resolve_comment_api_comments__comment_id__resolve_post
+      parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Comment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/comments/{comment_id}/unresolve:
+    post:
+      tags:
+      - comments
+      summary: Unresolve Comment
+      description: Unresolve a comment.
+      operationId: unresolve_comment_api_comments__comment_id__unresolve_post
+      parameters:
+      - name: comment_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Comment Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/shares/document/{document_id}:
+    get:
+      tags:
+      - document-shares
+      summary: List Shares By Document
+      description: List all shares for a document.
+      operationId: list_shares_by_document_api_shares_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentShareListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/shares/user/{user_id}:
+    get:
+      tags:
+      - document-shares
+      summary: List Shares For User
+      description: List all documents shared with a user.
+      operationId: list_shares_for_user_api_shares_user__user_id__get
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentShareListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/shares/{share_id}:
+    get:
+      tags:
+      - document-shares
+      summary: Get Share
+      description: Get a document share by ID.
+      operationId: get_share_api_shares__share_id__get
+      parameters:
+      - name: share_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Share Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentShareResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - document-shares
+      summary: Update Share
+      description: Update a document share.
+      operationId: update_share_api_shares__share_id__patch
+      parameters:
+      - name: share_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Share Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentShareUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentShareResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - document-shares
+      summary: Delete Share
+      description: Delete a document share.
+      operationId: delete_share_api_shares__share_id__delete
+      parameters:
+      - name: share_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Share Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Share Api Shares  Share Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/shares:
+    post:
+      tags:
+      - document-shares
+      summary: Create Share
+      description: Create a new document share.
+      operationId: create_share_api_shares_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentShareCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentShareResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/shares/revoke/{document_id}/{user_id}:
+    delete:
+      tags:
+      - document-shares
+      summary: Revoke User Access
+      description: Revoke a user's access to a document.
+      operationId: revoke_user_access_api_shares_revoke__document_id___user_id__delete
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: User Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Revoke User Access Api Shares Revoke  Document Id   User Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links/document/{document_id}:
+    get:
+      tags:
+      - document-links
+      summary: List Links By Document
+      description: List all shareable links for a document.
+      operationId: list_links_by_document_api_links_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links/{link_id}:
+    get:
+      tags:
+      - document-links
+      summary: Get Link
+      description: Get a shareable link by ID.
+      operationId: get_link_api_links__link_id__get
+      parameters:
+      - name: link_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Link Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - document-links
+      summary: Delete Link
+      description: Permanently delete a shareable link.
+      operationId: delete_link_api_links__link_id__delete
+      parameters:
+      - name: link_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Link Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Link Api Links  Link Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links/validate/{token}:
+    get:
+      tags:
+      - document-links
+      summary: Validate Link
+      description: 'Validate a shareable link token and return document access info.
+
+
+        This endpoint is public and doesn''t require authentication.
+
+        Use this to check if a link is valid before accessing the document.'
+      operationId: validate_link_api_links_validate__token__get
+      parameters:
+      - name: token
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Token
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkPublicResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links:
+    post:
+      tags:
+      - document-links
+      summary: Create Link
+      description: "Create a new shareable link for a document.\n\nExample:\n```json\n{\n  \"document_id\": 1,\n  \"created_by\"\
+        : 1,\n  \"permission\": \"view\",\n  \"expires_at\": \"2025-12-31T23:59:59\"\n}\n```\n\nThe link_token will be automatically\
+        \ generated."
+      operationId: create_link_api_links_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentLinkCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links/{link_id}/deactivate:
+    post:
+      tags:
+      - document-links
+      summary: Deactivate Link
+      description: Deactivate a shareable link (can be reactivated later).
+      operationId: deactivate_link_api_links__link_id__deactivate_post
+      parameters:
+      - name: link_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Link Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/links/{link_id}/activate:
+    post:
+      tags:
+      - document-links
+      summary: Activate Link
+      description: Reactivate a deactivated shareable link.
+      operationId: activate_link_api_links__link_id__activate_post
+      parameters:
+      - name: link_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Link Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentLinkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/bookmarks/document/{document_id}:
+    get:
+      tags:
+      - bookmarks
+      summary: List Bookmarks By Document
+      description: List all bookmarks for a document.
+      operationId: list_bookmarks_by_document_api_bookmarks_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/bookmarks/{bookmark_id}:
+    get:
+      tags:
+      - bookmarks
+      summary: Get Bookmark
+      description: Get a bookmark by ID.
+      operationId: get_bookmark_api_bookmarks__bookmark_id__get
+      parameters:
+      - name: bookmark_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bookmark Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - bookmarks
+      summary: Update Bookmark
+      description: Update a bookmark.
+      operationId: update_bookmark_api_bookmarks__bookmark_id__patch
+      parameters:
+      - name: bookmark_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bookmark Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookmarkUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - bookmarks
+      summary: Delete Bookmark
+      description: Delete a bookmark.
+      operationId: delete_bookmark_api_bookmarks__bookmark_id__delete
+      parameters:
+      - name: bookmark_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Bookmark Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Bookmark Api Bookmarks  Bookmark Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/bookmarks:
+    post:
+      tags:
+      - bookmarks
+      summary: Create Bookmark
+      description: Create a new bookmark.
+      operationId: create_bookmark_api_bookmarks_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookmarkCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/versions/document/{document_id}:
+    get:
+      tags:
+      - document-versions
+      summary: List Versions By Document
+      description: List all versions for a document.
+      operationId: list_versions_by_document_api_versions_document__document_id__get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          default: 100
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersionListResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/versions/document/{document_id}/latest:
+    get:
+      tags:
+      - document-versions
+      summary: Get Latest Version
+      description: Get the latest version for a document.
+      operationId: get_latest_version_api_versions_document__document_id__latest_get
+      parameters:
+      - name: document_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Document Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersionResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/versions/{version_id}:
+    get:
+      tags:
+      - document-versions
+      summary: Get Version
+      description: Get a document version by ID.
+      operationId: get_version_api_versions__version_id__get
+      parameters:
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Version Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersionResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - document-versions
+      summary: Delete Version
+      description: Delete a document version.
+      operationId: delete_version_api_versions__version_id__delete
+      parameters:
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Version Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                title: Response Delete Version Api Versions  Version Id  Delete
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/versions:
+    post:
+      tags:
+      - document-versions
+      summary: Create Version
+      description: Create a new document version.
+      operationId: create_version_api_versions_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentVersionCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentVersionResponse'
+        '401':
+          description: Unauthorized - Invalid or missing authentication
+          content:
+            application/json:
+              example:
+                detail: Not authenticated
+        '403':
+          description: Forbidden - Insufficient permissions
+          content:
+            application/json:
+              example:
+                detail: Not enough permissions
+        '404':
+          description: Not Found - Resource does not exist
+          content:
+            application/json:
+              example:
+                detail: Resource not found
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              example:
+                detail: Internal server error
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    BlockCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        block_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Block Type
+        block_index:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Index
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        content_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content Hash
+      type: object
+      required:
+      - document_id
+      title: BlockCreate
+      description: Schema for creating a new block.
+    BlockListResponse:
+      properties:
+        blocks:
+          items:
+            $ref: '#/components/schemas/BlockResponse'
+          type: array
+          title: Blocks
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - blocks
+      - total
+      title: BlockListResponse
+      description: Schema for list of blocks.
+    BlockResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        block_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Block Type
+        block_index:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Index
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        content_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content Hash
+        id:
+          type: integer
+          title: Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        is_deleted:
+          type: boolean
+          title: Is Deleted
+      type: object
+      required:
+      - document_id
+      - id
+      - created_at
+      - updated_at
+      - is_deleted
+      title: BlockResponse
+      description: Schema for block response.
+    BlockUpdate:
+      properties:
+        block_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Block Type
+        block_index:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Index
+        page_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Page Number
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        content_hash:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content Hash
+        is_deleted:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Deleted
+      type: object
+      title: BlockUpdate
+      description: Schema for updating a block.
+    BookmarkCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        target_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Data
+      type: object
+      required:
+      - document_id
+      title: BookmarkCreate
+      description: Schema for creating a new bookmark.
+    BookmarkListResponse:
+      properties:
+        bookmarks:
+          items:
+            $ref: '#/components/schemas/BookmarkResponse'
+          type: array
+          title: Bookmarks
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - bookmarks
+      - total
+      title: BookmarkListResponse
+      description: Schema for list of bookmarks.
+    BookmarkResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        target_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Data
+        id:
+          type: integer
+          title: Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - document_id
+      - id
+      - created_at
+      title: BookmarkResponse
+      description: Schema for bookmark response.
+    BookmarkUpdate:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        target_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Target Data
+      type: object
+      title: BookmarkUpdate
+      description: Schema for updating a bookmark.
+    CommentCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        user_id:
+          type: integer
+          title: User Id
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        position_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Position Data
+        block_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Id
+        parent_comment_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Parent Comment Id
+        mentioned_user_ids:
+          items:
+            type: integer
+          type: array
+          title: Mentioned User Ids
+          default: []
+      type: object
+      required:
+      - document_id
+      - user_id
+      title: CommentCreate
+      description: Schema for creating a new comment.
+    CommentListResponse:
+      properties:
+        comments:
+          items:
+            $ref: '#/components/schemas/CommentResponse'
+          type: array
+          title: Comments
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - comments
+      - total
+      title: CommentListResponse
+      description: Schema for list of comments.
+    CommentMentionResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        entity_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Entity Type
+        entity_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Entity Id
+        user:
+          anyOf:
+          - $ref: '#/components/schemas/MentionedUserInfo'
+          - type: 'null'
+      type: object
+      required:
+      - id
+      title: CommentMentionResponse
+      description: Schema for comment mention with user details.
+    CommentResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        user_id:
+          type: integer
+          title: User Id
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        position_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Position Data
+        block_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Id
+        parent_comment_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Parent Comment Id
+        id:
+          type: integer
+          title: Id
+        is_resolved:
+          type: boolean
+          title: Is Resolved
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        document_version_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Document Version Id
+        mentions:
+          items:
+            $ref: '#/components/schemas/CommentMentionResponse'
+          type: array
+          title: Mentions
+          default: []
+      type: object
+      required:
+      - document_id
+      - user_id
+      - id
+      - is_resolved
+      - created_at
+      - updated_at
+      title: CommentResponse
+      description: Schema for comment response.
+    CommentUpdate:
+      properties:
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        position_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Position Data
+        is_resolved:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Resolved
+      type: object
+      title: CommentUpdate
+      description: Schema for updating a comment.
+    CommentWithRepliesResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        user_id:
+          type: integer
+          title: User Id
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        position_data:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Position Data
+        block_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Block Id
+        parent_comment_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Parent Comment Id
+        id:
+          type: integer
+          title: Id
+        is_resolved:
+          type: boolean
+          title: Is Resolved
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        document_version_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Document Version Id
+        mentions:
+          items:
+            $ref: '#/components/schemas/CommentMentionResponse'
+          type: array
+          title: Mentions
+          default: []
+        replies:
+          items:
+            $ref: '#/components/schemas/CommentResponse'
+          type: array
+          title: Replies
+          default: []
+      type: object
+      required:
+      - document_id
+      - user_id
+      - id
+      - is_resolved
+      - created_at
+      - updated_at
+      title: CommentWithRepliesResponse
+      description: Schema for comment with replies.
+    DocumentCreate:
+      properties:
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+        folder_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Folder Id
+        metadata_:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: 'Metadata '
+        owner_id:
+          type: integer
+          title: Owner Id
+      type: object
+      required:
+      - owner_id
+      title: DocumentCreate
+      description: Schema for creating a new document.
+    DocumentLinkCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        permission:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Permission
+          default: view
+        created_by:
+          type: integer
+          title: Created By
+        expires_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Expires At
+      type: object
+      required:
+      - document_id
+      - created_by
+      title: DocumentLinkCreate
+      description: Schema for creating a new document link.
+    DocumentLinkListResponse:
+      properties:
+        links:
+          items:
+            $ref: '#/components/schemas/DocumentLinkResponse'
+          type: array
+          title: Links
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - links
+      - total
+      title: DocumentLinkListResponse
+      description: Schema for list of document links.
+    DocumentLinkPublicResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        permission:
+          type: string
+          title: Permission
+        is_valid:
+          type: boolean
+          title: Is Valid
+        message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Message
+      type: object
+      required:
+      - document_id
+      - permission
+      - is_valid
+      title: DocumentLinkPublicResponse
+      description: Public response for accessing a document via link (doesn't expose internal details).
+    DocumentLinkResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        permission:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Permission
+          default: view
+        id:
+          type: integer
+          title: Id
+        link_token:
+          type: string
+          title: Link Token
+        is_active:
+          type: boolean
+          title: Is Active
+        expires_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Expires At
+        created_by:
+          type: integer
+          title: Created By
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        access_count:
+          type: integer
+          title: Access Count
+      type: object
+      required:
+      - document_id
+      - id
+      - link_token
+      - is_active
+      - created_by
+      - created_at
+      - access_count
+      title: DocumentLinkResponse
+      description: Schema for document link response.
+    DocumentListResponse:
+      properties:
+        documents:
+          items:
+            $ref: '#/components/schemas/DocumentResponse'
+          type: array
+          title: Documents
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - documents
+      - total
+      title: DocumentListResponse
+      description: Schema for list of documents.
+    DocumentResponse:
+      properties:
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+        folder_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Folder Id
+        metadata_:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: 'Metadata '
+        id:
+          type: integer
+          title: Id
+        owner_id:
+          type: integer
+          title: Owner Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        last_accessed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Accessed At
+        is_deleted:
+          type: boolean
+          title: Is Deleted
+        deleted_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Deleted At
+        deleted_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Deleted By
+      type: object
+      required:
+      - id
+      - owner_id
+      - created_at
+      - updated_at
+      - is_deleted
+      title: DocumentResponse
+      description: Schema for document response.
+    DocumentShareCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        shared_with_user_id:
+          type: integer
+          title: Shared With User Id
+        permission:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Permission
+          default: view
+        shared_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Shared By
+      type: object
+      required:
+      - document_id
+      - shared_with_user_id
+      title: DocumentShareCreate
+      description: Schema for creating a new document share.
+    DocumentShareListResponse:
+      properties:
+        shares:
+          items:
+            $ref: '#/components/schemas/DocumentShareResponse'
+          type: array
+          title: Shares
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - shares
+      - total
+      title: DocumentShareListResponse
+      description: Schema for list of document shares.
+    DocumentShareResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        shared_with_user_id:
+          type: integer
+          title: Shared With User Id
+        permission:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Permission
+          default: view
+        id:
+          type: integer
+          title: Id
+        shared_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Shared By
+        shared_at:
+          type: string
+          format: date-time
+          title: Shared At
+      type: object
+      required:
+      - document_id
+      - shared_with_user_id
+      - id
+      - shared_at
+      title: DocumentShareResponse
+      description: Schema for document share response.
+    DocumentShareUpdate:
+      properties:
+        permission:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Permission
+      type: object
+      title: DocumentShareUpdate
+      description: Schema for updating a document share.
+    DocumentUpdate:
+      properties:
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+        folder_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Folder Id
+        metadata_:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: 'Metadata '
+        is_deleted:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Deleted
+      type: object
+      title: DocumentUpdate
+      description: Schema for updating a document.
+    DocumentVersionCreate:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        version_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Version Number
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        is_auto_save:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Auto Save
+          default: false
+        metadata_snapshot:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Metadata Snapshot
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+      type: object
+      required:
+      - document_id
+      title: DocumentVersionCreate
+      description: Schema for creating a new document version.
+    DocumentVersionListResponse:
+      properties:
+        versions:
+          items:
+            $ref: '#/components/schemas/DocumentVersionResponse'
+          type: array
+          title: Versions
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - versions
+      - total
+      title: DocumentVersionListResponse
+      description: Schema for list of document versions.
+    DocumentVersionResponse:
+      properties:
+        document_id:
+          type: integer
+          title: Document Id
+        version_number:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Version Number
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        is_auto_save:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Is Auto Save
+          default: false
+        metadata_snapshot:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Metadata Snapshot
+        id:
+          type: integer
+          title: Id
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - document_id
+      - id
+      - created_at
+      title: DocumentVersionResponse
+      description: Schema for document version response.
+    DocumentWithBlocksResponse:
+      properties:
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+        folder_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Folder Id
+        metadata_:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: 'Metadata '
+        id:
+          type: integer
+          title: Id
+        owner_id:
+          type: integer
+          title: Owner Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        last_accessed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Accessed At
+        is_deleted:
+          type: boolean
+          title: Is Deleted
+        deleted_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Deleted At
+        deleted_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Deleted By
+        blocks:
+          items:
+            type: object
+          type: array
+          title: Blocks
+      type: object
+      required:
+      - id
+      - owner_id
+      - created_at
+      - updated_at
+      - is_deleted
+      title: DocumentWithBlocksResponse
+      description: Schema for document with blocks.
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+      description: Login request schema.
+    LoginResponse:
+      properties:
+        message:
+          type: string
+          title: Message
+        user:
+          $ref: '#/components/schemas/UserResponse'
+      type: object
+      required:
+      - message
+      - user
+      title: LoginResponse
+      description: Login response schema.
+    MentionedUserInfo:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        email:
+          type: string
+          title: Email
+        avatar_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avatar Url
+      type: object
+      required:
+      - id
+      - name
+      - email
+      title: MentionedUserInfo
+      description: User information for mentions.
+    UserCreate:
+      properties:
+        email:
+          type: string
+          title: Email
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        avatar_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avatar Url
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Password
+      type: object
+      required:
+      - email
+      title: UserCreate
+      description: Schema for creating a new user.
+    UserListResponse:
+      properties:
+        users:
+          items:
+            $ref: '#/components/schemas/UserResponse'
+          type: array
+          title: Users
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+      - users
+      - total
+      title: UserListResponse
+      description: Schema for list of users.
+    UserResponse:
+      properties:
+        email:
+          type: string
+          title: Email
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        avatar_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avatar Url
+        id:
+          type: integer
+          title: Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - email
+      - id
+      - created_at
+      - updated_at
+      title: UserResponse
+      description: Schema for user response.
+    UserUpdate:
+      properties:
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        avatar_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Avatar Url
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Password
+      type: object
+      title: UserUpdate
+      description: Schema for updating a user.
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+tags:
+- name: health
+  description: Health check and system status endpoints
+- name: authentication
+  description: User authentication and session management
+- name: users
+  description: User account management and profile operations
+- name: documents
+  description: Document CRUD operations, sharing, and export
+- name: document-links
+  description: Shareable link generation and management
+- name: blocks
+  description: Block-level content management and versioning
+- name: comments
+  description: Comment threads, replies, and @mentions
+- name: document-shares
+  description: Document sharing and permission management
+- name: bookmarks
+  description: Document bookmarks and navigation
+- name: document-versions
+  description: Document version history and snapshots
+- name: state
+  description: Database state import/export for testing

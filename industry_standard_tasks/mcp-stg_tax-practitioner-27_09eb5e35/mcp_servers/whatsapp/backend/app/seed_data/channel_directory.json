@@ -1,0 +1,4134 @@
+{
+  "_comment": "Discoverable channels powering the 'Find channels' directory. Each becomes a Chat(type=channel) + ChannelInfo(is_following=false, is_owner=false) owned by the seed user. follower_count uses raw integers (frontend formats to K/L/Cr). activity_score drives 'Most active'; created_days_ago drives 'New'; is_featured drives the top 'Explore channels' row.",
+  "channels": [
+    {
+      "id": "dir_whatsapp",
+      "name": "WhatsApp",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 233000000,
+      "activity_score": 98,
+      "created_days_ago": 36,
+      "profile_picture_url": "/seed-assets/channel-whatsapp.png"
+    },
+    {
+      "id": "dir_learn_english_basic",
+      "name": "LEARN ENGLISH",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 74000,
+      "activity_score": 88,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_learn_english_basic.svg"
+    },
+    {
+      "id": "dir_code_with_ratna",
+      "name": "Code With RATNA",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": true,
+      "follower_count": 11000,
+      "activity_score": 71,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_code_with_ratna.svg"
+    },
+    {
+      "id": "dir_love_blind",
+      "name": "♡~Love ⚗ Blind ⚗ 💖✨💎",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": true,
+      "follower_count": 300000,
+      "activity_score": 64,
+      "created_days_ago": 14,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_love_blind.svg"
+    },
+    {
+      "id": "dir_netflix",
+      "name": "Netflix",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 31000000,
+      "activity_score": 95,
+      "created_days_ago": 52,
+      "profile_picture_url": "/seed-assets/channel-netflix.png"
+    },
+    {
+      "id": "dir_free_fire",
+      "name": "Free Fire Janta Party",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 40000,
+      "activity_score": 90,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_free_fire.svg"
+    },
+    {
+      "id": "dir_karan_aujla",
+      "name": "Simran Gill",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 200000,
+      "activity_score": 77,
+      "created_days_ago": 21,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_karan_aujla.svg"
+    },
+    {
+      "id": "dir_status_8am",
+      "name": "❛ STATUS ♡ 8 ︐ AM",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 23000,
+      "activity_score": 55,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_status_8am.svg"
+    },
+    {
+      "id": "dir_food_health",
+      "name": "Food and Health",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1060000,
+      "activity_score": 61,
+      "created_days_ago": 40,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_food_health.svg"
+    },
+    {
+      "id": "dir_kadwa_sach",
+      "name": "कड़वा सच",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 7780000,
+      "activity_score": 84,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_kadwa_sach.svg"
+    },
+    {
+      "id": "dir_vijay_fan",
+      "name": "Vijay Official Fan Page",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 400000,
+      "activity_score": 47,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_vijay_fan.svg"
+    },
+    {
+      "id": "dir_g18_gamer",
+      "name": "G18 Gamer",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 65000,
+      "activity_score": 73,
+      "created_days_ago": 1,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_g18_gamer.svg"
+    },
+    {
+      "id": "dir_spotify",
+      "name": "Spotify",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 10000000,
+      "activity_score": 92,
+      "created_days_ago": 60,
+      "profile_picture_url": "/seed-assets/channel-spotify.png"
+    },
+    {
+      "id": "dir_marca",
+      "name": "Marca",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1400000,
+      "activity_score": 80,
+      "created_days_ago": 48,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_marca.svg"
+    },
+    {
+      "id": "dir_geglobo",
+      "name": "ge.globo | é esporte sempre",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2130000,
+      "activity_score": 76,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_geglobo.svg"
+    },
+    {
+      "id": "dir_bein_sports",
+      "name": "beIN SPORTS",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6050000,
+      "activity_score": 70,
+      "created_days_ago": 29,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_bein_sports.svg"
+    },
+    {
+      "id": "dir_real_madrid",
+      "name": "Real Madrid C.F.",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 65000000,
+      "activity_score": 97,
+      "created_days_ago": 55,
+      "profile_picture_url": "/seed-assets/channel-realmadrid.png"
+    },
+    {
+      "id": "dir_tsn",
+      "name": "TSN",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 300000,
+      "activity_score": 58,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_tsn.svg"
+    },
+    {
+      "id": "dir_rwa_gd",
+      "name": "RWA GD",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 45000,
+      "activity_score": 66,
+      "created_days_ago": 7,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_rwa_gd.svg"
+    },
+    {
+      "id": "dir_hindi_vyakaran",
+      "name": "हिंदी व्याकरण",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 200000,
+      "activity_score": 52,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_hindi_vyakaran.svg"
+    },
+    {
+      "id": "dir_sarkari_bharti",
+      "name": "आज की सरकारी भर्ती 🔥",
+      "category": "news",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 10000,
+      "activity_score": 79,
+      "created_days_ago": 0,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_sarkari_bharti.svg"
+    },
+    {
+      "id": "dir_bbc_news",
+      "name": "BBC News",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 12000000,
+      "activity_score": 86,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-bbcnews.png"
+    },
+    {
+      "id": "dir_toi",
+      "name": "Times of India",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5000000,
+      "activity_score": 74,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-toi.png"
+    },
+    {
+      "id": "dir_stickers",
+      "name": "STICKERS",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 200000,
+      "activity_score": 49,
+      "created_days_ago": 23,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_stickers.svg"
+    },
+    {
+      "id": "dir_learn_english_ielts",
+      "name": "Learn English | IELTS | Grammar",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 7900000,
+      "activity_score": 81,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_learn_english_ielts.svg"
+    },
+    {
+      "id": "dir_priya_tiwari",
+      "name": "Priya Tiwari ❤️",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 57000,
+      "activity_score": 60,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_priya_tiwari.svg"
+    },
+    {
+      "id": "dir_english_speaking",
+      "name": "English Speaking",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 26000,
+      "activity_score": 43,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_english_speaking.svg"
+    },
+    {
+      "id": "dir_duolingo",
+      "name": "Duolingo",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4500000,
+      "activity_score": 83,
+      "created_days_ago": 31,
+      "profile_picture_url": "/seed-assets/channel-duolingo.png"
+    },
+    {
+      "id": "dir_daily_motivation",
+      "name": "Daily Motivation",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2920000,
+      "activity_score": 78,
+      "created_days_ago": 27,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_daily_motivation.svg"
+    },
+    {
+      "id": "dir_piya_pal",
+      "name": "Piya Pal",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 200000,
+      "activity_score": 51,
+      "created_days_ago": 13,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_piya_pal.svg"
+    },
+    {
+      "id": "dir_ammu_official",
+      "name": "Ammu official",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 43000,
+      "activity_score": 62,
+      "created_days_ago": 8,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_ammu_official.svg"
+    },
+    {
+      "id": "dir_dhruv_rathee",
+      "name": "Aarav Malhotra",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2180000,
+      "activity_score": 85,
+      "created_days_ago": 16,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_dhruv_rathee.svg"
+    },
+    {
+      "id": "dir_love_emoji",
+      "name": "Love 😍",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 100000,
+      "activity_score": 40,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_love_emoji.svg"
+    },
+    {
+      "id": "dir_ss",
+      "name": "SS",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 100000,
+      "activity_score": 38,
+      "created_days_ago": 10,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_ss.svg"
+    },
+    {
+      "id": "dir_ranjana_ingle",
+      "name": "Ranjana Ingle",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 2600,
+      "activity_score": 33,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_ranjana_ingle.svg"
+    },
+    {
+      "id": "dir_ayushi_love",
+      "name": "Ayushi Love 💕",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 13000,
+      "activity_score": 45,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_ayushi_love.svg"
+    },
+    {
+      "id": "dir_new_mehndi",
+      "name": "New Mehndi Designs 💕",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 100000,
+      "activity_score": 50,
+      "created_days_ago": 15,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_new_mehndi.svg"
+    },
+    {
+      "id": "dir_perry_arora",
+      "name": "Perry Arora",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 100000,
+      "activity_score": 57,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_perry_arora.svg"
+    },
+    {
+      "id": "dir_meesho",
+      "name": "Meesho Offers Discount Deals Loot",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 7600,
+      "activity_score": 69,
+      "created_days_ago": 1,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_meesho.svg"
+    },
+    {
+      "id": "dir_caption_premi",
+      "name": "ক্যাপশন প্রেমী 🤟✍️💗",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 14000,
+      "activity_score": 41,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_caption_premi.svg"
+    },
+    {
+      "id": "dir_simple_mehndi",
+      "name": "Simple Mehndi",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 900000,
+      "activity_score": 53,
+      "created_days_ago": 22,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_simple_mehndi.svg"
+    },
+    {
+      "id": "dir_learn_english_org",
+      "name": "Learn English",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1950000,
+      "activity_score": 72,
+      "created_days_ago": 34,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_learn_english_org.svg"
+    },
+    {
+      "id": "dir_gym_health",
+      "name": "Gym Health Fitness & Food",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 38000,
+      "activity_score": 59,
+      "created_days_ago": 7,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_gym_health.svg"
+    },
+    {
+      "id": "dir_memes",
+      "name": "Memes",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1680000,
+      "activity_score": 87,
+      "created_days_ago": 18,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_memes.svg"
+    },
+    {
+      "id": "dir_nta",
+      "name": "National Testing Agency",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 800000,
+      "activity_score": 65,
+      "created_days_ago": 25,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_nta.svg"
+    },
+    {
+      "id": "dir_history",
+      "name": "History || इतिहास",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1310000,
+      "activity_score": 54,
+      "created_days_ago": 20,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_history.svg"
+    },
+    {
+      "id": "dir_gk_quiz",
+      "name": "GK Quiz",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 100000,
+      "activity_score": 48,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/dir_gk_quiz.svg"
+    },
+    {
+      "id": "ent_001",
+      "name": "Marvel Cinematic Universe",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 184000000,
+      "activity_score": 94,
+      "created_days_ago": 96,
+      "profile_picture_url": "/seed-assets/channel-cineverse.svg",
+      "posts": [
+        "🎬 New trailer just dropped — assemble and watch it now!",
+        "Tickets are live for the next big premiere. 🍿 Grab yours early!",
+        "Thanks for an incredible 180M followers! 🦸 More reveals soon."
+      ]
+    },
+    {
+      "id": "ent_002",
+      "name": "बॉलीवुड तड़का 🎥",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 27500000,
+      "activity_score": 88,
+      "created_days_ago": 61,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_002.svg",
+      "posts": [
+        "🌟 आज का बड़ा अपडेट — नया गाना रिलीज़ हो गया है, अभी सुनें!",
+        "बॉक्स ऑफिस पर धमाका! 🎉 इस वीकेंड की टॉप मूवी देखें।",
+        "बैकस्टेज की झलकियाँ जल्द आ रही हैं। 📸 बने रहिए!"
+      ]
+    },
+    {
+      "id": "ent_003",
+      "name": "Anime World 🎌",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 9300000,
+      "activity_score": 91,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_003.svg",
+      "posts": [
+        "🔥 New season confirmed! Episode 1 streaming this weekend.",
+        "Poll time: who's your favorite protagonist this year? 🗳️",
+        "Fresh fan art drop incoming. ✨ Stay tuned, otaku fam!"
+      ]
+    },
+    {
+      "id": "ent_004",
+      "name": "Comedy Adda 😂",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4100000,
+      "activity_score": 79,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_004.svg",
+      "posts": [
+        "😂 New stand-up clip just posted — tag someone who needs a laugh!",
+        "Live show announced for next month. 🎤 Booking link in bio soon.",
+        "Behind-the-scenes bloopers dropping tonight. 🤣"
+      ]
+    },
+    {
+      "id": "ent_005",
+      "name": "PUBG Mobile Squad",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6700000,
+      "activity_score": 86,
+      "created_days_ago": 52,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_005.svg",
+      "posts": [
+        "🎮 New update live! Fresh map and weapons to explore now.",
+        "Tournament registrations open — prize pool announced! 🏆",
+        "Winner winner! 🍗 Watch today's clutch highlights."
+      ]
+    },
+    {
+      "id": "ent_006",
+      "name": "தமிழ் சினிமா அப்டேட்ஸ்",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3850000,
+      "activity_score": 77,
+      "created_days_ago": 70,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_006.svg",
+      "posts": [
+        "🎬 புதிய டீசர் வெளியீடு! இப்போதே பாருங்கள்.",
+        "இந்த வார வெளியீட்டுப் படங்களின் பட்டியல் இதோ! 🍿",
+        "நடிகர்களின் பேட்டி விரைவில் வருகிறது. 📸"
+      ]
+    },
+    {
+      "id": "ent_007",
+      "name": "Hollywood Buzz",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 15200000,
+      "activity_score": 83,
+      "created_days_ago": 88,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_007.svg",
+      "posts": [
+        "🌟 Casting just confirmed for the year's biggest blockbuster!",
+        "Red carpet looks are in — vote for your favorite. 👗",
+        "Streaming release dates dropping today. 🍿 Mark your calendar!"
+      ]
+    },
+    {
+      "id": "ent_008",
+      "name": "Lo-Fi Beats Radio 🎧",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 420000,
+      "activity_score": 64,
+      "created_days_ago": 18,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_008.svg",
+      "posts": [
+        "🎧 New chill mix is up — perfect for studying tonight.",
+        "Weekly playlist refreshed! ✨ Hit play and relax.",
+        "Thanks for 400K listeners! 💙 More vibes coming."
+      ]
+    },
+    {
+      "id": "ent_009",
+      "name": "Meme Republic 🤣",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 2300000,
+      "activity_score": 81,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_009.svg",
+      "posts": [
+        "🤣 Fresh batch of memes just dropped — your Monday cure!",
+        "Tag a friend who totally relates to this one. 😅",
+        "Caption contest tonight! 🏆 Best one gets featured."
+      ]
+    },
+    {
+      "id": "ent_010",
+      "name": "K-Pop Hub 💜",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 11800000,
+      "activity_score": 90,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_010.svg",
+      "posts": [
+        "💜 Comeback confirmed! New MV teaser is out now.",
+        "Concert tour dates announced — check your city! 🎤",
+        "Stream party tonight at 8 PM. 🔥 Let's hit those records!"
+      ]
+    },
+    {
+      "id": "ent_011",
+      "name": "Web Series Adda",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1750000,
+      "activity_score": 72,
+      "created_days_ago": 57,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_011.svg",
+      "posts": [
+        "📺 New season just dropped — binge it this weekend!",
+        "Top 5 must-watch thrillers of the month. 🔥 Saved for you.",
+        "Cast interview going live tomorrow. 🎬 Don't miss it."
+      ]
+    },
+    {
+      "id": "ent_012",
+      "name": "Punjabi Music Beats",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5600000,
+      "activity_score": 84,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_012.svg",
+      "posts": [
+        "🎵 New track out now — turn it up and vibe!",
+        "Music video crossed 50M views! 🎉 Thank you, fam.",
+        "Live session this Friday night. 🔥 Set a reminder!"
+      ]
+    },
+    {
+      "id": "ent_013",
+      "name": "Valorant India",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1320000,
+      "activity_score": 80,
+      "created_days_ago": 35,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_013.svg",
+      "posts": [
+        "🎮 New agent revealed — abilities breakdown inside!",
+        "Ranked season ends soon. ⏳ Push for that rank now!",
+        "Watch party for the finals tonight. 🏆 Join us live."
+      ]
+    },
+    {
+      "id": "ent_014",
+      "name": "देसी कॉमेडी क्लब",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 680000,
+      "activity_score": 68,
+      "created_days_ago": 23,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_014.svg",
+      "posts": [
+        "😂 आज का नया वीडियो आ गया — दोस्तों को टैग करो!",
+        "इस हफ्ते का बेस्ट जोक यहीं मिलेगा। 🤣",
+        "लाइव शो की डेट जल्द आ रही है। 🎤"
+      ]
+    },
+    {
+      "id": "ent_015",
+      "name": "Sci-Fi Universe 🚀",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 310000,
+      "activity_score": 59,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_015.svg",
+      "posts": [
+        "🚀 New space epic trailer just landed — watch the future!",
+        "Top 10 sci-fi films you missed. 🛸 Thread inside.",
+        "Theory of the week dropping tonight. 👽"
+      ]
+    },
+    {
+      "id": "ent_016",
+      "name": "Indie Music Vault",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 94000,
+      "activity_score": 52,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_016.svg",
+      "posts": [
+        "🎸 Fresh indie single out now — support the artist!",
+        "New discoveries playlist updated. ✨ Give it a listen.",
+        "Acoustic session coming this weekend. 🎶"
+      ]
+    },
+    {
+      "id": "ent_017",
+      "name": "Cricket Highlights TV",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 22400000,
+      "activity_score": 87,
+      "created_days_ago": 73,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_017.svg",
+      "posts": [
+        "🏏 What a match! Watch the full highlights now.",
+        "Player of the day announced — agree with the pick? 🌟",
+        "Live updates rolling in for tonight's clash. 🔥"
+      ]
+    },
+    {
+      "id": "ent_018",
+      "name": "మూవీ మ్యానియా తెలుగు",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2900000,
+      "activity_score": 75,
+      "created_days_ago": 64,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_018.svg",
+      "posts": [
+        "🎬 కొత్త టీజర్ విడుదల! ఇప్పుడే చూడండి.",
+        "ఈ వారం టాప్ సినిమాల జాబితా ఇదిగో! 🍿",
+        "నటుల ఇంటర్వ్యూ త్వరలో వస్తోంది. 📸"
+      ]
+    },
+    {
+      "id": "ent_019",
+      "name": "Stand-Up Nation",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1980000,
+      "activity_score": 74,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_019.svg",
+      "posts": [
+        "🎤 New special premieres this Friday — set your reminder!",
+        "Open mic clip of the week is hilarious. 😂 Watch now.",
+        "Tour announcement coming Monday. 🚐 Stay tuned!"
+      ]
+    },
+    {
+      "id": "ent_020",
+      "name": "Retro Cinema Classics",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 156000,
+      "activity_score": 48,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_020.svg",
+      "posts": [
+        "🎞️ Throwback to a timeless classic — rediscover it today!",
+        "Vintage poster of the week posted. 🖼️ Tap to enjoy.",
+        "Curating an all-time favorites list. 🍿 Suggestions welcome!"
+      ]
+    },
+    {
+      "id": "ent_021",
+      "name": "GTA Online Crew",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 870000,
+      "activity_score": 76,
+      "created_days_ago": 29,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_021.svg",
+      "posts": [
+        "🎮 New heist update is live — gear up, crew!",
+        "Best money-making tricks this week. 💰 Thread inside.",
+        "Squad night tonight at 9. 🚗 Join the lobby!"
+      ]
+    },
+    {
+      "id": "ent_022",
+      "name": "Reality Show Tea ☕",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 540000,
+      "activity_score": 67,
+      "created_days_ago": 16,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_022.svg",
+      "posts": [
+        "☕ Tonight's episode recap is up — drama level off the charts!",
+        "Eviction predictions thread is open. 🗳️ Cast your vote!",
+        "Exclusive contestant gossip dropping soon. 👀"
+      ]
+    },
+    {
+      "id": "ent_023",
+      "name": "EDM Festival Vibes",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3300000,
+      "activity_score": 82,
+      "created_days_ago": 47,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_023.svg",
+      "posts": [
+        "🎶 Lineup just revealed — who are you most hyped for?",
+        "Early bird passes are live! 🎟️ Grab them before they sell out.",
+        "Aftermovie drops tonight. 🔥 Relive the madness."
+      ]
+    },
+    {
+      "id": "ent_024",
+      "name": "Horror Tales Channel 👻",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 720000,
+      "activity_score": 70,
+      "created_days_ago": 31,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_024.svg",
+      "posts": [
+        "👻 New chilling story posted — read it if you dare!",
+        "Scariest films to watch tonight. 🎬 List inside.",
+        "Spooky season countdown begins. 🎃 Stay frightened!"
+      ]
+    },
+    {
+      "id": "ent_025",
+      "name": "Bollywood Gossip Daily",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1450000,
+      "activity_score": 71,
+      "created_days_ago": 21,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_025.svg",
+      "posts": [
+        "📰 Today's hottest filmi buzz is here — don't miss it!",
+        "Spotted: stars at the airport. 📸 Full gallery posted.",
+        "Wedding rumors confirmed? 💍 We've got the scoop."
+      ]
+    },
+    {
+      "id": "ent_026",
+      "name": "Minecraft Builders Hub",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1100000,
+      "activity_score": 78,
+      "created_days_ago": 27,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_026.svg",
+      "posts": [
+        "🧱 Epic mega-build reveal today — block by block brilliance!",
+        "New survival challenge starts tonight. ⛏️ Join in!",
+        "Texture pack giveaway this week. 🎁 Stay tuned."
+      ]
+    },
+    {
+      "id": "ent_027",
+      "name": "Disney Magic Fans ✨",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 41000000,
+      "activity_score": 89,
+      "created_days_ago": 80,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_027.svg",
+      "posts": [
+        "✨ New animated feature announced — the magic returns!",
+        "Streaming arrivals this month revealed. 🍿 Save the list.",
+        "Thanks for 40M dreamers! 🏰 More wonder ahead."
+      ]
+    },
+    {
+      "id": "ent_028",
+      "name": "Rap Cypher India 🎤",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 980000,
+      "activity_score": 77,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_028.svg",
+      "posts": [
+        "🎤 Fresh verse just dropped — bars on bars!",
+        "Cypher submissions open now. 🔥 Show us your flow.",
+        "Underground spotlight artist of the week posted. 🙌"
+      ]
+    },
+    {
+      "id": "ent_029",
+      "name": "Mobile Gaming Pro",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 260000,
+      "activity_score": 61,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_029.svg",
+      "posts": [
+        "📱 Top 5 new mobile games this week — must-try picks!",
+        "Pro settings guide is up. ⚙️ Boost your gameplay.",
+        "Giveaway alert! 🎁 Comment to enter."
+      ]
+    },
+    {
+      "id": "ent_030",
+      "name": "मराठी सिनेमा कट्टा",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 430000,
+      "activity_score": 63,
+      "created_days_ago": 14,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_030.svg",
+      "posts": [
+        "🎬 नवीन ट्रेलर रिलीज! आत्ताच बघा.",
+        "या आठवड्यातील टॉप मराठी सिनेमे इथे आहेत. 🍿",
+        "कलाकारांची मुलाखत लवकरच येतेय. 📸"
+      ]
+    },
+    {
+      "id": "ent_031",
+      "name": "Sitcom Legends 📺",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 380000,
+      "activity_score": 57,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_031.svg",
+      "posts": [
+        "📺 Funniest scene of the day posted — laugh guaranteed!",
+        "Which sitcom finale broke your heart? 💔 Let's discuss.",
+        "Trivia night incoming this weekend. 🧠 Get ready!"
+      ]
+    },
+    {
+      "id": "ent_032",
+      "name": "Esports Arena Live",
+      "category": "entertainment",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2050000,
+      "activity_score": 85,
+      "created_days_ago": 36,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_032.svg",
+      "posts": [
+        "🏆 Grand finals tonight — bracket and stream link inside!",
+        "MVP of the tournament announced. 🌟 Big plays all around.",
+        "Roster shake-up news dropping soon. 👀 Stay tuned."
+      ]
+    },
+    {
+      "id": "ent_033",
+      "name": "Viral Dance Trends 💃",
+      "category": "entertainment",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1670000,
+      "activity_score": 73,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/ent_033.svg",
+      "posts": [
+        "💃 New dance challenge is taking over — try it now!",
+        "Tutorial breakdown posted for the trending steps. 🎶",
+        "Best fan reels featured this week. 🔥 You're a star!"
+      ]
+    },
+    {
+      "id": "spo_001",
+      "name": "Premier League Daily",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 184000000,
+      "activity_score": 96,
+      "created_days_ago": 88,
+      "profile_picture_url": "/seed-assets/channel-pl-football.svg",
+      "posts": [
+        "⚽ Full time! What a comeback at the death — match report dropping next.",
+        "📊 Top scorer race is heating up. Who's your golden boot pick?",
+        "🔥 Matchday 28 fixtures are out. Mark your calendars!"
+      ]
+    },
+    {
+      "id": "spo_002",
+      "name": "FC Barcelona",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 122000000,
+      "activity_score": 94,
+      "created_days_ago": 102,
+      "profile_picture_url": "/seed-assets/channel-fcb-football.svg",
+      "posts": [
+        "🔵🔴 Visca Barça! Three points secured at Camp Nou tonight.",
+        "📸 Behind the scenes from today's training session.",
+        "🎟️ Tickets for the next home clash are now live."
+      ]
+    },
+    {
+      "id": "spo_003",
+      "name": "Manchester United",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 96000000,
+      "activity_score": 90,
+      "created_days_ago": 71,
+      "profile_picture_url": "/seed-assets/channel-mufc-football.svg",
+      "posts": [
+        "👹 A hard-fought draw away from home. We go again Saturday.",
+        "⏱️ Late winner in stoppage time! Old Trafford erupts.",
+        "🩺 Injury update on the squad ahead of the derby."
+      ]
+    },
+    {
+      "id": "spo_004",
+      "name": "क्रिकेट समाचार",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4200000,
+      "activity_score": 82,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_004.svg",
+      "posts": [
+        "🏏 टीम इंडिया ने सीरीज़ अपने नाम की! बधाई हो।",
+        "📰 आज के मैच का पूरा स्कोरकार्ड अगली पोस्ट में।",
+        "🔥 कौन बनेगा सीरीज़ का प्लेयर ऑफ़ द सीरीज़?"
+      ]
+    },
+    {
+      "id": "spo_005",
+      "name": "BCCI Updates",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 28000000,
+      "activity_score": 88,
+      "created_days_ago": 45,
+      "profile_picture_url": "/seed-assets/channel-teamindia.png",
+      "posts": [
+        "🏏 Squad announced for the upcoming series — thoughts?",
+        "🇮🇳 Toss update: we've won and chosen to bat first.",
+        "🏆 Trophy secured! What a series from the boys."
+      ]
+    },
+    {
+      "id": "spo_006",
+      "name": "NBA Courtside",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 67000000,
+      "activity_score": 91,
+      "created_days_ago": 63,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_006.svg",
+      "posts": [
+        "🏀 Triple-double alert! Numbers from tonight's thriller inside.",
+        "🔥 Buzzer beater wins it at the horn. Replay coming up.",
+        "📈 Playoff seeding shake-up after last night's results."
+      ]
+    },
+    {
+      "id": "spo_007",
+      "name": "Cricket Addictor Hub",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5600000,
+      "activity_score": 79,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_007.svg",
+      "posts": [
+        "🏏 Century stand at the crease — partnership of the day!",
+        "📊 Net run rate scenarios for the semi-final spot explained.",
+        "🎯 Bowler picks up a five-wicket haul. Spell of the tournament?"
+      ]
+    },
+    {
+      "id": "spo_008",
+      "name": "Liverpool FC",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 89000000,
+      "activity_score": 89,
+      "created_days_ago": 77,
+      "profile_picture_url": "/seed-assets/channel-lfc-football.svg",
+      "posts": [
+        "🔴 You'll Never Walk Alone — another big night at Anfield.",
+        "⚽ Two goals, three points, and a clean sheet. Perfect day.",
+        "🗓️ Next up: a midweek European fixture. Bring it on."
+      ]
+    },
+    {
+      "id": "spo_009",
+      "name": "F1 Pit Wall",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 31000000,
+      "activity_score": 87,
+      "created_days_ago": 34,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_009.svg",
+      "posts": [
+        "🏎️ Pole position locked in qualifying! Lights out tomorrow.",
+        "🔧 Pit stop strategy decided the race today. Breakdown soon.",
+        "🏁 Chequered flag! A nail-biting finish to the Grand Prix."
+      ]
+    },
+    {
+      "id": "spo_010",
+      "name": "Tennis Baseline",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 8700000,
+      "activity_score": 76,
+      "created_days_ago": 23,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_010.svg",
+      "posts": [
+        "🎾 Match point saved! Into a deciding set we go.",
+        "🏆 Final confirmed — two giants set to clash this Sunday.",
+        "💪 Five-set epic on Centre Court. What a battle."
+      ]
+    },
+    {
+      "id": "spo_011",
+      "name": "खेल जगत",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1900000,
+      "activity_score": 68,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_011.svg",
+      "posts": [
+        "🏅 भारत ने ओलंपिक में एक और पदक जीता!",
+        "⚽ आज रात बड़ा मुकाबला — आपकी भविष्यवाणी क्या है?",
+        "📺 लाइव कवरेज शाम 7 बजे से शुरू।"
+      ]
+    },
+    {
+      "id": "spo_012",
+      "name": "Bayern München",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 58000000,
+      "activity_score": 85,
+      "created_days_ago": 66,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_012.svg",
+      "posts": [
+        "🔴⚪ Mia san mia! Another commanding win at the Allianz.",
+        "⚽ Hat-trick hero steals the show tonight.",
+        "🎫 Members' presale for the cup tie opens tomorrow."
+      ]
+    },
+    {
+      "id": "spo_013",
+      "name": "Fantasy League Edge",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 340000,
+      "activity_score": 64,
+      "created_days_ago": 8,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_013.svg",
+      "posts": [
+        "📋 Gameweek tips: captain picks and differentials inside.",
+        "💸 Price changes tonight — sort your transfers early!",
+        "🔥 Top-scoring XI of the week revealed. Did you have them?"
+      ]
+    },
+    {
+      "id": "spo_014",
+      "name": "தமிழ் விளையாட்டு",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 720000,
+      "activity_score": 61,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_014.svg",
+      "posts": [
+        "🏏 அணி வெற்றி பெற்றது! வாழ்த்துக்கள்.",
+        "⚽ இன்றைய போட்டியின் முக்கிய தருணங்கள்.",
+        "🏆 கோப்பை யார் வெல்வார்கள்? உங்கள் கருத்து?"
+      ]
+    },
+    {
+      "id": "spo_015",
+      "name": "Cricket Legends Fans",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 14000000,
+      "activity_score": 83,
+      "created_days_ago": 29,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_015.svg",
+      "posts": [
+        "🏏 Another classy ton from the King! Vintage stuff.",
+        "🔥 That cover drive though. Pure timing.",
+        "👑 Player of the match, yet again. Take a bow."
+      ]
+    },
+    {
+      "id": "spo_016",
+      "name": "La Liga Center",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 42000000,
+      "activity_score": 86,
+      "created_days_ago": 54,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_016.svg",
+      "posts": [
+        "⚽ El Clásico build-up begins now. Who takes the bragging rights?",
+        "📊 Jornada highlights and standings update inside.",
+        "🌟 Goal of the weekend candidates — vote now!"
+      ]
+    },
+    {
+      "id": "spo_017",
+      "name": "Boxing Ringside",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 510000,
+      "activity_score": 58,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_017.svg",
+      "posts": [
+        "🥊 Title fight confirmed! Tale of the tape coming soon.",
+        "💥 What a knockout in the seventh round. Replay inside.",
+        "📅 Fight night card finalized. Main event at 11 PM."
+      ]
+    },
+    {
+      "id": "spo_018",
+      "name": "Kabaddi Kings",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 96000,
+      "activity_score": 47,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_018.svg",
+      "posts": [
+        "🤼 Super raid! Three points in one move. What a play.",
+        "🏆 Playoffs locked. The defending champs are through.",
+        "🔥 All-rounder of the night puts on a masterclass."
+      ]
+    },
+    {
+      "id": "spo_019",
+      "name": "Juventus FC",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 49000000,
+      "activity_score": 81,
+      "created_days_ago": 73,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_019.svg",
+      "posts": [
+        "⚪⚫ Fino alla fine! A gritty away victory tonight.",
+        "⚽ Solid defensive display earns us a clean sheet.",
+        "🎟️ Home tickets for the derby now available."
+      ]
+    },
+    {
+      "id": "spo_020",
+      "name": "Olympic Spirit",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 23000000,
+      "activity_score": 72,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_020.svg",
+      "posts": [
+        "🥇 Gold medal moment! History made on the track today.",
+        "🏊 World record shattered in the pool. Incredible.",
+        "🎌 Medal tally update after day five of competition."
+      ]
+    },
+    {
+      "id": "spo_021",
+      "name": "মোহনবাগান সমর্থক",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 180000,
+      "activity_score": 55,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_021.svg",
+      "posts": [
+        "⚽ জয় মোহনবাগান! দারুণ একটা ম্যাচ আজ।",
+        "🟢🔴 ডার্বি জিতলাম! গর্বিত সমর্থকরা।",
+        "🏆 লিগ টেবিলে আমরা শীর্ষে। চলো এগিয়ে যাই।"
+      ]
+    },
+    {
+      "id": "spo_022",
+      "name": "Golf Fairway",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 270000,
+      "activity_score": 49,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_022.svg",
+      "posts": [
+        "⛳ Eagle on the 18th to seal the win! Stunning finish.",
+        "🏌️ Leaderboard tight heading into the final round.",
+        "🌟 Hole-in-one of the tournament — must see."
+      ]
+    },
+    {
+      "id": "spo_023",
+      "name": "Paris Saint-Germain",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 71000000,
+      "activity_score": 88,
+      "created_days_ago": 59,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_023.svg",
+      "posts": [
+        "🔵🔴 Ici c'est Paris! Three points at the Parc des Princes.",
+        "⚽ Brace from the front man lights up the night.",
+        "📸 Matchday gallery is up — check it out."
+      ]
+    },
+    {
+      "id": "spo_024",
+      "name": "ESPN Cricket Wire",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 11000000,
+      "activity_score": 84,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_024.svg",
+      "posts": [
+        "🏏 Toss, teams and pitch report — everything you need.",
+        "📊 Powerplay analysis: who controlled the first ten overs?",
+        "🔥 Death-overs masterclass seals the chase tonight."
+      ]
+    },
+    {
+      "id": "spo_025",
+      "name": "Hockey India Pulse",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2400000,
+      "activity_score": 67,
+      "created_days_ago": 21,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_025.svg",
+      "posts": [
+        "🏑 Penalty corner converted! We lead at half-time.",
+        "🇮🇳 Semi-final spot secured after a thrilling win.",
+        "⚡ Field goal in the dying seconds wins it!"
+      ]
+    },
+    {
+      "id": "spo_026",
+      "name": "Chelsea FC",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 63000000,
+      "activity_score": 80,
+      "created_days_ago": 68,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_026.svg",
+      "posts": [
+        "🔵 KTBFFH! A dominant home win at the Bridge.",
+        "⚽ Academy graduate scores on his full debut. Future is bright.",
+        "🩺 Latest team news ahead of the weekend clash."
+      ]
+    },
+    {
+      "id": "spo_027",
+      "name": "Blue Jersey Army",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 16000000,
+      "activity_score": 82,
+      "created_days_ago": 32,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_027.svg",
+      "posts": [
+        "🏏 Helicopter shot for six! Captain Cool does it again.",
+        "🧤 Lightning-quick stumping behind the stumps. Genius.",
+        "💛 Finishing the game in style. Vintage Mahi."
+      ]
+    },
+    {
+      "id": "spo_028",
+      "name": "Athletics Track Talk",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 88000,
+      "activity_score": 43,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_028.svg",
+      "posts": [
+        "🏃 Season's best in the 100m heats today!",
+        "🥇 National record falls in the long jump. Wow.",
+        "📅 Finals schedule for the weekend is out now."
+      ]
+    },
+    {
+      "id": "spo_029",
+      "name": "ক্রিকেট বাংলা",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1300000,
+      "activity_score": 62,
+      "created_days_ago": 15,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_029.svg",
+      "posts": [
+        "🏏 দুর্দান্ত সেঞ্চুরি! ম্যাচ আমাদের নিয়ন্ত্রণে।",
+        "📰 আজকের ম্যাচের সম্পূর্ণ স্কোরকার্ড পরের পোস্টে।",
+        "🔥 কে হবেন ম্যান অফ দ্য ম্যাচ?"
+      ]
+    },
+    {
+      "id": "spo_030",
+      "name": "Sports Today Live",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 9400000,
+      "activity_score": 90,
+      "created_days_ago": 0,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_030.svg",
+      "posts": [
+        "📺 Breaking: a blockbuster transfer is reportedly done. Details soon.",
+        "⚡ Live scores across football, cricket and tennis right now.",
+        "🔥 Headline of the day — you won't believe this result."
+      ]
+    },
+    {
+      "id": "spo_031",
+      "name": "WWE Slam Zone",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 620000,
+      "activity_score": 53,
+      "created_days_ago": 7,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_031.svg",
+      "posts": [
+        "🤼 Title changed hands in a brutal main event last night!",
+        "🔥 Shocking return at the end of the show. Did you see it?",
+        "📅 Next pay-per-view card is stacked. Predictions?"
+      ]
+    },
+    {
+      "id": "spo_032",
+      "name": "मराठी क्रीडा",
+      "category": "sports",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 240000,
+      "activity_score": 50,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_032.svg",
+      "posts": [
+        "🏏 आपल्या संघाने सामना जिंकला! अभिनंदन.",
+        "⚽ आजच्या सामन्यातील महत्त्वाचे क्षण.",
+        "🏆 अंतिम सामना कोण जिंकेल? तुमचं मत?"
+      ]
+    },
+    {
+      "id": "spo_033",
+      "name": "Inter Miami CF",
+      "category": "sports",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 38000000,
+      "activity_score": 78,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/spo_033.svg",
+      "posts": [
+        "🩷🖤 What a night in Miami — full time win secured!",
+        "⚽ Free-kick wizardry settles a tight contest.",
+        "🎟️ Tickets for the next home match are selling fast."
+      ]
+    },
+    {
+      "id": "news_001",
+      "name": "Bharat Samachar Live",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 84500000,
+      "activity_score": 92,
+      "created_days_ago": 96,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_001.svg",
+      "posts": [
+        "📰 Breaking: Parliament clears the long-awaited reform bill after late-night debate.",
+        "🗳️ Live coverage from the capital — minute-by-minute updates all evening.",
+        "🔔 Top 5 stories of the day are dropping in 10 minutes. Stay tuned."
+      ]
+    },
+    {
+      "id": "news_002",
+      "name": "देश की सुर्खियां",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 41200000,
+      "activity_score": 88,
+      "created_days_ago": 74,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_002.svg",
+      "posts": [
+        "📰 बड़ी खबर: नई नीति को मंत्रिमंडल की मंजूरी, पूरी जानकारी अगले अपडेट में।",
+        "📲 आज की 10 अहम खबरें एक साथ — पढ़ें और शेयर करें।"
+      ]
+    },
+    {
+      "id": "news_003",
+      "name": "Daily Current Affairs Digest",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6800000,
+      "activity_score": 81,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_003.svg",
+      "posts": [
+        "📚 Today's current affairs in 60 seconds — perfect for your morning revision.",
+        "📝 Weekly quiz drops tonight at 8 PM. Test what you learned this week.",
+        "🌍 International + national roundup attached. Don't skip the economy section."
+      ]
+    },
+    {
+      "id": "news_004",
+      "name": "Sarkari Job Alerts",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 9200000,
+      "activity_score": 90,
+      "created_days_ago": 58,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_004.svg",
+      "posts": [
+        "🧑‍💼 New recruitment notification out — 12,000+ vacancies announced today.",
+        "⏰ Application window closes in 5 days. Check eligibility before you apply.",
+        "📋 Admit cards released for last month's exam. Direct steps in next post."
+      ]
+    },
+    {
+      "id": "news_005",
+      "name": "Tech Pulse Today",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3400000,
+      "activity_score": 77,
+      "created_days_ago": 21,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_005.svg",
+      "posts": [
+        "💻 A major smartphone maker just teased its next flagship — specs leaked early.",
+        "🤖 New AI model claims faster on-device performance. We break down what's real.",
+        "🔋 Quick tip: this setting could add an hour to your daily battery life."
+      ]
+    },
+    {
+      "id": "news_006",
+      "name": "Market Watch India",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5100000,
+      "activity_score": 84,
+      "created_days_ago": 47,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_006.svg",
+      "posts": [
+        "📈 Markets opened higher today — banking and IT leading the early gains.",
+        "💰 Rupee steadies against the dollar. Full closing summary at 4 PM.",
+        "📊 Earnings season heats up — three big results expected this week."
+      ]
+    },
+    {
+      "id": "news_007",
+      "name": "मौसम अपडेट भारत",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2900000,
+      "activity_score": 72,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_007.svg",
+      "posts": [
+        "🌧️ अगले 48 घंटों में कई राज्यों में भारी बारिश की चेतावनी जारी।",
+        "🌡️ उत्तर भारत में तापमान गिरेगा — सुबह घना कोहरा रहने की संभावना।"
+      ]
+    },
+    {
+      "id": "news_008",
+      "name": "FactCheck First",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1700000,
+      "activity_score": 69,
+      "created_days_ago": 28,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_008.svg",
+      "posts": [
+        "🔍 That viral clip is misleading — here's what actually happened, with sources.",
+        "✅ Verified vs Fake: we sorted today's trending claims so you don't have to.",
+        "⚠️ Before you forward it, read this. Misinformation spreads fast."
+      ]
+    },
+    {
+      "id": "news_009",
+      "name": "Regional News Karnataka",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1300000,
+      "activity_score": 66,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_009.svg",
+      "posts": [
+        "📰 State assembly session begins today — key bills on this week's agenda.",
+        "🚦 Major road project gets the green light. Commute impact explained inside."
+      ]
+    },
+    {
+      "id": "news_010",
+      "name": "आज का अखबार",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 7600000,
+      "activity_score": 79,
+      "created_days_ago": 63,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_010.svg",
+      "posts": [
+        "🗞️ आज की प्रमुख खबरें — एक जगह, संक्षेप में, बिना शोर के।",
+        "📌 संपादकीय: जानिए आज के सबसे चर्चित मुद्दे पर विशेषज्ञों की राय।",
+        "🔔 शाम का बुलेटिन 6 बजे — चूकें नहीं।"
+      ]
+    },
+    {
+      "id": "news_011",
+      "name": "Exam Prep Wire",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4200000,
+      "activity_score": 85,
+      "created_days_ago": 36,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_011.svg",
+      "posts": [
+        "📖 Daily one-liner GK booster — 20 facts to lock in before your next test.",
+        "🧠 Mock test series starts Monday. Free for the first 5,000 followers.",
+        "📅 Important dates calendar updated for this cycle. Save it now."
+      ]
+    },
+    {
+      "id": "news_012",
+      "name": "Global Affairs Brief",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2200000,
+      "activity_score": 70,
+      "created_days_ago": 52,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_012.svg",
+      "posts": [
+        "🌐 Diplomatic talks resume between key nations — what's at stake, simply explained.",
+        "🛢️ Energy prices wobble amid supply concerns. Quick context in the thread."
+      ]
+    },
+    {
+      "id": "news_013",
+      "name": "Tamil Seithigal Now",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1900000,
+      "activity_score": 74,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_013.svg",
+      "posts": [
+        "📰 Top regional headlines of the morning, curated and verified for you.",
+        "🌧️ Weather alert for coastal districts — stay safe and stay informed.",
+        "🎓 Education board announces revised exam schedule. Details inside."
+      ]
+    },
+    {
+      "id": "news_014",
+      "name": "Crypto & Finance Daily",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1450000,
+      "activity_score": 68,
+      "created_days_ago": 24,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_014.svg",
+      "posts": [
+        "📉 Volatile session across digital assets — here's the no-hype breakdown.",
+        "💡 Beginner explainer: what a rate decision actually means for your savings."
+      ]
+    },
+    {
+      "id": "news_015",
+      "name": "नौकरी समाचार",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5400000,
+      "activity_score": 87,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_015.svg",
+      "posts": [
+        "🧑‍💼 आज की नई भर्ती सूचनाएं — योग्यता और अंतिम तिथि एक नजर में।",
+        "⏳ आवेदन की आखिरी तारीख नजदीक — आज ही फॉर्म भरें।",
+        "📄 परिणाम जारी: अपना रोल नंबर अगली पोस्ट में चेक करें।"
+      ]
+    },
+    {
+      "id": "news_016",
+      "name": "City Buzz Mumbai",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 980000,
+      "activity_score": 63,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_016.svg",
+      "posts": [
+        "🚇 Metro line extension opens this weekend — new stations and timings listed.",
+        "🌆 Civic body announces monsoon readiness plan. What it means for your area."
+      ]
+    },
+    {
+      "id": "news_017",
+      "name": "World Headlines 24x7",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 112000000,
+      "activity_score": 95,
+      "created_days_ago": 110,
+      "profile_picture_url": "/seed-assets/channel-worldnews.svg",
+      "posts": [
+        "📰 Breaking: leaders reach a last-minute agreement after marathon negotiations.",
+        "🔴 Live: developing situation overseas — we'll update this thread as it unfolds.",
+        "🌍 Your evening world wrap: 7 stories shaping tomorrow's headlines."
+      ]
+    },
+    {
+      "id": "news_018",
+      "name": "Science & Space News",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2600000,
+      "activity_score": 71,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-natgeo.png",
+      "posts": [
+        "🚀 A new launch window opens this week — mission goals explained for everyone.",
+        "🔬 Researchers report a promising breakthrough. We separate signal from hype.",
+        "🌌 Skywatch alert: a rare celestial event is visible this weekend."
+      ]
+    },
+    {
+      "id": "news_019",
+      "name": "बिजनेस की बात",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3100000,
+      "activity_score": 76,
+      "created_days_ago": 55,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_019.svg",
+      "posts": [
+        "📈 बाजार की चाल: आज किन सेक्टरों में रही तेजी, जानिए सरल भाषा में।",
+        "💼 स्टार्टअप जगत की बड़ी डील की चर्चा — पूरी जानकारी अगले अपडेट में।"
+      ]
+    },
+    {
+      "id": "news_020",
+      "name": "Health Brief Daily",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1100000,
+      "activity_score": 64,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_020.svg",
+      "posts": [
+        "🩺 Seasonal flu cases rising — simple precautions doctors actually recommend.",
+        "🥗 Myth vs fact: we checked the latest viral diet claim. Verdict inside."
+      ]
+    },
+    {
+      "id": "news_021",
+      "name": "Sports Newsroom",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4700000,
+      "activity_score": 83,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_021.svg",
+      "posts": [
+        "🏏 Match day! Toss update, playing lineup, and conditions — all in one post.",
+        "⚽ Transfer buzz heats up as the window opens. Confirmed moves only, no rumors.",
+        "🏆 Tonight's results and standings table dropping after the final whistle."
+      ]
+    },
+    {
+      "id": "news_022",
+      "name": "खेती किसानी खबर",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2100000,
+      "activity_score": 67,
+      "created_days_ago": 31,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_022.svg",
+      "posts": [
+        "🌾 आज की मंडी भाव सूची — अपने जिले के दाम एक नजर में देखें।",
+        "🌦️ मौसम के मुताबिक इस सप्ताह बुवाई और सिंचाई की सलाह।"
+      ]
+    },
+    {
+      "id": "news_023",
+      "name": "Morning Brief Express",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 8800000,
+      "activity_score": 86,
+      "created_days_ago": 67,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_023.svg",
+      "posts": [
+        "☕ Your 7 AM brief: 6 things to know before you start the day.",
+        "📩 We read the long reports so you don't have to. Highlights attached.",
+        "🔔 Set a reminder — fresh digest lands every weekday morning."
+      ]
+    },
+    {
+      "id": "news_024",
+      "name": "Bengal Khobor",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1600000,
+      "activity_score": 65,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_024.svg",
+      "posts": [
+        "📰 Regional headlines of the hour — verified, concise, and ad-free.",
+        "🚆 Local transport update for commuters. Plan your route before you leave."
+      ]
+    },
+    {
+      "id": "news_025",
+      "name": "Defence & Strategy Watch",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1250000,
+      "activity_score": 62,
+      "created_days_ago": 59,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_025.svg",
+      "posts": [
+        "🛡️ A new indigenous platform enters trials — capabilities explained simply.",
+        "🌐 Strategic roundup: this week's developments across the region in brief."
+      ]
+    },
+    {
+      "id": "news_026",
+      "name": "Startup & Business Wire",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1850000,
+      "activity_score": 73,
+      "created_days_ago": 22,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_026.svg",
+      "posts": [
+        "🚀 Funding alert: an early-stage firm just closed a notable round. Details inside.",
+        "💡 Founder lesson of the day — the one mistake most first-timers make.",
+        "📊 Sector snapshot: where the smart money is moving this quarter."
+      ]
+    },
+    {
+      "id": "news_027",
+      "name": "हिंदी न्यूज़ बुलेटिन",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 12500000,
+      "activity_score": 89,
+      "created_days_ago": 81,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_027.svg",
+      "posts": [
+        "📰 ताजा खबर: अहम फैसले की घोषणा, पूरी रिपोर्ट थोड़ी देर में।",
+        "🔴 लाइव: आज की बड़ी घटनाओं का सीधा अपडेट यहीं मिलेगा।",
+        "🌙 रात का बुलेटिन: दिनभर की 8 बड़ी खबरें एक साथ।"
+      ]
+    },
+    {
+      "id": "news_028",
+      "name": "EduCareer Updates",
+      "category": "news",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 320000,
+      "activity_score": 58,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_028.svg",
+      "posts": [
+        "🎓 Scholarship application portals are now open — deadlines listed by category.",
+        "📝 Counseling schedule released. Bookmark the dates so you don't miss a round."
+      ]
+    },
+    {
+      "id": "news_029",
+      "name": "Local Voice Hyderabad",
+      "category": "news",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 47000,
+      "activity_score": 41,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_029.svg",
+      "posts": [
+        "📍 Neighborhood update: road work begins on the main stretch from tomorrow.",
+        "🛒 Weekend market timings changed this week — full list in the next post."
+      ]
+    },
+    {
+      "id": "news_030",
+      "name": "Weather Alert Network",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3700000,
+      "activity_score": 80,
+      "created_days_ago": 71,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_030.svg",
+      "posts": [
+        "⛈️ Severe weather warning issued for multiple districts over the next 24 hours.",
+        "🌡️ Heatwave conditions likely to ease by the weekend. Stay hydrated meanwhile.",
+        "🌀 Tracking a developing system offshore — updates every few hours."
+      ]
+    },
+    {
+      "id": "news_031",
+      "name": "Punjab di Khabar",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1400000,
+      "activity_score": 66,
+      "created_days_ago": 34,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_031.svg",
+      "posts": [
+        "📰 State headlines you need this morning — short, clear, and verified.",
+        "🌾 Crop and mandi update for the region. Today's rates in the next post."
+      ]
+    },
+    {
+      "id": "news_032",
+      "name": "Political Pulse",
+      "category": "news",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2750000,
+      "activity_score": 78,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_032.svg",
+      "posts": [
+        "🗳️ Big announcement expected today — we'll bring you the reaction live.",
+        "📊 New survey numbers are out. Here's the context the headlines miss.",
+        "🔔 Evening analysis: what today's developments mean going forward."
+      ]
+    },
+    {
+      "id": "news_033",
+      "name": "Northeast Now Bulletin",
+      "category": "news",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 89000,
+      "activity_score": 52,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/news_033.svg",
+      "posts": [
+        "📰 Morning roundup from across the region — stories that rarely make the front page.",
+        "🌧️ Travel advisory issued after heavy rain. Check road status before you set out."
+      ]
+    },
+    {
+      "id": "life_001",
+      "name": "FitFuel Daily",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 8400000,
+      "activity_score": 91,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_001.svg",
+      "posts": [
+        "💪 No-equipment full body burn in just 15 minutes. Try it today!",
+        "🥤 3 post-workout shakes that actually taste good. Recipe below 👇",
+        "🔥 Day 7 of the squat challenge — how are your legs holding up?"
+      ]
+    },
+    {
+      "id": "life_002",
+      "name": "घरेलू नुस्खे और टिप्स",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3200000,
+      "activity_score": 78,
+      "created_days_ago": 22,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_002.svg",
+      "posts": [
+        "🍋 दाग-धब्बों के लिए नींबू और बेकिंग सोडा का जादू आजमाएं!",
+        "🌿 खांसी-जुकाम में अदरक-तुलसी की चाय सबसे असरदार है ☕"
+      ]
+    },
+    {
+      "id": "life_003",
+      "name": "Wanderlust Trails",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1850000,
+      "activity_score": 84,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_003.svg",
+      "posts": [
+        "✈️ Found a hidden beach in Goa with zero crowds. Pin this spot! 📍",
+        "🎒 Pack light: my 5-day Himalaya trek list weighs under 7kg.",
+        "🌄 Sunrise at Spiti Valley is unreal — add it to your bucket list."
+      ]
+    },
+    {
+      "id": "life_004",
+      "name": "Spoken English Roadmap",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 920000,
+      "activity_score": 69,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_004.svg",
+      "posts": [
+        "🗣️ Stop saying 'I am agree' — the correct phrase is 'I agree'. ✅",
+        "📚 Learn 5 new phrasal verbs every morning. Today: 'put off', 'call off'."
+      ]
+    },
+    {
+      "id": "life_005",
+      "name": "Mehndi Magic by Anaya",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2100000,
+      "activity_score": 73,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_005.svg",
+      "posts": [
+        "🌺 Easy bridal mehndi design you can do at home. Step-by-step 👆",
+        "🤚 Minimal henna trend for 2026 — less is more this season!",
+        "✨ Tip: add eucalyptus oil for darker, longer-lasting stains."
+      ]
+    },
+    {
+      "id": "life_006",
+      "name": "Glow & Grace Beauty",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4600000,
+      "activity_score": 87,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_006.svg",
+      "posts": [
+        "💄 The 3-product everyday makeup routine that takes 4 minutes.",
+        "🧴 Double cleansing changed my skin — here's how to do it right.",
+        "🌙 Never skip SPF, even indoors. Your future skin will thank you ☀️"
+      ]
+    },
+    {
+      "id": "life_007",
+      "name": "Desi Kitchen Stories",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5700000,
+      "activity_score": 82,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_007.svg",
+      "posts": [
+        "🍛 Restaurant-style dal makhani secret: slow cook it overnight!",
+        "🫓 Soft phulkas every time — the trick is in the dough resting time."
+      ]
+    },
+    {
+      "id": "life_008",
+      "name": "Minimalist Living Co.",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 340000,
+      "activity_score": 58,
+      "created_days_ago": 63,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_008.svg",
+      "posts": [
+        "🧹 Declutter one drawer a day for 30 days — your space will transform.",
+        "📦 The one-in-one-out rule keeps clutter from coming back. Try it!"
+      ]
+    },
+    {
+      "id": "life_009",
+      "name": "योग और ध्यान",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1450000,
+      "activity_score": 71,
+      "created_days_ago": 28,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_009.svg",
+      "posts": [
+        "🧘 सुबह 10 मिनट का सूर्य नमस्कार पूरे दिन ऊर्जा देता है।",
+        "🌬️ अनुलोम-विलोम से तनाव कम करें — आज से शुरू करें!"
+      ]
+    },
+    {
+      "id": "life_010",
+      "name": "Street Food Hunter",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6800000,
+      "activity_score": 89,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-blrfoodies.png",
+      "posts": [
+        "🌮 Best ₹50 chaat in Delhi — this stall has a 30-minute queue!",
+        "🍜 Late-night ramen spot in Mumbai that locals keep secret 🤫",
+        "🥟 Momos hack: ask for the spicy schezwan chutney on the side."
+      ]
+    },
+    {
+      "id": "life_011",
+      "name": "Lens & Light Photography",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 780000,
+      "activity_score": 66,
+      "created_days_ago": 35,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_011.svg",
+      "posts": [
+        "📷 Golden hour is 1 hour after sunrise — set that alarm!",
+        "🌆 Shoot in RAW: you'll thank yourself during editing.",
+        "🎞️ Rule of thirds isn't a rule, it's a starting point. Break it boldly."
+      ]
+    },
+    {
+      "id": "life_012",
+      "name": "Wellness With Riya",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2900000,
+      "activity_score": 77,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_012.svg",
+      "posts": [
+        "🌱 Drink water before coffee — your body wakes up gently this way.",
+        "😴 Screen-free 30 minutes before bed = deeper sleep. Try tonight!"
+      ]
+    },
+    {
+      "id": "life_013",
+      "name": "DIY Home Hacks",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1100000,
+      "activity_score": 72,
+      "created_days_ago": 8,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_013.svg",
+      "posts": [
+        "🔨 Fix a squeaky door with a drop of olive oil. No tools needed!",
+        "🪴 Turn old jars into hanging planters — full tutorial coming up.",
+        "💡 Warm bulbs make any room feel 10x cozier. Swap them out!"
+      ]
+    },
+    {
+      "id": "life_014",
+      "name": "Trendy Threads Fashion",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3900000,
+      "activity_score": 85,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_014.svg",
+      "posts": [
+        "👗 5 ways to style one white shirt — from office to date night.",
+        "👜 Capsule wardrobe basics every closet needs this year."
+      ]
+    },
+    {
+      "id": "life_015",
+      "name": "ਪੰਜਾਬੀ ਰਸੋਈ",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1670000,
+      "activity_score": 74,
+      "created_days_ago": 31,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_015.svg",
+      "posts": [
+        "🍲 ਸਰੋਂ ਦਾ ਸਾਗ ਤੇ ਮੱਕੀ ਦੀ ਰੋਟੀ — ਸਰਦੀਆਂ ਦਾ ਅਸਲੀ ਸੁਆਦ!",
+        "🧈 ਘਰ ਦਾ ਚਿੱਟਾ ਮੱਖਣ ਬਣਾਉਣ ਦਾ ਆਸਾਨ ਤਰੀਕਾ।"
+      ]
+    },
+    {
+      "id": "life_016",
+      "name": "Self-Improvement Lab",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 560000,
+      "activity_score": 61,
+      "created_days_ago": 47,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_016.svg",
+      "posts": [
+        "🎯 The 2-minute rule: if it takes less than 2 mins, do it now.",
+        "📖 Read 10 pages a day = 12+ books a year. Small habits win.",
+        "🧠 Journal one win every night. Confidence compounds."
+      ]
+    },
+    {
+      "id": "life_017",
+      "name": "Backpacker Budget Tips",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 430000,
+      "activity_score": 64,
+      "created_days_ago": 54,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_017.svg",
+      "posts": [
+        "🚆 Book sleeper trains to save on both stay and travel. Genius hack!",
+        "🏨 Hostels with free breakfast cut your daily budget in half."
+      ]
+    },
+    {
+      "id": "life_018",
+      "name": "Yummy Veg Recipes",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 7300000,
+      "activity_score": 88,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_018.svg",
+      "posts": [
+        "🥗 5-minute paneer bhurji that even beginners can nail. Save this!",
+        "🍅 Restaurant-style tomato soup with one secret ingredient: roasted garlic.",
+        "🌶️ Meal-prep 3 sabzis in 30 minutes. Weeknight dinners sorted!"
+      ]
+    },
+    {
+      "id": "life_019",
+      "name": "Iron & Will Gym",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2400000,
+      "activity_score": 90,
+      "created_days_ago": 1,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_019.svg",
+      "posts": [
+        "🏋️ Progressive overload is the only thing that builds muscle. Period.",
+        "🥩 Hit your protein: aim for 1.6g per kg of bodyweight daily.",
+        "😤 Rest days ARE training days. Recovery builds the gains."
+      ]
+    },
+    {
+      "id": "life_020",
+      "name": "Skincare Simplified",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1980000,
+      "activity_score": 79,
+      "created_days_ago": 15,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_020.svg",
+      "posts": [
+        "🧴 Niacinamide + sunscreen = the cheapest glow-up combo. Start here.",
+        "💧 Slugging at night fixed my dry winter skin. Try a thin layer."
+      ]
+    },
+    {
+      "id": "life_021",
+      "name": "தமிழ் சமையல்",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 890000,
+      "activity_score": 70,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_021.svg",
+      "posts": [
+        "🍛 பெருங்காயம் சேர்த்த சாம்பார் — அம்மா செய்த அதே சுவை!",
+        "☕ பெர்பெக்ட் ஃபில்டர் காபிக்கு டிகாஷன் ரகசியம் இதோ."
+      ]
+    },
+    {
+      "id": "life_022",
+      "name": "Solo Travel Diaries",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1320000,
+      "activity_score": 81,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_022.svg",
+      "posts": [
+        "🧳 Solo for the first time? Start with a city you can navigate easily.",
+        "📱 Always share your live location with one trusted person. Stay safe!",
+        "🌍 Eating alone gets easier — bring a book and enjoy the moment."
+      ]
+    },
+    {
+      "id": "life_023",
+      "name": "Bake It Better",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 670000,
+      "activity_score": 68,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_023.svg",
+      "posts": [
+        "🎂 Room-temp eggs and butter = fluffier cakes every time. Trust me!",
+        "🍪 Chill cookie dough for 30 mins to stop them spreading flat."
+      ]
+    },
+    {
+      "id": "life_024",
+      "name": "Mindful Mornings",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1560000,
+      "activity_score": 75,
+      "created_days_ago": 7,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_024.svg",
+      "posts": [
+        "🌅 No phone for the first 20 minutes after waking. Game changer.",
+        "🍵 Sip warm water with lemon to gently kickstart digestion."
+      ]
+    },
+    {
+      "id": "life_025",
+      "name": "Style Sutra",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2750000,
+      "activity_score": 83,
+      "created_days_ago": 13,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_025.svg",
+      "posts": [
+        "👠 Match your belt to your shoes — instant put-together look.",
+        "🧥 Invest in tailoring, not labels. Fit beats brand every time.",
+        "🪡 Roll your sleeves to add effortless polish to any shirt."
+      ]
+    },
+    {
+      "id": "life_026",
+      "name": "हेल्दी रेसिपीज़ हिंदी",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1240000,
+      "activity_score": 72,
+      "created_days_ago": 20,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_026.svg",
+      "posts": [
+        "🥗 ओट्स चीला बनाएं — हाई प्रोटीन और सिर्फ 10 मिनट में तैयार!",
+        "🍵 ग्रीन टी में दालचीनी डालें, मेटाबॉलिज्म बूस्ट करें।"
+      ]
+    },
+    {
+      "id": "life_027",
+      "name": "English Fluency Hub",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3100000,
+      "activity_score": 76,
+      "created_days_ago": 24,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_027.svg",
+      "posts": [
+        "🗣️ Replace 'very good' with 'excellent', 'brilliant', 'outstanding'.",
+        "✍️ Practice tip: narrate your day out loud in English for 5 minutes.",
+        "📝 'Their', 'there', 'they're' — master these three and sound fluent."
+      ]
+    },
+    {
+      "id": "life_028",
+      "name": "Camera Craft",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 510000,
+      "activity_score": 63,
+      "created_days_ago": 50,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_028.svg",
+      "posts": [
+        "📸 Lower your ISO at noon, raise it indoors. Light decides everything.",
+        "🌃 Use a tripod for night shots — even your phone looks pro."
+      ]
+    },
+    {
+      "id": "life_029",
+      "name": "HomeChef Express",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 9200000,
+      "activity_score": 92,
+      "created_days_ago": 0,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_029.svg",
+      "posts": [
+        "🍳 One-pan 15-minute dinner ideas for busy weeknights. Save all 5!",
+        "🧄 Freeze ginger-garlic paste in ice trays — cook faster forever.",
+        "🥘 Restaurant gravy base you can batch and store for a week."
+      ]
+    },
+    {
+      "id": "life_030",
+      "name": "Trek The Himalayas",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 980000,
+      "activity_score": 80,
+      "created_days_ago": 16,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_030.svg",
+      "posts": [
+        "🏔️ Best beginner trek in India: Triund. Doable in a single day!",
+        "🥾 Break in your boots two weeks before any trek. Blisters ruin trips."
+      ]
+    },
+    {
+      "id": "life_031",
+      "name": "Beauty Bar Babe",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1430000,
+      "activity_score": 74,
+      "created_days_ago": 29,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_031.svg",
+      "posts": [
+        "💅 At-home gel manicure that lasts two weeks. Full steps incoming!",
+        "💆 Scalp massage with rosemary oil = visibly thicker hair in weeks.",
+        "👁️ Curl lashes BEFORE mascara, never after. Tiny tip, big difference."
+      ]
+    },
+    {
+      "id": "life_032",
+      "name": "Garden Grow Guide",
+      "category": "lifestyle",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 290000,
+      "activity_score": 56,
+      "created_days_ago": 72,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_032.svg",
+      "posts": [
+        "🌱 Grow coriander from seeds in 3 weeks on any sunny windowsill.",
+        "🪴 Water in the morning, not at night — fewer fungus problems."
+      ]
+    },
+    {
+      "id": "life_033",
+      "name": "Daily Dose of Calm",
+      "category": "lifestyle",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 22000000,
+      "activity_score": 86,
+      "created_days_ago": 10,
+      "profile_picture_url": "/seed-assets/channel-monograms/life_033.svg",
+      "posts": [
+        "🌊 Box breathing: in 4, hold 4, out 4, hold 4. Calm in 60 seconds.",
+        "📵 Try a 'no notifications' hour today. Your mind needs the quiet.",
+        "🙏 Gratitude before bed rewires your brain for positivity. Start tonight."
+      ]
+    },
+    {
+      "id": "ppl_001",
+      "name": "Riya Kapoor 💕",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 8200000,
+      "activity_score": 88,
+      "created_days_ago": 42,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_001.svg",
+      "posts": [
+        "✨ New vlog dropping tonight at 8 — set your reminders!",
+        "💬 Ask me anything this weekend, drop it below 👇",
+        "🌸 Behind-the-scenes from today's shoot coming soon"
+      ]
+    },
+    {
+      "id": "ppl_002",
+      "name": "मोटिवेशन का सफर",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 145000,
+      "activity_score": 71,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_002.svg",
+      "posts": [
+        "🌅 आज का सकारात्मक विचार पोस्ट कर दिया है, ज़रूर पढ़ें",
+        "🔥 छोटे कदम भी बड़ी मंज़िल तक ले जाते हैं"
+      ]
+    },
+    {
+      "id": "ppl_003",
+      "name": "Tech with Aarav",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2300000,
+      "activity_score": 79,
+      "created_days_ago": 18,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_003.svg",
+      "posts": [
+        "📱 Quick tip: free up storage in under a minute, full guide live now",
+        "⚙️ New gadget unboxing is up — link in the channel",
+        "💡 Dropping a hidden-feature thread later today"
+      ]
+    },
+    {
+      "id": "ppl_004",
+      "name": "Daily Glow ✨",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 56000,
+      "activity_score": 63,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_004.svg",
+      "posts": [
+        "🌟 A tiny reminder: you are doing better than you think",
+        "💫 Fresh affirmation posted, save it for tough days"
+      ]
+    },
+    {
+      "id": "ppl_005",
+      "name": "Comedy King Rohit 😂",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4700000,
+      "activity_score": 92,
+      "created_days_ago": 31,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_005.svg",
+      "posts": [
+        "🤣 New skit is live and it's a chaotic one!",
+        "🎤 Doing a live comedy session Friday night, see you there",
+        "😅 Bloopers reel coming this weekend"
+      ]
+    },
+    {
+      "id": "ppl_006",
+      "name": "Sneha Vlogs",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 28000,
+      "activity_score": 48,
+      "created_days_ago": 67,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_006.svg",
+      "posts": [
+        "🎬 Today's daily vlog is up, took you along to the market!",
+        "☕ Morning routine video coming tomorrow"
+      ]
+    },
+    {
+      "id": "ppl_007",
+      "name": "ज़िंदगी के रंग",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 312000,
+      "activity_score": 74,
+      "created_days_ago": 22,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_007.svg",
+      "posts": [
+        "🌈 आज की नई कहानी पढ़ने के लिए चैनल खोलें",
+        "💖 दिल को छू लेने वाली बातें यहाँ रोज़ मिलेंगी",
+        "🌻 आपकी राय बहुत मायने रखती है, नीचे लिखें"
+      ]
+    },
+    {
+      "id": "ppl_008",
+      "name": "Fitness Coach Vikram 💪",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1800000,
+      "activity_score": 85,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_008.svg",
+      "posts": [
+        "🏋️ 15-minute home workout posted — no equipment needed",
+        "🥗 Meal-prep guide for the week is live",
+        "💧 Daily reminder: hydrate before you caffeinate"
+      ]
+    },
+    {
+      "id": "ppl_009",
+      "name": "Priya's Diary 🌷",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 9400,
+      "activity_score": 35,
+      "created_days_ago": 89,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_009.svg",
+      "posts": [
+        "📖 Wrote a little something about new beginnings today",
+        "🌷 Sharing my favorite tea spot photos soon"
+      ]
+    },
+    {
+      "id": "ppl_010",
+      "name": "Study with Ananya 📚",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 670000,
+      "activity_score": 80,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_010.svg",
+      "posts": [
+        "📝 New revision notes posted for this week's topics",
+        "⏰ Live study session at 6 PM, bring your books",
+        "🎯 Quick exam-strategy thread coming up"
+      ]
+    },
+    {
+      "id": "ppl_011",
+      "name": "Karan Beats 🎧",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 134000,
+      "activity_score": 69,
+      "created_days_ago": 26,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_011.svg",
+      "posts": [
+        "🎶 New original beat just dropped, give it a listen!",
+        "🎹 Studio session highlights posted"
+      ]
+    },
+    {
+      "id": "ppl_012",
+      "name": "ਪੰਜਾਬੀ ਤੜਕਾ",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 421000,
+      "activity_score": 77,
+      "created_days_ago": 15,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_012.svg",
+      "posts": [
+        "🌾 ਅੱਜ ਦੀ ਨਵੀਂ ਪੋਸਟ ਚੈਨਲ 'ਤੇ ਲਾਈਵ ਹੈ",
+        "🎉 ਤੁਹਾਡੇ ਪਿਆਰ ਲਈ ਦਿਲੋਂ ਸ਼ੁਕਰੀਆ",
+        "🔥 ਨਵਾਂ ਵੀਡੀਓ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ"
+      ]
+    },
+    {
+      "id": "ppl_013",
+      "name": "Mindset Mantra",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 88000,
+      "activity_score": 60,
+      "created_days_ago": 1,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_013.svg",
+      "posts": [
+        "🧠 Today's mindset note: progress over perfection, always",
+        "🌱 Small habit challenge starts tomorrow, join in!"
+      ]
+    },
+    {
+      "id": "ppl_014",
+      "name": "Meera Travels 🌍",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3400000,
+      "activity_score": 83,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_014.svg",
+      "posts": [
+        "✈️ New destination guide is live — you'll want to visit!",
+        "📸 Sharing my hidden-gem photo dump tonight",
+        "🗺️ Budget travel tips thread coming this week"
+      ]
+    },
+    {
+      "id": "ppl_015",
+      "name": "Cooking with Maa 🍲",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 198000,
+      "activity_score": 72,
+      "created_days_ago": 53,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_015.svg",
+      "posts": [
+        "🥘 Today's home-style recipe is up, super easy to follow",
+        "🍛 Sunday special dish coming soon, stay tuned"
+      ]
+    },
+    {
+      "id": "ppl_016",
+      "name": "Aman Singh Official",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 12500000,
+      "activity_score": 90,
+      "created_days_ago": 60,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_016.svg",
+      "posts": [
+        "🎥 Big announcement video drops tomorrow morning!",
+        "🙏 Crossed a huge milestone today, thank you all",
+        "💬 AMA session this Sunday, get your questions ready"
+      ]
+    },
+    {
+      "id": "ppl_017",
+      "name": "नटखट किस्से",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 67000,
+      "activity_score": 55,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_017.svg",
+      "posts": [
+        "😄 आज का मज़ेदार किस्सा पोस्ट कर दिया है",
+        "🤭 हँसी का डबल डोज़ जल्दी आ रहा है"
+      ]
+    },
+    {
+      "id": "ppl_018",
+      "name": "Zoya Beauty 💄",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 540000,
+      "activity_score": 76,
+      "created_days_ago": 7,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_018.svg",
+      "posts": [
+        "💋 New 5-minute makeup look is live, perfect for mornings",
+        "🛍️ Affordable skincare haul posted",
+        "✨ Glow-up routine coming this weekend"
+      ]
+    },
+    {
+      "id": "ppl_019",
+      "name": "Dev the Storyteller 📖",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 920000,
+      "activity_score": 81,
+      "created_days_ago": 20,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_019.svg",
+      "posts": [
+        "📜 New short story posted — a twist you won't see coming",
+        "🎙️ Narrated audio version drops tonight",
+        "✍️ Tell me which character you want next, vote below"
+      ]
+    },
+    {
+      "id": "ppl_020",
+      "name": "Quote Corner",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 23000,
+      "activity_score": 42,
+      "created_days_ago": 78,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_020.svg",
+      "posts": [
+        "🖊️ Fresh original line for your day: keep showing up",
+        "🌟 New collection of thoughts posted, save your favorite"
+      ]
+    },
+    {
+      "id": "ppl_021",
+      "name": "Kavya Dance 💃",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 760000,
+      "activity_score": 78,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_021.svg",
+      "posts": [
+        "💃 New choreography reel is up, try it and tag me!",
+        "🎵 Step-by-step tutorial coming this week"
+      ]
+    },
+    {
+      "id": "ppl_022",
+      "name": "தமிழ் மோட்டிவேஷன்",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 156000,
+      "activity_score": 66,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_022.svg",
+      "posts": [
+        "🌅 இன்றைய உத்வேக சிந்தனை பதிவிடப்பட்டது",
+        "🔥 உங்கள் கனவை நோக்கி ஒவ்வொரு நாளும் ஒரு படி",
+        "🙏 உங்கள் ஆதரவுக்கு நன்றி"
+      ]
+    },
+    {
+      "id": "ppl_023",
+      "name": "Ishaan Gaming 🎮",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5600000,
+      "activity_score": 94,
+      "created_days_ago": 27,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_023.svg",
+      "posts": [
+        "🎮 Going live in 30 minutes — ranked grind tonight!",
+        "🏆 New highlights montage just posted",
+        "👾 Giveaway details dropping tomorrow, don't miss it"
+      ]
+    },
+    {
+      "id": "ppl_024",
+      "name": "Simran Speaks",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 41000,
+      "activity_score": 51,
+      "created_days_ago": 96,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_024.svg",
+      "posts": [
+        "🎙️ New episode on self-belief is live, give it a listen",
+        "💭 What topic should I cover next? Comment below"
+      ]
+    },
+    {
+      "id": "ppl_025",
+      "name": "Baba Ka Gyaan 🙏",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 289000,
+      "activity_score": 64,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_025.svg",
+      "posts": [
+        "🕉️ आज का ज्ञान चैनल पर साझा किया है, शांति से पढ़ें",
+        "🪔 जीवन को सरल बनाने की एक छोटी सलाह आज"
+      ]
+    },
+    {
+      "id": "ppl_026",
+      "name": "Naina Art 🎨",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 73000,
+      "activity_score": 58,
+      "created_days_ago": 14,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_026.svg",
+      "posts": [
+        "🎨 New sketch reveal is up, took me hours but worth it!",
+        "🖌️ Speed-painting timelapse coming soon"
+      ]
+    },
+    {
+      "id": "ppl_027",
+      "name": "Captain Arjun ✈️",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3100000,
+      "activity_score": 82,
+      "created_days_ago": 36,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_027.svg",
+      "posts": [
+        "✈️ Cockpit view from today's flight just posted!",
+        "🌤️ Answering your aviation questions this Friday",
+        "🛫 New behind-the-scenes series starts next week"
+      ]
+    },
+    {
+      "id": "ppl_028",
+      "name": "Daily Doodles ✏️",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 15800,
+      "activity_score": 39,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_028.svg",
+      "posts": [
+        "✏️ Today's tiny doodle is up, hope it makes you smile",
+        "🖍️ Starting a 30-day drawing series this week"
+      ]
+    },
+    {
+      "id": "ppl_029",
+      "name": "Anjali's Kitchen Secrets",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 612000,
+      "activity_score": 75,
+      "created_days_ago": 23,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_029.svg",
+      "posts": [
+        "🍳 Secret masala recipe finally revealed in today's post!",
+        "🥧 Easy dessert hack coming this weekend",
+        "👩‍🍳 Drop your recipe requests below 👇"
+      ]
+    },
+    {
+      "id": "ppl_030",
+      "name": "हँसी का तड़का 😆",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1100000,
+      "activity_score": 87,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_030.svg",
+      "posts": [
+        "😆 नया मज़ेदार वीडियो लाइव है, दोस्तों को भेजना मत भूलना!",
+        "🤣 आज शाम एक और धमाकेदार पोस्ट आ रही है"
+      ]
+    },
+    {
+      "id": "ppl_031",
+      "name": "Lakshya Motivation 🚀",
+      "category": "people",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 27000000,
+      "activity_score": 96,
+      "created_days_ago": 71,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_031.svg",
+      "posts": [
+        "🚀 New session on discipline is live — watch before bed!",
+        "🔥 Daily push: your future self is counting on today",
+        "🙏 Grateful for this incredible community, thank you"
+      ]
+    },
+    {
+      "id": "ppl_032",
+      "name": "Tara Lifestyle 🌸",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 248000,
+      "activity_score": 70,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_032.svg",
+      "posts": [
+        "🌸 New morning-routine reel is up, calm and cozy vibes",
+        "🛋️ Home makeover post coming tomorrow",
+        "💌 Sharing my favorite little wins this week"
+      ]
+    },
+    {
+      "id": "ppl_033",
+      "name": "Cricket Fan Club 🏏",
+      "category": "people",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1950000,
+      "activity_score": 84,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/ppl_033.svg",
+      "posts": [
+        "🏏 Match-day predictions posted — agree or disagree?",
+        "🔥 Best moments reel is live, relive the thrill!",
+        "📊 Player stats breakdown coming up tonight"
+      ]
+    },
+    {
+      "id": "biz_001",
+      "name": "Stock Market Gurukul 📊",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 4820000,
+      "activity_score": 88,
+      "created_days_ago": 96,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_001.svg",
+      "posts": [
+        "📈 Nifty closes above 24,500 — 3 banking stocks to watch this week.",
+        "🔔 Free webinar tonight 8 PM: How to read candlestick charts like a pro!",
+        "💡 Tip: Never risk more than 2% of your capital on a single trade."
+      ]
+    },
+    {
+      "id": "biz_002",
+      "name": "लूट के ऑफर 🛒",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1340000,
+      "activity_score": 79,
+      "created_days_ago": 12,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_002.svg",
+      "posts": [
+        "🔥 आज की धमाकेदार डील — टॉप ब्रांड्स पर 80% तक की छूट!",
+        "🛍️ लिमिटेड स्टॉक! जल्दी ऑर्डर करें, ऑफर रात 12 बजे खत्म।"
+      ]
+    },
+    {
+      "id": "biz_003",
+      "name": "Crypto Daily India 🪙",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2210000,
+      "activity_score": 84,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_003.svg",
+      "posts": [
+        "₿ Bitcoin holds $68K — altcoin season heating up? Full breakdown inside.",
+        "⚡ Ethereum gas fees drop 40% after latest network upgrade.",
+        "📊 Top 5 coins by volume today — don't miss #3."
+      ]
+    },
+    {
+      "id": "biz_004",
+      "name": "Startup India Daily 🚀",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 670000,
+      "activity_score": 71,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_004.svg",
+      "posts": [
+        "🚀 Bengaluru SaaS startup raises $12M Series A — here's how they did it.",
+        "💼 5 government schemes every founder should know about in 2026."
+      ]
+    },
+    {
+      "id": "biz_005",
+      "name": "Amazon Deals Hub",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 8900000,
+      "activity_score": 92,
+      "created_days_ago": 58,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_005.svg",
+      "posts": [
+        "🛍️ Great Indian Sale is LIVE — up to 70% off electronics & more!",
+        "⚡ Lightning deal: Premium earbuds at lowest price ever. Grab now!",
+        "🎁 Use code SAVE10 for extra cashback on your first order today."
+      ]
+    },
+    {
+      "id": "biz_006",
+      "name": "Sasta Bazaar 💸",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 245000,
+      "activity_score": 63,
+      "created_days_ago": 5,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_006.svg",
+      "posts": [
+        "💸 ₹199 से शुरू! किचन के बेस्ट प्रोडक्ट्स अब सस्ते में।",
+        "📦 फ्री डिलीवरी आज ही — कूपन कोड: SASTA50 लगाएं।"
+      ]
+    },
+    {
+      "id": "biz_007",
+      "name": "Real Estate Mumbai 🏙️",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 412000,
+      "activity_score": 58,
+      "created_days_ago": 74,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_007.svg",
+      "posts": [
+        "🏙️ 2BHK in Andheri West starting ₹1.8 Cr — site visit slots open!",
+        "🔑 Ready-to-move flats in Thane with zero brokerage this month."
+      ]
+    },
+    {
+      "id": "biz_008",
+      "name": "Job Alerts India 💼",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3650000,
+      "activity_score": 90,
+      "created_days_ago": 47,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_008.svg",
+      "posts": [
+        "💼 2,000+ IT openings posted today — apply before slots fill up!",
+        "📝 Resume tip: Quantify your achievements with numbers, not adjectives.",
+        "🏢 Top MNCs hiring freshers — full list in the channel link."
+      ]
+    },
+    {
+      "id": "biz_009",
+      "name": "Marketing Mantra 📣",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 156000,
+      "activity_score": 67,
+      "created_days_ago": 21,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_009.svg",
+      "posts": [
+        "📣 The 3-second hook that doubled our Reels engagement — steal it!",
+        "🎯 Stop boosting posts. Here's where your ad budget actually works."
+      ]
+    },
+    {
+      "id": "biz_010",
+      "name": "Flipkart Big Deals",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 7200000,
+      "activity_score": 89,
+      "created_days_ago": 62,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_010.svg",
+      "posts": [
+        "🛍️ Big Billion Days preview: smartphones from ₹6,999 only!",
+        "⚡ Flash sale at 12 PM — fashion under ₹499. Set your reminder.",
+        "💳 Extra 10% off with select bank cards — today only."
+      ]
+    },
+    {
+      "id": "biz_011",
+      "name": "शेयर बाज़ार टिप्स 📉",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 890000,
+      "activity_score": 76,
+      "created_days_ago": 18,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_011.svg",
+      "posts": [
+        "📉 आज का इंट्राडे कॉल — एंट्री, टारगेट और स्टॉपलॉस अंदर।",
+        "💹 लॉन्ग टर्म के लिए 3 मल्टीबैगर स्टॉक्स पर नज़र रखें।"
+      ]
+    },
+    {
+      "id": "biz_012",
+      "name": "Tata Group Updates",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5400000,
+      "activity_score": 70,
+      "created_days_ago": 88,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_012.svg",
+      "posts": [
+        "🏭 New EV launch announced — bookings open across 200 cities.",
+        "📈 Quarterly results beat estimates; full investor brief inside."
+      ]
+    },
+    {
+      "id": "biz_013",
+      "name": "Forex Signals Pro 💱",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 318000,
+      "activity_score": 81,
+      "created_days_ago": 27,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_013.svg",
+      "posts": [
+        "💱 EUR/USD breakout setup — watch the 1.0850 resistance closely.",
+        "⏰ London session signals dropping in 30 mins. Stay tuned!",
+        "📊 Risk management beats luck every single time."
+      ]
+    },
+    {
+      "id": "biz_014",
+      "name": "Coupon Khazana 🎟️",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 528000,
+      "activity_score": 74,
+      "created_days_ago": 9,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_014.svg",
+      "posts": [
+        "🎟️ 50+ working coupons for food, travel & fashion — updated daily!",
+        "🍕 Pizza buy 1 get 1 free with code TASTY — limited time."
+      ]
+    },
+    {
+      "id": "biz_015",
+      "name": "Entrepreneur Mindset 🧠",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1120000,
+      "activity_score": 69,
+      "created_days_ago": 53,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_015.svg",
+      "posts": [
+        "🧠 The boring habit behind every 7-figure founder I've met.",
+        "💰 Bootstrapped to ₹1 Cr revenue — our exact playbook, no fluff."
+      ]
+    },
+    {
+      "id": "biz_016",
+      "name": "Nykaa Beauty Drops 💄",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2980000,
+      "activity_score": 83,
+      "created_days_ago": 36,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_016.svg",
+      "posts": [
+        "💄 New luxe lipstick range just dropped — shades for every skin tone!",
+        "🛍️ Beauty bonanza: buy 2 get 1 free on skincare today.",
+        "✨ Free deluxe samples on orders above ₹999."
+      ]
+    },
+    {
+      "id": "biz_017",
+      "name": "मेरा बिज़नेस ग्रोथ 📊",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 97000,
+      "activity_score": 52,
+      "created_days_ago": 3,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_017.svg",
+      "posts": [
+        "📊 छोटे बिज़नेस के लिए 5 फ्री मार्केटिंग टूल्स जो वाकई काम करते हैं।",
+        "🤝 लोकल कस्टमर कैसे बनाएं — आज का प्रैक्टिकल टिप।"
+      ]
+    },
+    {
+      "id": "biz_018",
+      "name": "Zomato Foodie Offers 🍔",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4100000,
+      "activity_score": 86,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_018.svg",
+      "posts": [
+        "🍔 60% off your first 3 orders this weekend — hurry!",
+        "🌮 Free delivery on all restaurants near you till midnight.",
+        "🎉 Gold members get an extra dish on select combos today."
+      ]
+    },
+    {
+      "id": "biz_019",
+      "name": "IPO Watch India 📑",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 760000,
+      "activity_score": 78,
+      "created_days_ago": 30,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_019.svg",
+      "posts": [
+        "📑 3 IPOs opening this week — GMP, dates & lot size breakdown.",
+        "💹 Allotment status check link + listing day strategy inside."
+      ]
+    },
+    {
+      "id": "biz_020",
+      "name": "Dhandho Daily 🪔",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 43000,
+      "activity_score": 41,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_020.svg",
+      "posts": [
+        "🪔 आज का बिज़नेस आइडिया — ₹10,000 में शुरू करें होम बेकरी।",
+        "💡 कैश फ्लो मैनेज करने के 3 आसान तरीके।"
+      ]
+    },
+    {
+      "id": "biz_021",
+      "name": "ফ্রিল্যান্স আয় 💻",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 134000,
+      "activity_score": 60,
+      "created_days_ago": 15,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_021.svg",
+      "posts": [
+        "💻 মাসে ৫০ হাজার আয়ের ৫টি ফ্রিল্যান্স স্কিল — শুরু করুন আজই!",
+        "📈 ক্লায়েন্ট পাওয়ার সহজ উপায় — পুরো গাইড লিংকে।"
+      ]
+    },
+    {
+      "id": "biz_022",
+      "name": "Mutual Fund Sahi Hai 📈",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1980000,
+      "activity_score": 72,
+      "created_days_ago": 67,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_022.svg",
+      "posts": [
+        "📈 SIP vs lumpsum — which wins over 10 years? Real numbers inside.",
+        "💰 5 large-cap funds that quietly outperformed the index this year."
+      ]
+    },
+    {
+      "id": "biz_023",
+      "name": "Myntra Fashion Sale 👗",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3300000,
+      "activity_score": 85,
+      "created_days_ago": 39,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_023.svg",
+      "posts": [
+        "👗 End of Reason Sale: flat 50-80% off everything trending!",
+        "👟 Sneaker fest — top brands from ₹999 only.",
+        "🛍️ New arrivals dropped — be the first to shop the looks."
+      ]
+    },
+    {
+      "id": "biz_024",
+      "name": "Property Bazaar NCR 🏠",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 287000,
+      "activity_score": 55,
+      "created_days_ago": 72,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_024.svg",
+      "posts": [
+        "🏠 Gurugram plots near expressway — prices rising fast, book now!",
+        "🔑 Affordable 3BHK in Noida Extension with easy EMI options."
+      ]
+    },
+    {
+      "id": "biz_025",
+      "name": "Side Hustle Stack 💵",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 198000,
+      "activity_score": 66,
+      "created_days_ago": 11,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_025.svg",
+      "posts": [
+        "💵 7 side hustles you can start this weekend with zero capital.",
+        "📲 Turn your phone into an income machine — beginner-friendly guide."
+      ]
+    },
+    {
+      "id": "biz_026",
+      "name": "Reliance Retail News",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6100000,
+      "activity_score": 64,
+      "created_days_ago": 91,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_026.svg",
+      "posts": [
+        "🏪 1,000 new stores planned this year — expansion map revealed.",
+        "📦 Digital commerce push: same-day delivery now in 50 more cities."
+      ]
+    },
+    {
+      "id": "biz_027",
+      "name": "தொழில் வளர்ச்சி 📊",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 88000,
+      "activity_score": 49,
+      "created_days_ago": 6,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_027.svg",
+      "posts": [
+        "📊 சிறு வணிகர்களுக்கான 5 இலவச டிஜிட்டல் கருவிகள்!",
+        "💡 வாடிக்கையாளரை எப்படி தக்கவைப்பது — இன்றைய குறிப்பு."
+      ]
+    },
+    {
+      "id": "biz_028",
+      "name": "Gold & Silver Rates 🥇",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1450000,
+      "activity_score": 77,
+      "created_days_ago": 25,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_028.svg",
+      "posts": [
+        "🥇 Today's gold rate up ₹420/10g — full city-wise list inside.",
+        "🥈 Silver crosses ₹95,000/kg — should you buy now? Our take."
+      ]
+    },
+    {
+      "id": "biz_029",
+      "name": "Swiggy Instamart Deals 🛵",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 2750000,
+      "activity_score": 87,
+      "created_days_ago": 1,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_029.svg",
+      "posts": [
+        "🛵 Groceries in 10 mins — flat ₹100 off your first 5 orders!",
+        "🥦 Fresh fruits & veggies at wholesale prices this week.",
+        "⚡ Late-night cravings? Snacks delivered before midnight."
+      ]
+    },
+    {
+      "id": "biz_030",
+      "name": "Trading Wala Bhai 📲",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 624000,
+      "activity_score": 80,
+      "created_days_ago": 16,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_030.svg",
+      "posts": [
+        "📲 Bank Nifty options strategy for expiry day — step by step.",
+        "🚦 Pre-market gap-up stocks to watch at 9:15 AM sharp."
+      ]
+    },
+    {
+      "id": "biz_031",
+      "name": "बिज़नेस फंडा 💼",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 372000,
+      "activity_score": 62,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_031.svg",
+      "posts": [
+        "💼 ₹50,000 में शुरू होने वाले 6 प्रॉफिटेबल बिज़नेस आइडिया।",
+        "📊 GST और इनवॉइसिंग आसान कैसे करें — फ्री टूल लिस्ट अंदर।"
+      ]
+    },
+    {
+      "id": "biz_032",
+      "name": "AngelOne Insights 🪽",
+      "category": "business",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1670000,
+      "activity_score": 73,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_032.svg",
+      "posts": [
+        "🪽 Sector rotation alert: where smart money is moving this quarter.",
+        "📚 Free options trading course for beginners — enroll inside.",
+        "📈 Weekly market outlook + key levels for Nifty & Bank Nifty."
+      ]
+    },
+    {
+      "id": "biz_033",
+      "name": "Deals & Steals Today 🏷️",
+      "category": "business",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1010000,
+      "activity_score": 75,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/biz_033.svg",
+      "posts": [
+        "🏷️ Today's loot: trending gadgets at unbelievable prices!",
+        "🔥 Hurry — 3 limited-stock deals expiring in the next 2 hours.",
+        "💳 Extra cashback when you pay via UPI on select stores."
+      ]
+    },
+    {
+      "id": "org_001",
+      "name": "ISRO Bharat",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": true,
+      "follower_count": 48200000,
+      "activity_score": 91,
+      "created_days_ago": 96,
+      "profile_picture_url": "/seed-assets/channel-nasa.png",
+      "posts": [
+        "🚀 Launch window confirmed for next month — live coverage on all platforms.",
+        "🛰️ New earth-observation satellite cleared final pre-flight checks.",
+        "🌌 Watch our scientists answer your questions in this week's AMA."
+      ]
+    },
+    {
+      "id": "org_002",
+      "name": "शिक्षा मंत्रालय",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 12750000,
+      "activity_score": 84,
+      "created_days_ago": 110,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_002.svg",
+      "posts": [
+        "📚 नई स्कॉलरशिप पोर्टल अब लाइव — आज ही आवेदन करें।",
+        "🏫 स्कूलों के लिए डिजिटल लर्निंग गाइडलाइन जारी की गई।"
+      ]
+    },
+    {
+      "id": "org_003",
+      "name": "UNICEF India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 6400000,
+      "activity_score": 78,
+      "created_days_ago": 73,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_003.svg",
+      "posts": [
+        "🧒 Every child deserves clean water — see our new field report.",
+        "💉 Routine immunization drives expand to 40 more districts.",
+        "📣 Volunteer sign-ups open for the winter outreach program."
+      ]
+    },
+    {
+      "id": "org_004",
+      "name": "IIT Delhi Official",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2150000,
+      "activity_score": 72,
+      "created_days_ago": 58,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_004.svg",
+      "posts": [
+        "🎓 Admissions for the new M.Tech cohort close this Friday.",
+        "🔬 Our robotics lab unveils a low-cost prosthetic arm."
+      ]
+    },
+    {
+      "id": "org_005",
+      "name": "स्वच्छ भारत मिशन",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 9850000,
+      "activity_score": 80,
+      "created_days_ago": 64,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_005.svg",
+      "posts": [
+        "🧹 इस सप्ताह 500+ गांव खुले में शौच से मुक्त घोषित।",
+        "♻️ कचरा पृथक्करण अभियान शहरों में शुरू किया गया।",
+        "🌳 स्वच्छता ही सेवा सप्ताह में भाग लें।"
+      ]
+    },
+    {
+      "id": "org_006",
+      "name": "Akshaya Patra Foundation",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1820000,
+      "activity_score": 69,
+      "created_days_ago": 41,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_006.svg",
+      "posts": [
+        "🍛 We served our 4 billionth meal this morning — thank you all!",
+        "🏫 New kitchen opens to feed 50,000 more children daily."
+      ]
+    },
+    {
+      "id": "org_007",
+      "name": "Anna University",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 980000,
+      "activity_score": 61,
+      "created_days_ago": 88,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_007.svg",
+      "posts": [
+        "📝 Semester results are now published on the student portal.",
+        "🏆 Our team wins the national hackathon for clean-energy tech.",
+        "📅 Convocation ceremony scheduled — registration link inside."
+      ]
+    },
+    {
+      "id": "org_008",
+      "name": "Tata Trusts",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3400000,
+      "activity_score": 74,
+      "created_days_ago": 52,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_008.svg",
+      "posts": [
+        "💧 Reviving 200 traditional water bodies across three states.",
+        "🩺 Mobile cancer-screening units reach rural communities."
+      ]
+    },
+    {
+      "id": "org_009",
+      "name": "नीति आयोग",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5600000,
+      "activity_score": 76,
+      "created_days_ago": 99,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_009.svg",
+      "posts": [
+        "📊 नया सतत विकास सूचकांक रिपोर्ट जारी किया गया।",
+        "🤝 राज्यों के साथ नवाचार साझेदारी पर बैठक संपन्न।",
+        "💡 आकांक्षी जिलों में प्रगति के आंकड़े देखें।"
+      ]
+    },
+    {
+      "id": "org_010",
+      "name": "Khan Academy India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4100000,
+      "activity_score": 83,
+      "created_days_ago": 17,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_010.svg",
+      "posts": [
+        "🎓 New free math series for Class 9 is now live — start learning!",
+        "📈 Track your progress with our redesigned dashboard.",
+        "🌐 Lessons now available in five regional languages."
+      ]
+    },
+    {
+      "id": "org_011",
+      "name": "Goonj NGO",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 760000,
+      "activity_score": 58,
+      "created_days_ago": 35,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_011.svg",
+      "posts": [
+        "👕 Your old clothes built a new village school roof — see how.",
+        "🌊 Flood-relief kits dispatched to affected families overnight."
+      ]
+    },
+    {
+      "id": "org_012",
+      "name": "भारतीय रेल",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 28900000,
+      "activity_score": 87,
+      "created_days_ago": 105,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_012.svg",
+      "posts": [
+        "🚆 नई वंदे भारत सेवा अगले सप्ताह से शुरू होगी।",
+        "🎟️ त्योहार स्पेशल ट्रेनों की बुकिंग अब खुली है।",
+        "🛤️ 100% विद्युतीकरण लक्ष्य की ओर एक और कदम।"
+      ]
+    },
+    {
+      "id": "org_013",
+      "name": "Smile Foundation",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1340000,
+      "activity_score": 66,
+      "created_days_ago": 27,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_013.svg",
+      "posts": [
+        "😊 25,000 children returned to school through our education drive.",
+        "🚑 Health camps screened 10,000 patients this quarter."
+      ]
+    },
+    {
+      "id": "org_014",
+      "name": "IISc Bengaluru",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1670000,
+      "activity_score": 71,
+      "created_days_ago": 47,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_014.svg",
+      "posts": [
+        "🔬 Researchers develop a faster, cheaper water-purification membrane.",
+        "🎓 PhD fellowship applications open for the upcoming session.",
+        "🧪 Open Day returns — register to tour our labs."
+      ]
+    },
+    {
+      "id": "org_015",
+      "name": "डिजिटल इंडिया",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 14300000,
+      "activity_score": 82,
+      "created_days_ago": 79,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_015.svg",
+      "posts": [
+        "📱 अब 50 करोड़ नागरिक डिजिटल सेवाओं से जुड़े।",
+        "🔐 नई साइबर सुरक्षा जागरूकता मुहिम शुरू।"
+      ]
+    },
+    {
+      "id": "org_016",
+      "name": "WWF India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2480000,
+      "activity_score": 70,
+      "created_days_ago": 60,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_016.svg",
+      "posts": [
+        "🐅 Tiger numbers rise again in three key reserves — great news!",
+        "🌍 Join Earth Hour and switch off for our planet.",
+        "🐘 New corridor secures safe passage for migrating elephants."
+      ]
+    },
+    {
+      "id": "org_017",
+      "name": "Pratham Education",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 890000,
+      "activity_score": 63,
+      "created_days_ago": 33,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_017.svg",
+      "posts": [
+        "📖 Our annual learning survey is out — read the key findings.",
+        "✏️ Hybrid learning centers expand to 200 new villages."
+      ]
+    },
+    {
+      "id": "org_018",
+      "name": "आयुष मंत्रालय",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 7200000,
+      "activity_score": 77,
+      "created_days_ago": 91,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_018.svg",
+      "posts": [
+        "🧘 अंतरराष्ट्रीय योग दिवस की तैयारियां शुरू।",
+        "🌿 आयुर्वेद आधारित वेलनेस केंद्रों का विस्तार।",
+        "💚 निःशुल्क ऑनलाइन योग सत्र में शामिल हों।"
+      ]
+    },
+    {
+      "id": "org_019",
+      "name": "CSIR India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3050000,
+      "activity_score": 75,
+      "created_days_ago": 68,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_019.svg",
+      "posts": [
+        "⚗️ New affordable diagnostic kit gets regulatory approval.",
+        "🔋 Indigenous battery technology hits a major efficiency milestone."
+      ]
+    },
+    {
+      "id": "org_020",
+      "name": "Teach For India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1120000,
+      "activity_score": 64,
+      "created_days_ago": 22,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_020.svg",
+      "posts": [
+        "🍎 Applications for the next Fellowship cohort are now open!",
+        "🌟 Meet the alumni building schools across the country.",
+        "📣 Info session this weekend — reserve your spot."
+      ]
+    },
+    {
+      "id": "org_021",
+      "name": "தமிழ்நாடு கல்வித் துறை",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 4300000,
+      "activity_score": 73,
+      "created_days_ago": 84,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_021.svg",
+      "posts": [
+        "📚 புதிய பாடத்திட்டம் அடுத்த கல்வியாண்டில் அறிமுகம்.",
+        "🎓 இலவச கணினி பயிற்சி வகுப்புகள் தொடங்குகின்றன."
+      ]
+    },
+    {
+      "id": "org_022",
+      "name": "Infosys Foundation",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 2670000,
+      "activity_score": 72,
+      "created_days_ago": 49,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_022.svg",
+      "posts": [
+        "🏥 New rural hospital wing inaugurated for maternal care.",
+        "💻 STEM labs gifted to 500 government schools this year.",
+        "📚 Library grant program now accepting applications."
+      ]
+    },
+    {
+      "id": "org_023",
+      "name": "CRY Child Rights",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1480000,
+      "activity_score": 67,
+      "created_days_ago": 38,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_023.svg",
+      "posts": [
+        "🧒 Help us end child labour — your support changes lives.",
+        "📜 New report on child nutrition released today."
+      ]
+    },
+    {
+      "id": "org_024",
+      "name": "ভারত সরকার তথ্য বিভাগ",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3900000,
+      "activity_score": 71,
+      "created_days_ago": 102,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_024.svg",
+      "posts": [
+        "📰 নতুন নাগরিক পরিষেবা পোর্টাল এখন উপলব্ধ।",
+        "🔔 সরকারি প্রকল্পের সর্বশেষ আপডেট পান।",
+        "📢 সচেতনতা প্রচারে অংশগ্রহণ করুন।"
+      ]
+    },
+    {
+      "id": "org_025",
+      "name": "BYJU'S Future School",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 5200000,
+      "activity_score": 68,
+      "created_days_ago": 56,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_025.svg",
+      "posts": [
+        "🎒 New coding curriculum for young learners launches this week.",
+        "📊 Live workshops on science fundamentals — free to join."
+      ]
+    },
+    {
+      "id": "org_026",
+      "name": "Helpage India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 640000,
+      "activity_score": 55,
+      "created_days_ago": 29,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_026.svg",
+      "posts": [
+        "👵 Mobile healthcare vans reach 100,000 elders this year.",
+        "💙 Sponsor a grandparent and bring dignity to old age."
+      ]
+    },
+    {
+      "id": "org_027",
+      "name": "MIT Open Learning",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 8900000,
+      "activity_score": 81,
+      "created_days_ago": 71,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_027.svg",
+      "posts": [
+        "🎓 Three new free certificate tracks just went live.",
+        "🧠 Watch this week's lecture on machine learning ethics.",
+        "🌐 OpenCourseWare crosses 3,000 published courses."
+      ]
+    },
+    {
+      "id": "org_028",
+      "name": "Doordarshan National",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 11200000,
+      "activity_score": 79,
+      "created_days_ago": 93,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_028.svg",
+      "posts": [
+        "📺 Catch the special documentary premiere this Saturday.",
+        "🎙️ New regional news bulletins added across channels."
+      ]
+    },
+    {
+      "id": "org_029",
+      "name": "Wikimedia Foundation",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 3700000,
+      "activity_score": 70,
+      "created_days_ago": 65,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_029.svg",
+      "posts": [
+        "📚 Free knowledge for everyone — support the annual fund drive.",
+        "✍️ Edit-a-thon brings 5,000 new articles in regional languages.",
+        "🌍 Celebrating volunteers behind the world's encyclopedia."
+      ]
+    },
+    {
+      "id": "org_030",
+      "name": "विज्ञान प्रसार",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1290000,
+      "activity_score": 62,
+      "created_days_ago": 44,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_030.svg",
+      "posts": [
+        "🔭 इस सप्ताह आकाश में दुर्लभ खगोलीय घटना देखें।",
+        "🧬 विज्ञान फिल्म महोत्सव की प्रविष्टियां आमंत्रित।"
+      ]
+    },
+    {
+      "id": "org_031",
+      "name": "Rotary Club India",
+      "category": "organizations",
+      "is_verified": true,
+      "is_featured": false,
+      "follower_count": 1010000,
+      "activity_score": 60,
+      "created_days_ago": 19,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_031.svg",
+      "posts": [
+        "🩸 Mega blood-donation drive collects 8,000 units this weekend.",
+        "🌱 Tree-plantation goal of one million saplings achieved!",
+        "🤝 New community service grants announced for local clubs."
+      ]
+    },
+    {
+      "id": "org_032",
+      "name": "Coursera For Campus",
+      "category": "organizations",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 2300,
+      "activity_score": 41,
+      "created_days_ago": 4,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_032.svg",
+      "posts": [
+        "🎓 Pilot program brings industry certificates to 12 colleges.",
+        "📅 Sign-up window for partner institutions closes soon."
+      ]
+    },
+    {
+      "id": "org_033",
+      "name": "ग्राम विकास सेवा संस्था",
+      "category": "organizations",
+      "is_verified": false,
+      "is_featured": false,
+      "follower_count": 1450,
+      "activity_score": 34,
+      "created_days_ago": 2,
+      "profile_picture_url": "/seed-assets/channel-monograms/org_033.svg",
+      "posts": [
+        "🌾 गांवों में जैविक खेती प्रशिक्षण शिविर शुरू।",
+        "💧 स्वच्छ जल परियोजना के लिए स्वयंसेवक चाहिए।",
+        "📋 नई सदस्यता के लिए पंजीकरण खुला है।"
+      ]
+    }
+  ]
+}

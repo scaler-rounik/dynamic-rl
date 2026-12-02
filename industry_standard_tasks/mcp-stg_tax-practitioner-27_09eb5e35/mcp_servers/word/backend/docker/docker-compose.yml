@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      RL_ENV_API_PREFIX: "/api"
+      NEXT_PUBLIC_USER_ID: ${NEXT_PUBLIC_USER_ID:-1}
+    volumes:
+      - ../data:/app/data

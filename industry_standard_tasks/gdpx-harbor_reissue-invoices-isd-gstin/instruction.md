@@ -1,0 +1,1 @@
+NTT bounced the April and May invoices we sent this morning, their finance guy says they have to be on the ISD GSTIN and he's sent the certificate. Can you redo both on that GSTIN, cancel the old ones, and draft the reply to him? Everything's in /app/workspace/inbox. Put the invoice workbook and the reply in /app/workspace/deliverables. Need it today.

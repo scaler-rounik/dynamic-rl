@@ -1,0 +1,135 @@
+"""Aggregate API router."""
+
+from fastapi import APIRouter
+
+from app.api import (
+    accounts,
+    appointments,
+    audit_log,
+    bank_rules,
+    bank_transactions,
+    bookmarks,
+    business_tax,
+    categories,
+    clock,
+    company,
+    contractors,
+    credit_memos,
+    customer_notes,
+    customer_types,
+    customers,
+    dashboard,
+    dbchangelog,
+    employees,
+    estimates,
+    expense_transactions,
+    health,
+    invoice_column_labels,
+    invoices,
+    items,
+    late_fee_settings,
+    mileage,
+    payment_methods,
+    payment_terms,
+    preferences,
+    receive_payments,
+    reconciliation,
+    recurring_transactions,
+    refund_receipts,
+    reports,
+    reports_activity,
+    reports_aging,
+    reports_balance,
+    reports_cash_flow,
+    reports_lists,
+    reports_reconciliation,
+    reports_time,
+    routing_numbers,
+    sales_overview,
+    sales_receipts,
+    sales_transactions,
+    schema,
+    seed,
+    session,
+    sql,
+    state,
+    state_v2,
+    statements,
+    tasks,
+    tax_rates,
+    terms,
+    time_activities,
+    transactions,
+    uploads,
+    search,
+    vendor_notes,
+    vendors,
+    widget_feedback,
+)
+
+api_router = APIRouter()
+api_router.include_router(health.router)
+api_router.include_router(health.status_router)
+api_router.include_router(clock.router)
+api_router.include_router(session.router)
+api_router.include_router(state.router)
+api_router.include_router(state_v2.router)
+api_router.include_router(seed.router)
+api_router.include_router(dbchangelog.router)
+api_router.include_router(sql.router)
+api_router.include_router(schema.router)
+
+# QuickBooks domain routers
+api_router.include_router(company.router)
+api_router.include_router(bookmarks.router)
+api_router.include_router(preferences.router)
+api_router.include_router(accounts.router)
+api_router.include_router(customer_types.router)
+api_router.include_router(customers.router)
+api_router.include_router(vendors.router)
+api_router.include_router(categories.router)
+api_router.include_router(business_tax.router)
+api_router.include_router(items.router)
+api_router.include_router(mileage.router)
+api_router.include_router(payment_methods.router)
+api_router.include_router(payment_terms.router)
+api_router.include_router(routing_numbers.router)
+api_router.include_router(terms.router)
+api_router.include_router(transactions.router)
+api_router.include_router(employees.router)
+api_router.include_router(contractors.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(bank_rules.router)
+api_router.include_router(bank_transactions.router)
+api_router.include_router(reconciliation.router)
+api_router.include_router(recurring_transactions.router)
+api_router.include_router(sales_overview.router)
+api_router.include_router(tax_rates.router)
+api_router.include_router(sales_transactions.router)
+api_router.include_router(reports.router)
+api_router.include_router(reports_lists.router)
+api_router.include_router(reports_aging.router)
+api_router.include_router(reports_activity.router)
+api_router.include_router(reports_balance.router)
+api_router.include_router(reports_cash_flow.router)
+api_router.include_router(reports_reconciliation.router)
+api_router.include_router(reports_time.router)
+api_router.include_router(audit_log.router)
+api_router.include_router(late_fee_settings.router)
+api_router.include_router(invoice_column_labels.router)
+api_router.include_router(invoices.router)
+api_router.include_router(receive_payments.router)
+api_router.include_router(estimates.router)
+api_router.include_router(credit_memos.router)
+api_router.include_router(refund_receipts.router)
+api_router.include_router(sales_receipts.router)
+api_router.include_router(expense_transactions.router)
+api_router.include_router(time_activities.router)
+api_router.include_router(appointments.router)
+api_router.include_router(tasks.router)
+api_router.include_router(vendor_notes.router)
+api_router.include_router(customer_notes.router)
+api_router.include_router(widget_feedback.router)
+api_router.include_router(search.router)
+api_router.include_router(statements.router)
+api_router.include_router(uploads.router)

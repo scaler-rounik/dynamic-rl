@@ -1,0 +1,365 @@
+"""State export/import helpers for the environment database."""
+
+from __future__ import annotations
+
+import json
+import logging
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Set
+
+from fastapi import HTTPException
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from app.config import settings
+from typing import AsyncIterator
+
+logger = logging.getLogger(__name__)
+
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+
+DB_PATH = str(settings.database_path)
+DATABASE_URL = f"sqlite+aiosqlite:///{DB_PATH}"
+engine = create_async_engine(DATABASE_URL, echo=False, future=True)
+async_session_maker = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+STATE_SCHEMA_PATH = BACKEND_ROOT / "data" / "state_schema.json"
+try:
+    STATE_SCHEMA = json.loads(STATE_SCHEMA_PATH.read_text(encoding="utf-8"))
+except FileNotFoundError as exc:  # pragma: no cover - should exist after generate_state_schema
+    raise RuntimeError(
+        f"State schema file not found at {STATE_SCHEMA_PATH}. "
+        "Run scripts/generate_state_schema.py to create it."
+    ) from exc
+except json.JSONDecodeError as exc:  # pragma: no cover - guard corrupted file
+    raise RuntimeError(f"Unable to parse state schema JSON at {STATE_SCHEMA_PATH}") from exc
+
+if "state" not in STATE_SCHEMA:  # pragma: no cover
+    raise RuntimeError(
+        f"State schema at {STATE_SCHEMA_PATH} is missing the 'state' key."
+    )
+EXPECTED_TABLES: Dict[str, List[str]] = STATE_SCHEMA["state"]
+
+#: The audit log. Every other table carries _ai/_au/_ad triggers that write here, so a
+#: restore fills it with its own DELETEs and INSERTs while it runs. It is therefore
+#: cleared and repopulated LAST, after all trigger-generating work is done — see
+#: `restore_state`.
+AUDIT_TABLE = "dbchangelog"
+
+
+def _serialize_datetime(dt: Optional[datetime]) -> Optional[str]:
+    if dt is None:
+        return None
+    if isinstance(dt, str):
+        return dt
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.isoformat()
+
+
+def _serialize_value(value: Any) -> Any:
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, datetime):
+        return _serialize_datetime(value)
+    if isinstance(value, bytes):
+        return value.hex()
+    if hasattr(value, "isoformat"):
+        try:
+            return _serialize_datetime(value)
+        except Exception:  # pragma: no cover - best effort
+            pass
+    return str(value)
+
+
+async def _get_all_tables(db_session: AsyncSession) -> List[str]:
+    result = await db_session.execute(
+        text(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_prisma%' "
+            "ORDER BY name"
+        )
+    )
+    rows = result.mappings().all()
+    return [row["name"] for row in rows]
+
+
+async def _get_table_columns(db_session: AsyncSession, table_name: str) -> List[str]:
+    quoted_table_name = f'"{table_name}"'
+    result = await db_session.execute(text(f"PRAGMA table_info({quoted_table_name})"))
+    rows = result.mappings().all()
+    return [row["name"] for row in rows]
+
+
+async def _get_table_rows(db_session: AsyncSession, table_name: str) -> List[Dict[str, Any]]:
+    quoted_table_name = f'"{table_name}"'
+    result = await db_session.execute(text(f"SELECT * FROM {quoted_table_name}"))
+    rows = result.mappings().all()
+    serialized_rows: List[Dict[str, Any]] = []
+    for row in rows:
+        row_dict = dict(row)
+        for key, value in row_dict.items():
+            row_dict[key] = _serialize_value(value)
+        serialized_rows.append(row_dict)
+    return serialized_rows
+
+
+def _validate_state_payload(state: Dict[str, Any]) -> None:
+    expected_table_names: Set[str] = set(EXPECTED_TABLES.keys())
+    received_table_names: Set[str] = set(state.keys())
+    missing_tables = expected_table_names - received_table_names
+    extra_tables = received_table_names - expected_table_names
+    if missing_tables or extra_tables:
+        detail_parts = []
+        if missing_tables:
+            detail_parts.append(f"missing tables: {sorted(missing_tables)}")
+        if extra_tables:
+            detail_parts.append(f"unexpected tables: {sorted(extra_tables)}")
+        raise HTTPException(status_code=400, detail="Invalid state payload; " + ", ".join(detail_parts))
+
+    for table_name, rows in state.items():
+        if not isinstance(rows, list):
+            raise HTTPException(
+                status_code=400,
+                detail=f"Table '{table_name}' must be an array of row objects",
+            )
+        expected_columns = set(EXPECTED_TABLES[table_name])
+        for idx, row in enumerate(rows):
+            if not isinstance(row, dict):
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Row {idx} in table '{table_name}' must be an object",
+                )
+            extra_columns = set(row.keys()) - expected_columns
+            if extra_columns:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Row {idx} in table '{table_name}' contains unexpected columns: "
+                        f"{sorted(extra_columns)}"
+                    ),
+                )
+
+
+async def _clear_table(db_session: AsyncSession, table_name: str) -> None:
+    quoted_table_name = f'"{table_name}"'
+    await db_session.execute(text(f"DELETE FROM {quoted_table_name}"))
+
+
+async def _insert_table_rows(
+    db_session: AsyncSession,
+    table_name: str,
+    columns: List[str],
+    rows: List[Dict[str, Any]],
+    batch_size: int = 50_000,
+) -> None:
+    if not rows or not columns:
+        return
+    quoted_table_name = f'"{table_name}"'
+    quoted_columns = [f'"{col}"' for col in columns]
+    placeholders = ", ".join([f":{col}" for col in columns])
+    columns_str = ", ".join(quoted_columns)
+    insert_sql = f"INSERT INTO {quoted_table_name} ({columns_str}) VALUES ({placeholders})"
+
+    total_rows = len(rows)
+    for i in range(0, total_rows, batch_size):
+        batch = rows[i : i + batch_size]
+        batch_params = [{col: row.get(col) for col in columns} for row in batch]
+        await db_session.execute(text(insert_sql), batch_params)
+        if total_rows > 100_000 and i + batch_size < total_rows:
+            logger.info("Inserted %s/%s rows into %s...", i + len(batch), total_rows, table_name)
+
+
+async def get_database_schema(db_session: AsyncSession) -> List[Dict[str, Any]]:
+    """Return column metadata for every table in the database."""
+
+    schema: List[Dict[str, Any]] = []
+    tables = await _get_all_tables(db_session)
+
+    for table_name in tables:
+        quoted_table_name = f'"{table_name}"'
+        result = await db_session.execute(text(f"PRAGMA table_info({quoted_table_name})"))
+        rows = result.mappings().all()
+
+        columns = []
+        for row in rows:
+            columns.append(
+                {
+                    "name": row["name"],
+                    "type": row["type"],
+                    "nullable": row["notnull"] == 0,
+                    "defaultValue": row["dflt_value"],
+                    "isPrimaryKey": row["pk"] == 1,
+                }
+            )
+
+        schema.append({"name": table_name, "columns": columns})
+
+    return schema
+
+
+async def export_state() -> Dict[str, Any]:
+    """Return the entire database state, grouped by table."""
+
+    t0 = time.monotonic()
+    async with async_session_maker() as db_session:
+        logger.info("Fetching database schema for state export...")
+        schema = await get_database_schema(db_session)
+        tables = await _get_all_tables(db_session)
+        state: Dict[str, List[Dict[str, Any]]] = {}
+        for table_name in tables:
+            try:
+                state[table_name] = await _get_table_rows(db_session, table_name)
+            except Exception as exc:  # pragma: no cover - best effort logging
+                logger.warning("Failed to read table '%s': %s", table_name, exc)
+                state[table_name] = []
+        elapsed = time.monotonic() - t0
+        logger.info("Exported %s tables with schema in %.3f seconds", len(tables), elapsed)
+        return {"schema": schema, "state": state}
+
+
+# One chunk on the wire. Small enough that the first byte leaves at once and a
+# client sees progress; large enough that a million-row table is not a million
+# ASGI sends. Buffering 50 MB before the first flush — as one earlier variant
+# did — makes a "streamed" response behave exactly like a buffered one.
+STREAM_CHUNK_BYTES = 1024 * 1024
+# Rows fetched from SQLite per cursor step. Bounds memory by rows, not by table.
+STREAM_YIELD_PER = 500
+
+
+def _dumps(value: Any) -> bytes:
+    """Encode exactly as Starlette's JSONResponse does, so the streamed body is
+    the same bytes the buffered endpoint sent — not merely an equal document."""
+    return json.dumps(
+        value, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+    ).encode("utf-8")
+
+
+async def stream_state_bytes(chunk_size: int = STREAM_CHUNK_BYTES) -> AsyncIterator[bytes]:
+    """Yield the complete state export as one JSON document, incrementally.
+
+    The wire format is byte-for-byte the shape of ``export_state()``::
+
+        {"schema": [...], "state": {table: [rows]}}
+
+    so a client that calls ``.json()`` sees no difference, and one that reads
+    the body as it arrives never holds the whole database. Memory is bounded by
+    ``STREAM_YIELD_PER`` rows, one encoded row and one chunk — not by the DB.
+
+    Two properties matter more than speed:
+
+    - **One snapshot.** SQLite's legacy transaction mode does not BEGIN for a
+      SELECT, so without the explicit BEGIN each table would be read at a
+      different moment and a concurrent write could mix versions.
+    - **A read failure aborts the stream.** ``export_state()`` substitutes ``[]``
+      for a table it cannot read; here that would produce a complete-looking
+      document that silently lacks a table. A truncated body fails to parse,
+      which is the honest outcome — the client discards it and retries.
+    """
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be positive")
+    started = time.monotonic()
+    total_rows = 0
+    async with async_session_maker() as db_session:
+        await db_session.execute(text("BEGIN"))
+        schema = await get_database_schema(db_session)
+        yield b'{"schema":' + _dumps(schema) + b',"state":{'
+        for index, table in enumerate(schema):
+            table_name = table["name"]
+            yield (b"," if index else b"") + _dumps(table_name) + b":["
+            quoted_table = '"' + table_name.replace('"', '""') + '"'
+            result = await db_session.stream(
+                text(f"SELECT * FROM {quoted_table}"),
+                execution_options={"yield_per": STREAM_YIELD_PER},
+            )
+            buffer = bytearray()
+            first_row = True
+            try:
+                async for row in result.mappings():
+                    values = {key: _serialize_value(value) for key, value in row.items()}
+                    buffer += (b"" if first_row else b",") + _dumps(values)
+                    first_row = False
+                    total_rows += 1
+                    if len(buffer) >= chunk_size:
+                        yield bytes(buffer)
+                        buffer.clear()
+            finally:
+                await result.close()
+            buffer += b"]"
+            yield bytes(buffer)
+        yield b"}}"
+    logger.info("Streamed %s rows in %.3f seconds", total_rows, time.monotonic() - started)
+
+
+async def get_schema_impl() -> Dict[str, Any]:
+    """Return only the complete database schema."""
+    async with async_session_maker() as db_session:
+        schema = await get_database_schema(db_session)
+        return {"schema": schema}
+
+
+async def restore_state(payload_state: Dict[str, Any]) -> Dict[str, Any]:
+    """Restore the database to match the provided state payload."""
+
+    _validate_state_payload(payload_state)
+
+    async with async_session_maker() as db_session:
+        try:
+            await db_session.execute(text("PRAGMA foreign_keys = OFF"))
+            existing_tables = await _get_all_tables(db_session)
+            for table_name in existing_tables:
+                if table_name == AUDIT_TABLE:
+                    continue
+                try:
+                    await _clear_table(db_session, table_name)
+                except Exception as exc:
+                    logger.warning("Failed to clear table '%s': %s", table_name, exc)
+
+            inserted_counts: Dict[str, int] = {}
+            for table_name, rows in payload_state.items():
+                if table_name == AUDIT_TABLE:
+                    continue
+                columns = await _get_table_columns(db_session, table_name)
+                if not columns:
+                    logger.warning("Table '%s' not found or has no columns; skipping", table_name)
+                    inserted_counts[table_name] = 0
+                    continue
+                await _insert_table_rows(db_session, table_name, columns, rows)
+                inserted_counts[table_name] = len(rows)
+
+            # The audit table last: the clears and inserts above fired every table's
+            # _ai/_au/_ad triggers, each of which appended a row here with a fresh
+            # autoincrement id. Restoring the payload's own rows before that settled
+            # collided on `dbchangelog.id` and failed the whole restore with a 500 —
+            # so a snapshot taken after any write could never be restored. Wiping the
+            # trigger output first leaves exactly the rows the caller sent.
+            if AUDIT_TABLE in payload_state:
+                await _clear_table(db_session, AUDIT_TABLE)
+                audit_columns = await _get_table_columns(db_session, AUDIT_TABLE)
+                audit_rows = payload_state[AUDIT_TABLE]
+                if audit_columns:
+                    await _insert_table_rows(db_session, AUDIT_TABLE, audit_columns, audit_rows)
+                    inserted_counts[AUDIT_TABLE] = len(audit_rows)
+                else:
+                    logger.warning("Table '%s' not found or has no columns; skipping", AUDIT_TABLE)
+                    inserted_counts[AUDIT_TABLE] = 0
+
+            await db_session.execute(text("PRAGMA foreign_keys = ON"))
+            await db_session.commit()
+        except HTTPException:
+            raise
+        except Exception as exc:
+            await db_session.rollback()
+            try:
+                await db_session.execute(text("PRAGMA foreign_keys = ON"))
+            except Exception:  # pragma: no cover
+                pass
+            raise HTTPException(status_code=500, detail=f"Failed to restore state: {exc}") from exc
+
+    return {
+        "message": "State restored successfully",
+        "tables_restored": len(inserted_counts),
+        "row_counts": inserted_counts,
+    }

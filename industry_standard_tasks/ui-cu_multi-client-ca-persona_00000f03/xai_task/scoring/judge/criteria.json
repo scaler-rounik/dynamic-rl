@@ -1,0 +1,57 @@
+[
+ {
+  "name": "target_pdf_starred",
+  "weight": 1.0,
+  "description": "The Adobe Acrobat recent item with id 8ad72f9b-825a-57f3-b4dd-711e65f9282f is starred."
+ },
+ {
+  "name": "ca16_row13_tax_relief_status",
+  "weight": 1.0,
+  "description": "CA16 states that Fixed Asset Register row 13 has already been relieved for tax. Equally correct: A collective statement covering rows 13–14 passes; relieved, deducted, expensed, or already included in filed tax depreciation are equivalent."
+ },
+ {
+  "name": "ca16_row14_tax_relief_status",
+  "weight": 1.0,
+  "description": "CA16 states that Fixed Asset Register row 14 has already been relieved for tax. Equally correct: A collective statement covering rows 13–14 passes; relieved, deducted, expensed, or already included in filed tax depreciation are equivalent."
+ },
+ {
+  "name": "ca16_identifies_section_179",
+  "weight": 1.0,
+  "description": "CA16 identifies Section 179 as the governing 2025 tax treatment for rows 13 and 14. Equally correct: Section 179, IRC Section 179, §179, and equivalent references to Section 179 expensing pass."
+ },
+ {
+  "name": "cb16_tax_depreciation_total",
+  "weight": 1.0,
+  "description": "The formula in CB16 evaluates to 13,105 for 2025 tax depreciation. Equally correct: Equivalent currency or whole-dollar display formatting of the numeric value 13105 passes."
+ },
+ {
+  "name": "cb16_rounds_combined_total",
+  "weight": 1.0,
+  "description": "The CB16 formula rounds the combined unrounded 2025 Computer additions to the nearest whole dollar. Equally correct: Any mathematically equivalent formula that rounds the aggregate total passes."
+ },
+ {
+  "name": "cb16_includes_row11_addition_once",
+  "weight": 1.0,
+  "description": "The row 11 Computer addition of 966.60 contributes once on net to the CB16 calculation. Equally correct: Direct cell or range references, date-driven selection, named ranges, or explicit source amounts pass if this addition contributes once on net."
+ },
+ {
+  "name": "cb16_includes_row12_addition_once",
+  "weight": 1.0,
+  "description": "The row 12 Computer addition of 2,922.48 contributes once on net to the CB16 calculation. Equally correct: Direct cell or range references, date-driven selection, named ranges, or explicit source amounts pass if this addition contributes once on net."
+ },
+ {
+  "name": "cb16_includes_row13_addition_once",
+  "weight": 1.0,
+  "description": "The row 13 Computer basis of 1,461.24 from invoice 16575 through JE-0007 contributes once on net to the CB16 calculation. Equally correct: Any equivalent source reference passes if this basis contributes once on net."
+ },
+ {
+  "name": "cb16_includes_row14_addition_once",
+  "weight": 1.0,
+  "description": "The row 14 Computer basis of 7,754.40 from invoice 16575 through JE-0008 contributes once on net to the CB16 calculation. Equally correct: Any equivalent source reference passes if this basis contributes once on net."
+ },
+ {
+  "name": "cb16_contains_formula",
+  "weight": 1.0,
+  "description": "CB16 stores a formula. Equally correct: Any supported Excel formula construction satisfying the calculation requirements passes."
+ }
+]

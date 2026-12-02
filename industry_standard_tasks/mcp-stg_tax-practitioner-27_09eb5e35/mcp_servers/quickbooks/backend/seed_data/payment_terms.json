@@ -1,0 +1,18 @@
+{
+  "terms": [
+    {"name": "Due on receipt"},
+    {"name": "Net 10"},
+    {"name": "Net 15"},
+    {"name": "Net 30"},
+    {"name": "Net 60"}
+  ],
+  "paymentMethods": [
+    {"name": "American Express", "is_credit_card": true},
+    {"name": "Cash", "is_credit_card": false},
+    {"name": "Check", "is_credit_card": false},
+    {"name": "Diners Club", "is_credit_card": true},
+    {"name": "Discover", "is_credit_card": true},
+    {"name": "MasterCard", "is_credit_card": true},
+    {"name": "Visa", "is_credit_card": true}
+  ]
+}

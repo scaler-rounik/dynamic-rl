@@ -1,0 +1,104 @@
+#----------------------------------------------------
+# OS Files
+#----------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+# Linux
+.*.swp
+#----------------------------------------------------
+# Node / JavaScript
+#----------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnp*
+.pnp.js
+# Build output
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+coverage/
+#----------------------------------------------------
+# Environment & Local Credentials
+#----------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+#----------------------------------------------------
+# Logs & Cache
+#----------------------------------------------------
+logs/
+*.log
+.pids
+*.pid
+*.seed
+*.pid.lock
+# Caches
+.cache/
+.next/
+tmp/
+temp/
+#----------------------------------------------------
+# Editors / IDEs
+#----------------------------------------------------
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+# JetBrains (WebStorm/PyCharm/etc.)
+.idea/
+#----------------------------------------------------
+# Testing
+#----------------------------------------------------
+coverage/
+*.lcov
+tests/fixtures/
+#----------------------------------------------------
+# Misc Packages
+#----------------------------------------------------
+# Rust / WASM
+target/
+wasm-pack.log
+# Python (if present)
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+#----------------------------------------------------
+# Git Temporary
+#----------------------------------------------------
+.gitignore_global
+gitHistory/
+*.orig
+#----------------------------------------------------
+# Database & Generated Files
+#----------------------------------------------------
+seed_data/
+
+tsconfig.tsbuildinfo
+#----------------------------------------------------
+# Scripts (local utilities)
+#----------------------------------------------------
+scripts/
+#----------------------------------------------------
+# ODT test files
+#----------------------------------------------------
+odt/

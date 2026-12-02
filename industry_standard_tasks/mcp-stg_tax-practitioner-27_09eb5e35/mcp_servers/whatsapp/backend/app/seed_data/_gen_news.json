@@ -1,0 +1,449 @@
+[
+  {
+    "id": "news_001",
+    "name": "Bharat Samachar Live",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 84500000,
+    "activity_score": 92,
+    "created_days_ago": 96,
+    "posts": [
+      "📰 Breaking: Parliament clears the long-awaited reform bill after late-night debate.",
+      "🗳️ Live coverage from the capital — minute-by-minute updates all evening.",
+      "🔔 Top 5 stories of the day are dropping in 10 minutes. Stay tuned."
+    ]
+  },
+  {
+    "id": "news_002",
+    "name": "देश की सुर्खियां",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 41200000,
+    "activity_score": 88,
+    "created_days_ago": 74,
+    "posts": [
+      "📰 बड़ी खबर: नई नीति को मंत्रिमंडल की मंजूरी, पूरी जानकारी अगले अपडेट में।",
+      "📲 आज की 10 अहम खबरें एक साथ — पढ़ें और शेयर करें।"
+    ]
+  },
+  {
+    "id": "news_003",
+    "name": "Daily Current Affairs Digest",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 6800000,
+    "activity_score": 81,
+    "created_days_ago": 33,
+    "posts": [
+      "📚 Today's current affairs in 60 seconds — perfect for your morning revision.",
+      "📝 Weekly quiz drops tonight at 8 PM. Test what you learned this week.",
+      "🌍 International + national roundup attached. Don't skip the economy section."
+    ]
+  },
+  {
+    "id": "news_004",
+    "name": "Sarkari Job Alerts",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 9200000,
+    "activity_score": 90,
+    "created_days_ago": 58,
+    "posts": [
+      "🧑‍💼 New recruitment notification out — 12,000+ vacancies announced today.",
+      "⏰ Application window closes in 5 days. Check eligibility before you apply.",
+      "📋 Admit cards released for last month's exam. Direct steps in next post."
+    ]
+  },
+  {
+    "id": "news_005",
+    "name": "Tech Pulse Today",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3400000,
+    "activity_score": 77,
+    "created_days_ago": 21,
+    "posts": [
+      "💻 A major smartphone maker just teased its next flagship — specs leaked early.",
+      "🤖 New AI model claims faster on-device performance. We break down what's real.",
+      "🔋 Quick tip: this setting could add an hour to your daily battery life."
+    ]
+  },
+  {
+    "id": "news_006",
+    "name": "Market Watch India",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5100000,
+    "activity_score": 84,
+    "created_days_ago": 47,
+    "posts": [
+      "📈 Markets opened higher today — banking and IT leading the early gains.",
+      "💰 Rupee steadies against the dollar. Full closing summary at 4 PM.",
+      "📊 Earnings season heats up — three big results expected this week."
+    ]
+  },
+  {
+    "id": "news_007",
+    "name": "मौसम अपडेट भारत",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2900000,
+    "activity_score": 72,
+    "created_days_ago": 12,
+    "posts": [
+      "🌧️ अगले 48 घंटों में कई राज्यों में भारी बारिश की चेतावनी जारी।",
+      "🌡️ उत्तर भारत में तापमान गिरेगा — सुबह घना कोहरा रहने की संभावना।"
+    ]
+  },
+  {
+    "id": "news_008",
+    "name": "FactCheck First",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1700000,
+    "activity_score": 69,
+    "created_days_ago": 28,
+    "posts": [
+      "🔍 That viral clip is misleading — here's what actually happened, with sources.",
+      "✅ Verified vs Fake: we sorted today's trending claims so you don't have to.",
+      "⚠️ Before you forward it, read this. Misinformation spreads fast."
+    ]
+  },
+  {
+    "id": "news_009",
+    "name": "Regional News Karnataka",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1300000,
+    "activity_score": 66,
+    "created_days_ago": 41,
+    "posts": [
+      "📰 State assembly session begins today — key bills on this week's agenda.",
+      "🚦 Major road project gets the green light. Commute impact explained inside."
+    ]
+  },
+  {
+    "id": "news_010",
+    "name": "आज का अखबार",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 7600000,
+    "activity_score": 79,
+    "created_days_ago": 63,
+    "posts": [
+      "🗞️ आज की प्रमुख खबरें — एक जगह, संक्षेप में, बिना शोर के।",
+      "📌 संपादकीय: जानिए आज के सबसे चर्चित मुद्दे पर विशेषज्ञों की राय।",
+      "🔔 शाम का बुलेटिन 6 बजे — चूकें नहीं।"
+    ]
+  },
+  {
+    "id": "news_011",
+    "name": "Exam Prep Wire",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4200000,
+    "activity_score": 85,
+    "created_days_ago": 36,
+    "posts": [
+      "📖 Daily one-liner GK booster — 20 facts to lock in before your next test.",
+      "🧠 Mock test series starts Monday. Free for the first 5,000 followers.",
+      "📅 Important dates calendar updated for this cycle. Save it now."
+    ]
+  },
+  {
+    "id": "news_012",
+    "name": "Global Affairs Brief",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2200000,
+    "activity_score": 70,
+    "created_days_ago": 52,
+    "posts": [
+      "🌐 Diplomatic talks resume between key nations — what's at stake, simply explained.",
+      "🛢️ Energy prices wobble amid supply concerns. Quick context in the thread."
+    ]
+  },
+  {
+    "id": "news_013",
+    "name": "Tamil Seithigal Now",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1900000,
+    "activity_score": 74,
+    "created_days_ago": 19,
+    "posts": [
+      "📰 Top regional headlines of the morning, curated and verified for you.",
+      "🌧️ Weather alert for coastal districts — stay safe and stay informed.",
+      "🎓 Education board announces revised exam schedule. Details inside."
+    ]
+  },
+  {
+    "id": "news_014",
+    "name": "Crypto & Finance Daily",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1450000,
+    "activity_score": 68,
+    "created_days_ago": 24,
+    "posts": [
+      "📉 Volatile session across digital assets — here's the no-hype breakdown.",
+      "💡 Beginner explainer: what a rate decision actually means for your savings."
+    ]
+  },
+  {
+    "id": "news_015",
+    "name": "नौकरी समाचार",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 5400000,
+    "activity_score": 87,
+    "created_days_ago": 44,
+    "posts": [
+      "🧑‍💼 आज की नई भर्ती सूचनाएं — योग्यता और अंतिम तिथि एक नजर में।",
+      "⏳ आवेदन की आखिरी तारीख नजदीक — आज ही फॉर्म भरें।",
+      "📄 परिणाम जारी: अपना रोल नंबर अगली पोस्ट में चेक करें।"
+    ]
+  },
+  {
+    "id": "news_016",
+    "name": "City Buzz Mumbai",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 980000,
+    "activity_score": 63,
+    "created_days_ago": 9,
+    "posts": [
+      "🚇 Metro line extension opens this weekend — new stations and timings listed.",
+      "🌆 Civic body announces monsoon readiness plan. What it means for your area."
+    ]
+  },
+  {
+    "id": "news_017",
+    "name": "World Headlines 24x7",
+    "is_verified": true,
+    "is_featured": true,
+    "follower_count": 112000000,
+    "activity_score": 95,
+    "created_days_ago": 110,
+    "posts": [
+      "📰 Breaking: leaders reach a last-minute agreement after marathon negotiations.",
+      "🔴 Live: developing situation overseas — we'll update this thread as it unfolds.",
+      "🌍 Your evening world wrap: 7 stories shaping tomorrow's headlines."
+    ]
+  },
+  {
+    "id": "news_018",
+    "name": "Science & Space News",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2600000,
+    "activity_score": 71,
+    "created_days_ago": 38,
+    "posts": [
+      "🚀 A new launch window opens this week — mission goals explained for everyone.",
+      "🔬 Researchers report a promising breakthrough. We separate signal from hype.",
+      "🌌 Skywatch alert: a rare celestial event is visible this weekend."
+    ]
+  },
+  {
+    "id": "news_019",
+    "name": "बिजनेस की बात",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3100000,
+    "activity_score": 76,
+    "created_days_ago": 55,
+    "posts": [
+      "📈 बाजार की चाल: आज किन सेक्टरों में रही तेजी, जानिए सरल भाषा में।",
+      "💼 स्टार्टअप जगत की बड़ी डील की चर्चा — पूरी जानकारी अगले अपडेट में।"
+    ]
+  },
+  {
+    "id": "news_020",
+    "name": "Health Brief Daily",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1100000,
+    "activity_score": 64,
+    "created_days_ago": 17,
+    "posts": [
+      "🩺 Seasonal flu cases rising — simple precautions doctors actually recommend.",
+      "🥗 Myth vs fact: we checked the latest viral diet claim. Verdict inside."
+    ]
+  },
+  {
+    "id": "news_021",
+    "name": "Sports Newsroom",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 4700000,
+    "activity_score": 83,
+    "created_days_ago": 49,
+    "posts": [
+      "🏏 Match day! Toss update, playing lineup, and conditions — all in one post.",
+      "⚽ Transfer buzz heats up as the window opens. Confirmed moves only, no rumors.",
+      "🏆 Tonight's results and standings table dropping after the final whistle."
+    ]
+  },
+  {
+    "id": "news_022",
+    "name": "खेती किसानी खबर",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2100000,
+    "activity_score": 67,
+    "created_days_ago": 31,
+    "posts": [
+      "🌾 आज की मंडी भाव सूची — अपने जिले के दाम एक नजर में देखें।",
+      "🌦️ मौसम के मुताबिक इस सप्ताह बुवाई और सिंचाई की सलाह।"
+    ]
+  },
+  {
+    "id": "news_023",
+    "name": "Morning Brief Express",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 8800000,
+    "activity_score": 86,
+    "created_days_ago": 67,
+    "posts": [
+      "☕ Your 7 AM brief: 6 things to know before you start the day.",
+      "📩 We read the long reports so you don't have to. Highlights attached.",
+      "🔔 Set a reminder — fresh digest lands every weekday morning."
+    ]
+  },
+  {
+    "id": "news_024",
+    "name": "Bengal Khobor",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1600000,
+    "activity_score": 65,
+    "created_days_ago": 26,
+    "posts": [
+      "📰 Regional headlines of the hour — verified, concise, and ad-free.",
+      "🚆 Local transport update for commuters. Plan your route before you leave."
+    ]
+  },
+  {
+    "id": "news_025",
+    "name": "Defence & Strategy Watch",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1250000,
+    "activity_score": 62,
+    "created_days_ago": 59,
+    "posts": [
+      "🛡️ A new indigenous platform enters trials — capabilities explained simply.",
+      "🌐 Strategic roundup: this week's developments across the region in brief."
+    ]
+  },
+  {
+    "id": "news_026",
+    "name": "Startup & Business Wire",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1850000,
+    "activity_score": 73,
+    "created_days_ago": 22,
+    "posts": [
+      "🚀 Funding alert: an early-stage firm just closed a notable round. Details inside.",
+      "💡 Founder lesson of the day — the one mistake most first-timers make.",
+      "📊 Sector snapshot: where the smart money is moving this quarter."
+    ]
+  },
+  {
+    "id": "news_027",
+    "name": "हिंदी न्यूज़ बुलेटिन",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 12500000,
+    "activity_score": 89,
+    "created_days_ago": 81,
+    "posts": [
+      "📰 ताजा खबर: अहम फैसले की घोषणा, पूरी रिपोर्ट थोड़ी देर में।",
+      "🔴 लाइव: आज की बड़ी घटनाओं का सीधा अपडेट यहीं मिलेगा।",
+      "🌙 रात का बुलेटिन: दिनभर की 8 बड़ी खबरें एक साथ।"
+    ]
+  },
+  {
+    "id": "news_028",
+    "name": "EduCareer Updates",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 320000,
+    "activity_score": 58,
+    "created_days_ago": 6,
+    "posts": [
+      "🎓 Scholarship application portals are now open — deadlines listed by category.",
+      "📝 Counseling schedule released. Bookmark the dates so you don't miss a round."
+    ]
+  },
+  {
+    "id": "news_029",
+    "name": "Local Voice Hyderabad",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 47000,
+    "activity_score": 41,
+    "created_days_ago": 3,
+    "posts": [
+      "📍 Neighborhood update: road work begins on the main stretch from tomorrow.",
+      "🛒 Weekend market timings changed this week — full list in the next post."
+    ]
+  },
+  {
+    "id": "news_030",
+    "name": "Weather Alert Network",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 3700000,
+    "activity_score": 80,
+    "created_days_ago": 71,
+    "posts": [
+      "⛈️ Severe weather warning issued for multiple districts over the next 24 hours.",
+      "🌡️ Heatwave conditions likely to ease by the weekend. Stay hydrated meanwhile.",
+      "🌀 Tracking a developing system offshore — updates every few hours."
+    ]
+  },
+  {
+    "id": "news_031",
+    "name": "Punjab di Khabar",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 1400000,
+    "activity_score": 66,
+    "created_days_ago": 34,
+    "posts": [
+      "📰 State headlines you need this morning — short, clear, and verified.",
+      "🌾 Crop and mandi update for the region. Today's rates in the next post."
+    ]
+  },
+  {
+    "id": "news_032",
+    "name": "Political Pulse",
+    "is_verified": true,
+    "is_featured": false,
+    "follower_count": 2750000,
+    "activity_score": 78,
+    "created_days_ago": 5,
+    "posts": [
+      "🗳️ Big announcement expected today — we'll bring you the reaction live.",
+      "📊 New survey numbers are out. Here's the context the headlines miss.",
+      "🔔 Evening analysis: what today's developments mean going forward."
+    ]
+  },
+  {
+    "id": "news_033",
+    "name": "Northeast Now Bulletin",
+    "is_verified": false,
+    "is_featured": false,
+    "follower_count": 89000,
+    "activity_score": 52,
+    "created_days_ago": 2,
+    "posts": [
+      "📰 Morning roundup from across the region — stories that rarely make the front page.",
+      "🌧️ Travel advisory issued after heavy rain. Check road status before you set out."
+    ]
+  }
+]

@@ -3,11 +3,15 @@
 .venv/
 .sandboxes/
 .baselines/
-runs/
+/runs/
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
-tasks/
-uploads/
-state/
+/tasks/
+/uploads/
+/state/
+.DS_Store
+
+# Recorded rollouts of the example tasks (about 620 MB of JSON): kept on disk, not in git
+industry_standard_tasks/*/runs/

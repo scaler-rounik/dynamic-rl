@@ -1,0 +1,67 @@
+{
+  "phase": "populate",
+  "elapsed_seconds": 24.489443234007922,
+  "results": [
+    {
+      "server": "acrobat",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 24.019614781995188
+    },
+    {
+      "server": "excel",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.20306358100788202
+    },
+    {
+      "server": "filesystem",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.05330981301085558
+    },
+    {
+      "server": "outlook",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.20164442699751817
+    },
+    {
+      "server": "quickbooks",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.2003895259986166
+    },
+    {
+      "server": "taxjar",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.2022038509894628
+    },
+    {
+      "server": "tp27_evidence",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.050133454002207145
+    },
+    {
+      "server": "whatsapp",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.19985921800252981
+    },
+    {
+      "server": "word",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.19626195599266794
+    },
+    {
+      "server": "zoom",
+      "phase": "populate",
+      "exit_code": 0,
+      "seconds": 0.19511827199312393
+    }
+  ],
+  "passed": true
+}
