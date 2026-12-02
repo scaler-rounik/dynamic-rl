@@ -442,7 +442,14 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {plain} ORDER BY {order} LIMIT 100")
     if not recent:
         raise NoOp("no row to model a new one on")
-    sib = rng.choice(recent)
+    twins = _time_twins(ctx, table, created)
+    # Model on a plain row: one that carries none of the table's rarely filled extras (a poll, an image, a quote,
+    # a pin, an edit), so a new message never repeats one message's poll or picture.
+    keep = {cont["column"] for cont in conts} | set((proc.get("text") or {}).get("columns") or []) | twins
+    keep |= {c for c in (actor.get("column"), created) if c}
+    extras = _extras(ctx, table) - keep
+    plain_rows = [r for r in recent if not any(_filled(r.get(c)) for c in extras)] if extras else recent
+    sib = rng.choice(plain_rows or recent)
     row = {k: v for k, v in sib.items() if k != "__rowid"}
     sib_created = parse_time(sib.get(created)) if created else None
     pk = ctx.c.primary_key(table)
@@ -455,7 +462,6 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         free = [c for c in group if c not in fk_cols and c not in pk and sib.get(c) is not None]
         if free:
             row[free[-1]] = ctx.new_unique(table, free[-1], sib.get(free[-1]), ctx.rng(f"id:{table}"))
-    twins = _time_twins(ctx, table, created)
     for c in ctx.c.columns(table):
         v = sib.get(c.name)
         if c.name in pk or v is None:
@@ -956,6 +962,34 @@ def _time_twins(ctx: Context, table: str, created: str | None) -> set[str]:
                 out.add(c.name)
     _TWINS[key] = out
     return out
+
+
+_EXTRAS: dict[tuple[int, str], set[str]] = {}
+_EMPTY = "('', 0, '0', '[]', '{}', 'null', 'false')"
+
+
+def _filled(v: Any) -> bool:
+    return v not in (None, "", 0, "0", "[]", "{}", "null", "false", False)
+
+
+def _extras(ctx: Context, table: str) -> set[str]:
+    """Columns that are filled in only a few rows (at most 1 in 5 of 20 or more): a poll, an image, a quoted
+    message, a pin, an edit, a system notice. They belong to that one row, so a copy must not carry them over.
+    Threads stay: a reply in a thread may model a new reply in that thread."""
+    key = (id(ctx.c), table)
+    if key not in _EXTRAS:
+        cols = [c.name for c in ctx.c.columns(table)
+                if not c.pk and c.type not in ("BLOB", "BYTEA") and not re.search(r"parent|thread|root", c.name, re.I)]
+        out: set[str] = set()
+        if cols:
+            sums = ", ".join(f"SUM({ident(c)} IS NOT NULL AND {ident(c)} NOT IN {_EMPTY}) AS {ident('f_' + c)}"
+                             for c in cols)
+            row = ctx.c.query(f"SELECT COUNT(*) AS n, {sums} FROM {ident(table)}")[0]
+            n = row["n"] or 0
+            if n >= 20:
+                out = {c for c in cols if 0 < (row[f"f_{c}"] or 0) <= 0.2 * n}
+        _EXTRAS[key] = out
+    return _EXTRAS[key]
 
 
 def _reply_template(ctx: Context, table: str, author: str, container: str, message: dict[str, Any], person: Any,

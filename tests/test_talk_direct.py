@@ -176,3 +176,26 @@ def test_llm_writes_the_next_message_of_the_conversation_and_only_prose(direct):
     assert eng.ctx.text.write({"source": "seed_reuse"}, "dm_messages", "type", {}, random.Random(1),
                               avoid="incoming")[1] == "seed_reuse"
     assert len(fake.calls) == 1
+
+
+def test_arrival_models_on_a_plain_message_never_repeating_a_poll(direct):
+    from world_driver.processes import _extras, arrival
+
+    eng, client, world = direct
+    poll = '{"question": "Where?", "options": ["A", "B"], "votes": [], "terminated_at": null}'
+    rows = []
+    for i in range(40):  # one message in 8 is a poll: rare, as in a real chat
+        p, body = (f"'{poll}'", "NULL") if i % 8 == 0 else ("NULL", f"'msg {i}'")
+        t = 1784900000000 + i * 1000
+        rows.append(f"('A{i}', 'G1', {2 + i % 2}, 'incoming', {body}, {t}, {t}, {t}, NULL, {p})")
+    client.execute(f"INSERT INTO dm_messages VALUES {', '.join(rows)}")
+    assert "poll" in _extras(eng.ctx, "dm_messages")
+    proc = {"name": "arrival:dm_messages", "kind": "arrival", "table": "dm_messages",
+            "text": {"source": "seed_reuse", "columns": ["body"]},
+            "params": {"created": "sent_at", "containers": PROC["params"]["containers"]},
+            "actor": {"table": "users", "column": "author_id", "others": True}}
+    for n in range(30):
+        w = Writer(client, f"world:arrival-{n}")
+        row = arrival(proc, eng.ctx, w, START, Outcome(), lambda _k: 2)
+        w.finish()
+        assert client.scalar(f"SELECT poll FROM dm_messages WHERE id = '{row['id']}'") is None
