@@ -878,7 +878,12 @@
         </dl>
         <div class="card-head section-gap"><h3 style="margin:0">Processes: ${on.length} on, ${off.length} off</h3><span class="grow"></span>
           ${off.length ? html`<label class="check small"><input type="checkbox" data-change="show-off" ${ui.showOff ? 'checked' : ''}> Show the ${off.length} processes that are off</label>` : ''}</div>
-        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl(['Process', 'Kind', 'State', 'Why'], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, p.enabled ? chip('on', 'ok') : chip('off', 'muted'), html`<span class="muted">${p.reason || ''}</span>`]), 'compact')}</div>` : emptyInline('No processes are on.')}`;
+        <div class="row small section-gap"><label for="c-fire-where">Aim (optional SQL on the process's table)</label>
+          <input id="c-fire-where" class="grow" placeholder="e.g. provider_id = 2710" autocomplete="off"></div>
+        <p class="faint small">Fire now: one event of that process right away, fully dynamic. Without an aim it lands mostly
+          on things tied to the person (their doctors, their chats), so it shows on their pages.</p>
+        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl(['Process', 'Kind', 'State', 'Why', ''], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, p.enabled ? chip('on', 'ok') : chip('off', 'muted'), html`<span class="muted">${p.reason || ''}</span>`,
+          p.enabled && !['talk', 'cascade'].includes(p.kind) ? html`<button class="btn small" data-act="fire" data-what="${p.name}">Fire now</button>` : '']), 'compact')}</div>` : emptyInline('No processes are on.')}`;
     }
     function branchesView() {
       const b = c.branches || {};
@@ -925,6 +930,11 @@
         mountJob(ctx, $('#c-jobs'), job, () => load());
       });
     };
+    ctx.actions.fire = (btn) => act(btn, $('#c-act-out'), async () => {
+      const where = ($('#c-fire-where') || {}).value || '';
+      const job = await api(API.clone(name) + '/fire', { body: { process: btn.dataset.what, where } });
+      mountJob(ctx, $('#c-jobs'), job, () => load());
+    });
     ctx.actions.sync = (btn) => act(btn, $('#c-sync-out'), async () => {
       const job = await api(API.clone(name) + '/tasks/sync', { body: {} });
       mountJob(ctx, $('#c-jobs'), job, () => load());

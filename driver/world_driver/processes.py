@@ -111,6 +111,38 @@ class Context:
             self._rngs[name] = random.Random(f"{self.seed}:{name}")
         return self._rngs[name]
 
+    def near(self, table: str) -> str | None:
+        """SQL for rows of `table` tied to the agent: rows its own rows point at (a saved doctor, a care-team
+        doctor, a doctor it saw) or rows pointing at those (that doctor's slots). None if nothing is known."""
+        if not hasattr(self, "_near"):
+            self._near: dict[str, set[Any]] = {}
+            agent_table = (self.world.agent or {}).get("table")
+            mine = self.agent_ids(agent_table) if agent_table else []
+            if mine:
+                for t in self.c.tables:
+                    if t in ("dbchangelog", "alembic_version"):
+                        continue
+                    fks = self.c.foreign_keys(t)
+                    own = [f for f in fks if f.ref_table == agent_table]
+                    if not own:
+                        continue
+                    for f in fks:
+                        if f.ref_table == agent_table or f.ref_table == t:
+                            continue
+                        rows = self.c.query(
+                            f"SELECT DISTINCT {ident(f.column)} AS k FROM {ident(t)} WHERE "
+                            f"{ident(own[0].column)} IN {in_list(mine)} AND {ident(f.column)} IS NOT NULL LIMIT 200")
+                        self._near.setdefault(f.ref_table, set()).update(r["k"] for r in rows)
+        conds = []
+        pk = self.c.primary_key(table)
+        if self._near.get(table) and len(pk) == 1:
+            conds.append(f"{ident(pk[0])} IN {in_list(sorted(self._near[table], key=str))}")
+        for f in self.c.foreign_keys(table):
+            ids = self._near.get(f.ref_table)
+            if ids:
+                conds.append(f"{ident(f.column)} IN {in_list(sorted(ids, key=str))}")
+        return " OR ".join(conds) or None
+
     def activity(self, when: dt.datetime) -> float:
         curve = self.world.pack.get("activity") or [0.5] * 24
         hour = (when.hour + int(self.world.pack.get("timezone_offset_hours", 0))) % 24
@@ -246,6 +278,14 @@ def candidates(proc: dict[str, Any], ctx: Context, now: dt.datetime, extra: str 
         conds.append(f"{ident(target['due'])} <= {lit(ctx.fmt(table, target['due'], now))}")
     where = " AND ".join(f"({c})" for c in conds if c) or "1"
     order = ", ".join(ident(c) for c in (target.get("order") or [])) or "rowid"
+    # Mostly where the person can see it (pack visible_share): rows tied to them, e.g. their own doctors' slots.
+    share = float(ctx.world.pack.get("visible_share", 0))
+    near = ctx.near(table) if share and not target.get("pinned") else None
+    if near and ctx.rng(f"near:{proc['name']}").random() < share:
+        rows = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE ({where}) AND ({near}) "
+                           f"ORDER BY {order}, rowid LIMIT {CANDIDATES}")
+        if rows:
+            return rows
     return ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {where} ORDER BY {order}, rowid "
                        f"LIMIT {CANDIDATES}")
 
@@ -378,7 +418,7 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
     where = (proc.get("target") or {}).get("where") or "1"  # pins (wd fire --where) aim where the row lands
     share = float(ctx.world.pack.get("visible_share", 0))
     conts = params.get("containers") or []
-    if conts and ctx.rng(f"visible:{proc['name']}").random() < share:  # mostly where the agent can see it
+    if share and ctx.rng(f"visible:{proc['name']}").random() < share:  # mostly where the agent can see it
         seen = []
         for cont in conts:
             mem = cont["membership"]
@@ -386,6 +426,10 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
             if mine:
                 seen.append(f"{ident(cont['column'])} IN (SELECT {ident(mem['container'])} FROM {ident(mem['table'])} "
                             f"WHERE {ident(mem['person'])} IN ({', '.join(lit(i) for i in mine)}))")
+        if not seen and not (proc.get("target") or {}).get("pinned"):
+            near = ctx.near(table)  # no conversations: rows tied to the person (a review of their doctor)
+            if near:
+                seen.append(near)
         if seen:
             where = f"({where}) AND ({' OR '.join(seen)})"
     plain = (proc.get("target") or {}).get("where") or "1"

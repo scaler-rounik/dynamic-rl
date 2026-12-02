@@ -428,6 +428,21 @@ class Dashboard:
         return self.jobs.start(f"wd {what} {e.name}", e.name, lambda log: self.jobs.run_cmd(cmds[what], log))
 
     @blocking
+    def fire_now(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """One event of a process now (`wd fire`), optionally aimed with a SQL condition on its table."""
+        e = self.entry(request.match_info["name"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        process = str(body.get("process") or "")
+        names = [p["name"] for p in self.world_info(e).get("processes") or []]
+        if process not in names:
+            raise ValueError(f"unknown process {process!r}")
+        cmd = [WD, "fire", e.name, process] + (["--unprotected"] if body.get("unprotected", True) else [])
+        if (body.get("where") or "").strip():
+            cmd += ["--where", body["where"].strip()]
+        return self.jobs.start(f"fire {process} on {e.name}", e.name, lambda log: self.jobs.run_cmd(cmd, log))
+
+    @blocking
     def world_start(self, request: web.Request, body: dict[str, Any]) -> Any:
         e = self.entry(request.match_info["name"])
         if not self.reachable(e.url):
@@ -748,6 +763,7 @@ class Dashboard:
         r.add_get("/api/repos/{repo}/branches", self.repo_branches)
         r.add_post("/api/clones/{name}/sandbox/start", self.sandbox_start)
         r.add_post("/api/clones/{name}/world/start", self.world_start)
+        r.add_post("/api/clones/{name}/fire", self.fire_now)
         r.add_post("/api/clones/{name}/proxy/start", self.proxy_start)
         r.add_post("/api/clones/{name}/{kind}/stop", self.proc_stop)
         r.add_get("/api/clones/{name}/{kind}/log", self.proc_log)

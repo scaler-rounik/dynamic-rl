@@ -261,7 +261,8 @@ def replay(run_id: str) -> None:
 @click.argument("process")
 @click.option("--where", "pin", default=None, help="Extra SQL condition on the target, e.g. \"provider_id = 2752\".")
 @click.option("--seed", type=int, default=None)
-def fire(clone: str, process: str, pin: str | None, seed: int | None) -> None:
+@click.option("--unprotected", is_flag=True, help="Fully dynamic: may change rows grader tasks use.")
+def fire(clone: str, process: str, pin: str | None, seed: int | None, unprotected: bool) -> None:
     """Fire one event of a process now (for demos and tests)."""
     import copy
     import json
@@ -278,8 +279,9 @@ def fire(clone: str, process: str, pin: str | None, seed: int | None) -> None:
     if pin:
         tgt = proc.setdefault("target", {})
         tgt["where"] = f"({tgt['where']}) AND ({pin})" if tgt.get("where") else pin
+        tgt["pinned"] = True  # aimed by hand: not redirected to rows near the person
     eng = Engine(e, world, client_for(clone), mode="fire", seed=seed if seed is not None else int(time.time()),
-                 record=False, llm=_llm_writer(world), log=lambda _m: None)
+                 record=False, llm=_llm_writer(world), log=lambda _m: None, protect=not unprotected)
     rec = eng.fire(proc, clone_now(world.clock, e), f"{process}#fire")
     log_dir = RUNS_DIR / f"{clone}-fire"
     log_dir.mkdir(parents=True, exist_ok=True)
