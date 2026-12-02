@@ -1,0 +1,27 @@
+{
+ "task_id": "3731db82-0ac8-4614-9826-2e0ec021e361",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "unstated-check",
+    "text": "The grader checks that the appointment with public_id 'app_past_norating_3b81' has a user_rating of 5, but the instruction does not specify this public_id, only the doctor name, date, and rating status."
+   },
+   {
+    "kind": "ambiguity",
+    "text": "The instruction identifies the appointment by doctor name, date, and rating status, but the grader only checks a fixed public_id, which may not uniquely correspond to the described appointment or allow for multiple valid appointments."
+   }
+  ],
+  "summary": "The grader relies on a fixed appointment public_id not mentioned in the instruction, causing ambiguity and an unstated check that may make the task unfair or gameable.",
+  "at": "2026-12-02T17:08:01.129106+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "8e216ebe0b6769dde9055ae6cad6fb3e75654557d29d9ee9de38d24c12835654",
+   "grader.py": "5a75362b53bc59628f9ad4df842d51f8a691c5d2fd7d19e00d5044e1c46ec2c9",
+   "auxiliary_data.json": "53f893bb653ef132bd536a53b73af51c3ed0322ef09c5d81dec9435f2a5901e9",
+   "oracle.py": "c076f9a28b54b337a2d62527033d149e604304578b37ad51d3fd81439ee543d3"
+  }
+ }
+}

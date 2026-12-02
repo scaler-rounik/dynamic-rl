@@ -1,0 +1,23 @@
+{
+ "task_id": "3d3988f3-e27d-4e3f-9296-c4538999b8b6",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "ambiguity",
+    "text": "The instruction requires updating the full mailing address (street, apt, city, state, ZIP), but the grader only checks that the ZIP code is updated to 10011, allowing partial completion to pass."
+   }
+  ],
+  "summary": "The grader only verifies the ZIP code update, while the instruction asks for a full address update, creating ambiguity and potential partial task completion passing.",
+  "at": "2026-12-02T17:08:05.592488+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "843addb686d008fab66118512b0ec73689814a5503dfc823777b0a3334d8e8d0",
+   "grader.py": "091bfb3e85055fc688e0772ddad3143ac3253cc3862010d922baeb1186b23581",
+   "auxiliary_data.json": "5ab30b02cdda3fb0702eb2dcca7b0f03db4f57097289e96c1ce0130b6c9fe0b7",
+   "oracle.py": "1a7e5669d25072a45bc75e38b47dcff5751837e08716b12a6461b4bbbe53ac53"
+  }
+ }
+}

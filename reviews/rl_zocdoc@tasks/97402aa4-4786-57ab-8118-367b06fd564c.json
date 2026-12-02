@@ -1,0 +1,19 @@
+{
+ "task_id": "97402aa4-4786-57ab-8118-367b06fd564c",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction and grader align well: the task requires creating a booking draft for the specified doctor without finalizing, and the grader checks exactly that. There are no ambiguities, leaks, or cheats detected.",
+  "at": "2026-12-02T17:09:01.775232+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "0769c1c892a1f7c5ced7efb5c1b346fdcfab82a85bf6900d06ea2940505a651b",
+   "grader.py": "5230f6f0cd46e007bdc29c540d5b34d615fd4ae27288e6ebe74f6772386443c4",
+   "auxiliary_data.json": "81a5a60d315333ff47cd7cbe782867e24fda2766136612f549340342baf58fb1",
+   "variant.json": "82b0b8a38da4eff289b2b295c64400b22baa33c13202c26779da3b4f6afd1807",
+   "oracle.py": "8a2715f4afddb6aba37e168f7da2d4d37810de10674995e3b3f141a5391cd944"
+  }
+ }
+}

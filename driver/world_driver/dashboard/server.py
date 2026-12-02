@@ -29,10 +29,13 @@ import httpx
 import yaml
 from aiohttp import web
 
+from .. import datasets as datasets_mod
 from .. import evals as evals_mod
 from .. import features as feats
 from .. import harbor as harbor_mod
 from .. import oracles as oracles_mod
+from .. import review as review_mod
+from .. import variants as variants_mod
 from .. import metrics as metrics_mod
 from .. import tasks as tasks_mod
 from ..registry import CLONES_DIR, ROOT, RUNS_DIR, CloneEntry, client_for, load_env, load_registry
@@ -217,6 +220,7 @@ class Dashboard:
         self.jobs = Jobs()
         self.queue = TaskQueue()
         self.harbor_ops: dict[str, dict[str, Any]] = {}
+        self.ops: dict[str, dict[str, Any]] = {}  # phase 4 background operations (variants, audits, datasets)
         self._docker: tuple[float, bool] = (0.0, False)
         self._reach: dict[str, tuple[float, bool]] = {}
         self._cache: dict[str, tuple[float, Any]] = {}
@@ -741,7 +745,8 @@ class Dashboard:
         return {"active_runs": len([r for r in active if not isinstance(r, oracles_mod.OracleJob)]),
                 "running_evals": len({r.state.get("eval_id") for r in active if r.state.get("eval_id")}),
                 "oracle_jobs": len([r for r in active if isinstance(r, oracles_mod.OracleJob)]),
-                "harbor_ops": len([o for o in self.harbor_ops.values() if o.get("status") == "running"])}
+                "harbor_ops": len([o for o in self.harbor_ops.values() if o.get("status") == "running"]),
+                "phase4_ops": len([o for o in self.ops.values() if o.get("status") == "running"])}
 
     @blocking
     def get_evals(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -1081,6 +1086,281 @@ class Dashboard:
             raise KeyError("no such Harbor job")
         return res
 
+    # ── phase 4: variants, review, datasets ────────────────────────────────
+    def _op(self, key: str, what: str, body: dict[str, Any], work: Callable[[Callable[[str], None]], Any]) -> dict:
+        """Run `work(log)` in a background thread as operation `key` (one at a time per key)."""
+        op = self.ops.get(key)
+        if op and op.get("status") == "running":
+            raise ValueError(f"{op['op']} is still running")
+        state: dict[str, Any] = {"op": what, "key": key, "status": "running", "started": _now(), "log": [],
+                                 "body": body}
+        self.ops[key] = state
+
+        def log(line: str) -> None:
+            state["log"].append(str(line)[:2000])
+            del state["log"][:-400]
+
+        def run() -> None:
+            try:
+                state["result"] = work(log)
+                state["status"] = "done"
+            except Exception as exc:
+                state.update(status="failed", error=f"{type(exc).__name__}: {exc}",
+                             traceback=traceback.format_exc(limit=5))
+                log(state["error"])
+            state["finished"] = _now()
+
+        threading.Thread(target=run, daemon=True, name=f"op-{key}").start()
+        return {"started": what, "key": key}
+
+    def _op_view(self, key: str) -> dict[str, Any] | None:
+        op = self.ops.get(key)
+        return None if op is None else {k: op.get(k) for k in ("op", "status", "started", "finished", "error", "result")} \
+            | {"log": (op.get("log") or [])[-60:]}
+
+    @blocking
+    def get_variants(self, request: web.Request, body: dict[str, Any]) -> Any:
+        from ..llm import load_config
+
+        clones = self._task_clones()
+        clone = request.query.get("clone") or next((c for c in clones if "@tasks" in c), clones[0] if clones else None)
+        if not clone:
+            return {"clone": None, "clones": [], "variants": [], "bases": []}
+        e = self.entry(clone)
+        ts = tasks_mod.list_tasks(e)
+        vs = variants_mod.summary(e)
+        board = {r["task_id"]: r for r in review_mod.board(e, [t for t in ts if t.get("variant")])}
+        for v in vs:
+            v["review"] = {k: (board.get(v["id"]) or {}).get(k) for k in ("status", "band", "solver")}
+        per_base: dict[str, dict[str, int]] = {}
+        for v in vs:
+            per_base.setdefault(v["base"], {}).setdefault(v["kind"], 0)
+            per_base[v["base"]][v["kind"]] += 1
+        bases = []
+        for t in ts:
+            if t.get("variant") or not t.get("has_grader"):
+                continue
+            meta = oracles_mod.load(e, t["id"]) or {}
+            bases.append({"task_id": t["id"], "feature": t.get("feature"), "oracle": meta.get("status", "none"),
+                          "rows": t.get("rows") or {}, "variants": per_base.get(t["id"], {})})
+        return {"clone": e.name, "clones": clones, "variants": vs, "bases": bases, "llm": bool(load_config()),
+                "reachable": self.reachable(e.url), "noise_default": variants_mod.DEFAULT_NOISE,
+                "op": self._op_view(f"variants:{e.name}")}
+
+    @blocking
+    def get_variant_menu(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["clone"])
+        t = tasks_mod.get_task(e, request.match_info["task"])
+        return {"task_id": t["id"], "menu": variants_mod.event_menu(e, client_for(e.name), t),
+                "trace": variants_mod.base_trace(t["id"])}
+
+    @blocking
+    def post_variants(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """make (reactive | noise) for the given base tasks, or delete one variant."""
+        e = self.entry(request.match_info["clone"])
+        action = request.match_info["action"]
+        if action == "delete":
+            vid = str(body.get("id") or "")
+            ok = variants_mod.delete(e, vid)
+            if ok:
+                oracles_dir = oracles_mod.oracle_dir(e, vid)
+                if oracles_dir.exists():
+                    import shutil
+
+                    shutil.rmtree(oracles_dir)
+            return {"deleted": ok}
+        if action != "make":
+            raise ValueError(f"unknown action {action}")
+        kind = str(body.get("kind") or "")
+        if kind not in variants_mod.KINDS:
+            raise ValueError("kind is reactive or noise")
+        ids = list(body.get("task_ids") or [])
+        if not ids:
+            raise ValueError("pick at least one base task")
+        found = {tid: tasks_mod.get_task(e, tid) for tid in ids}
+        llm = None
+        if kind == "reactive":
+            llm = variants_mod.drafting_llm()
+            if llm is None:
+                raise ValueError("reactive variants are drafted by the LLM (OPENAI_API_KEY in .env)")
+            if not self.reachable(e.url):
+                raise ValueError(f"{e.name} is not running; the event menu reads the running app")
+        noise = {k: float(body[k]) for k in ("tool_failures", "busy") if body.get(k) not in (None, "")}
+
+        def work(log: Callable[[str], None]) -> Any:
+            out = []
+            existing = variants_mod.specs(e)
+            for tid, t in found.items():
+                if kind == "noise":
+                    spec = variants_mod.make_noise(e, t, noise or None, by="dashboard")
+                    log(f"noise variant {spec['id'][:8]} of {tid[:8]}: {spec['title']}")
+                    out.append({"base": tid, "status": "ok", "id": spec["id"]})
+                else:
+                    avoid = [ev.get("describe") for v in existing if v.get("base") == tid
+                             for ev in v.get("events") or []]
+                    log(f"drafting a reactive variant of {tid[:8]} ...")
+                    r = variants_mod.draft_reactive(e, client_for(e.name), t, llm, avoid=avoid or None, log=log)
+                    log(f"  {r['status']}: {r.get('why') or (r.get('event') or {}).get('describe') or ''}")
+                    out.append({"base": tid, **{k: r.get(k) for k in ("status", "id", "why")}})
+            return out
+        return self._op(f"variants:{e.name}", f"make {kind} variants", body, work)
+
+    @blocking
+    def get_review(self, request: web.Request, body: dict[str, Any]) -> Any:
+        clones = self._task_clones()
+        clone = request.query.get("clone") or next((c for c in clones if "@tasks" in c), clones[0] if clones else None)
+        if not clone:
+            return {"clone": None, "clones": [], "rows": []}
+        e = self.entry(clone)
+        rows = review_mod.board(e)
+        counts: dict[str, int] = {}
+        bands: dict[str, int] = {}
+        for r in rows:
+            counts[r["status"]] = counts.get(r["status"], 0) + 1
+            b = str(r.get("band") or "no evaluation")
+            bands[b] = bands.get(b, 0) + 1
+        from ..llm import load_config
+
+        return {"clone": e.name, "clones": clones, "rows": rows, "counts": counts, "bands": bands,
+                "order": review_mod.STATUS_ORDER, "llm": bool(load_config()), "op": self._op_view(f"audit:{e.name}")}
+
+    @blocking
+    def get_review_item(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["clone"])
+        t = tasks_mod.get_task(e, request.match_info["task"])
+        d = Path(t["dir"])
+        aux = json.loads((d / "auxiliary_data.json").read_text()) if (d / "auxiliary_data.json").exists() else {}
+        st = review_mod.status(e, t, diff=review_mod.difficulty_index(e.name).get(t["id"]))
+        base = None
+        if t.get("variant"):
+            b = next((x for x in tasks_mod.list_tasks(e) if x["id"] == t["variant"].get("base")), None)
+            if b:
+                base = {k: b.get(k) for k in ("id", "feature", "instructions", "source")}
+        runs = review_mod._runs_index().get(t["id"], [])[:40]
+        return {"clone": e.name, "task": {k: t.get(k) for k in ("id", "feature", "instructions", "starting_url", "source",
+                                                                 "criteria", "tables", "rows", "runnable", "variant")},
+                "grader_py": (d / "grader.py").read_text() if (d / "grader.py").exists() else None,
+                "criteria": aux.get("evaluation_criterias") or [],
+                "oracle": oracles_mod.load(e, t["id"], with_source=True), "base": base, "review": st,
+                "runs": runs, "hashes": review_mod.content_hashes(e, t)}
+
+    @blocking
+    def post_review(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """decide (a person's audit decision on one task) | audit-llm (the automatic review of given tasks)."""
+        e = self.entry(request.match_info["clone"])
+        action = request.match_info["action"]
+        if action == "decide":
+            t = tasks_mod.get_task(e, str(body.get("task_id") or ""))
+            rec = review_mod.decide(e, t, str(body.get("decision") or ""), str(body.get("by") or ""),
+                                    str(body.get("notes") or ""))
+            return {"audits": rec.get("audits")}
+        if action != "audit-llm":
+            raise ValueError(f"unknown action {action}")
+        from ..llm import LLMClient, load_config
+
+        cfg = load_config()
+        if cfg is None:
+            raise ValueError("the LLM audit needs OPENAI_API_KEY in .env")
+        ids = list(body.get("task_ids") or [])
+        if body.get("all"):
+            ids = [r["task_id"] for r in review_mod.board(e) if r["gate"]["passed"]
+                   and not (r.get("llm_audit") or {}).get("verdict")]
+        found = {tid: tasks_mod.get_task(e, tid) for tid in ids}
+        llm = LLMClient(cfg)
+
+        def work(log: Callable[[str], None]) -> Any:
+            out = {}
+            for tid, t in found.items():
+                res = review_mod.llm_audit(e, t, llm)
+                log(f"{tid[:8]} {res.get('verdict')}: {res.get('summary', '')[:160]}")
+                out[tid] = res.get("verdict")
+            return out
+        return self._op(f"audit:{e.name}", "LLM audit", body, work)
+
+    @blocking
+    def get_datasets(self, request: web.Request, body: dict[str, Any]) -> Any:
+        out = []
+        for n in datasets_mod.names():
+            try:
+                s = datasets_mod.summary(n)
+                s["op"] = self._op_view(f"dataset:{n}")
+                out.append(s)
+            except Exception as exc:
+                out.append({"name": n, "error": f"{type(exc).__name__}: {exc}"})
+        return {"datasets": out, "clones": self._task_clones(), "defaults": datasets_mod.DEFAULTS}
+
+    @blocking
+    def get_dataset(self, request: web.Request, body: dict[str, Any]) -> Any:
+        name = request.match_info["name"]
+        s = datasets_mod.summary(name)
+        boards: dict[str, dict[str, Any]] = {}
+        for c in sorted({i["clone"] for i in s["items"]}):
+            try:
+                boards[c] = {r["task_id"]: r for r in review_mod.board(self.entry(c))}
+            except Exception:
+                boards[c] = {}
+        s["item_rows"] = [{**it, **{k: (boards.get(it["clone"], {}).get(it["task_id"]) or {}).get(k)
+                                    for k in ("kind", "title", "status", "band", "solver", "gate")}}
+                          for it in s["items"]]
+        s["op"] = self._op_view(f"dataset:{name}")
+        s["harbor"] = harbor_mod.HARBOR_BIN.exists()
+        return s
+
+    @blocking
+    def get_dataset_version(self, request: web.Request, body: dict[str, Any]) -> Any:
+        return datasets_mod.manifest(request.match_info["name"], request.match_info["version"])
+
+    @blocking
+    def post_datasets(self, request: web.Request, body: dict[str, Any]) -> Any:
+        ds = datasets_mod.create(str(body.get("name") or ""), str(body.get("title") or ""),
+                                 str(body.get("description") or ""), min_status=body.get("min_status") or None)
+        return {"name": ds["name"], "canary": ds["canary"]}
+
+    @blocking
+    def post_dataset(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """items | build | export | check | run for one dataset."""
+        name = request.match_info["name"]
+        action = request.match_info["action"]
+        if action == "items":
+            add = list(body.get("add") or [])
+            for spec in body.get("add_all") or []:  # {"clone", "filter": validated | approved | awaiting-audit+}
+                e = self.entry(spec["clone"])
+                for r in review_mod.board(e):
+                    ok = r["gate"]["passed"] if spec.get("filter") == "validated" else \
+                        r["status"] == "approved" if spec.get("filter") == "approved" else \
+                        r["status"] in ("awaiting-audit", "approved")
+                    if ok:
+                        add.append({"clone": e.name, "task_id": r["task_id"]})
+            ds = datasets_mod.update_items(name, add=add, remove=list(body.get("remove") or []))
+            return {"items": len(ds["items"])}
+        if action == "check":
+            return datasets_mod.check(name, body.get("version") or None)
+        if action == "build":
+            return self._op(f"dataset:{name}", "build a version", body,
+                            lambda log: {k: v for k, v in datasets_mod.build(
+                                name, body.get("version") or None, str(body.get("notes") or ""), log=log).items()
+                                if k in ("version", "counts", "changes", "excluded")})
+        if action == "export":
+            split = str(body.get("split") or "dev")
+            return self._op(f"dataset:{name}", f"export {split}", body,
+                            lambda log: datasets_mod.export(name, body.get("version") or None, split, log=log,
+                                                            lint=bool(body.get("lint"))))
+        if action == "run":
+            if not self._docker_ok():
+                raise ValueError("docker is not running (start Docker Desktop)")
+            man = datasets_mod.manifest(name, body.get("version") or None)
+            split = str(body.get("split") or "dev")
+            path = datasets_mod.export_dir(name, man["version"], split)
+            if not path.exists():
+                raise ValueError(f"export the {split} split of {name}@{man['version']} first")
+            agent = str(body.get("agent") or "oracle")
+            return self._op(f"dataset:{name}", f"harbor run ({agent}, {split})", body,
+                            lambda log: harbor_mod.run_path(path, agent, label=f"{name}-{man['version']}-{split}",
+                                                            k=int(body.get("k") or 1),
+                                                            concurrency=int(body.get("concurrency") or 3),
+                                                            model=body.get("model") or None, log=log))
+        raise ValueError(f"unknown action {action}")
+
     # ── wiring ─────────────────────────────────────────────────────────────
     def app(self) -> web.Application:
         app = web.Application(client_max_size=50 * 1024 ** 2)
@@ -1121,6 +1401,17 @@ class Dashboard:
         r.add_get("/api/harbor", self.get_harbor)
         r.add_get("/api/harbor/jobs/{job}", self.get_harbor_job)
         r.add_post("/api/harbor/{clone}/{action}", self.post_harbor)
+        r.add_get("/api/variants", self.get_variants)
+        r.add_get("/api/variants/{clone}/menu/{task}", self.get_variant_menu)
+        r.add_post("/api/variants/{clone}/{action}", self.post_variants)
+        r.add_get("/api/review", self.get_review)
+        r.add_get("/api/review/{clone}/{task}", self.get_review_item)
+        r.add_post("/api/review/{clone}/{action}", self.post_review)
+        r.add_get("/api/datasets", self.get_datasets)
+        r.add_post("/api/datasets", self.post_datasets)
+        r.add_get("/api/datasets/{name}", self.get_dataset)
+        r.add_get("/api/datasets/{name}/versions/{version}", self.get_dataset_version)
+        r.add_post("/api/datasets/{name}/{action}", self.post_dataset)
         r.add_get("/api/metrics", self.get_metrics)
         r.add_get("/api/jobs", self.get_jobs)
         r.add_get("/api/jobs/{id}", self.get_job)

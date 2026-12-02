@@ -1,0 +1,18 @@
+{
+ "task_id": "4c2a9674-0bc4-40e1-8de6-9c55622fca08",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required action and the grader checks exactly for the self-pay flag on the correct provider's booking draft, with no ambiguity, unstated checks, or leaks.",
+  "at": "2026-12-02T17:08:11.411918+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "b0206e69b5aea6dd0685b320846051155abb9233c839e3ec5688aecb252cb4b6",
+   "grader.py": "9e1cde4ad6d724d5d87ffa5457354493ee35dbbb9ef184e920b0544215b9c3ef",
+   "auxiliary_data.json": "ed806365f26adb1a4f5304edf9d01bcb23e823280112beb6e1957c86ea81aa3c",
+   "oracle.py": "d9f16466390babb411111975b8d0cf13aa4a585eb1201b42331cb9eb7c501fd7"
+  }
+ }
+}

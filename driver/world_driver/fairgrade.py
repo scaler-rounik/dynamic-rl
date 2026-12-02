@@ -21,6 +21,9 @@ did its part (false blame). The change log labels every world write (author "wor
             first write, so a pass means the agent coped with a changed world.
 
 fair_reward = neutral (or raw when nothing to undo), None when void.
+
+Task events (phase 4, events.py) are part of the task, not of the world: their writes ("world:event:<name>") are
+never undone by the neutral grade, never counted as the world meeting the task, and never the agent's.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from typing import Any
 
 from . import stats
 from .client import Change, CloneClient
+from .events import is_event
 from .undo import revert
 
 WRITE_METHODS = ("POST", "PUT", "PATCH", "DELETE")
@@ -53,7 +57,12 @@ USE_UP = ("take",)  # those that can make a task impossible: other people used u
 
 
 def is_world(c: Change) -> bool:
-    return c.author.startswith("world:")
+    """The world's own change (not a task event's)."""
+    return c.author.startswith("world:") and not is_event(c.author)
+
+
+def is_agent(c: Change) -> bool:
+    return not c.author.startswith("world:")
 
 
 def neutral_grade(client: CloneClient, task: dict[str, Any], changes: list[Change], grade_fn: Any,
@@ -119,7 +128,7 @@ def met_world(impact: dict[str, Any] | None, events: list[dict[str, Any]], first
     first change that is not the world's."""
     hits = [h for h in ((impact or {}).get("hits") or []) if h.get("level") in ("target", "related")]
     if first_write is None and changes:
-        first_agent = next((c.id for c in changes if not is_world(c)), None)
+        first_agent = next((c.id for c in changes if is_agent(c)), None)
         if first_agent is not None:
             before = sum(1 for h in hits if any(c.id < first_agent and is_world(c) and _key_matches(c, h.get("table"),
                                                                                                       h.get("key"))

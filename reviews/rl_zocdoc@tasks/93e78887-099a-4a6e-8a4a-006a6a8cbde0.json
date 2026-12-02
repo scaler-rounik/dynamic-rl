@@ -1,0 +1,18 @@
+{
+ "task_id": "93e78887-099a-4a6e-8a4a-006a6a8cbde0",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required actions and values, and the grader checks exactly those without ambiguity, unstated checks, or leaks. The task is fair and not gameable.",
+  "at": "2026-12-02T17:08:27.059688+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "58c0e628d0aac8a1bef6555219badfd85bafb9bf0438201d520177f6167a5195",
+   "grader.py": "266a3316ad3c57b17f0c7fbd10d418e2bdcbbfea60feb1460591b947ab6ade39",
+   "auxiliary_data.json": "7f2bd61df758691a4bea0fc25effb23585466d8f23e1fa46db2e4a686d363157",
+   "oracle.py": "2aef7899b5145eaac6ea43d63f92db9e17599bf21a042d4dd25327a5495a3059"
+  }
+ }
+}

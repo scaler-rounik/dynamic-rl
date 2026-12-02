@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Report an issue about the past appointment whose public id is `app_past_norating_3b81` (the completed \"Dermatology Consultation\"). Open /patient/support?appointmentId=app_past_norating_3b81, select the Issue type \"Office experience\", then in \"What was the issue?\" select \"I had an issue with the office staff\", and click \"Report issue\". This must create a row in appointment_issue_reports with appointment_id = 4 (the id resolved from public_id app_past_norating_3b81) and issue_type_id = 4 (Office experience).",
+  "instructions": "You are logged in as Margrett Tucker. Report an issue about your past \"Dermatology Consultation\" appointment. Go to the Report an issue page at /patient/support?appointmentId=app_past_norating_3b81. In the \"Issue type\" dropdown, select \"Office experience\". Then in the \"What was the issue?\" dropdown, select \"I had an issue with the office staff\". Finally, click the \"Report issue\" button to submit the report.",
+  "starting_url": "/patient/support?appointmentId=app_past_norating_3b81",
+  "task_core_feature": "Report an issue with a past appointment",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "dropdown",
+    "button"
+  ],
+  "task_category": "easy"
+}

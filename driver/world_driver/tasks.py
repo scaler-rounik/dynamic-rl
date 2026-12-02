@@ -136,6 +136,10 @@ def list_tasks(entry: CloneEntry) -> list[dict[str, Any]]:
                     "tables": (prot.get(d.name) or {}).get("tables") or [],
                     "rows": (prot.get(d.name) or {}).get("rows") or (gen_check or {}).get("rows") or {},
                 }
+    from . import variants  # phase 4: variants of these tasks (variants/<clone>/), graded with their base's grader
+
+    for v in variants.as_tasks(entry, seen):
+        seen.setdefault(v["id"], v)
     return list(seen.values())
 
 

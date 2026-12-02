@@ -119,7 +119,34 @@
     dependency and compiles); the layers are cached now.
   - not done here: Harbor runs with LLM agents (claude-code, codex...: their own keys); pushing images to a registry
     for remote sandboxes (phase 5); mutation tests and an exploit-agent pass from the gate in research §5.3(d).
-- [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow
+- [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow (in progress)
+  - `events.py`: task events (a world process pinned to a row / fixed values, fired right after the doer's n-th call
+    or at a virtual time; fire with the world off too; labelled `world:event:<name>`, so the change log's undo, the
+    proxy and replay treat them as driver writes while fair grading never undoes them nor counts them as the world)
+    and noise (seeded 503 tool failures per call, busier world). Wired into TaskRun, the Harbor sidecar (env
+    WD_EVENTS / WD_NOISE / WD_TASK_ROWS), the agent and the oracle RPC; oracle_api retries 429/502/503/504.
+  - `variants.py`: variants stored in `variants/<clone>/staging/<id>/` (the clones' graders look tasks up under
+    staging/), listed with the clone's tasks (source `variant:<kind>`, graded with the base task's grader package).
+    reactive: the LLM (variant_model, gpt-4.1) gets the base task, its grader, its FEATURES.md section, the app's
+    endpoints, the base oracle's calls and an *event menu* (concrete events the world can make near the task's rows:
+    rows to take/cancel/advance, containers a new message/review would land in and who may write it) and writes the
+    instruction + grader; noise: the base task unchanged + noise settings, the base oracle copied to validate.
+  - gate for variants: the task events fire in every run; a reactive variant must also fail a *static oracle* (the
+    base oracle's calls recorded with the world off and replayed blindly), research §5.3 d.4. The same replay runs as
+    a cheap pre-check before any oracle is drafted ("not reactive" variants are dropped).
+  - `review.py` + `reviews/<clone>/<task>.json`: author → gate → independent solver (agent/human fair passes) → LLM
+    spec/cheat audit (advice) → a person's decision (approve / changes / reject, with the hashes it covered:
+    "changes-since-approval" when a file changes later). Bands from the newest evaluation (fair pass rate);
+    unsolved with a validated oracle = "hard (oracle only)".
+  - `datasets.py`: `datasets/<name>/dataset.json` (canary GUID, dev seeds, items, min review status), immutable
+    semver versions `versions/<v>/manifest.json` (per-item hashes, review, band, events, seed; worlds, images;
+    held-out commitment sha256(salt+seeds), the seeds themselves in gitignored `state/datasets/`), Harbor export
+    of the dev or held-out split with the canary stamped in every file but instruction.md, `check` for drift.
+  - dashboard: Variants, Review (board + one-task page with the five stages and the decision form), Datasets
+    (create, items, build, export, Harbor oracle/nop runs, check), version page; help texts; Guide section.
+  - CLI: `wd variant list|make`, `wd review board|audit-llm|decide`, `wd dataset create|add|build|export|check`.
+  - client: fresh HTTP connections after a 5xx (Signal's DELETE of a 50k-message chat crashes the handler and
+    drops the connection); SQLite "database is locked" is retried (a transient busy error; the statement did not run).
 - [ ] Phase 5: scale + RL
 
 ## Running sandboxes (local only)

@@ -1,0 +1,46 @@
+{
+  "id": "f412b681-73fa-52ad-b205-8d56f8554fc0",
+  "kind": "reactive",
+  "base": "034fd911-9195-47f7-9211-43e72881b632",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Send a reply (quote) (reactive: wait-and-use, donald-edwards-message-arrival)",
+  "events": [
+    {
+      "name": "donald-edwards-message-arrival",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-design'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Donald Edwards sends a new message in the 'Design Guild' group chat.",
+      "values": {
+        "conversation_id": "g-design",
+        "author_id": "u-p16",
+        "body": "Donald Edwards just sent a message in the Design Guild chat."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution sends a fixed reply text ignoring the new message from Donald Edwards, so it fails to match the required reply text from the event.",
+  "created_at": "2026-12-02T17:04:06.347039+00:00",
+  "author": {
+    "by": "llm:gpt-4.1-mini",
+    "at": "2026-12-02T17:04:06.347043+00:00",
+    "prompt_sha256": "cee5f2e41d1cf752",
+    "menu_size": 2
+  },
+  "hashes": {
+    "task.json": "0eca3f76094ae71d4e07049b7329bb614df300262a580531e6a1065870fb794e",
+    "grader.py": "aabd27fa135282e7ef0b7b4656ffc2a9c3e2c24ea43d3f8697670367174548d8",
+    "auxiliary_data.json": "0f5297a3dfd16e02989231d2292e2c95dd4aa22136074885e1ae49678bc78522"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:04:34.217305+00:00"
+  }
+}

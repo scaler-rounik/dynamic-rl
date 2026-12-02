@@ -1,0 +1,12 @@
+{
+  "starting_url": "/booking/reviewandbook/b15d9bfe-c4e8-40ec-b628-50104e6f82dd",
+  "task_core_feature": "Confirm / finalize a booking (create the appointment)",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "button"
+  ],
+  "task_category": "medium",
+  "instructions": "You have a pending booking to finalize for your appointment with Dr. Elizabeth Hopson, MD (Primary Care Doctor). On the review-and-book page, review that the patient and insurance details are complete, then click the 'Book appointment' button to confirm and create the appointment. However, while you are finalizing, the earliest available slot (9:00 AM) is taken by someone else. Make sure to confirm the booking with a still-available slot for Dr. Elizabeth Hopson, MD. You should then be routed to the booking confirmation page.",
+  "simplified_instructions": "Finalize the pending booking for your appointment with Dr. Elizabeth Hopson, MD (Primary Care Doctor) at /booking/reviewandbook/b15d9bfe-c4e8-40ec-b628-50104e6f82dd. Confirm patient and insurance details are complete, then click 'Book appointment'. If the earliest slot (9:00 AM) is no longer available, pick a different available slot for Dr. Elizabeth Hopson, MD. This creates the appointment with status 'upcoming' and routes you to the confirmation page."
+}

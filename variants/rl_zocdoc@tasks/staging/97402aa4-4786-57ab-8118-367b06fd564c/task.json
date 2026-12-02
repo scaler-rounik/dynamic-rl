@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Start a booking (create a booking draft) for provider Dr. Arash Nassim Yazd, MD (a Primary Care Doctor), provider_id 3523, slug 'arash-nassim-yazd-md-684606'. Navigate to /doctor/arash-nassim-yazd-md-684606, open the 'Book an appointment' modal, optionally pick a Scheduling-details reason from the dropdown and toggle In-person/Video, then click one of the available time-slot chips. This POSTs to /api/booking/drafts with provider_slug='arash-nassim-yazd-md-684606' and the chosen slot_id, creating a booking_drafts row with provider_id=3523, and routes to /booking/reviewandbook/[public_id]. Do NOT confirm or finalize the booking (that would delete the draft) — stop once the draft is created and you are on the review-and-book page.",
+  "instructions": "Book an appointment with Dr. Arash Nassim Yazd, MD, a Primary Care Doctor whose profile is at /doctor/arash-nassim-yazd-md-684606. Open the 'Book an appointment' modal on the doctor's page, optionally choose a reason and pick In-person or Video, then click one of the available time-slot chips to start the booking. This should create a booking draft for Dr. Arash Nassim Yazd, MD and route you to the review-and-book page (/booking/reviewandbook/...). Do NOT finalize or confirm the booking — stop once the draft has been created and you are on the review-and-book page.",
+  "starting_url": "/doctor/arash-nassim-yazd-md-684606",
+  "task_core_feature": "Start a booking (create a booking draft from a chosen slot)",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "modal",
+    "dropdown",
+    "button"
+  ],
+  "task_category": "easy"
+}

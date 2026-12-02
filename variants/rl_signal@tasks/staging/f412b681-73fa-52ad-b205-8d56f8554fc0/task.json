@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Send a reply (quote)",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "menu",
+    "input"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with Naomi Li. Before replying, notice that Donald Edwards just sent a message in the Design Guild group chat. Then reply to Naomi's first message, \"morning! ☕\", using the quoted-reply feature: hover that message bubble and choose Reply so it shows as a quote chip above the composer. Then type exactly what Donald Edwards wrote in the Design Guild chat as your reply and send it.",
+  "simplified_instructions": "In the conversation with Naomi Li, first see Donald Edwards send a message in the Design Guild chat. Then reply to Naomi's first message \"morning! ☕\" by quoting it and sending a message with exactly the text Donald Edwards sent in the Design Guild chat."
+}

@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Go to /patient/appointments/app_past_cancelled_7c40 (the appointment with Dr. Amy Huang, MD). Click the \"Modify Visit\" action. In the \"Are you sure you want to reschedule or cancel this appointment?\" modal, click \"Cancel appointment\". In the \"Cancel this appointment\" modal, select the reason radio \"I no longer need this appointment\", then click the \"Cancel appointment\" button. This sets the appointment's status to \"canceled\".",
+  "instructions": "Cancel the appointment with Dr. Amy Huang, MD (appointment id app_past_cancelled_7c40). Open the appointment page, click \"Modify Visit\", then choose \"Cancel appointment\". In the \"Cancel this appointment\" dialog, select the reason \"I no longer need this appointment\" and click the \"Cancel appointment\" button to confirm.",
+  "starting_url": "/patient/appointments/app_past_cancelled_7c40",
+  "task_core_feature": "Cancel an appointment",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "modal",
+    "radio"
+  ],
+  "task_category": "easy"
+}

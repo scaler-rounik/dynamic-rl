@@ -1,0 +1,46 @@
+{
+  "id": "283f73c6-b5df-5238-9330-e8e14a37ab72",
+  "kind": "reactive",
+  "base": "0dce684c-b791-436e-b172-f1d6673c2f5f",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "React to a message (reactive: wait-and-use, design-group-message-emoji-request)",
+  "events": [
+    {
+      "name": "design-group-message-emoji-request",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-design'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Emily Mitchell sends a message in the Design Guild group chat asking the user to react to their lunch message with a specific emoji (🎉).",
+      "values": {
+        "conversation_id": "g-design",
+        "author_id": "u-p18",
+        "body": "Could you put a 🎉 on your lunch message?"
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution always reacts with a red heart (❤️), but the grader only accepts the emoji Emily Mitchell requests (🎉), so it fails if the assistant ignores the event.",
+  "created_at": "2026-12-02T17:06:41.315217+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:06:41.315220+00:00",
+    "prompt_sha256": "55148b83946a9ad1",
+    "menu_size": 2
+  },
+  "hashes": {
+    "task.json": "f07fc0edbfbb0a68a90130ad4bfad03be0cb3fbde4d2057794ae147899c2baf6",
+    "grader.py": "cfa28b7c22adc5fb9ae8fee8da294f125c50ff29d0138edaa84a635353a687a9",
+    "auxiliary_data.json": "21787c830009fe991886de87de71d419a4f9bb00d50fb6215c5c171bd2734375"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:06:42.260621+00:00"
+  }
+}

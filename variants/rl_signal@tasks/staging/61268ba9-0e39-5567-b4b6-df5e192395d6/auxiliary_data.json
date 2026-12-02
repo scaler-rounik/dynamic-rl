@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "The message 'Absolutely. 1pm at the usual place?' in the Naomi Li conversation is pinned",
+      "eval_function_name": "eval_message_pinned"
+    }
+  ]
+}

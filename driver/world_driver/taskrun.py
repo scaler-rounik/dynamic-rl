@@ -32,6 +32,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
+from . import events as events_mod
 from . import fairgrade
 from . import features as feats
 from . import stats
@@ -131,6 +132,10 @@ def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
     no_collateral 1 when the agent changed nothing outside the expected and side-effect tables
     met_world    1 when the world changed the task's rows before the agent's first write
     adapted_to_change 1/0: fair pass/fail when met_world; None otherwise
+    variants (phase 4, events.py; absent otherwise):
+    event_fired  1 when every task event fired in the main attempt (0: one could not, e.g. nothing to take)
+    adapted_to_event 1/0: the fair (else raw) pass when the events fired; None otherwise
+    tool_failures the number of the doer's calls that failed on purpose (noise)
     """
     after = (state.get("after") or {})
     reward = after.get("reward")
@@ -148,6 +153,16 @@ def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
            "goal_static": static, "adapted": adapted, "nop": nop, "world_only": world_only,
            "controls_ok": controls_ok,
            "gated_reward": None if reward is None else (reward if controls_ok != 0.0 else 0.0)}
+    evs = state.get("task_events")
+    if evs is not None:  # phase 4: a variant with task events
+        fired = all(e.get("status") == "ok" for e in evs) and bool(evs)
+        out["event_fired"] = float(fired)
+        main = (state.get("fair") or {}).get("reward")
+        main = reward if main is None and not (state.get("fair") or {}).get("void") else main
+        out["adapted_to_event"] = None if not fired or main is None else float(stats.success(main))
+    tf = state.get("tool_failures")
+    if tf is not None:
+        out["tool_failures"] = float(tf.get("failed") or 0)
     f = state.get("fair")
     if f:
         met = (f.get("met_world") or {}).get("met")
@@ -181,6 +196,16 @@ class TaskRun:
             self.time_policy = "wall"
         self.step_seconds, self.think_seconds = float(step_seconds), float(think_seconds)
         self.fair_on = fair
+        # a task variant (phase 4, events.py): task events that fire in every attempt, and noise
+        self.task_events = events_mod.events_of(task)
+        self.noise = events_mod.noise_of(task)
+        if self.noise.get("busy") is not None:
+            self.busy = busy = max(float(busy), float(self.noise["busy"]))
+        if self.noise.get("aim") is not None:
+            self.aim = aim = str(self.noise["aim"])
+        self._calls = 0
+        self._call_events: events_mod.CallEvents | None = None
+        self._faults: events_mod.Faults | None = None
         self._driven: Engine | None = None
         self._changes: dict[str, list[Any]] = {}
         self.reply_in, self.max_steps, self.explain_on, self.log = reply_in, max_steps, explain, log
@@ -201,6 +226,8 @@ class TaskRun:
             "control_seconds": control_seconds, "eval_id": eval_id, "trial": trial,
             "time_policy": self.time_policy, "step_seconds": self.step_seconds, "think_seconds": self.think_seconds,
             "fair_on": fair, "oracle_path": str(oracle_path) if oracle_path else None,
+            "variant": {k: (task.get("variant") or {}).get(k) for k in ("kind", "base", "events", "noise")}
+            if task.get("variant") else None,
             "status": "queued", "phase": "queued",
             "queued_at": _now(), "task": {k: task.get(k) for k in ("id", "source", "feature", "instructions",
                                                                    "starting_url", "category", "criteria", "dir")},
@@ -241,6 +268,10 @@ class TaskRun:
             self.state["changes"] = dynamic["changes"]
             self.state["impact"] = dynamic.get("impact")
             self.state["world_run_id"] = dynamic.get("world_run_id")
+            if dynamic.get("task_events") is not None:
+                self.state["task_events"] = dynamic["task_events"]
+            if dynamic.get("tool_failures") is not None:
+                self.state["tool_failures"] = dynamic["tool_failures"]
             if dynamic.get("world_summary"):
                 self.state["world_summary"] = dynamic["world_summary"]
             if self.fair_on and self.world_on and dynamic["changes"]["world"] and not self.stop.is_set():
@@ -257,7 +288,8 @@ class TaskRun:
                 self.state["undo_between"] = self._undo(client, marker)
                 static = self._attempt(client, client.marker(), world_on=False, label="static")
                 self.state["static"] = {"grade": static["grade"], "agent": static.get("agent"),
-                                        "changes": static["changes"]}
+                                        "changes": static["changes"], "task_events": static.get("task_events"),
+                                        "tool_failures": static.get("tool_failures")}
             self.state["controls"] = {"nop": {"grade": self.state["before"],
                                               "passes": stats.success(self.state["before"].get("reward"))}}
             if self.controls and self.world_on and not self.stop.is_set():
@@ -304,18 +336,32 @@ class TaskRun:
         out: dict[str, Any] = {}
         thread = None
         world_stop = threading.Event()
-        driven = world_on and self.time_policy != "wall" and doer in ("agent", "none", "oracle")
-        if world_on:
-            self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
+        machine = doer in ("agent", "none", "oracle")
+        # task events make an engine run even with the world off (only they fire then); with the world off they
+        # always move on a step clock, so they land at the same call every time
+        events_only = not world_on and bool(self.task_events)
+        driven = machine and ((world_on and self.time_policy != "wall") or events_only)
+        self._calls = 0
+        self._faults = (events_mod.Faults(float(self.noise.get("tool_failures") or 0), f"{self.seed}:{self.task['id']}")
+                        if self.noise.get("tool_failures") and doer in ("agent", "oracle") else None)
+        if world_on or events_only:
             world = load_world(self.entry)
-            rows = self.task.get("rows") or {}
-            extra = aimed_events(world, client, rows, self.aim)
-            cfg = load_config()
-            writer = LLMWriter(world, LLMClient(cfg)) if cfg else None
+            self._call_events = events_mod.CallEvents(self.task_events, world) if machine else None
+            timed = events_mod.scheduled(self.task_events, world, human=not machine)
+            if world_on:
+                self.phase("running", f"{label}: starting the world (fully dynamic, aim {self.aim})")
+                rows = self.task.get("rows") or {}
+                extra = aimed_events(world, client, rows, self.aim)
+                cfg = load_config()
+                writer = LLMWriter(world, LLMClient(cfg)) if cfg else None
+            else:
+                self.phase("running", f"{label}: the world is off; only the task's own events will fire")
+                extra, writer = [], None
             self.engine = Engine(self.entry, world, client_for(self.entry.name), mode="live", seed=self.seed,
-                                 busy=self.busy, reply_in=self.reply_in, protect=False, extra=extra,
-                                 impact_tasks=[self.task["id"]], llm=writer, label=f"task-{self.task['id'][:8]}",
-                                 log=lambda _m: None, driven=driven)
+                                 busy=self.busy if world_on else 0.0, reply_in=self.reply_in, protect=False,
+                                 extra=extra, impact_tasks=[self.task["id"]], llm=writer,
+                                 label=f"task-{self.task['id'][:8]}", log=lambda _m: None, driven=driven,
+                                 task_events=timed)
             out["world_run_id"] = self.engine.run_id
             self.state["aimed_events"] = len(extra)
 
@@ -329,7 +375,7 @@ class TaskRun:
                 eng = self.engine
                 eng.begin(on_event)
                 self._driven = eng
-                if self.aim in ("heavy", "all"):
+                if world_on and self.aim in ("heavy", "all"):
                     eng.advance_until(lambda: eng.extra_done >= len(extra) or self.stop.is_set(), step=1.0,
                                       limit=900.0)
                 else:
@@ -343,12 +389,13 @@ class TaskRun:
                 # wait until they have all fired, so the doer meets the changed world.
                 deadline = time.monotonic() + (240 if self.aim in ("heavy", "all") else 2.0)
                 time.sleep(2.0)
-                while self.aim in ("heavy", "all") and time.monotonic() < deadline and not self.stop.is_set() \
-                        and self.engine.extra_done < len(extra):
+                while world_on and self.aim in ("heavy", "all") and time.monotonic() < deadline \
+                        and not self.stop.is_set() and self.engine.extra_done < len(extra):
                     time.sleep(0.5)
         try:
             if doer == "none":
                 self.phase("running", f"{label}: the world runs alone for {self.control_seconds:g} s, nobody acts")
+                # nobody makes calls, so a task event due "after n calls" fires after n steps' worth of time
                 if driven:
                     moved = 0.0
                     while moved < self.control_seconds and not self.stop.is_set():
@@ -356,10 +403,17 @@ class TaskRun:
                                    self.control_seconds - moved)
                         self._driven.advance(step)  # type: ignore[union-attr]
                         moved += step
+                        if moved >= self.step_seconds * (self._calls + 1):
+                            self._calls += 1
+                            self._fire_call_events()
                 else:
-                    end = time.monotonic() + self.control_seconds
+                    t0 = time.monotonic()
+                    end = t0 + self.control_seconds
                     while time.monotonic() < end and not self.stop.is_set():
                         time.sleep(0.5)
+                        if time.monotonic() - t0 >= self.step_seconds * (self._calls + 1):
+                            self._calls += 1
+                            self._fire_call_events()
             elif doer == "agent":
                 out["agent"] = self._agent(client, label)
             elif doer == "oracle":
@@ -379,9 +433,16 @@ class TaskRun:
                 thread.join(timeout=60)
             if driven and self._driven is not None:
                 summ = self._driven.end()
-                out["world_summary"] = {"policy": self.time_policy, "virtual_elapsed_s": summ.get("virtual_elapsed_s"),
+                out["world_summary"] = {"policy": self.time_policy if world_on else "step (task events only)",
+                                        "virtual_elapsed_s": summ.get("virtual_elapsed_s"),
                                         "events": summ.get("events"), "checksums": summ.get("checksums")}
                 self._driven = None
+            if self.engine is not None and self.task_events:
+                out["task_events"] = [{k: r.get(k) for k in ("id", "t", "at", "status", "note", "target", "text")}
+                                      for r in self.engine.event_records]
+            if self._faults is not None:
+                out["tool_failures"] = {"p": self._faults.p, "calls": self._faults.calls, "failed": self._faults.failed}
+            self._call_events = None
         self.phase("grading", f"{label}: grading the end state")
         out["grade"] = tasks_mod.grade(self.task, tasks_mod.fetch_state(client),
                                        (out.get("agent") or {}).get("answer") or tasks_mod.DEFAULT_RESPONSE)
@@ -391,14 +452,16 @@ class TaskRun:
             for c in changes:
                 fh.write(json.dumps({"id": c.id, "table": c.table, "op": c.op, "rowid": c.rowid, "author": c.author,
                                      "old": c.old, "new": c.new}, default=str) + "\n")
-        by = Counter((("world" if c.author.startswith("world:") else "agent"), c.table, c.op) for c in changes)
+        by = Counter((("event" if events_mod.is_event(c.author) else "world" if c.author.startswith("world:")
+                       else "agent"), c.table, c.op) for c in changes)
         out["changes"] = {"agent": sum(n for (w, _t, _o), n in by.items() if w == "agent"),
                           "world": sum(n for (w, _t, _o), n in by.items() if w == "world"),
+                          "event": sum(n for (w, _t, _o), n in by.items() if w == "event"),
                           "by_table": [{"who": w, "table": t, "op": o, "n": n} for (w, t, o), n in sorted(by.items())]}
         if self.engine is not None and world_on:
             rep = self.engine.impact.report() if self.engine.impact else {"tasks": {}}
             out["impact"] = rep["tasks"].get(self.task["id"]) or {"level": "untouched", "count": 0, "hits": []}
-            self.engine = None
+        self.engine = None
         return out
 
     def _agent(self, client: CloneClient, label: str) -> dict[str, Any]:
@@ -411,7 +474,7 @@ class TaskRun:
 
         agent = ApiAgent(client, llm, product, clone_now(world.clock, self.entry).strftime("%A %B %d %Y, %H:%M"),
                          max_steps=self.max_steps, on_step=lambda st: self._record_step(label, st),
-                         should_stop=self.stop.is_set)
+                         should_stop=self.stop.is_set, fault=self._fault)
         t0 = time.monotonic()
         res = agent.run(self.task.get("instructions") or self.task.get("simplified") or "",
                         self.task.get("starting_url"))
@@ -427,13 +490,19 @@ class TaskRun:
         args = s.get("args") or {}
         world_s = None
         if self._driven is not None and s.get("tool") in ("call_api", "describe_endpoint"):
-            if self.time_policy == "step":
+            if self.time_policy in ("step", "wall"):  # wall here: the world is off, task events on a step clock
                 move = self.step_seconds if s.get("tool") == "call_api" else 0.0
             else:  # paused: the action's own time, plus a short human-like pause per action
                 move = float(s.get("tool_s") or 0.0) + (self.think_seconds if s.get("tool") == "call_api" else 0.0)
             if move:
                 self._driven.advance(move)
             world_s = round(self._driven.clock.elapsed, 3)
+        if s.get("tool") == "call_api":
+            self._calls += 1
+            if self.doer == "oracle":  # full calls of a reference solution: a replay ("static oracle") needs them
+                self.state.setdefault("calls", []).append({"attempt": label, **{k: args.get(k) for k in (
+                    "method", "path", "query", "body")}})
+            self._fire_call_events()
         self.state["steps"].append({"attempt": label, "n": s["n"], "at": s["at"], "tool": s["tool"],
                                     "call": f"{args.get('method', '')} {args.get('path', '')}".strip(),
                                     "status": (s.get("result") or {}).get("status"),
@@ -442,6 +511,28 @@ class TaskRun:
                                     "result": str((s.get("result") or {}).get("body", ""))[:300],
                                     "world_s": world_s})
         self.save()
+
+    def _fault(self) -> bool:
+        """Noise: does the doer's next API call fail before it reaches the app? (seeded, see events.Faults)"""
+        return self._faults.next_fails() if self._faults is not None else False
+
+    def _fire_call_events(self) -> None:
+        """Task events due after this many doer calls: fired now, before the doer's next call."""
+        ce, eng = self._call_events, self.engine
+        if ce is None or eng is None:
+            return
+        due = ce.due(self._calls)
+        if not due:
+            return
+        want = len(eng.event_records) + len(due)
+        for event_id, proc in due:
+            eng.inject(proc, event_id)
+        if self._driven is not None:
+            self._driven.advance(0.0)
+        else:  # the live world's own thread fires it within a tick; the doer waits for it
+            end = time.monotonic() + 5.0
+            while len(eng.event_records) < want and time.monotonic() < end:
+                time.sleep(0.05)
 
     def _oracle(self, client: CloneClient, label: str) -> dict[str, Any]:
         """The task's reference solution does the task (a subprocess that reaches the API only through us)."""
@@ -454,7 +545,7 @@ class TaskRun:
         self.state["oracle_sha256"] = oracles.hashlib.sha256(source.encode()).hexdigest()
         self.phase("running", f"{label}: the reference solution (oracle) is doing the task")
         res = oracles.run_source(client, source, on_call=lambda st: self._record_step(label, st),
-                                 should_stop=self.stop.is_set)
+                                 should_stop=self.stop.is_set, fault=self._fault)
         return {"status": res["status"], "answer": res["answer"], "steps": len(res["steps"]),
                 "seconds": res["seconds"], "error": res.get("error"), "stderr": (res.get("stderr") or "")[-2000:]}
 
@@ -487,9 +578,9 @@ class TaskRun:
         except Exception:
             pass
         if static is not None and stats.success(static):
-            expected |= {c.table for c in self._changes.get("static", []) if not fairgrade.is_world(c)}
+            expected |= {c.table for c in self._changes.get("static", []) if fairgrade.is_agent(c)}
         allowed = set((world.overrides or {}).get("allowed_tables") or [])
-        agent_changes = [c for c in self._changes.get("dynamic", []) if not fairgrade.is_world(c)]
+        agent_changes = [c for c in self._changes.get("dynamic", []) if fairgrade.is_agent(c)]
         col = fairgrade.collateral(self.task, agent_changes, expected, allowed)
         v = fairgrade.verdict(raw, neutral, static, ex)
         return {**v, "raw": raw, "neutral": neutral, "static": static, "exhausted": ex, "ran_out": ex_all,

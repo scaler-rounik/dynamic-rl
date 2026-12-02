@@ -1,0 +1,14 @@
+{
+  "starting_url": "/booking/reviewandbook/b15d9bfe-c4e8-40ec-b628-50104e6f82dd",
+  "task_core_feature": "Update insurance on a booking draft (review-and-book page)",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "button",
+    "dropdown",
+    "input"
+  ],
+  "task_category": "medium",
+  "instructions": "You're reviewing your upcoming appointment with Dr. Elizabeth Hopson, MD on the review-and-book page. While you are on this page, a new patient review for Dr. Hopson arrives. Read the new review from Jordan M. and then in the Insurance section, open the insurance selector (\"Add insurance\" / \"Edit\") and choose the \"I'm paying for myself\" option so the booking is marked as self-pay, making sure the selection is saved.",
+  "simplified_instructions": "On the review-and-book page for your appointment with Dr. Elizabeth Hopson, MD, a new patient review arrives. Read it, then open the Insurance selector and choose \"I'm paying for myself\" so the draft's insurance_self_pay is set to true."
+}

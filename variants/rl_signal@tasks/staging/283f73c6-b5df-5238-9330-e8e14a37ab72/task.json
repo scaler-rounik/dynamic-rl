@@ -1,0 +1,13 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "React to a message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "message",
+    "button",
+    "reaction-picker"
+  ],
+  "task_category": "medium",
+  "instructions": "Open your chat with Naomi Li. Emily Mitchell will message in the Design Guild group chat to tell you which emoji to use. React to Naomi's message that says \"Absolutely. 1pm at the usual place?\" with exactly the emoji Emily asks for.",
+  "simplified_instructions": "In your direct conversation with Naomi Li (convo-u-p01), add a reaction to the message \"Absolutely. 1pm at the usual place?\" (id: convo-u-p01-0004) using the emoji that Emily Mitchell requests in her new message in the Design Guild group chat."
+}

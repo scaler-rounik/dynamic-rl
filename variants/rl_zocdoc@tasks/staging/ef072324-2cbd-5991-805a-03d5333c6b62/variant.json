@@ -1,0 +1,45 @@
+{
+  "id": "ef072324-2cbd-5991-805a-03d5333c6b62",
+  "kind": "reactive",
+  "base": "9f1788a5-58cd-4747-8238-7daa071a0868",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Remove a saved provider (reactive: stale-read, take-appointment-slot-10819)",
+  "events": [
+    {
+      "name": "take-appointment-slot-10819",
+      "process": "take:appointment_slots.is_booked",
+      "kind": "take",
+      "table": "appointment_slots",
+      "where": "\"id\" = 10819",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Another person books the earliest available appointment slot for Dr. Alan Shah, changing its is_booked status to 1",
+      "key": 10819,
+      "set": {
+        "is_booked": 1
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "The plain solution does not check if the provider is still saved after the event and may fail if the saved state changes concurrently.",
+  "created_at": "2026-12-02T16:48:37.465458+00:00",
+  "author": {
+    "by": "llm:gpt-4.1-mini",
+    "at": "2026-12-02T16:48:37.465463+00:00",
+    "prompt_sha256": "cec4020e0e47102f",
+    "menu_size": 6
+  },
+  "hashes": {
+    "task.json": "6376f0a9dd39626ca496d3d8d7cf406b14fed3a8a130c947ee02972c72dca26d",
+    "grader.py": "7625484dba8d4a8b2f87ee07de459dafe5154e2c96283983d5c1a267ab05629a",
+    "auxiliary_data.json": "554ada873c7e60db6fcdff79a2ad63892122e482eca5a931b56ca8c0dd231613"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T16:48:40.289663+00:00"
+  }
+}

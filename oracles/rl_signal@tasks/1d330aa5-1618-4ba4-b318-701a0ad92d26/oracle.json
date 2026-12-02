@@ -1,0 +1,122 @@
+{
+ "task_id": "1d330aa5-1618-4ba4-b318-701a0ad92d26",
+ "clone": "rl_signal@tasks",
+ "feature": "Create a poll",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_signal/branches/atomic-feature-tasks__signal-29th-june-20260629-45218d/grader/staging/1d330aa5-1618-4ba4-b318-701a0ad92d26",
+ "model": "gpt-4.1-mini",
+ "status": "validated",
+ "validated_at": "2026-12-02T17:19:01.311584+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": null,
+  "adaptation": null,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 4,
+  "runs": [
+   {
+    "run_id": "20261202-224752-rl_signal@tasks-1d330aa5",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-224810-rl_signal@tasks-1d330aa5",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": false,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-224822-rl_signal@tasks-1d330aa5",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": false,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-224844-rl_signal@tasks-1d330aa5",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": false,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T17:19:01.311563+00:00",
+  "evidence": null
+ },
+ "why": "every check passed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-02T17:17:49.086102+00:00",
+   "prompt_sha256": "2e68e74d1a797e5b",
+   "kind": "draft",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "validated_sha256": "f9a21f71e53c4d5e74ea3adec8eddd6d258cb76feb87d85dfcab90054c66b9ff",
+ "sha256": "f9a21f71e53c4d5e74ea3adec8eddd6d258cb76feb87d85dfcab90054c66b9ff"
+}

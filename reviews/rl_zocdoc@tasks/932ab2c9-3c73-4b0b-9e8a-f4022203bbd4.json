@@ -1,0 +1,18 @@
+{
+ "task_id": "932ab2c9-3c73-4b0b-9e8a-f4022203bbd4",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the exact date to set and the grader checks for that date with a tolerance, ensuring fairness and no ambiguity or cheating opportunities.",
+  "at": "2026-12-02T17:08:25.180156+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "edc4f8170906a0011707fee27c7071c3a634f7b1804c30e532524a741279d966",
+   "grader.py": "9260cb59c3824c4400f4b342924e098d304d62ff46128fa8bb65407835ecc4ba",
+   "auxiliary_data.json": "8d7354004de94e3d0cef067114715a8df1b0225c7cad528d6a51e2d57cf4379d",
+   "oracle.py": "ba66ff216fed0f8f277a34cbbe17e2bdc12d1e32ab7c0e776bb176f5ab2aa412"
+  }
+ }
+}

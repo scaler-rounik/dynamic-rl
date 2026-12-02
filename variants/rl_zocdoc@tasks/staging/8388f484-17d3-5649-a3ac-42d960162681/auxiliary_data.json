@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "An 'Office experience' issue report was submitted for the past appointment app_past_norating_3b81",
+      "eval_function_name": "eval_issue_report_submitted"
+    }
+  ]
+}

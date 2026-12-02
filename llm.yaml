@@ -7,3 +7,6 @@ key_env: OPENAI_API_KEY
 temperature: 0
 timeout_s: 20
 max_tokens: 300
+# drafting (phase 3 and 4): a stronger model for writing oracles and task variants only; the agent and the
+# world keep `model`. WD_ORACLE_MODEL / WD_VARIANT_MODEL override these.
+variant_model: gpt-4.1

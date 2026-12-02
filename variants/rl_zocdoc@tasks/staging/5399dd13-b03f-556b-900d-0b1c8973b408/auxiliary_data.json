@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Patient user's first name updated to the target legal name (Elizabeth)",
+      "eval_function_name": "eval_profile_first_name"
+    }
+  ]
+}

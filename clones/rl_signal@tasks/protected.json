@@ -1,0 +1,1422 @@
+{
+  "generated_at": "2026-12-02T16:48:26Z",
+  "branches": [
+    "refs/remotes/origin/atomic-feature-tasks/signal-29th-june-20260629-45218d"
+  ],
+  "tasks": {
+    "034fd911-9195-47f7-9211-43e72881b632": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/034fd911-9195-47f7-9211-43e72881b632",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "messages": [
+          "convo-u-p01-0000"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1",
+        "quoted_message=0"
+      ]
+    },
+    "0500250f-400f-475a-b2f9-20a1274aec42": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0500250f-400f-475a-b2f9-20a1274aec42",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "06bab011-c8a8-4939-9038-3790ddac8bf3": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/06bab011-c8a8-4939-9038-3790ddac8bf3",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "users": [
+          "u-p13"
+        ]
+      },
+      "missing": []
+    },
+    "0781909c-b6c0-470c-90dc-85afc1c94bd9": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0781909c-b6c0-470c-90dc-85afc1c94bd9",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ]
+      },
+      "missing": []
+    },
+    "08f8d395-2ae0-42bd-8a28-f1923c85b491": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/08f8d395-2ae0-42bd-8a28-f1923c85b491",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "0d525e72-bb01-4e6b-a13e-5f6f0c4d0ba4": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0d525e72-bb01-4e6b-a13e-5f6f0c4d0ba4",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p09"
+        ]
+      },
+      "missing": []
+    },
+    "0d576794-fbbc-4dc0-8663-fbfb4457bd2a": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0d576794-fbbc-4dc0-8663-fbfb4457bd2a",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "0dce684c-b791-436e-b172-f1d6673c2f5f": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0dce684c-b791-436e-b172-f1d6673c2f5f",
+      "tables": [
+        "reactions"
+      ],
+      "rows": {
+        "messages": [
+          "convo-u-p01-0004"
+        ],
+        "reactions": [
+          1
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "message=4"
+      ]
+    },
+    "0ebc3074-2e97-4a2e-a551-e1a9522ea411": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/0ebc3074-2e97-4a2e-a551-e1a9522ea411",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "user=1"
+      ]
+    },
+    "10cad9e0-8702-4fc4-abe7-19f0d9be2aeb": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/10cad9e0-8702-4fc4-abe7-19f0d9be2aeb",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "11287b7f-e601-4fcc-854e-7a33b3168fe2": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/11287b7f-e601-4fcc-854e-7a33b3168fe2",
+      "tables": [
+        "call_links"
+      ],
+      "rows": {
+        "call_links": [
+          "link-signalcall"
+        ]
+      },
+      "missing": []
+    },
+    "1347c9a1-a0cf-4a06-b82a-420805b4e664": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/1347c9a1-a0cf-4a06-b82a-420805b4e664",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ]
+      },
+      "missing": []
+    },
+    "1491a354-95cc-4e37-9a77-8a48d3a2fdd8": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/1491a354-95cc-4e37-9a77-8a48d3a2fdd8",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "15fbf6f6-40de-4c80-8a78-b86341b0dc86": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/15fbf6f6-40de-4c80-8a78-b86341b0dc86",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "messages": [
+          "convo-u-p01-0004"
+        ]
+      },
+      "missing": [
+        "message=4"
+      ]
+    },
+    "1a5683a1-29db-49d7-8780-029a28d76d33": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/1a5683a1-29db-49d7-8780-029a28d76d33",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "1d330aa5-1618-4ba4-b318-701a0ad92d26": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/1d330aa5-1618-4ba4-b318-701a0ad92d26",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "g-trip"
+        ]
+      },
+      "missing": []
+    },
+    "1f54dfb5-a7b3-453c-b57c-61028ab959a3": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/1f54dfb5-a7b3-453c-b57c-61028ab959a3",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "2103f798-425f-4ca9-9493-702305dd7491": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/2103f798-425f-4ca9-9493-702305dd7491",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "24b789c5-32ba-4d7b-a833-09e5bdac536f": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/24b789c5-32ba-4d7b-a833-09e5bdac536f",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p12"
+        ],
+        "messages": [
+          "convo-u-p12-0015"
+        ]
+      },
+      "missing": [
+        "message=15"
+      ]
+    },
+    "2a2e8b8f-89fd-475a-b972-b848aff599a3": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/2a2e8b8f-89fd-475a-b972-b848aff599a3",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "u-p01"
+        ]
+      },
+      "missing": []
+    },
+    "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "3136e080-9ee1-4205-84f5-468dae131af3": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/3136e080-9ee1-4205-84f5-468dae131af3",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "3224770d-ab04-4c00-ac3f-de33a53de300": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/3224770d-ab04-4c00-ac3f-de33a53de300",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "notification_profiles": [
+          "np-work"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "3be7e924-4b5d-4edf-8e0f-b95deeaa98e9": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/3be7e924-4b5d-4edf-8e0f-b95deeaa98e9",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "3d388fc9-651d-4978-9479-e91b74905f26": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/3d388fc9-651d-4978-9479-e91b74905f26",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "4a228787-4a3f-411a-9799-7f715e2c99ed": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/4a228787-4a3f-411a-9799-7f715e2c99ed",
+      "tables": [
+        "call_history"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "4c7c6ea1-c779-4251-96f5-4e96169b9f01": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/4c7c6ea1-c779-4251-96f5-4e96169b9f01",
+      "tables": [
+        "call_links"
+      ],
+      "rows": {
+        "call_links": [
+          "link-signalcall"
+        ]
+      },
+      "missing": []
+    },
+    "4cc16750-8a4f-496c-a6b8-15ce42758493": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/4cc16750-8a4f-496c-a6b8-15ce42758493",
+      "tables": [
+        "notification_profiles"
+      ],
+      "rows": {
+        "notification_profiles": [
+          "np-work"
+        ]
+      },
+      "missing": []
+    },
+    "4e4c426c-2190-45f5-90c3-0fa758f628fc": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/4e4c426c-2190-45f5-90c3-0fa758f628fc",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "51b457f6-1b10-4cb7-b6e2-22075c1eb338": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/51b457f6-1b10-4cb7-b6e2-22075c1eb338",
+      "tables": [
+        "stories"
+      ],
+      "rows": {
+        "stories": [
+          "story-a-1"
+        ]
+      },
+      "missing": [
+        "story=1"
+      ]
+    },
+    "52ab7041-37db-490b-aa31-7af68033cce7": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/52ab7041-37db-490b-aa31-7af68033cce7",
+      "tables": [
+        "conversations",
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p07"
+        ]
+      },
+      "missing": []
+    },
+    "588ff391-503f-4713-8eb5-66e74e096a3b": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/588ff391-503f-4713-8eb5-66e74e096a3b",
+      "tables": [
+        "stories"
+      ],
+      "rows": {
+        "stories": [
+          "story-me-1"
+        ]
+      },
+      "missing": [
+        "story=1"
+      ]
+    },
+    "5b541355-be2e-4ecd-a349-5b6976cbb654": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/5b541355-be2e-4ecd-a349-5b6976cbb654",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "5d5578f7-85d0-40a0-94c3-1acbc5763da5": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/5d5578f7-85d0-40a0-94c3-1acbc5763da5",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p02"
+        ]
+      },
+      "missing": []
+    },
+    "5e9879a2-a42a-410c-b4f9-4e65777318ed": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/5e9879a2-a42a-410c-b4f9-4e65777318ed",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "5f88d1b0-af30-4cd8-b645-997a97d1f683": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/5f88d1b0-af30-4cd8-b645-997a97d1f683",
+      "tables": [
+        "conversation_members"
+      ],
+      "rows": {
+        "conversations": [
+          "g-family"
+        ],
+        "users": [
+          "u-p13"
+        ]
+      },
+      "missing": []
+    },
+    "621f6824-d002-4721-bcdb-3bffbd87819d": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/621f6824-d002-4721-bcdb-3bffbd87819d",
+      "tables": [
+        "notification_profiles"
+      ],
+      "rows": {
+        "notification_profiles": [
+          "np-work"
+        ]
+      },
+      "missing": []
+    },
+    "6c0e7b50-6cbf-47a1-93f0-f95519883bb5": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/6c0e7b50-6cbf-47a1-93f0-f95519883bb5",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p06"
+        ]
+      },
+      "missing": []
+    },
+    "745da6da-89e0-4873-a312-cf18106d5d87": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/745da6da-89e0-4873-a312-cf18106d5d87",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "7842e6d0-f642-4484-854d-6b01e91e4977": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/7842e6d0-f642-4484-854d-6b01e91e4977",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p02"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "7b8e0c12-5055-40a0-a6f5-66dfc8df7b8c": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/7b8e0c12-5055-40a0-a6f5-66dfc8df7b8c",
+      "tables": [
+        "notification_profiles"
+      ],
+      "rows": {
+        "notification_profiles": [
+          "np-work"
+        ]
+      },
+      "missing": []
+    },
+    "7df9e142-5baa-4678-b1d3-23aa4794151d": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/7df9e142-5baa-4678-b1d3-23aa4794151d",
+      "tables": [
+        "call_links"
+      ],
+      "rows": {
+        "call_links": [
+          "link-signalcall"
+        ]
+      },
+      "missing": []
+    },
+    "7f1743ee-6204-40c2-be55-4b256d6a48ba": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/7f1743ee-6204-40c2-be55-4b256d6a48ba",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "messages": [
+          "convo-u-p01-0003"
+        ]
+      },
+      "missing": [
+        "message=3"
+      ]
+    },
+    "7f7dec2a-f5c8-4b97-b790-d7ac44077ab4": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/7f7dec2a-f5c8-4b97-b790-d7ac44077ab4",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "837c3f01-e319-45d0-968f-a99d2f5b6c31": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/837c3f01-e319-45d0-968f-a99d2f5b6c31",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "g-trip"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "85daaf35-9a83-4209-bd58-f7590b6f593f": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/85daaf35-9a83-4209-bd58-f7590b6f593f",
+      "tables": [
+        "conversation_members"
+      ],
+      "rows": {
+        "conversations": [
+          "g-family"
+        ],
+        "users": [
+          "u-p14"
+        ]
+      },
+      "missing": []
+    },
+    "87fd79e1-ed43-43e6-9cf4-40db58a2facf": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/87fd79e1-ed43-43e6-9cf4-40db58a2facf",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "8c841f3a-1e9f-4851-b766-6bd78c03c555": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8c841f3a-1e9f-4851-b766-6bd78c03c555",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p02"
+        ]
+      },
+      "missing": []
+    },
+    "8cbc5127-d02e-4fe3-9cbb-ac4f0ebb45c0": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8cbc5127-d02e-4fe3-9cbb-ac4f0ebb45c0",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "8d7b1ebb-0e73-4f91-93d8-cb143d6a2094": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8d7b1ebb-0e73-4f91-93d8-cb143d6a2094",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p05"
+        ]
+      },
+      "missing": []
+    },
+    "8e58fd1a-b06c-4e03-a71f-8b3d7d1cf2a2": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8e58fd1a-b06c-4e03-a71f-8b3d7d1cf2a2",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {},
+      "missing": []
+    },
+    "8eb73d81-deae-4721-8889-00284534c5bb": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8eb73d81-deae-4721-8889-00284534c5bb",
+      "tables": [
+        "story_distribution_list_members"
+      ],
+      "rows": {
+        "story_distribution_lists": [
+          "00000000-0000-0000-0000-000000000000"
+        ],
+        "users": [
+          "u-p05"
+        ]
+      },
+      "missing": [
+        "list=0"
+      ]
+    },
+    "8f215010-2afe-4cc5-b5ab-1e3ffcc5f017": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/8f215010-2afe-4cc5-b5ab-1e3ffcc5f017",
+      "tables": [
+        "notification_profiles"
+      ],
+      "rows": {
+        "notification_profiles": [
+          "np-work"
+        ]
+      },
+      "missing": []
+    },
+    "902aa40c-4624-49ee-85cb-fe2d9af42e7c": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/902aa40c-4624-49ee-85cb-fe2d9af42e7c",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "91b7ed13-fe18-45a4-a699-0a0e9c0d0636": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/91b7ed13-fe18-45a4-a699-0a0e9c0d0636",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "99847c54-6806-41dd-9641-4b2741359f55": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/99847c54-6806-41dd-9641-4b2741359f55",
+      "tables": [
+        "call_links"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "9adaf96b-5c30-4982-bbfc-853d786ad491": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/9adaf96b-5c30-4982-bbfc-853d786ad491",
+      "tables": [
+        "conversations",
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p07"
+        ]
+      },
+      "missing": []
+    },
+    "a0454b72-32db-43ec-b4fd-8acd58848a77": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/a0454b72-32db-43ec-b4fd-8acd58848a77",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "aaeaf3f1-cab9-4c43-9f49-392a2c0fa918": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/aaeaf3f1-cab9-4c43-9f49-392a2c0fa918",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p03"
+        ]
+      },
+      "missing": []
+    },
+    "abd4e56d-68ad-45be-aca4-a05dcf449820": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/abd4e56d-68ad-45be-aca4-a05dcf449820",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "messages": [
+          "convo-u-p12-0015"
+        ]
+      },
+      "missing": [
+        "message=15"
+      ]
+    },
+    "b4d7272a-1a18-49ee-a800-c8c0d9cbe428": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/b4d7272a-1a18-49ee-a800-c8c0d9cbe428",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "b7cf7505-0a2d-48e8-93ac-6f2c01192c58": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/b7cf7505-0a2d-48e8-93ac-6f2c01192c58",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "bd943cea-b9f2-440d-8207-72845727755e": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/bd943cea-b9f2-440d-8207-72845727755e",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ]
+      },
+      "missing": [
+        "conversation=2"
+      ]
+    },
+    "be9337af-0e83-47a6-8b21-585ac49ad150": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/be9337af-0e83-47a6-8b21-585ac49ad150",
+      "tables": [
+        "conversation_members"
+      ],
+      "rows": {
+        "conversation_members": [
+          1
+        ],
+        "conversations": [
+          "g-bookclub"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": []
+    },
+    "c14446e2-3fd4-47e7-8206-b2150f0cbd16": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/c14446e2-3fd4-47e7-8206-b2150f0cbd16",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "c26722c8-6895-4b20-ac14-5427f876b4d4": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/c26722c8-6895-4b20-ac14-5427f876b4d4",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "c43d421e-9d9a-4f20-ac54-00775db1c572": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/c43d421e-9d9a-4f20-ac54-00775db1c572",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p01"
+        ],
+        "messages": [
+          "convo-u-p01-0004"
+        ]
+      },
+      "missing": [
+        "message=4"
+      ]
+    },
+    "c66de24c-f706-4528-bde0-9ed2e4980180": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/c66de24c-f706-4528-bde0-9ed2e4980180",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-trip"
+        ]
+      },
+      "missing": []
+    },
+    "c8e26923-03d8-47b1-afae-868231b0da1b": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/c8e26923-03d8-47b1-afae-868231b0da1b",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "d2cba190-be46-4c13-9145-f7b707329626": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/d2cba190-be46-4c13-9145-f7b707329626",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1",
+        "read_receipts"
+      ]
+    },
+    "d37166bc-7c7a-4297-9648-f58c746b1ae6": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/d37166bc-7c7a-4297-9648-f58c746b1ae6",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "d64eb07e-c958-44dc-8b33-86d8d801d61d": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/d64eb07e-c958-44dc-8b33-86d8d801d61d",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "g-design"
+        ]
+      },
+      "missing": []
+    },
+    "d7e97aa4-a173-490b-aad4-40297b1720cd": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/d7e97aa4-a173-490b-aad4-40297b1720cd",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "conversations": [
+          "g-bookclub"
+        ]
+      },
+      "missing": []
+    },
+    "dbfabff2-d6cf-4b58-9b03-f7c9c349f68e": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/dbfabff2-d6cf-4b58-9b03-f7c9c349f68e",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "dc592fae-194f-4ab7-b23f-ca07aa91302a": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/dc592fae-194f-4ab7-b23f-ca07aa91302a",
+      "tables": [
+        "users"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e",
+      "tables": [
+        "conversations"
+      ],
+      "rows": {
+        "conversations": [
+          "convo-u-p04"
+        ]
+      },
+      "missing": []
+    },
+    "dd86eecd-5871-4cf8-8944-5bd7ff5b7848": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/dd86eecd-5871-4cf8-8944-5bd7ff5b7848",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "messages": [
+          "convo-u-p12-0015"
+        ]
+      },
+      "missing": [
+        "message=15"
+      ]
+    },
+    "e4b60d42-3c2a-44d3-abe8-e5bc19074f2d": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/e4b60d42-3c2a-44d3-abe8-e5bc19074f2d",
+      "tables": [
+        "story_distribution_lists"
+      ],
+      "rows": {},
+      "missing": []
+    },
+    "e8acd49c-8ffe-42b4-81b7-4d54ff4e42bb": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/e8acd49c-8ffe-42b4-81b7-4d54ff4e42bb",
+      "tables": [
+        "stories"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "eb7d7fcf-7d70-49d5-a05b-5fd62983b218": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/eb7d7fcf-7d70-49d5-a05b-5fd62983b218",
+      "tables": [
+        "settings"
+      ],
+      "rows": {
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "edc1d8ca-830c-4133-8215-aebbb4e611dc": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/edc1d8ca-830c-4133-8215-aebbb4e611dc",
+      "tables": [
+        "stories"
+      ],
+      "rows": {
+        "stories": [
+          "story-me-1"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": [
+        "current_user=1"
+      ]
+    },
+    "f0c6c705-8d39-488f-bb36-2cc563829d02": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/f0c6c705-8d39-488f-bb36-2cc563829d02",
+      "tables": [
+        "conversation_members"
+      ],
+      "rows": {
+        "conversations": [
+          "g-family"
+        ],
+        "users": [
+          "u-p20"
+        ]
+      },
+      "missing": []
+    },
+    "f6fdb68e-e6b0-4f6b-bd92-22d8f065fa49": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/f6fdb68e-e6b0-4f6b-bd92-22d8f065fa49",
+      "tables": [
+        "conversation_members"
+      ],
+      "rows": {
+        "conversation_members": [
+          1
+        ],
+        "conversations": [
+          "g-family"
+        ],
+        "users": [
+          "me-0001"
+        ]
+      },
+      "missing": []
+    },
+    "fa3383f3-4b0e-42d7-8c75-0b5bf133582a": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/fa3383f3-4b0e-42d7-8c75-0b5bf133582a",
+      "tables": [
+        "story_distribution_lists"
+      ],
+      "rows": {},
+      "missing": []
+    },
+    "ff381634-d03d-4684-9fe4-f634e06097e0": {
+      "branch": "atomic-feature-tasks/signal-29th-june-20260629-45218d",
+      "dir": "grader/staging/ff381634-d03d-4684-9fe4-f634e06097e0",
+      "tables": [
+        "messages"
+      ],
+      "rows": {
+        "messages": [
+          "convo-u-p01-0001"
+        ]
+      },
+      "missing": [
+        "message=1"
+      ]
+    }
+  },
+  "rows": {
+    "call_links": [
+      "link-signalcall"
+    ],
+    "conversation_members": [
+      1
+    ],
+    "conversations": [
+      "convo-u-p01",
+      "convo-u-p02",
+      "convo-u-p03",
+      "convo-u-p04",
+      "convo-u-p05",
+      "convo-u-p06",
+      "convo-u-p07",
+      "convo-u-p09",
+      "convo-u-p12",
+      "g-bookclub",
+      "g-design",
+      "g-family",
+      "g-trip"
+    ],
+    "messages": [
+      "convo-u-p01-0000",
+      "convo-u-p01-0001",
+      "convo-u-p01-0003",
+      "convo-u-p01-0004",
+      "convo-u-p12-0015"
+    ],
+    "notification_profiles": [
+      "np-work"
+    ],
+    "reactions": [
+      1
+    ],
+    "stories": [
+      "story-a-1",
+      "story-me-1"
+    ],
+    "story_distribution_lists": [
+      "00000000-0000-0000-0000-000000000000"
+    ],
+    "users": [
+      "me-0001",
+      "u-p01",
+      "u-p05",
+      "u-p13",
+      "u-p14",
+      "u-p20"
+    ]
+  },
+  "tables": {
+    "call_history": [
+      "4a228787-4a3f-411a-9799-7f715e2c99ed"
+    ],
+    "call_links": [
+      "11287b7f-e601-4fcc-854e-7a33b3168fe2",
+      "4c7c6ea1-c779-4251-96f5-4e96169b9f01",
+      "7df9e142-5baa-4678-b1d3-23aa4794151d",
+      "99847c54-6806-41dd-9641-4b2741359f55"
+    ],
+    "conversation_members": [
+      "5f88d1b0-af30-4cd8-b645-997a97d1f683",
+      "85daaf35-9a83-4209-bd58-f7590b6f593f",
+      "be9337af-0e83-47a6-8b21-585ac49ad150",
+      "f0c6c705-8d39-488f-bb36-2cc563829d02",
+      "f6fdb68e-e6b0-4f6b-bd92-22d8f065fa49"
+    ],
+    "conversations": [
+      "0500250f-400f-475a-b2f9-20a1274aec42",
+      "06bab011-c8a8-4939-9038-3790ddac8bf3",
+      "0781909c-b6c0-470c-90dc-85afc1c94bd9",
+      "08f8d395-2ae0-42bd-8a28-f1923c85b491",
+      "0d525e72-bb01-4e6b-a13e-5f6f0c4d0ba4",
+      "1347c9a1-a0cf-4a06-b82a-420805b4e664",
+      "1491a354-95cc-4e37-9a77-8a48d3a2fdd8",
+      "3d388fc9-651d-4978-9479-e91b74905f26",
+      "52ab7041-37db-490b-aa31-7af68033cce7",
+      "5d5578f7-85d0-40a0-94c3-1acbc5763da5",
+      "5e9879a2-a42a-410c-b4f9-4e65777318ed",
+      "6c0e7b50-6cbf-47a1-93f0-f95519883bb5",
+      "7f7dec2a-f5c8-4b97-b790-d7ac44077ab4",
+      "87fd79e1-ed43-43e6-9cf4-40db58a2facf",
+      "8c841f3a-1e9f-4851-b766-6bd78c03c555",
+      "8d7b1ebb-0e73-4f91-93d8-cb143d6a2094",
+      "8e58fd1a-b06c-4e03-a71f-8b3d7d1cf2a2",
+      "91b7ed13-fe18-45a4-a699-0a0e9c0d0636",
+      "9adaf96b-5c30-4982-bbfc-853d786ad491",
+      "aaeaf3f1-cab9-4c43-9f49-392a2c0fa918",
+      "bd943cea-b9f2-440d-8207-72845727755e",
+      "c26722c8-6895-4b20-ac14-5427f876b4d4",
+      "c66de24c-f706-4528-bde0-9ed2e4980180",
+      "c8e26923-03d8-47b1-afae-868231b0da1b",
+      "d37166bc-7c7a-4297-9648-f58c746b1ae6",
+      "d64eb07e-c958-44dc-8b33-86d8d801d61d",
+      "dd75fc2a-ed6c-42d4-8d2f-c9911cfe121e"
+    ],
+    "messages": [
+      "034fd911-9195-47f7-9211-43e72881b632",
+      "15fbf6f6-40de-4c80-8a78-b86341b0dc86",
+      "1d330aa5-1618-4ba4-b318-701a0ad92d26",
+      "1f54dfb5-a7b3-453c-b57c-61028ab959a3",
+      "24b789c5-32ba-4d7b-a833-09e5bdac536f",
+      "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
+      "3be7e924-4b5d-4edf-8e0f-b95deeaa98e9",
+      "52ab7041-37db-490b-aa31-7af68033cce7",
+      "7842e6d0-f642-4484-854d-6b01e91e4977",
+      "7f1743ee-6204-40c2-be55-4b256d6a48ba",
+      "837c3f01-e319-45d0-968f-a99d2f5b6c31",
+      "9adaf96b-5c30-4982-bbfc-853d786ad491",
+      "abd4e56d-68ad-45be-aca4-a05dcf449820",
+      "c43d421e-9d9a-4f20-ac54-00775db1c572",
+      "d7e97aa4-a173-490b-aad4-40297b1720cd",
+      "dd86eecd-5871-4cf8-8944-5bd7ff5b7848",
+      "ff381634-d03d-4684-9fe4-f634e06097e0"
+    ],
+    "notification_profiles": [
+      "4cc16750-8a4f-496c-a6b8-15ce42758493",
+      "621f6824-d002-4721-bcdb-3bffbd87819d",
+      "7b8e0c12-5055-40a0-a6f5-66dfc8df7b8c",
+      "8f215010-2afe-4cc5-b5ab-1e3ffcc5f017"
+    ],
+    "reactions": [
+      "0dce684c-b791-436e-b172-f1d6673c2f5f"
+    ],
+    "settings": [
+      "0d576794-fbbc-4dc0-8663-fbfb4457bd2a",
+      "0ebc3074-2e97-4a2e-a551-e1a9522ea411",
+      "2103f798-425f-4ca9-9493-702305dd7491",
+      "3136e080-9ee1-4205-84f5-468dae131af3",
+      "3224770d-ab04-4c00-ac3f-de33a53de300",
+      "4e4c426c-2190-45f5-90c3-0fa758f628fc",
+      "8cbc5127-d02e-4fe3-9cbb-ac4f0ebb45c0",
+      "902aa40c-4624-49ee-85cb-fe2d9af42e7c",
+      "a0454b72-32db-43ec-b4fd-8acd58848a77",
+      "b7cf7505-0a2d-48e8-93ac-6f2c01192c58",
+      "c14446e2-3fd4-47e7-8206-b2150f0cbd16",
+      "d2cba190-be46-4c13-9145-f7b707329626",
+      "dbfabff2-d6cf-4b58-9b03-f7c9c349f68e",
+      "eb7d7fcf-7d70-49d5-a05b-5fd62983b218"
+    ],
+    "stories": [
+      "51b457f6-1b10-4cb7-b6e2-22075c1eb338",
+      "588ff391-503f-4713-8eb5-66e74e096a3b",
+      "e8acd49c-8ffe-42b4-81b7-4d54ff4e42bb",
+      "edc1d8ca-830c-4133-8215-aebbb4e611dc"
+    ],
+    "story_distribution_list_members": [
+      "8eb73d81-deae-4721-8889-00284534c5bb"
+    ],
+    "story_distribution_lists": [
+      "e4b60d42-3c2a-44d3-abe8-e5bc19074f2d",
+      "fa3383f3-4b0e-42d7-8c75-0b5bf133582a"
+    ],
+    "users": [
+      "10cad9e0-8702-4fc4-abe7-19f0d9be2aeb",
+      "1a5683a1-29db-49d7-8780-029a28d76d33",
+      "2a2e8b8f-89fd-475a-b972-b848aff599a3",
+      "5b541355-be2e-4ecd-a349-5b6976cbb654",
+      "745da6da-89e0-4873-a312-cf18106d5d87",
+      "b4d7272a-1a18-49ee-a800-c8c0d9cbe428",
+      "dc592fae-194f-4ab7-b23f-ca07aa91302a"
+    ]
+  }
+}

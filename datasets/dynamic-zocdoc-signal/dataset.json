@@ -1,0 +1,149 @@
+{
+ "name": "dynamic-zocdoc-signal",
+ "title": "Dynamic Zocdoc + Signal",
+ "description": "Grader tasks from the Zocdoc and Signal clones in a moving world: the tasks as written (with the world changing around them), event-reactive variants (something happens mid-task and the right outcome depends on it) and noise variants (failing tools, a busier world). Graded fairly: the world's own changes are undone before grading.",
+ "canary": "616f6d96-0e4b-4b79-8b2d-9c7bc0371214",
+ "created_at": "2026-12-02T16:58:07.099638+00:00",
+ "items": [
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "05e9ded4-f5e7-42a3-9f40-16e3b56b087b"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "07c72892-0d8e-464b-bb4a-e3b555fd138a"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "0d55f2ab-74fe-4f5e-90fd-59e3aac9eb39"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "1c39576d-a5c2-4de7-b6f6-de287f1eb57e"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "3303b963-cf50-41bf-9303-01d8bd73f92a"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "36df11ad-d706-4a40-aa27-842e9592045a"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "3731db82-0ac8-4614-9826-2e0ec021e361"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "3d3988f3-e27d-4e3f-9296-c4538999b8b6"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "3d84aec9-8f68-4f2d-a381-719989714f1f"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "4c2a9674-0bc4-40e1-8de6-9c55622fca08"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "564aa7a5-de4b-488a-90aa-19a738de89b2"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "6c7c4f1a-2f5a-4b7b-a006-8d991164db76"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "849a277c-77c1-47a4-9ba9-c5edb3fa3d43"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "85e86ae3-fe5e-44c4-baa1-77d4fcb53e64"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "932ab2c9-3c73-4b0b-9e8a-f4022203bbd4"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "93e78887-099a-4a6e-8a4a-006a6a8cbde0"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "9c3e544d-ba17-4288-bce4-c03e86554f13"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "9f1788a5-58cd-4747-8238-7daa071a0868"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "a1990643-6491-4a85-a732-ec0bcc92435c"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "aa13549d-8814-4884-baab-ce484d6b01e1"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "e6ca80db-8bd1-4187-9207-6caf2443b529"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "e6ee3c96-8de2-47fb-b363-9d4ea8e85e05"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "fddf3740-0aaa-4610-b185-80787f55d9f4"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "4c1474ca-2395-5c1d-9e68-1dab3d878cf2"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "5399dd13-b03f-556b-900d-0b1c8973b408"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "681bc278-95e7-59a3-bddc-61ecbb3c9ee6"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "8388f484-17d3-5649-a3ac-42d960162681"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "97402aa4-4786-57ab-8118-367b06fd564c"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "e5f2953f-bdc2-5441-82f0-391163f371c0"
+  },
+  {
+   "clone": "rl_zocdoc@tasks",
+   "task_id": "f955985c-2121-51ae-961d-d0fa015d0a1e"
+  }
+ ],
+ "seeds": {
+  "dev": [
+   1000,
+   1001,
+   1002,
+   1003,
+   1004
+  ],
+  "heldout": 5
+ },
+ "min_status": "gated",
+ "policy": "step",
+ "aims": [
+  "light"
+ ],
+ "busy": 6.0
+}

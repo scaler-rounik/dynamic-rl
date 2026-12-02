@@ -1,0 +1,18 @@
+{
+ "task_id": "9c3e544d-ba17-4288-bce4-c03e86554f13",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies enabling autofill permission and the grader checks exactly that setting for the logged-in patient, with no ambiguity, unstated checks, or leaks.",
+  "at": "2026-12-02T17:08:28.632433+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "69ddf3a4b664669da8e51e742e7670a35b114ae56af800fe3f5b64fba925fe0d",
+   "grader.py": "dcf41c0b820ff2d8d5453c2eb4ca18067ea26b25002ecbbc23f5e6484276e4a2",
+   "auxiliary_data.json": "ccebadc5c16b96ecb0edebb30a3e81895f5719f38f94c7ecc9068e005f96d0db",
+   "oracle.py": "f32b5021213bf2e8840fe520953e27e9b72869d5124c555ed29cc58cce959901"
+  }
+ }
+}

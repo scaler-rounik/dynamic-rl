@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "All of the current user's notifications are marked as read",
+      "eval_function_name": "eval_notifications_marked_read"
+    }
+  ]
+}

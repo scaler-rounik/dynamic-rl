@@ -1,0 +1,12 @@
+{
+  "simplified_instructions": "On the doctor profile page for Dr. Michael Perry, FACOG, MD (provider slug michael-perry-facog-md-14074), click the \"Save\" heart button in the profile header to save this provider to your saved providers list. After saving, the button should read \"Saved\" and a \"Saved!\" toast should appear.",
+  "instructions": "Open the profile page for the doctor \"Dr. Michael Perry, FACOG, MD\" and save this provider. Click the \"Save\" heart button in the profile header so the provider is added to your saved providers list. Once saved, the button should read \"Saved\" and a \"Saved!\" confirmation toast should appear.",
+  "starting_url": "/doctor/michael-perry-facog-md-14074",
+  "task_core_feature": "Save a provider",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "toast"
+  ],
+  "task_category": "easy"
+}

@@ -1,0 +1,19 @@
+{
+ "task_id": "4c1474ca-2395-5c1d-9e68-1dab3d878cf2",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The task instruction and grader align well, with no ambiguity or unstated checks. The grader correctly verifies creation of a booking draft for the specified doctor, and the task event simulates slot unavailability as intended without leaking information or enabling cheating.",
+  "at": "2026-12-02T17:08:51.532271+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "8cd7048befb6adae97b91ec8f04cc8140641857164c54d03f808f45b4448a7d9",
+   "grader.py": "5230f6f0cd46e007bdc29c540d5b34d615fd4ae27288e6ebe74f6772386443c4",
+   "auxiliary_data.json": "81a5a60d315333ff47cd7cbe782867e24fda2766136612f549340342baf58fb1",
+   "variant.json": "bc98635eb48d1f7dee5ab79ec56cffc86e57d13e433bde38a5799eb499aabd6f",
+   "oracle.py": "3a74bc280e4e70c7721a7d891c7642d094a49c4f9a037366f2c3466e62034234"
+  }
+ }
+}

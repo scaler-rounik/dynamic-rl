@@ -1,0 +1,18 @@
+{
+ "task_id": "fddf3740-0aaa-4610-b185-80787f55d9f4",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required action and the grader checks exactly that without ambiguity or unstated checks. There are no evident cheats, leaks, or broken elements.",
+  "at": "2026-12-02T17:08:49.434064+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "d016c5e0b6117a1b95b16ee9151908ad2abd07ca29983cd0594689e7d3202b9e",
+   "grader.py": "14d8a91ebade9dd74605c42c48400a3b7da64b3a6b79be8ce256d97693b0ce1f",
+   "auxiliary_data.json": "526e9a1180dcbb43e1e79d64791f67582ac194c937cc3e932822cf694902a89b",
+   "oracle.py": "b3f5ced36accaa9257272075d0ba323d8ec8c8bc504830fbed32ed1727dabada"
+  }
+ }
+}

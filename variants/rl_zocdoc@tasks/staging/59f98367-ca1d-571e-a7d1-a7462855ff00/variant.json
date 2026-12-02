@@ -1,0 +1,45 @@
+{
+  "id": "59f98367-ca1d-571e-a7d1-a7462855ff00",
+  "kind": "reactive",
+  "base": "36df11ad-d706-4a40-aa27-842e9592045a",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Confirm / finalize a booking (create the appointment) (reactive: stale-read, slot-9am-taken)",
+  "events": [
+    {
+      "name": "slot-9am-taken",
+      "process": "take:appointment_slots.is_booked",
+      "kind": "take",
+      "table": "appointment_slots",
+      "where": "\"id\" = 276380",
+      "when": {
+        "after_calls": 4
+      },
+      "describe": "Another person books the 9:00 AM appointment slot with Dr. Elizabeth Hopson, making it unavailable",
+      "key": 276380,
+      "set": {
+        "is_booked": 1
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "The plain solution tries to book the earliest slot (9:00 AM) which becomes unavailable due to the event, causing the booking to fail or be rejected.",
+  "created_at": "2026-12-02T16:48:05.106209+00:00",
+  "author": {
+    "by": "llm:gpt-4.1-mini",
+    "at": "2026-12-02T16:48:05.106222+00:00",
+    "prompt_sha256": "dd61fb2689fd58e5",
+    "menu_size": 6
+  },
+  "hashes": {
+    "task.json": "d4b24cda655a3ecea29751845f178895cbaba41ae0465ad4ba246278eb9ab617",
+    "grader.py": "bd7c8a199e1f0d9b60959cfcbf4abc972fbd650e8cd7ed8fbe0740fb1cf8e878",
+    "auxiliary_data.json": "99a1bf2eac1ce09022b715f75fd09fce1eb30897fe03edef64984cb3280668f7"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T16:48:07.950807+00:00"
+  }
+}

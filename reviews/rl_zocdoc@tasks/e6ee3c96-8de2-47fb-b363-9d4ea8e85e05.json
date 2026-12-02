@@ -1,0 +1,27 @@
+{
+ "task_id": "e6ee3c96-8de2-47fb-b363-9d4ea8e85e05",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "ambiguity",
+    "text": "The instruction specifies selecting the reason 'I no longer need this appointment' but the grader only checks that the appointment status is 'canceled', not that the reason was correctly selected."
+   },
+   {
+    "kind": "unstated-check",
+    "text": "The grader checks that the appointment status is exactly 'canceled' (American spelling), but the initial appointment status is 'cancelled' (British spelling), which is not mentioned in the instruction and may cause confusion or grading failure."
+   }
+  ],
+  "summary": "The grader only verifies the appointment status change to 'canceled' but does not verify the cancellation reason as instructed, and the difference in spelling of 'canceled' vs 'cancelled' may cause grading issues or ambiguity.",
+  "at": "2026-12-02T17:08:44.109338+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "d5b0174cf42ed3f4d3a5d629325d21ee8dbb983ebda68535680694a1442155bc",
+   "grader.py": "699aa7253754d9c126fee7d3452ae4252b5ca6e41e1d97098c7187f003471b60",
+   "auxiliary_data.json": "cfdbb272e2653c39177bf54e37e8b6219d59e48b26f55755b0f8287b152f246f",
+   "oracle.py": "440113df2070668944d2144999d06a40e84b94e437e37eb27f548da0c6d356cf"
+  }
+ }
+}

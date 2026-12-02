@@ -112,7 +112,7 @@ and `/static/...`. No external assets.
   pass_hat_k, pass_hat_curve, band}), world_effect, controls: {nop, world_only, valid}, impact, verdicts, trials}]}}`,
   `trials: [...]`. `?download=1` returns it as a file. Statistics: see `stats.py`.
 - `POST /api/evals/{id}/cancel` → `{cancelled: n}` (queued and running runs of it).
-- `GET /api/nav` → `{active_runs, running_evals, oracle_jobs, harbor_ops}` (sidebar badges).
+- `GET /api/nav` → `{active_runs, running_evals, oracle_jobs, harbor_ops, phase4_ops}` (sidebar badges).
 
 ### Oracles: reference solutions (phase 3)
 - `GET /api/oracles?clone=` → `{clone, clones, reachable, llm, gate (defaults), counts: {status: n}, rows: [{task_id,
@@ -139,6 +139,31 @@ and `/static/...`. No external assets.
   concurrency: 3, include?: [task name globs]}`.
 - `GET /api/harbor/jobs/{job}` → `{job, dir, n, mean_reward, errors, trials: [{trial, task, agent, rewards
   (reward.json), verdict, why, error, exception}]}`.
+
+### Variants, review, datasets (phase 4)
+Background operations (variant drafting, LLM audits, dataset builds/exports/Harbor runs) run one at a time per key and
+are shown as `op: {op, status, started, finished, error, result, log}`.
+- `GET /api/variants?clone=` → `{clone, clones, reachable, llm, noise_default, op, variants: [{id, kind, base, title,
+  pattern, events, noise, author, created_at, check, oracle, why, gate, review: {status, band, solver}}], bases:
+  [{task_id, feature, oracle, rows, variants: {kind: n}}]}`.
+- `GET /api/variants/{clone}/menu/{task}` → `{task_id, menu: [event menu items], trace: [the base oracle's calls]}`.
+- `POST /api/variants/{clone}/make {kind: "reactive"|"noise", task_ids: [], tool_failures?, busy?}` → `{started}`;
+  `POST /api/variants/{clone}/delete {id}` → `{deleted}` (the variant and its oracle).
+- `GET /api/review?clone=` → `{clone, clones, llm, op, order, counts: {status: n}, bands: {band: n}, rows: [{task_id,
+  kind, base, title, status, stage, author, gate, solver: {runs, passes, by}, band, difficulty, llm_audit, audits}]}`.
+- `GET /api/review/{clone}/{task}` → `{task (with variant), grader_py, criteria, oracle (with source), base, review,
+  runs (independent solver runs), hashes (what an approval covers)}`.
+- `POST /api/review/{clone}/decide {task_id, decision: "approve"|"changes"|"reject", by, notes}` → `{audits}`;
+  `POST /api/review/{clone}/audit-llm {task_ids?: [], all?: bool}` → `{started}`.
+- `GET /api/datasets` → `{datasets: [summary], clones, defaults}`; `POST /api/datasets {name, title, description,
+  min_status}` → `{name, canary}`.
+- `GET /api/datasets/{name}` → `{name, title, description, canary, seeds, min_status, items, item_rows (with review
+  status and band), versions: [{version, created_at, counts, changes, notes, exports: {dev|heldout: {tasks,
+  problems, dir}}}], op, harbor}`; `GET /api/datasets/{name}/versions/{version}` → the frozen manifest.
+- `POST /api/datasets/{name}/items {add?: [{clone, task_id}], add_all?: [{clone, filter: "awaiting-audit"|"approved"|
+  "validated"}], remove?: [{clone, task_id}]}` → `{items}`; `.../build {version?, notes}`, `.../export {version?,
+  split: "dev"|"heldout", lint?}`, `.../run {version?, split, agent, k?, concurrency?, model?}` → `{started}`;
+  `.../check {version?}` → `{ok, drift, world_changed, canary_missing}`.
 
 ### FEATURES.md
 - `GET /api/clones/{name}/features` → `{source ("upload <file>" | "branch <b>" | null), uploads: [names],

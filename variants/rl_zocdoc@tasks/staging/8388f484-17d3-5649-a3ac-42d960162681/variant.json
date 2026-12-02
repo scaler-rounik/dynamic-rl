@@ -1,0 +1,24 @@
+{
+  "id": "8388f484-17d3-5649-a3ac-42d960162681",
+  "kind": "noise",
+  "base": "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Report an issue with a past appointment (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T16:50:49.101019+00:00",
+  "author": {
+    "by": "cli",
+    "at": "2026-12-02T16:50:49.101148+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "e5ced99c2349342b263b7d4bf695727c2db7fe95e9f63ebde90171ff22f3c24a",
+    "grader.py": "6e687fdbd814a87c9b142493cd8c244264a85cd1543bf73617a92a3e84134b70",
+    "auxiliary_data.json": "49027e0fb419ac0fa590f21cbfe03c65d33fb77daea97ae5fb0efe3a50c10eae"
+  }
+}

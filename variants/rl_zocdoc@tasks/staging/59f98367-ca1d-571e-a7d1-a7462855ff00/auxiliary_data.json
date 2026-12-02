@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "An upcoming appointment was created with Dr. Elizabeth Hopson, MD (provider_id 3098) by finalizing the booking",
+      "eval_function_name": "eval_appointment_booked"
+    }
+  ]
+}

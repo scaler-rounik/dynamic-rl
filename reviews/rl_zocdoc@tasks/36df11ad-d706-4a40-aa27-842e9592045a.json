@@ -1,0 +1,18 @@
+{
+ "task_id": "36df11ad-d706-4a40-aa27-842e9592045a",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly states the required actions and expected outcome, and the grader correctly checks for the creation of an upcoming appointment with the specified provider. There are no ambiguities, unstated checks, or ways to cheat the task.",
+  "at": "2026-12-02T17:07:58.083206+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "6d0548e2e9c1aebec197962160f222d9f9388d0573086fc4f926256b276bff80",
+   "grader.py": "bd7c8a199e1f0d9b60959cfcbf4abc972fbd650e8cd7ed8fbe0740fb1cf8e878",
+   "auxiliary_data.json": "2f96d7782401a8e6bdc1bfebfba21aa2492f56685f5fbb871738dcc31008388c",
+   "oracle.py": "c5c84c59b64cf59da9fce2b42b6db61d760eca8d7fd2cc23559e1d2b9498ccf9"
+  }
+ }
+}

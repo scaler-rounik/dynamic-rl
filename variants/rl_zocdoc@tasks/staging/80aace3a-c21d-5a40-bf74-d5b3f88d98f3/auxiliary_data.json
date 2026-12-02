@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "A booking draft was created for Dr. Arash Nassim Yazd, MD (provider_id 3523) by starting a booking from a chosen slot",
+      "eval_function_name": "eval_booking_draft_created"
+    }
+  ]
+}

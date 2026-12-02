@@ -1,0 +1,12 @@
+{
+  "simplified_instructions": "You are logged in as Margrett Tucker. On the patient dashboard (/patient), click the notification bell icon in the header to open the notifications dropdown. Opening the dropdown marks all of your unread notifications as read and clears the unread badge to 0. Every one of your notifications must end up marked as read (is_read = true).",
+  "instructions": "You are logged in as Margrett Tucker. On the patient dashboard, click the notification bell icon in the header to open the notifications dropdown. Opening the dropdown marks all of your unread notifications as read and clears the unread count badge to 0. Make sure every one of your notifications is marked as read.",
+  "starting_url": "/patient",
+  "task_core_feature": "Mark notifications as read",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown"
+  ],
+  "task_category": "easy"
+}

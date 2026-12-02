@@ -1,0 +1,18 @@
+{
+ "task_id": "9f1788a5-58cd-4747-8238-7daa071a0868",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly asks to remove a specific provider from saved providers, and the grader correctly checks that the provider is no longer saved. There are no ambiguities, unstated checks, or ways to cheat.",
+  "at": "2026-12-02T17:08:30.546241+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "2db58c082fd1a518a632b75a8145397c60cb48e863bf42bc424cf437f534eaaa",
+   "grader.py": "7625484dba8d4a8b2f87ee07de459dafe5154e2c96283983d5c1a267ab05629a",
+   "auxiliary_data.json": "1ab936eb3dab2c3ca6216e83f3b14cc6069a1d0a843a9f604461b3a5409527fe",
+   "oracle.py": "201fee908af69981c7919dede729ebcaef77a2b927a2600fb587f5a57781a841"
+  }
+ }
+}

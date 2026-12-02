@@ -1,0 +1,28 @@
+{
+ "task_id": "e5f2953f-bdc2-5441-82f0-391163f371c0",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "ambiguity",
+    "text": "The instruction says to click the notification bell to open the dropdown, which marks all notifications as read, but does not specify any further action if notifications are already read or if there are no notifications; the grader requires all notifications to be marked read, which may be ambiguous if no notifications exist."
+   },
+   {
+    "kind": "unstated-check",
+    "text": "The grader checks that all notifications belonging to the user have 'is_read' truthy, but the instruction does not explicitly say to verify or confirm the 'is_read' field, only that opening the dropdown marks them read."
+   }
+  ],
+  "summary": "The task instruction and grader mismatch slightly: the grader requires all notifications to be marked read, but the instruction only directs opening the dropdown to mark them read, without clarifying behavior if no notifications exist or if some are already read, causing ambiguity and an unstated check.",
+  "at": "2026-12-02T17:09:05.661366+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "9849b284fe19d885ac4c473e8e8085f8390c70dc292c66ff5760b8e190d14466",
+   "grader.py": "358e1feda572cc4b1655fe18fd5dade94f163a6715a21dcc5facd9d7679ea38e",
+   "auxiliary_data.json": "5609cd9d8088e9da687d6f56bf4d7f0a320128ed171ceac3406372da9c787c2c",
+   "variant.json": "40ad8ecc1593cbedb9a4cddfcd19b2ffcce12387eb06aa61b74f5858227418ed",
+   "oracle.py": "f54d1ae371c792557dbefc72ecf07a8139ba7ff83e0f7139b128163fcc87d40a"
+  }
+ }
+}

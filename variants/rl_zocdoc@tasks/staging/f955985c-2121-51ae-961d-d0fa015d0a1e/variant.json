@@ -1,0 +1,24 @@
+{
+  "id": "f955985c-2121-51ae-961d-d0fa015d0a1e",
+  "kind": "noise",
+  "base": "e6ee3c96-8de2-47fb-b363-9d4ea8e85e05",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Cancel an appointment (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T16:50:48.642986+00:00",
+  "author": {
+    "by": "cli",
+    "at": "2026-12-02T16:50:48.643135+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "96ffd5d13ff0f6a829a4563ed19c553c2f5b1b536bd9c5641a28791952129bf1",
+    "grader.py": "699aa7253754d9c126fee7d3452ae4252b5ca6e41e1d97098c7187f003471b60",
+    "auxiliary_data.json": "50cb11caf4612d8c7c94642667842676a91290ae575da00ab6d6ab15c804f14a"
+  }
+}

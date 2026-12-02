@@ -1,0 +1,24 @@
+{
+  "id": "681bc278-95e7-59a3-bddc-61ecbb3c9ee6",
+  "kind": "noise",
+  "base": "a1990643-6491-4a85-a732-ec0bcc92435c",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Save a provider (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T16:50:48.764280+00:00",
+  "author": {
+    "by": "cli",
+    "at": "2026-12-02T16:50:48.764421+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "956d17f6020f1faf52427c6903996659a120ef90ad16fe1ae19f4fc4fb6f5a18",
+    "grader.py": "30a8097bec4881c97a1a89f8dbf99d4c6315a63285f3412348bd9634760660ea",
+    "auxiliary_data.json": "9b23df830e7e14aff0a474fa3ee0626d2c89300960be022eac80aca1a462dec0"
+  }
+}

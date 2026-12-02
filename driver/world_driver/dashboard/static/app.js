@@ -397,6 +397,12 @@
     [/^\/oracles$/, 'oracles', pageOracles],
     [/^\/oracle\/([^/]+)\/([^/]+)$/, 'oracles', pageOracle],
     [/^\/harbor$/, 'harbor', pageHarbor],
+    [/^\/variants$/, 'variants', pageVariants],
+    [/^\/review$/, 'review', pageReview],
+    [/^\/review\/([^/]+)\/([^/]+)$/, 'review', pageReviewItem],
+    [/^\/datasets$/, 'datasets', pageDatasets],
+    [/^\/dataset\/([^/]+)$/, 'datasets', pageDataset],
+    [/^\/dataset\/([^/]+)\/([^/]+)$/, 'datasets', pageDatasetVersion],
     [/^\/guide$/, 'guide', pageGuide],
     [/^\/run\/([^/]+)$/, 'runs', pageRun],
     [/^\/features$/, 'features', pageFeaturesIndex],
@@ -539,6 +545,8 @@
       const r = $('#nav-runs'), e = $('#nav-evals'), o = $('#nav-oracles'), h = $('#nav-harbor');
       if (o) { o.textContent = n.oracle_jobs ? String(n.oracle_jobs) : ''; o.title = n.oracle_jobs ? `${n.oracle_jobs} oracle jobs queued or running` : ''; }
       if (h) { h.textContent = n.harbor_ops ? String(n.harbor_ops) : ''; h.title = n.harbor_ops ? 'a Harbor operation is running' : ''; }
+      const p4 = $('#nav-p4');
+      if (p4) { p4.textContent = n.phase4_ops ? String(n.phase4_ops) : ''; p4.title = n.phase4_ops ? 'a variant, audit or dataset operation is running' : ''; }
       if (r) { r.textContent = n.active_runs ? String(n.active_runs) : ''; r.title = n.active_runs ? `${n.active_runs} runs queued or running` : ''; }
       if (e) { e.textContent = n.running_evals ? String(n.running_evals) : ''; e.title = n.running_evals ? `${n.running_evals} evaluations running` : ''; }
     } catch (err) { /* the badge is optional */ }
@@ -2488,6 +2496,421 @@
     await load();
   }
 
+  // ═══ phase 4: task variants, the review workflow, versioned datasets ══════════
+  const H4 = {
+    variants: (c) => '#/variants' + (c ? '?clone=' + enc(c) : ''),
+    review: (c, st) => '#/review' + (c ? '?clone=' + enc(c) + (st ? '&status=' + enc(st) : '') : ''),
+    item: (c, id) => '#/review/' + henc(c) + '/' + henc(id),
+    datasets: () => '#/datasets',
+    dataset: (n) => '#/dataset/' + henc(n),
+    version: (n, v) => '#/dataset/' + henc(n) + '/' + henc(v),
+  };
+  const REVIEW_TONE = { draft: 'muted', 'awaiting-gate': 'warn', 'awaiting-solver': 'warn', 'awaiting-audit': 'info',
+    approved: 'ok', 'changes-requested': 'warn', rejected: 'bad', 'changes-since-approval': 'warn' };
+  const REVIEW_HELP = {
+    draft: 'no reference solution yet',
+    'awaiting-gate': 'has an oracle, but it has not passed the validation gate',
+    'awaiting-solver': 'the gate passed; no independent solver (the API agent or a person) has passed it yet',
+    'awaiting-audit': 'gated and independently solved: a person should audit it',
+    approved: 'a person approved it',
+    'changes-requested': 'a person asked for changes',
+    rejected: 'a person rejected it',
+    'changes-since-approval': 'approved, but its instruction, grader, events or oracle changed since: audit again',
+  };
+  const reviewChip = (st) => chip(st || '–', REVIEW_TONE[st] || 'muted', REVIEW_HELP[st]);
+  const KIND_HELP = { base: 'a task as written (branch or generated)', reactive: 'a variant with a task event the doer must notice and handle', noise: 'the base task under noise: seeded tool failures and a busier world' };
+  const kindChip = (k) => chip(k || 'base', { reactive: 'info', noise: 'warn', base: 'muted' }[k || 'base'], KIND_HELP[k || 'base']);
+  const BAND_TONE = { easy: 'ok', medium: 'info', hard: 'warn', unsolved: 'bad', 'hard (oracle only)': 'warn' };
+  const bandChip = (b) => (b && !['null', 'None', 'no evaluation'].includes(b) ? chip(b, BAND_TONE[b] || 'muted', 'difficulty band from the newest evaluation of this task (fair pass rate)') : html`<span class="faint">no evaluation</span>`);
+  const auditChip = (v) => (v ? chip('LLM: ' + v, { ok: 'ok', concerns: 'warn', broken: 'bad' }[v] || 'muted', 'the automatic spec and cheat review') : html`<span class="faint">–</span>`);
+  function eventText(v) {
+    const evs = (v && v.events) || [];
+    if (evs.length) return evs.map((e) => `${e.describe || e.name} (${e.when && e.when.after_calls != null ? 'after call ' + e.when.after_calls : e.when && e.when.at_s != null ? 'at ' + e.when.at_s + ' s' : ''})`).join('; ');
+    const n = (v && v.noise) || {};
+    return Object.keys(n).length ? `noise: ${n.tool_failures != null ? Math.round(n.tool_failures * 100) + '% tool failures' : ''}${n.busy ? ', world busy ×' + n.busy : ''}` : '';
+  }
+  function opBox(op, label) {
+    if (!op) return '';
+    const tone = op.status === 'running' ? 'info' : op.status === 'done' ? 'ok' : 'bad';
+    return html`<div class="card callout ${tone === 'bad' ? 'bad' : ''}"><div class="row">${chip(op.status, tone)} <strong>${label || op.op}</strong> <span class="small muted">${fmtTime(op.started)}${op.finished ? ' → ' + fmtTime(op.finished) : ''}</span></div>
+      ${op.error ? html`<div class="bad small">${op.error}</div>` : ''}
+      ${(op.log || []).length ? html`<details data-k="oplog" ${op.status === 'running' ? 'open' : ''}><summary>Log (${num(op.log.length)} lines)</summary><pre class="code small">${op.log.join('\n')}</pre></details>` : ''}</div>`;
+  }
+  const cloneSelect = (id, act, clones, cur) => html`<div class="field inline"><label for="${id}">Clone ${help('col.clone')}</label><select id="${id}" data-change="${act}">${(clones || []).map((n) => html`<option value="${n}" ${n === cur ? 'selected' : ''}>${n}</option>`)}</select></div>`;
+
+  // ── Variants ───────────────────────────────────────────────────────────────
+  async function pageVariants(ctx) {
+    document.title = 'Variants · World Driver';
+    const ui = pageVariants.ui || (pageVariants.ui = { clone: '', kind: 'reactive', sel: {} });
+    if (ctx.params.get('clone')) ui.clone = ctx.params.get('clone');
+    ctx.render(html`<div id="va"><p class="loading">Loading…</p></div>`);
+    let d = null;
+    const menus = {};
+    const poll = ctx.poll(load, 3000);
+    async function load() {
+      d = await api('/api/variants' + (ui.clone ? '?clone=' + enc(ui.clone) : ''));
+      if (!ctx.alive) return;
+      ui.clone = d.clone || '';
+      ctx.patch('#va', view(), JSON.stringify([d, ui.kind, ui.sel, menus]));
+      poll.set(!!(d.op && d.op.status === 'running'));
+    }
+    function view() {
+      const vs = d.variants || [];
+      const byKind = countBy(vs, 'kind');
+      const valid = vs.filter((v) => v.oracle === 'validated').length;
+      const notReactive = vs.filter((v) => v.oracle === 'failed' && String(v.why || '').startsWith('not reactive')).length;
+      const bases = (d.bases || []).filter((b) => b.oracle === 'validated');
+      const running = d.op && d.op.status === 'running';
+      return html`${pageHead('Task variants', 'page.variants', html`${cloneSelect('va-clone', 'va-clone', d.clones, d.clone)} <a class="btn" href="${H4.review(d.clone)}">${icon('check')} Review</a>`,
+        'New dynamic tasks made from tasks that already have a validated reference solution: reactive ones (something happens while the agent works, and the right outcome depends on it) and noise ones (the same task with failing tools and a busier world). Each needs its own validated oracle before it can be reviewed and shipped.')}
+        ${d.clone && !d.reachable ? html`<div class="card callout bad"><strong>${d.clone} is not running.</strong> The event menu and the gate read the running app: start its sandbox on the <a href="${H.clone(d.clone)}">clone page</a>.</div>` : ''}
+        <div class="tiles">
+          ${tile('Reactive', num(byKind.reactive || 0), 'event-reactive variants', { icon: 'bolt', help: 'va.reactive' })}
+          ${tile('Noise', num(byKind.noise || 0), 'tool failures + busy world', { icon: 'alert', help: 'va.noise' })}
+          ${tile('Validated', html`${num(valid)}<span class="of">/ ${num(vs.length)}</span>`, 'oracle passed the gate', { icon: 'shield', tone: valid ? 'ok' : '', help: 'or.gate' })}
+          ${tile('Not reactive', num(notReactive), 'a blind replay already passed', { icon: 'target', tone: notReactive ? 'warn' : '', help: 'va.precheck' })}
+        </div>
+        ${opBox(d.op)}
+        <form class="card" id="vm" data-submit="va-make" aria-labelledby="vm-h">
+          <div class="card-head">${h2('Make variants', 'va.make', 'vm-h')}</div>
+          <fieldset class="fields"><legend>Kind ${help('va.kind')}</legend>
+            <label class="check"><input type="radio" name="kind" value="reactive" data-change="va-kind" ${ui.kind === 'reactive' ? 'checked' : ''}> reactive (the LLM picks a real event)</label>
+            <label class="check"><input type="radio" name="kind" value="noise" data-change="va-kind" ${ui.kind === 'noise' ? 'checked' : ''}> noise (no LLM)</label>
+          </fieldset>
+          ${ui.kind === 'noise' ? html`<div class="fields">
+            <div class="field"><label for="vm-tf">Tool failures ${help('va.tool_failures')}</label><input id="vm-tf" name="tool_failures" type="number" step="0.05" min="0" max="0.5" value="${(d.noise_default || {}).tool_failures}"></div>
+            <div class="field"><label for="vm-busy">World busy ${help('idea.busy')}</label><input id="vm-busy" name="busy" type="number" step="1" min="1" max="100" value="${(d.noise_default || {}).busy}"></div></div>` : ''}
+          <p class="hint">Base tasks with a validated oracle (${num(bases.length)}). ${ui.kind === 'reactive' ? 'The menu shows the concrete events this app\'s world can produce near each task; tasks with an empty menu cannot get an honest reactive variant.' : ''}</p>
+          ${bases.length ? tbl(['', { t: 'Base task', h: 'col.task' }, { t: 'Variants', h: 'va.kind' }, { t: 'Event menu', h: 'va.menu' }],
+            bases.map((b) => [html`<input type="checkbox" aria-label="pick ${b.feature || b.task_id}" data-change="va-sel" data-id="${b.task_id}" ${ui.sel[b.task_id] ? 'checked' : ''}>`,
+              html`<a href="${H4.item(d.clone, b.task_id)}">${b.feature || b.task_id}</a><div class="sub mono">${b.task_id.slice(0, 8)}</div>`,
+              html`<span class="chips">${Object.entries(b.variants || {}).map(([k, n]) => chip(`${k} ${n}`, k === 'reactive' ? 'info' : 'warn'))}</span>`,
+              menus[b.task_id] ? (menus[b.task_id].menu.length ? html`<details data-k="menu-${b.task_id}" open><summary>${plural(menus[b.task_id].menu.length, 'event')}</summary><ul class="small">${menus[b.task_id].menu.map((m) => html`<li><span class="mono">${m.process}</span>: ${m.effect}${m.row ? html` <span class="faint mono">${fmtv(m.row, 120)}</span>` : ''}</li>`)}</ul></details>` : html`<span class="faint">no event near this task</span>`)
+                : html`<button class="btn small" type="button" data-act="va-menu" data-id="${b.task_id}">Show</button>`]), 'compact') : emptyInline('No base task has a validated oracle yet: validate oracles first on the Oracles page.')}
+          <div class="row section-gap">${bh(html`<button class="btn primary" type="submit" ${running || !d.reachable || (ui.kind === 'reactive' && !d.llm) ? 'disabled' : ''}>${icon('spark')} Make ${ui.kind} variants of the picked tasks</button>`, 'va.make')}</div>
+          <div id="vm-out" aria-live="polite"></div>
+        </form>
+        <section class="card" aria-labelledby="vl-h"><div class="card-head">${h2('Variants', 'page.variants', 'vl-h')}</div>
+          ${vs.length ? tbl([{ t: 'Variant', h: 'col.task' }, { t: 'Kind', h: 'va.kind' }, { t: 'Event or noise', h: 'va.event' }, { t: 'Oracle', h: 'or.status' }, { t: 'Review', h: 'rv.status' }, ''],
+            vs.map((v) => [html`<a href="${H4.item(d.clone, v.id)}">${trunc(v.title || v.id, 80)}</a><div class="sub mono">${v.id.slice(0, 8)} ← ${String(v.base || '').slice(0, 8)}${v.pattern && v.pattern !== 'noise' ? ' · ' + v.pattern : ''}</div>${v.check && v.check.status !== 'ok' ? html`<div class="sub bad">start check: ${v.check.status} ${v.check.why || ''}</div>` : ''}`,
+              kindChip(v.kind), html`<span class="small">${trunc(eventText(v), 140)}</span>`,
+              html`${oracleChip(v.oracle)}${(v.why || (v.gate || {}).why) && v.oracle !== 'validated' ? html`<div class="sub">${trunc(v.why || v.gate.why, 90)}</div>` : ''}`,
+              reviewChip(((v.review || {}).status)),
+              html`<span class="row nowrap">${v.oracle === 'none' || (v.oracle === 'failed' && v.kind === 'reactive') ? html`<button class="btn small" data-act="va-or" data-what="write" data-id="${v.id}" ${d.llm ? '' : 'disabled'}>Write oracle</button>` : html`<button class="btn small" data-act="va-or" data-what="validate" data-id="${v.id}">Validate</button>`}<a class="btn small" href="${H2.oracle(d.clone, v.id)}">Oracle</a><button class="btn small" data-act="va-del" data-id="${v.id}" title="delete this variant and its oracle">Delete</button></span>`]), 'compact') : emptyInline('No variants yet.')}
+        </section>`;
+    }
+    ctx.changes['va-clone'] = (el) => { ui.clone = el.value; ui.sel = {}; location.hash = H4.variants(el.value); };
+    ctx.changes['va-kind'] = (el) => { ui.kind = el.value; ctx.patch('#va', view()); };
+    ctx.changes['va-sel'] = (el) => { ui.sel[el.dataset.id] = el.checked; };
+    ctx.actions['va-menu'] = (btn) => act(btn, null, async () => {
+      menus[btn.dataset.id] = await api('/api/variants/' + enc(d.clone) + '/menu/' + enc(btn.dataset.id));
+      ctx.patch('#va', view());
+    });
+    ctx.submits['va-make'] = (form) => act(form.querySelector('[type=submit]'), $('#vm-out'), async () => {
+      const ids = Object.keys(ui.sel).filter((k) => ui.sel[k]);
+      const body = { kind: ui.kind, task_ids: ids };
+      if (ui.kind === 'noise') { body.tool_failures = Number(form.elements.tool_failures.value); body.busy = Number(form.elements.busy.value); }
+      await api('/api/variants/' + enc(d.clone) + '/make', { body });
+      patch('#vm-out', html`<div class="okmsg">Started: ${plural(ids.length, 'base task')}. Then write (reactive) or validate (noise) each variant's oracle below.</div>`);
+      await load();
+    });
+    ctx.actions['va-or'] = (btn) => act(btn, null, async () => {
+      const r = await api('/api/oracles/' + enc(d.clone) + '/' + btn.dataset.what, { body: { task_ids: [btn.dataset.id] } });
+      toast(r.queued.length ? `Queued: ${btn.dataset.what} (see Oracles)` : 'Already queued');
+    });
+    ctx.actions['va-del'] = (btn) => act(btn, null, async () => {
+      if (!confirm('Delete this variant and its oracle? Its review record and runs stay.')) return;
+      await api('/api/variants/' + enc(d.clone) + '/delete', { body: { id: btn.dataset.id } });
+      toast('Deleted');
+      await load();
+    });
+    await load();
+  }
+
+  // ── Review ─────────────────────────────────────────────────────────────────
+  async function pageReview(ctx) {
+    document.title = 'Review · World Driver';
+    const ui = pageReview.ui || (pageReview.ui = { clone: '', status: '', q: '' });
+    if (ctx.params.get('clone')) ui.clone = ctx.params.get('clone');
+    if (ctx.params.has('status')) ui.status = ctx.params.get('status');
+    ctx.render(html`<div id="rv"><p class="loading">Loading…</p></div>`);
+    let d = null;
+    const poll = ctx.poll(load, 4000);
+    async function load() {
+      d = await api('/api/review' + (ui.clone ? '?clone=' + enc(ui.clone) : ''));
+      if (!ctx.alive) return;
+      ui.clone = d.clone || '';
+      ctx.patch('#rv', view(), JSON.stringify([d, ui.status, ui.q]));
+      poll.set(!!(d.op && d.op.status === 'running'));
+    }
+    function view() {
+      const c = d.counts || {};
+      const rows = (d.rows || []).filter((r) => (!ui.status || r.status === ui.status) && (!ui.q || `${r.title} ${r.task_id}`.toLowerCase().includes(ui.q.toLowerCase())));
+      const stTile = (st, label, sub, tone) => html`<a class="tile-link" href="${H4.review(d.clone, ui.status === st ? '' : st)}">${tile(label, num(c[st] || 0), sub, { tone: (c[st] && tone) || '', help: 'rv.status' })}</a>`;
+      return html`${pageHead('Review', 'page.review', html`${cloneSelect('rv-clone', 'rv-clone', d.clones, d.clone)}
+          ${bh(html`<button class="btn" data-act="rv-audit-all" ${d.llm && !(d.op && d.op.status === 'running') ? '' : 'disabled'}>${icon('spark')} LLM audit every gated task not yet audited</button>`, 'rv.llm_audit')}`,
+        'Every task moves through author → gate → independent solver → auditor, as in industry task pipelines. A person makes the final call. Bands come from evaluations.')}
+        <div class="tiles">
+          ${stTile('awaiting-gate', 'Awaiting gate', 'oracle not validated', 'warn')}
+          ${stTile('awaiting-solver', 'Awaiting solver', 'no independent pass yet', 'warn')}
+          ${stTile('awaiting-audit', 'Awaiting audit', 'ready for a person', 'info')}
+          ${stTile('approved', 'Approved', 'by a person', 'ok')}
+          ${stTile('changes-requested', 'Changes requested', '', 'warn')}
+          ${stTile('rejected', 'Rejected', '', 'bad')}
+        </div>
+        <p class="small muted">Bands: ${Object.entries(d.bands || {}).map(([k, v]) => html`${bandChip(k)} ${num(v)} `)} ${ui.status ? html` · showing ${reviewChip(ui.status)} <a href="${H4.review(d.clone)}">show all</a>` : ''}</p>
+        ${opBox(d.op, 'LLM audit')}
+        <section class="card" aria-labelledby="rt-h"><div class="card-head">${h2('Tasks', 'rv.board', 'rt-h')}<span class="grow"></span><div class="field inline"><label for="rv-q">Search</label><input id="rv-q" type="search" value="${ui.q}" data-input="rv-q" placeholder="title or id"></div></div>
+          ${rows.length ? tbl([{ t: 'Task', h: 'col.task' }, { t: 'Kind', h: 'va.kind' }, { t: 'Status', h: 'rv.status' }, { t: 'Gate', h: 'rv.gate' }, { t: 'Solver', h: 'rv.solver' }, { t: 'Band', h: 'rv.band' }, { t: 'LLM audit', h: 'rv.llm_audit' }, { t: 'Auditor', h: 'rv.audit' }],
+            rows.map((r) => { const last = (r.audits || []).slice(-1)[0]; return [html`<a href="${H4.item(d.clone, r.task_id)}">${trunc(r.title || r.task_id, 70)}</a><div class="sub mono">${r.task_id.slice(0, 8)}${r.base ? ' ← ' + r.base.slice(0, 8) : ''}</div>`,
+              kindChip(r.kind), reviewChip(r.status), r.gate.passed ? chip('passed', 'ok') : chip(r.gate.oracle, r.gate.oracle === 'failed' ? 'bad' : 'muted'),
+              html`${num(r.solver.passes)}<span class="faint"> / ${num(r.solver.runs)}</span>`, bandChip(r.band), auditChip((r.llm_audit || {}).verdict),
+              last ? html`${chip(last.decision, { approve: 'ok', changes: 'warn', reject: 'bad' }[last.decision])} <span class="sub">${last.by}</span>` : html`<span class="faint">–</span>`]; }), 'compact') : emptyInline('No task matches.')}
+        </section>`;
+    }
+    ctx.changes['rv-clone'] = (el) => { ui.clone = el.value; location.hash = H4.review(el.value); };
+    ctx.inputs['rv-q'] = (el) => { ui.q = el.value; ctx.patch('#rv', view()); };
+    ctx.actions['rv-audit-all'] = (btn) => act(btn, null, async () => {
+      await api('/api/review/' + enc(d.clone) + '/audit-llm', { body: { all: true } });
+      toast('LLM audit started');
+      await load();
+    });
+    await load();
+  }
+
+  async function pageReviewItem(ctx, clone, id) {
+    ctx.render(html`<div id="ri"><p class="loading">Loading…</p></div>`);
+    let d = null;
+    const me = (() => { try { return localStorage.getItem('wd-reviewer') || ''; } catch (e) { return ''; } })();
+    async function load() {
+      d = await api('/api/review/' + enc(clone) + '/' + enc(id));
+      if (!ctx.alive) return;
+      document.title = `Review: ${d.task.feature || id} · World Driver`;
+      ctx.patch('#ri', view(), JSON.stringify(d));
+    }
+    function stage(n, title, key, ok, body) {
+      return html`<section class="card stage"><div class="card-head"><h2><span class="stage-n ${ok === true ? 'ok' : ok === false ? 'bad' : ''}">${n}</span> ${title}${help(key)}</h2></div>${body}</section>`;
+    }
+    function view() {
+      const t = d.task, v = t.variant || null, st = d.review, o = d.oracle;
+      const a = st.author || {};
+      const g = st.gate || {};
+      const la = st.llm_audit;
+      const audits = st.audits || [];
+      return html`<div class="crumbs"><a href="${H4.review(clone)}">Review</a> / ${clone} / <span class="mono">${id.slice(0, 8)}</span></div>
+        ${pageHead(t.feature || id, 'page.reviewitem', html`${kindChip(v ? v.kind : 'base')} ${reviewChip(st.status)} ${bandChip(st.band)} <a class="btn" href="${H.task(clone, id)}">Task page</a> <a class="btn" href="${H2.oracle(clone, id)}">Oracle</a>`)}
+        <section class="card"><div class="card-head">${h2('What the agent is asked', 'rv.instruction')}</div><p>${t.instructions || ''}</p>
+          ${t.starting_url ? html`<p class="small muted">Starting page <span class="mono">${t.starting_url}</span></p>` : ''}
+          ${v && v.events && v.events.length ? html`<h3>Task events ${help('va.event')}</h3><ul>${v.events.map((e) => html`<li><strong>${e.describe || e.name}</strong> <span class="small muted">(${e.when && e.when.after_calls != null ? 'right after the doer\'s call ' + e.when.after_calls : 'at ' + ((e.when || {}).at_s) + ' s'}; ${e.process}; <span class="mono">${e.where || ''}</span>${e.values ? html`; writes <span class="mono">${fmtv(e.values, 200)}</span>` : ''}${e.set ? html`; sets <span class="mono">${fmtv(e.set, 120)}</span>` : ''})</span></li>`)}</ul>${v.why_static_fails ? html`<p class="small">Why the plain solution should fail: ${v.why_static_fails}</p>` : ''}` : ''}
+          ${v && v.noise && Object.keys(v.noise).length ? html`<p>Noise: ${eventText(v)} ${help('va.noise')}</p>` : ''}
+          ${d.base ? html`<details data-k="base"><summary>Base task (${d.base.feature || d.base.id.slice(0, 8)})</summary><p>${d.base.instructions}</p><p><a href="${H4.item(clone, d.base.id)}">Review the base task</a></p></details>` : ''}
+        </section>
+        ${stage(1, 'Author', 'rv.author', true, html`<p>${a.by || 'unknown'} ${a.kind ? chip(a.kind, 'muted') : ''} ${a.at ? html`<span class="small muted">${fmtTime(a.at)}</span>` : ''}</p>${a.prompt_sha256 ? html`<p class="small muted">prompt sha256 <span class="mono">${a.prompt_sha256}</span> · event menu ${num(a.menu_size)} items</p>` : ''}${a.source ? html`<p class="small muted">${shortSource(a.kind + ':' + a.source)}</p>` : ''}`)}
+        ${stage(2, 'Gate (reference solution)', 'rv.gate', g.passed, html`<p>${oracleChip(g.oracle)} ${g.why ? html`<span class="small">${g.why}</span>` : ''}</p>
+          ${g.checks ? html`<span class="chips">${Object.entries(g.checks).map(([k, ok]) => chip(k, ok ? 'ok' : 'bad'))}</span>` : ''}
+          ${o && o.adaptation ? html`<p class="small">Adaptation check: a blind replay of the base task's solution scored ${rew(o.adaptation.reward)} ${help('va.adaptation')}</p>` : ''}
+          ${o && o.source ? html`<details data-k="orsrc"><summary>The oracle (${o.status})</summary>${codeLines(o.source)}</details>` : ''}`)}
+        ${stage(3, 'Independent solver', 'rv.solver', st.solver.passes > 0, html`<p>${num(st.solver.passes)} fair ${st.solver.passes === 1 ? 'pass' : 'passes'} in ${plural(st.solver.runs, 'run')} by ${st.solver.by.length ? st.solver.by.join(', ') : 'nobody yet'}. The solver never sees the oracle or the grader.</p>
+          <div class="row">${bh(html`<button class="btn" data-act="ri-agent">${icon('play')} Run the API agent once (world on)</button>`, 'rv.solve_agent')} ${bh(html`<button class="btn" data-act="ri-eval">${icon('chart')} Evaluate k=3</button>`, 'rv.solve_eval')} <a class="btn" href="${H.task(clone, id)}">Do it yourself (task page)</a></div>
+          ${d.runs.length ? tbl(['When', 'Doer', 'World', { t: 'Fair verdict', h: 'fg.verdict' }, 'Run'], d.runs.slice(0, 12).map((r) => [fmtTime(r.at), r.doer, r.world ? 'on' : 'off', r.void ? chip('void', 'muted') : chip(r.verdict || (r.passed ? 'pass' : 'fail'), r.passed ? 'ok' : 'bad'), html`<a class="mono small" href="${H.run(r.run_id)}">${r.run_id}</a>`]), 'compact') : ''}
+          ${st.difficulty ? html`<p class="small muted">Difficulty: ${bandChip(st.band)} pass@1 ${st.difficulty.pass1 != null ? Math.round(st.difficulty.pass1 * 100) + '%' : '–'} over ${num(st.difficulty.n)} runs (${st.difficulty.by}) in <a href="${H.evalPage(st.difficulty.eval_id)}">${st.difficulty.eval_id}</a></p>` : ''}`)}
+        ${stage(4, 'LLM audit (advice)', 'rv.llm_audit', la ? la.verdict === 'ok' : null, html`${la ? html`<p>${auditChip(la.verdict)} ${la.summary || ''} <span class="small muted">${la.model || ''} · ${fmtTime(la.at)}</span></p>
+          ${(la.issues || []).length ? html`<ul>${la.issues.map((i) => html`<li>${chip(i.kind, i.kind === 'broken' || i.kind === 'cheat' ? 'bad' : 'warn')} ${i.text}</li>`)}</ul>` : ''}` : html`<p class="faint">Not run yet.</p>`}
+          ${bh(html`<button class="btn" data-act="ri-llm">${icon('spark')} ${la ? 'Run again' : 'Run the LLM audit'}</button>`, 'rv.llm_audit')}`)}
+        ${stage(5, 'Auditor (a person decides)', 'rv.audit', audits.length ? audits[audits.length - 1].decision === 'approve' : null, html`
+          ${audits.length ? tbl(['When', 'Who', 'Decision', 'Notes'], audits.slice().reverse().map((x) => [fmtTime(x.at), x.by, chip(x.decision, { approve: 'ok', changes: 'warn', reject: 'bad' }[x.decision]), html`<span class="small">${x.notes || ''}</span>`]), 'compact') : html`<p class="faint">No decision yet.</p>`}
+          <form id="ri-f" data-submit="ri-decide" class="section-gap">
+            <div class="fields">
+              <div class="field"><label for="ri-by">Your name ${help('rv.by')}</label><input id="ri-by" name="by" required maxlength="60" value="${me}"></div>
+              <fieldset><legend>Decision ${help('rv.decide')}</legend>${['approve', 'changes', 'reject'].map((k) => html`<label class="check"><input type="radio" name="decision" value="${k}" ${k === 'approve' ? 'checked' : ''}> ${k === 'changes' ? 'request changes' : k}</label>`)}</fieldset>
+            </div>
+            <div class="field"><label for="ri-notes">Notes</label><textarea id="ri-notes" name="notes" rows="3" placeholder="what you checked, what is wrong, what to change"></textarea></div>
+            ${bh(html`<button class="btn primary" type="submit">${icon('check')} Record the decision</button>`, 'rv.decide')}
+            <div id="ri-out" aria-live="polite"></div>
+          </form>`)}
+        <section class="card"><div class="card-head">${h2('The grader', 'rv.grader')}</div>
+          <ul>${(d.criteria || []).map((c) => html`<li>${c.name} <span class="mono small faint">${c.eval_function_name || ''}</span></li>`)}</ul>
+          <details data-k="grader"><summary>grader.py</summary>${codeLines(d.grader_py || '')}</details>
+          <p class="small muted">What an approval covers (sha256): ${Object.entries(d.hashes || {}).map(([k, h]) => html`<span class="mono">${k} ${String(h).slice(0, 10)}</span> `)}</p></section>`;
+    }
+    ctx.actions['ri-agent'] = (btn) => act(btn, null, async () => {
+      const r = await api('/api/runs', { body: { clone, task_ids: [id], doer: 'agent', world: true, aim: 'light', time_policy: 'step', controls: false } });
+      location.hash = H.run(r.queued[0]);
+    });
+    ctx.actions['ri-eval'] = (btn) => act(btn, null, async () => {
+      const r = await api('/api/evals', { body: { clone, task_ids: [id], k: 3, aims: ['light'], time_policy: 'step' } });
+      location.hash = H.evalPage(r.eval);
+    });
+    ctx.actions['ri-llm'] = (btn) => act(btn, null, async () => {
+      await api('/api/review/' + enc(clone) + '/audit-llm', { body: { task_ids: [id] } });
+      toast('LLM audit started; refreshing in a few seconds');
+      setTimeout(() => { if (ctx.alive) load(); }, 9000);
+    });
+    ctx.submits['ri-decide'] = (form) => act(form.querySelector('[type=submit]'), $('#ri-out'), async () => {
+      const by = form.elements.by.value.trim();
+      try { localStorage.setItem('wd-reviewer', by); } catch (e) { /* private mode */ }
+      await api('/api/review/' + enc(clone) + '/decide', { body: { task_id: id, decision: form.elements.decision.value, by, notes: form.elements.notes.value } });
+      toast('Decision recorded');
+      await load();
+    });
+    await load();
+  }
+
+  // ── Datasets ───────────────────────────────────────────────────────────────
+  async function pageDatasets(ctx) {
+    document.title = 'Datasets · World Driver';
+    ctx.render(html`<div id="dl"><p class="loading">Loading…</p></div>`);
+    let d = null;
+    async function load() {
+      d = await api('/api/datasets');
+      if (!ctx.alive) return;
+      ctx.patch('#dl', view(), JSON.stringify(d));
+    }
+    function view() {
+      const dss = d.datasets || [];
+      return html`${pageHead('Datasets', 'page.datasets', '', 'A dataset is a reviewed set of tasks from one or more clones, frozen as immutable versions: a manifest of hashes, review status and difficulty, one canary string, public dev seeds and secret held-out seeds, exported to Harbor.')}
+        <section class="card"><div class="card-head">${h2('Datasets', 'page.datasets')}</div>
+          ${dss.length ? tbl(['Name', 'Items', { t: 'Latest version', h: 'ds.version' }, 'Kinds', 'Bands'], dss.map((s) => { const v = (s.versions || [])[0]; return [html`<a href="${H4.dataset(s.name)}">${s.title || s.name}</a><div class="sub mono">${s.name}</div>`, num((s.items || []).length),
+            v ? html`<a href="${H4.version(s.name, v.version)}">${v.version}</a> <span class="sub">${fmtTime(v.created_at)} · ${num(v.counts.items)} items</span>` : html`<span class="faint">none yet</span>`,
+            v ? html`<span class="chips">${Object.entries(v.counts.by_kind || {}).map(([k, n]) => html`${kindChip(k)}${n} `)}</span>` : '', v ? html`<span class="chips">${Object.entries(v.counts.by_band || {}).map(([k, n]) => html`${bandChip(k)}${n} `)}</span>` : '']; }), 'compact') : emptyInline('No dataset yet.')}
+        </section>
+        <form class="card" data-submit="dl-new" aria-labelledby="dn-h"><div class="card-head">${h2('New dataset', 'ds.new', 'dn-h')}</div>
+          <div class="fields">
+            <div class="field"><label for="dn-name">Name ${help('ds.name')}</label><input id="dn-name" name="name" required pattern="[a-z0-9][a-z0-9-]{1,40}" placeholder="dynamic-zocdoc-signal"></div>
+            <div class="field"><label for="dn-title">Title</label><input id="dn-title" name="title" placeholder="Dynamic Zocdoc + Signal"></div>
+            <div class="field"><label for="dn-min">Items need ${help('ds.min_status')}</label><select id="dn-min" name="min_status"><option value="awaiting-audit">gate + independent solve (awaiting audit or approved)</option><option value="gated">a validated oracle (hard tasks no agent solved stay in, flagged)</option><option value="approved">a person's approval</option></select></div>
+          </div>
+          <div class="field"><label for="dn-desc">Description</label><textarea id="dn-desc" name="description" rows="2"></textarea></div>
+          ${bh(html`<button class="btn primary" type="submit">${icon('layers')} Create</button>`, 'ds.new')}
+          <div id="dn-out" aria-live="polite"></div>
+        </form>`;
+    }
+    ctx.submits['dl-new'] = (form) => act(form.querySelector('[type=submit]'), $('#dn-out'), async () => {
+      const r = await api('/api/datasets', { body: { name: form.elements.name.value, title: form.elements.title.value, description: form.elements.description.value, min_status: form.elements.min_status.value } });
+      location.hash = H4.dataset(r.name);
+    });
+    await load();
+  }
+
+  async function pageDataset(ctx, name) {
+    ctx.render(html`<div id="ds"><p class="loading">Loading…</p></div>`);
+    let d = null, check = null;
+    const ui = { clone: '', filter: 'awaiting-audit' };
+    const poll = ctx.poll(load, 3000);
+    async function load() {
+      d = await api('/api/datasets/' + enc(name));
+      if (!ctx.alive) return;
+      document.title = `Dataset ${d.title || name} · World Driver`;
+      ctx.patch('#ds', view(), JSON.stringify([d, check, ui]));
+      poll.set(!!(d.op && d.op.status === 'running'));
+    }
+    function view() {
+      const vs = d.versions || [];
+      const busy = d.op && d.op.status === 'running';
+      const latest = vs[0];
+      const clones = Array.from(new Set((d.item_rows || []).map((r) => r.clone)));
+      return html`<div class="crumbs"><a href="${H4.datasets()}">Datasets</a> / <span class="mono">${name}</span></div>
+        ${pageHead(d.title || name, 'page.dataset', '', d.description)}
+        <div class="tiles">
+          ${tile('Items', num((d.item_rows || []).length), 'in the working set', { icon: 'list', help: 'ds.items' })}
+          ${tile('Versions', num(vs.length), latest ? 'latest ' + latest.version : 'none yet', { icon: 'layers', help: 'ds.version' })}
+          ${tile('Dev seeds', html`<span class="mono small">${((d.seeds || {}).dev || []).join(', ')}</span>`, 'public', { icon: 'world', help: 'ds.dev' })}
+          ${tile('Held-out seeds', num((d.seeds || {}).heldout), 'secret, committed by hash', { icon: 'shield', help: 'ds.heldout' })}
+        </div>
+        <p class="small muted">Canary ${help('ds.canary')} <span class="mono">${d.canary}</span> · items need ${help('ds.min_status')} ${{ gated: 'a validated oracle (any later review stage but rejected or changes requested)', 'awaiting-audit': 'a validated oracle and an independent solve', approved: 'a person\'s approval' }[d.min_status] || d.min_status}</p>
+        ${opBox(d.op)}
+        <section class="card" aria-labelledby="dv-h"><div class="card-head">${h2('Versions', 'ds.version', 'dv-h')}</div>
+          <form id="db" data-submit="ds-build" class="row">
+            <div class="field inline"><label for="db-v">Version ${help('ds.semver')}</label><input id="db-v" name="version" placeholder="auto" size="8" pattern="\\d+\\.\\d+\\.\\d+"></div>
+            <div class="field inline grow"><label for="db-n">Notes</label><input id="db-n" name="notes" placeholder="what changed"></div>
+            ${bh(html`<button class="btn primary" type="submit" ${busy ? 'disabled' : ''}>${icon('layers')} Build a new version</button>`, 'ds.build')}
+          </form>
+          ${vs.length ? tbl(['Version', 'Created', 'Items', { t: 'Changes', h: 'ds.semver' }, { t: 'Harbor export', h: 'ds.export' }, ''],
+            vs.map((v) => [html`<a href="${H4.version(name, v.version)}">${v.version}</a>`, fmtTime(v.created_at), html`${num(v.counts.items)} <span class="sub">${num(v.counts.excluded)} left out</span>`,
+              html`<span class="small">+${num(v.changes.added || 0)} −${num(v.changes.removed || 0)} ~${num(v.changes.changed || 0)}</span>`,
+              html`${['dev', 'heldout'].map((s) => (v.exports || {})[s] ? html`<div class="small">${s}: ${num(v.exports[s].tasks)} tasks${v.exports[s].problems ? html` <span class="bad">${v.exports[s].problems} problems</span>` : ''}</div>` : '')}`,
+              html`<span class="row nowrap"><button class="btn small" data-act="ds-export" data-v="${v.version}" data-split="dev" ${busy ? 'disabled' : ''}>Export dev</button><button class="btn small" data-act="ds-export" data-v="${v.version}" data-split="heldout" ${busy ? 'disabled' : ''}>Export held-out</button>
+                ${(v.exports || {}).dev ? html`<button class="btn small" data-act="ds-run" data-v="${v.version}" data-agent="oracle" ${busy || !d.harbor ? 'disabled' : ''}>Harbor: oracle</button><button class="btn small" data-act="ds-run" data-v="${v.version}" data-agent="nop" ${busy || !d.harbor ? 'disabled' : ''}>Harbor: nop</button>` : ''}
+                <button class="btn small" data-act="ds-check" data-v="${v.version}">Check</button></span>`]), 'compact') : emptyInline('No version yet: build one.')}
+          ${check ? html`<div class="card callout ${check.ok ? '' : 'bad'}"><strong>${check.version}: ${check.ok ? 'matches its manifest' : 'differs from its manifest'}</strong>
+            ${check.drift.length ? html`<div class="small">changed or missing: ${check.drift.map((x) => html`<span class="mono">${x.task_id.slice(0, 8)}</span> (${x.why}${x.files ? ': ' + x.files.join(', ') : ''}) `)}</div>` : ''}
+            ${check.world_changed.length ? html`<div class="small">world.yaml changed since: ${check.world_changed.join(', ')}</div>` : ''}
+            ${(check.images_changed || []).length ? html`<div class="small">images rebuilt since (re-run the gate under Harbor before trusting old results): ${check.images_changed.join('; ')}</div>` : ''}
+            ${Object.entries(check.canary_missing || {}).map(([s, m]) => Object.keys(m).length ? html`<div class="small bad">${s}: canary missing in ${Object.keys(m).join(', ')}</div>` : html`<div class="small">${s} export: canary in every file</div>`)}</div>` : ''}
+        </section>
+        <section class="card" aria-labelledby="di-h"><div class="card-head">${h2('Items', 'ds.items', 'di-h')}</div>
+          <form data-submit="ds-add" class="row">
+            <div class="field inline"><label for="da-c">Add from</label><select id="da-c" name="clone">${(d.clones || []).concat(clones).filter((x, i, a) => a.indexOf(x) === i).map((n) => html`<option value="${n}">${n}</option>`)}</select></div>
+            <div class="field inline"><label for="da-f">tasks that are ${help('ds.add')}</label><select id="da-f" name="filter"><option value="awaiting-audit">gated and solved (awaiting audit or approved)</option><option value="approved">approved</option><option value="validated">gated (oracle validated)</option></select></div>
+            ${bh(html`<button class="btn" type="submit">Add</button>`, 'ds.add')}
+          </form>
+          ${(d.item_rows || []).length ? tbl([{ t: 'Task', h: 'col.task' }, 'Clone', { t: 'Kind', h: 'va.kind' }, { t: 'Review', h: 'rv.status' }, { t: 'Band', h: 'rv.band' }, ''],
+            d.item_rows.map((r) => [html`<a href="${H4.item(r.clone, r.task_id)}">${trunc(r.title || r.task_id, 70)}</a><div class="sub mono">${r.task_id.slice(0, 8)}</div>`, r.clone, kindChip(r.kind), reviewChip(r.status), bandChip(r.band),
+              html`<button class="btn small" data-act="ds-rm" data-c="${r.clone}" data-id="${r.task_id}">Remove</button>`]), 'compact') : emptyInline('No items: add tasks from a clone.')}
+        </section>`;
+    }
+    ctx.submits['ds-build'] = (form) => act(form.querySelector('[type=submit]'), null, async () => {
+      await api('/api/datasets/' + enc(name) + '/build', { body: { version: form.elements.version.value || null, notes: form.elements.notes.value } });
+      toast('Building the version');
+      await load();
+    });
+    ctx.submits['ds-add'] = (form) => act(form.querySelector('[type=submit]'), null, async () => {
+      const r = await api('/api/datasets/' + enc(name) + '/items', { body: { add_all: [{ clone: form.elements.clone.value, filter: form.elements.filter.value }] } });
+      toast(`${num(r.items)} items now`);
+      await load();
+    });
+    ctx.actions['ds-rm'] = (btn) => act(btn, null, async () => {
+      await api('/api/datasets/' + enc(name) + '/items', { body: { remove: [{ clone: btn.dataset.c, task_id: btn.dataset.id }] } });
+      await load();
+    });
+    ctx.actions['ds-export'] = (btn) => act(btn, null, async () => {
+      await api('/api/datasets/' + enc(name) + '/export', { body: { version: btn.dataset.v, split: btn.dataset.split } });
+      toast(`Exporting ${btn.dataset.split}`);
+      await load();
+    });
+    ctx.actions['ds-run'] = (btn) => act(btn, null, async () => {
+      await api('/api/datasets/' + enc(name) + '/run', { body: { version: btn.dataset.v, split: 'dev', agent: btn.dataset.agent, concurrency: 3 } });
+      toast(`harbor run -a ${btn.dataset.agent} started (results on the Harbor page)`);
+      await load();
+    });
+    ctx.actions['ds-check'] = (btn) => act(btn, null, async () => {
+      check = await api('/api/datasets/' + enc(name) + '/check', { body: { version: btn.dataset.v } });
+      ctx.patch('#ds', view());
+    });
+    await load();
+  }
+
+  async function pageDatasetVersion(ctx, name, version) {
+    const m = await api('/api/datasets/' + enc(name) + '/versions/' + enc(version));
+    if (!ctx.alive) return;
+    document.title = `${name}@${version} · World Driver`;
+    const c = m.counts || {};
+    ctx.render(html`<div class="crumbs"><a href="${H4.datasets()}">Datasets</a> / <a href="${H4.dataset(name)}">${name}</a> / <span class="mono">${version}</span></div>
+      ${pageHead(`${m.title || name} ${version}`, 'page.version', '', m.notes || m.description)}
+      <div class="tiles">
+        ${tile('Items', num(c.items), `${num(c.excluded)} left out`, { icon: 'list', help: 'ds.items' })}
+        ${tile('Kinds', html`<span class="chips">${Object.entries(c.by_kind || {}).map(([k, n]) => html`${kindChip(k)}${n} `)}</span>`, '', { icon: 'bolt', help: 'va.kind' })}
+        ${tile('Clones', html`<span class="small">${Object.entries(c.by_clone || {}).map(([k, n]) => `${k} ${n}`).join(' · ')}</span>`, '', { icon: 'clones' })}
+        ${tile('Bands', html`<span class="chips">${Object.entries(c.by_band || {}).map(([k, n]) => html`${bandChip(k)}${n} `)}</span>`, '', { icon: 'chart', help: 'rv.band' })}
+      </div>
+      <section class="card"><div class="card-head">${h2('Version facts', 'ds.manifest')}</div>
+        <ul class="small">
+          <li>Created ${fmtTime(m.created_at)}${m.previous ? html`, after <a href="${H4.version(name, m.previous)}">${m.previous}</a>: +${(m.changes.added || []).length} added, −${(m.changes.removed || []).length} removed, ~${(m.changes.changed || []).length} changed` : ' (first version)'}</li>
+          <li>Canary ${help('ds.canary')}: <span class="mono">${m.canary_string}</span></li>
+          <li>Dev seeds ${help('ds.dev')}: <span class="mono">${(m.seeds.dev || []).join(', ')}</span>; held-out ${help('ds.heldout')}: ${num(m.seeds.heldout.n)} seeds, commitment <span class="mono">${m.seeds.heldout.commitment}</span></li>
+          <li>Settings: time policy ${m.settings.policy}, aim ${(m.settings.aims || []).join(', ')}, busy ${m.settings.busy}, items need ${m.settings.min_status}</li>
+          <li>World sha256: ${Object.entries(m.worlds || {}).map(([k, v]) => html`<span class="mono">${k} ${String(v).slice(0, 12)}</span> `)}</li>
+          <li>Images: ${Object.entries(m.images || {}).map(([k, v]) => html`<span class="mono small">${k}: ${Object.values(v || {}).join(', ') || 'not built'}</span> `)}</li>
+        </ul></section>
+      <section class="card"><div class="card-head">${h2('Items', 'ds.items')}</div>
+        ${tbl([{ t: 'Task', h: 'col.task' }, 'Clone', { t: 'Kind', h: 'va.kind' }, { t: 'Review', h: 'rv.status' }, { t: 'Band', h: 'rv.band' }, { t: 'Gate', h: 'or.gate' }, 'Dev seed', 'sha256 (instruction · grader · oracle)'],
+          (m.items || []).map((i) => [html`<a href="${H4.item(i.clone, i.task_id)}">${trunc(i.title || i.task_id, 64)}</a><div class="sub">${trunc(eventText(i), 100)}</div>`, i.clone, kindChip(i.kind), reviewChip(i.review.status),
+            bandChip(i.difficulty.band), i.oracle_gate.passed ? chip(`${i.oracle_gate.dynamic_pass}/${i.oracle_gate.dynamic_runs}`, 'ok') : chip('–', 'muted'), html`<span class="mono">${i.seeds.dev}</span>`,
+            html`<span class="mono small">${String(i.sha256['task.json'] || '').slice(0, 8)} · ${String(i.sha256['grader.py'] || '').slice(0, 8)} · ${String(i.sha256['oracle.py'] || '').slice(0, 8)}</span>`]), 'compact')}
+      </section>
+      ${(m.excluded || []).length ? html`<section class="card"><div class="card-head">${h2('Left out', 'ds.excluded')}</div>${tbl(['Task', 'Clone', 'Why'], m.excluded.map((x) => [html`<a href="${H4.item(x.clone, x.task_id)}">${trunc(x.title || x.task_id, 64)}</a>`, x.clone, html`<span class="small">${x.why}</span>`]), 'compact')}</section>` : ''}`);
+  }
+
   // ═══ Harbor: export and run (phase 3) ═══════════════════════════════════════
   async function pageHarbor(ctx) {
     document.title = 'Harbor · World Driver';
@@ -2620,6 +3043,9 @@
           <li><strong>Reactive oracles</strong>: every task gets a small program that does it through the app's API and reacts to what the world changed. The LLM drafts it from the task, its grader, the API and a passing agent run; it is repaired from the evidence until it passes. <a href="#/oracles">Oracles</a></li>
           <li><strong>Validation gate</strong>: world off 1.0; world on, a fair pass at every aim × seed (void allowed); the nop and world-only controls below 1.</li>
           <li><strong>Harbor export</strong>: each task becomes a Harbor task with three containers: the app (the clone's backend), the world sidecar (simulated people and time; the agent's only way to the app) and the agent. Its verifier grades fairly and writes reward.json. <a href="#/harbor">Harbor export</a></li>
+          <li><strong>Dynamic task authoring (phase 4)</strong>: validated tasks get <em>variants</em>. A reactive variant carries one concrete task event (the slot the agent just looked at is taken; a friend messages the name to use) drawn from a menu of events this app's world can really produce; a noise variant fails a share of the agent's calls and runs a busier world. Each variant gets its own oracle, and the gate also checks that a blind replay of the base solution fails it. <a href="#/variants">Variants</a></li>
+          <li><strong>Review</strong>: every task moves through author → gate → independent solver (the API agent or you) → LLM audit (advice) → a person's decision. Bands come from evaluations. <a href="#/review">Review</a></li>
+          <li><strong>Datasets</strong>: reviewed tasks from several clones, frozen as immutable versions with hashes, one canary string, public dev seeds and secret held-out seeds, exported to Harbor. <a href="#/datasets">Datasets</a></li>
           <li><strong>Under Harbor</strong>: the oracle agent must score 1 and the nop agent 0 on every task. Then any agent Harbor knows (Claude Code, Codex, OpenHands...) can be run on the dynamic tasks.</li>
         </ul>
       </section>

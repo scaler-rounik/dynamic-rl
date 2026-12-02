@@ -1,0 +1,18 @@
+{
+ "task_id": "07c72892-0d8e-464b-bb4a-e3b555fd138a",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required action and the grader checks exactly that the current user's phone number is updated to the target value. There are no ambiguities, leaks, or cheats.",
+  "at": "2026-12-02T17:07:45.787598+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "a1902b3e4e25cc96ced1cdc27d7b3f40bd492a984fbaeeff93a92b8ae2076f40",
+   "grader.py": "0e6de64c508a1de06649ce438bc7a26d6dd5d19054e8c2527988b79103ddf583",
+   "auxiliary_data.json": "52055f929b18a510df084a6dc353f75c3d0e8ec7743815ceb05acb80f3248534",
+   "oracle.py": "d2723dfc70fea7ce87044d88b77b4dfaf57139b1767d69cfd7325405d4ec7a78"
+  }
+ }
+}

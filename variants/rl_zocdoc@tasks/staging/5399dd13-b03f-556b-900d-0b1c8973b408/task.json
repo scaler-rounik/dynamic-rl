@@ -1,0 +1,13 @@
+{
+  "simplified_instructions": "Go to /patient/profile-settings. In the \"Name\" section, click \"Edit\", change First name to \"Elizabeth\" and Last name to \"Carter\", then click \"Save\". (This edits the logged-in patient user, patient_users.id = 1, whose current name is \"Margrett Tucker\"; the grader passes when first_name becomes \"Elizabeth\".)",
+  "instructions": "I recently changed my legal name and need to update it on my profile. Open profile settings, go to the \"Name\" section and click Edit, then update my legal name so that my First name is \"Elizabeth\" and my Last name is \"Carter\". Save the change.",
+  "starting_url": "/patient/profile-settings",
+  "task_core_feature": "Update legal name",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "form",
+    "button",
+    "input"
+  ],
+  "task_category": "easy"
+}

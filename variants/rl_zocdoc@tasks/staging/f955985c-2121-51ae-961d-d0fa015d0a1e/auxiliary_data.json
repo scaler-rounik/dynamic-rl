@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Appointment app_past_cancelled_7c40 status is set to canceled",
+      "eval_function_name": "eval_appointment_canceled"
+    }
+  ]
+}

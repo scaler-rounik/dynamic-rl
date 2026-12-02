@@ -1,0 +1,23 @@
+{
+ "task_id": "0d55f2ab-74fe-4f5e-90fd-59e3aac9eb39",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "unstated-check",
+    "text": "The instruction requires clicking the 'Save' heart button and seeing a 'Saved!' toast and button text change, but the grader only checks if the practice is saved in the backend state, not the UI feedback."
+   }
+  ],
+  "summary": "The grader verifies the saved state in the backend but does not check the UI feedback (toast and button text) required by the instruction, making the task partially unchecked and potentially unfair.",
+  "at": "2026-12-02T17:07:51.137962+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "49f5ed9736fcdb61ff692f538021fb24a35b8b6f849d03900274e52a71fc2291",
+   "grader.py": "44c20108284041c2093e12892fb0bd7435167ead8c84d09b6e2e7f1de780adf2",
+   "auxiliary_data.json": "a1959f337355499a1db8718f2bbfde58ca5242e6612cb37366fb9dd9a1fcafc5",
+   "oracle.py": "66b5d19b9e673932b4b5bc076b53f61148d8f7f5b34ebe0fa1acbccfeb69d831"
+  }
+ }
+}

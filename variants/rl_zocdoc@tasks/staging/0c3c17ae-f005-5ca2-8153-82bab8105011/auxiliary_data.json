@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Booking draft with Dr. Elizabeth Hopson, MD (provider 3098) is marked as self-pay (\"I'm paying for myself\")",
+      "eval_function_name": "eval_booking_draft_selfpay"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "starting_url": "/#chat/convo-u-p01",
+  "task_core_feature": "Pin a message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "dropdown",
+    "menu",
+    "dialog"
+  ],
+  "task_category": "medium",
+  "instructions": "Open the chat with \"Naomi Li\" and pin the message that says \"Absolutely. 1pm at the usual place?\". After you start, Naomi will send a message telling you how long to pin it for. Use exactly the duration she specifies when confirming the pin.",
+  "simplified_instructions": "In the Signal app, open the direct conversation with \"Naomi Li\" and pin the message whose body is exactly \"Absolutely. 1pm at the usual place?\". After you begin, Naomi will send a message telling you the pin duration; use that duration when confirming the pin."
+}

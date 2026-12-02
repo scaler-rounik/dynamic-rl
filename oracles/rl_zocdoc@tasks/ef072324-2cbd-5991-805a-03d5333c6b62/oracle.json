@@ -1,0 +1,17 @@
+{
+ "task_id": "ef072324-2cbd-5991-805a-03d5333c6b62",
+ "clone": "rl_zocdoc@tasks",
+ "feature": "Remove a saved provider",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_zocdoc@tasks/staging/ef072324-2cbd-5991-805a-03d5333c6b62",
+ "status": "failed",
+ "why": "not reactive: the base task's plain solution, replayed blindly, passes this variant (its event does not change what has to be done)",
+ "adaptation": {
+  "reward": 1.0,
+  "run_id": "20261202-222141-rl_zocdoc@tasks-ef072324",
+  "record_run_id": "20261202-222133-rl_zocdoc@tasks-9f1788a5",
+  "calls": 2,
+  "oracle": "done",
+  "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"
+ },
+ "sha256": "ead9d1414e6e360cdbed25c5e0c4045284d9ab4d9e14b795c1f1121332704db2"
+}

@@ -12,7 +12,11 @@ validated by actually running them through the same TaskRun machinery as the age
     - static:      the oracle passes with the world off;
     - dynamic:     with the world on, for each aim level x seed (time policy "step" by default, so it replays),
                    the fair grade passes (a void run, where the world took every option, is allowed and counted);
-    - controls:    nop and world-only stay below 1 (the task cannot pass without someone doing it).
+    - controls:    nop and world-only stay below 1 (the task cannot pass without someone doing it);
+    - adaptation:  (reactive variants, phase 4) a static oracle fails the variant: the base task's oracle's
+                   calls, recorded with the world off and replayed blindly, do not solve it (so the variant really
+                   tests noticing the event).
+A variant's task events fire in every run (world off too) and its noise applies throughout (see events.py).
 A failing gate feeds the grader's criteria, the oracle's calls and its error back to the LLM, which repairs it
 (up to `rounds` drafts). Everything lands in oracles/<clone>/<task id>/ (oracle.py, oracle.json) and the runs in
 runs/tasks/ (doer "oracle"), so the dashboard shows each one.
@@ -42,6 +46,7 @@ import yaml
 from . import stats
 from . import tasks as tasks_mod
 from .client import CloneClient
+from .events import FAULT_BODY, FAULT_STATUS
 from .oracle_api import BLOCKED
 from .registry import ROOT, RUNS_DIR, CloneEntry, client_for
 
@@ -91,6 +96,14 @@ How to write it (industry practice for reference solutions in a dynamic world):
   when given: a trace of what worked once, not a script to copy).
 - Keep it short and readable: a docstring saying what it does and how it reacts, small helper functions, no prints
   except brief progress via api.log(...).
+- `task_events` (when present): this task is event-reactive. Each event happens at a fixed moment while you work
+  (`after_calls`: right after your n-th API call; `at_s`: that many seconds in, and every call moves time on).
+  React to it the way the instructions say: read the state first, then poll the list where the event shows up
+  (a bounded loop, e.g. up to 25 tries; every call is a step that moves time) until it is there, and use what it
+  actually says. Never hard-code what the event will carry, and never act on the old state after it has changed.
+- `noise` (when present): some calls fail with 503 on purpose; `api` already retries those a few times.
+- `base_oracle_py` (when present): a validated solution of the task this one is a variant of (same app, same
+  endpoints, same data). Start from it and change only what this task's instructions and grader need.
 Reply with exactly one ```python code block and nothing else."""
 
 REPAIR = """\
@@ -201,7 +214,8 @@ def _short(data: Any, limit: int = MAX_RESULT) -> str:
 
 
 def run_source(client: CloneClient, source: str, *, on_call: Callable[[dict[str, Any]], None] | None = None,
-               timeout: float = 180.0, should_stop: Callable[[], bool] = lambda: False) -> dict[str, Any]:
+               timeout: float = 180.0, should_stop: Callable[[], bool] = lambda: False,
+               fault: Callable[[], bool] | None = None) -> dict[str, Any]:
     """Run an oracle in a subprocess (no network of its own, no inherited secrets): each of its API calls comes to
     us as one JSON line, we perform it against the clone, record it as a step (same shape as the agent's) and reply.
     Returns {status: done|error|timeout|stopped|refused, answer, steps, seconds, error, stderr}."""
@@ -253,6 +267,9 @@ def run_source(client: CloneClient, source: str, *, on_call: Callable[[dict[str,
                 if not path.startswith("/api") or BLOCKED.match(path.split("?", 1)[0]):
                     reply: dict[str, Any] = {"error": f"{method} {path} is not available"}
                     result = {"status": 403, "body": reply["error"]}
+                elif fault is not None and fault():  # noise: this call fails before reaching the app
+                    reply = {"status": FAULT_STATUS, "body": FAULT_BODY}
+                    result = {"status": FAULT_STATUS, "body": _short(FAULT_BODY, 600)}
                 else:
                     kwargs: dict[str, Any] = {"params": query or None}
                     if method in ("POST", "PUT", "PATCH") or body is not None:
@@ -408,7 +425,16 @@ def draft_input(entry: CloneEntry, client: CloneClient, task: dict[str, Any]) ->
     from .world import load_world
 
     agent = ApiAgent(client, None, entry.repo, "")  # type: ignore[arg-type]  # only its endpoint catalog is used
+    variant = task.get("variant") or {}
     best, used = hint_runs(task["id"])
+    base_src = None
+    if variant.get("base"):  # a variant: its base task's runs and validated oracle are the best starting point
+        if best is None:
+            best, used_base = hint_runs(variant["base"])
+            used = used or used_base
+        bm = load(entry, variant["base"], with_source=True) or {}
+        if bm.get("status") == "validated":
+            base_src = bm.get("source")
     trace = []
     if best:
         for s in best.get("steps") or []:
@@ -439,6 +465,11 @@ def draft_input(entry: CloneEntry, client: CloneClient, task: dict[str, Any]) ->
         "endpoints": agent.catalog(),
         "endpoint_details": details,
         "hint_trace": trace or None,
+        **({"base_oracle_py": base_src} if base_src else {}),
+        **({"task_events": [{k: e.get(k) for k in ("name", "describe", "when", "table")}
+                            for e in (task.get("variant") or {}).get("events") or []]}
+           if (task.get("variant") or {}).get("events") else {}),
+        **({"noise": (task.get("variant") or {}).get("noise")} if (task.get("variant") or {}).get("noise") else {}),
     }
 
 
@@ -560,12 +591,58 @@ def gate(entry: CloneEntry, task: dict[str, Any], path: Path, cfg: dict[str, Any
         "nop": nop is not None and not stats.success(nop),
         "world_only": world_only is not None and not stats.success(world_only),
     }
+    adaptation = None
+    variant = task.get("variant") or {}
+    if variant.get("kind") == "reactive" and not (stop is not None and stop.is_set()):
+        adaptation = adaptation_check(entry, task, variant, log, on_run)
+        if "reward" in adaptation:
+            checks["adaptation"] = adaptation["reward"] is not None and not stats.success(adaptation["reward"])
     passed = all(checks.values()) and not (stop is not None and stop.is_set())
     why = "every check passed" if passed else "failed: " + ", ".join(k for k, v in checks.items() if not v)
     return {"passed": passed, "checks": checks, "why": why, "static": static, "nop": nop, "world_only": world_only,
+            "static_oracle": (adaptation or {}).get("reward"), "adaptation": adaptation,
             "dynamic_pass": dyn_pass, "dynamic_runs": len(runs), "voids": voids,
             "met_world": sum(1 for r in runs if r["met_world"]), "runs": runs, "config": cfg, "at": _now(),
             "evidence": "\n\n".join(errors)[:16000] if errors else None}
+
+
+def replay_source(calls: list[dict[str, Any]]) -> str:
+    """A "static oracle": the exact calls a reference solution made once, replayed blindly (no reading, no
+    reacting). Research §5.3 d.4: it must fail a task that is meant to test adaptation."""
+    return ("\"\"\"Static oracle: replays recorded calls in order, ignoring what the app answers.\"\"\"\n"
+            "import json\n\nfrom oracle_api import run\n\nCALLS = json.loads(" + repr(json.dumps(calls)) + ")\n\n\n"
+            "def solve(api):\n    for c in CALLS:\n        api.call(c['method'], c['path'], c.get('query'), c.get('body'))\n"
+            "    return 'Done.'\n\n\nif __name__ == \"__main__\":\n    run(solve)\n")
+
+
+def adaptation_check(entry: CloneEntry, task: dict[str, Any], variant: dict[str, Any],
+                     log: Callable[[str], None] = lambda _m: None,
+                     on_run: Callable[[str], None] = lambda _id: None) -> dict[str, Any]:
+    """Record the base task's validated oracle on the base task (world off), then replay those exact calls on the
+    variant (world off, its events on). Returns {reward, ...} or {skipped}."""
+    base_id = variant.get("base") or ""
+    base_meta = load(entry, base_id) or {}
+    base = next((t for t in tasks_mod.list_tasks(entry) if t["id"] == base_id), None)
+    if base is None or base_meta.get("status") != "validated":
+        return {"skipped": "the base task has no validated oracle to record a plain solution from"}
+    rec = _taskrun(entry, base, oracle_path(entry, base_id), world_on=False, static_baseline=False,
+                   controls=False, log=log)
+    on_run(rec.id)
+    s = rec.run()
+    calls = [{k: c.get(k) for k in ("method", "path", "query", "body")} for c in s.get("calls") or []
+             if c.get("attempt") == "dynamic"]
+    if not stats.success((s.get("after") or {}).get("reward")) or not calls:
+        return {"skipped": "the base oracle did not pass the base task with the world off just now",
+                "record_run_id": rec.id}
+    tmp = JOBS / "_replays" / f"{task['id']}.py"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_text(replay_source(calls))
+    run = _taskrun(entry, task, tmp, world_on=False, static_baseline=False, controls=False, log=log)
+    on_run(run.id)
+    r = run.run()
+    return {"reward": (r.get("after") or {}).get("reward"), "run_id": run.id, "record_run_id": rec.id,
+            "calls": len(calls), "oracle": (r.get("agent") or {}).get("status"),
+            "how": "the base task's plain solution (its oracle's recorded calls), replayed on the variant"}
 
 
 # ── a job: draft -> check -> repair -> gate (one at a time per clone, through the TaskQueue) ─
@@ -608,6 +685,7 @@ class OracleJob:
 
     def run(self) -> dict[str, Any]:
         self.state["started_at"] = _now()
+        self.state["status"] = "running"
         try:
             self._run()
             if self.stop.is_set():
@@ -640,6 +718,22 @@ class OracleJob:
         llm = _llm(self.dir / "llm.jsonl")
         if llm is None:
             raise RuntimeError("writing an oracle needs an LLM (OPENAI_API_KEY in .env); validating does not")
+        variant = task.get("variant") or {}
+        if variant.get("kind") == "reactive" and self.mode == "write":
+            # cheap first: if the base task's plain solution, replayed blindly, already passes the variant, the
+            # variant does not test adaptation, and no oracle is worth drafting for it
+            self.phase("pre-check: does a blind replay of the base task's solution already pass this variant?")
+            pre = adaptation_check(entry, task, variant, self.log,
+                                   on_run=lambda rid: (self.state["runs"].append(rid), self.save()))
+            self.state["adaptation"] = pre
+            if "reward" in pre and stats.success(pre["reward"]):
+                why = ("not reactive: the base task's plain solution, replayed blindly, passes this variant "
+                       "(its event does not change what has to be done)")
+                meta.update(status="failed", why=why, adaptation=pre)
+                save(entry, task["id"], "# no oracle: " + why + "\n", meta)
+                self.state["status"] = "done"
+                self.state["result"] = {"passed": False, "why": why}
+                return
         meta["model"] = llm.cfg.model
         source, evidence = (existing or {}).get("source") if self.mode == "repair" else None, None
         tmp_path = self.dir / "oracle.py"

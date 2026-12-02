@@ -1,0 +1,47 @@
+{
+  "id": "0c3c17ae-f005-5ca2-8153-82bab8105011",
+  "kind": "reactive",
+  "base": "4c2a9674-0bc4-40e1-8de6-9c55622fca08",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Update insurance on a booking draft (review-and-book page) (reactive: wait-and-use, new-provider-review-arrives)",
+  "events": [
+    {
+      "name": "new-provider-review-arrives",
+      "process": "arrival:provider_reviews",
+      "kind": "arrival",
+      "table": "provider_reviews",
+      "where": "\"provider_id\" = 3098",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "A new provider review from Jordan M. appears for Dr. Elizabeth Hopson, MD",
+      "values": {
+        "provider_id": 3098,
+        "author": "Jordan M.",
+        "body": "Dr. Hopson was very helpful and explained everything clearly.",
+        "rating": 5
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "The plain solution ignores the new provider review arrival and does not incorporate or acknowledge it before setting insurance_self_pay, so it fails to adapt to the event as required.",
+  "created_at": "2026-12-02T16:48:23.541910+00:00",
+  "author": {
+    "by": "llm:gpt-4.1-mini",
+    "at": "2026-12-02T16:48:23.541920+00:00",
+    "prompt_sha256": "25be61f10254096d",
+    "menu_size": 6
+  },
+  "hashes": {
+    "task.json": "6b5651d5a587c6ae1ab04c1182959407c4be2a8bf01ed0ffe4dfeebfef22803e",
+    "grader.py": "62c38e1d685213bc328e800cd0e43d47e481ac390a560a04d2203e7e97630677",
+    "auxiliary_data.json": "7a101ac84eae9a3d8fd8476a1bf017ce612f4c72254da39d9cccac100fde2316"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T16:48:26.508764+00:00"
+  }
+}

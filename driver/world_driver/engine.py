@@ -25,6 +25,7 @@ from typing import Any, Callable
 from .client import CloneClient
 from .clock import UTC, VirtualClock, clone_now, parse_anchor
 from .client import TRIGGER_AUTHOR
+from .events import EVENT_PREFIX
 from .impact import ImpactTracker, TaskIndex
 from .processes import (EXECUTORS, Context, NoOp, Outcome, Protected, _plain, addressing, cascade, pick_actor,
                         talk, target_ref)
@@ -105,7 +106,8 @@ class Engine:
                  llm: Callable[..., str | None] | None = None, log: Callable[[str], None] = print,
                  busy: float = 1.0, reply_in: tuple[float, float] | None = None, protect: bool = True,
                  extra: list[dict[str, Any]] | None = None, impact_tasks: list[str] | None = None,
-                 label: str | None = None, llm_text: bool | None = None, driven: bool = False):
+                 label: str | None = None, llm_text: bool | None = None, driven: bool = False,
+                 task_events: list[dict[str, Any]] | None = None):
         self.entry, self.world, self.c = entry, world, client
         # protect=False: fully dynamic. protected.json is not used to hold rows still; instead the impact on the
         # tasks it lists is tracked and written to impact.json. `extra` = additional scheduled events
@@ -115,6 +117,12 @@ class Engine:
         self.extra = [{"t": e["t"], "process": e["proc"]["name"], "id": e["id"]} for e in (extra or [])]
         self.extra_ids = {e["id"] for e in self.extra}
         self.extra_done = 0  # aimed events fired so far (a task run waits for them before the doer starts)
+        # task events (events.py): part of the task, not of the world; timed ones are scheduled like the world's
+        # events, after_calls ones are injected by the run as the doer's calls happen (inject())
+        self.extra_procs.update({e["proc"]["name"]: e["proc"] for e in (task_events or [])})
+        self.task_events = [{"t": e["t"], "process": e["proc"]["name"], "id": e["id"]} for e in (task_events or [])]
+        self._injected: list[tuple[dict[str, Any], str]] = []
+        self.event_records: list[dict[str, Any]] = []
         self.status: dict[str, Any] = {}
         self._status_at = 0.0
         self.mode = mode
@@ -221,6 +229,9 @@ class Engine:
             else:
                 row = EXECUTORS[proc["kind"]](proc, self.ctx, w, when, out, pick)
             out.target = target_ref(self.ctx, proc["table"], row)
+            if proc.get("task_event"):  # a task event: labelled apart from the world (fair grading keeps it)
+                out.actor = f"event:{proc['task_event']}"
+                w.author = EVENT_PREFIX + str(proc["task_event"])
             for follower in self.followers.get(proc["name"], []):
                 try:
                     cascade(follower, self.ctx, w, when, out, row, proc)
@@ -252,7 +263,9 @@ class Engine:
                   "status": out.status, "actor": out.actor, "target": out.target, "ops": w.ops,
                   "changes": out.changes, "text": out.text, "note": out.note.strip()}
         self._append("events.jsonl", record)
-        if self.impact is not None and out.status == "ok":
+        if proc.get("task_event"):
+            self.event_records.append(record)
+        if self.impact is not None and out.status == "ok" and not proc.get("task_event"):
             for ch in out.changes:
                 try:
                     self.impact.add(ch, actor=out.actor, at=record["at"], event=event_id)
@@ -373,7 +386,8 @@ class Engine:
         self._on_event = on_event
         self._horizon = self.duration if self.duration is not None else LIVE_WINDOW_S
         schedule = build_schedule(self.world, self.seed, self.start, 0.0, self._horizon, window=0, busy=self.busy)
-        self._schedule = sorted(schedule + self.extra, key=lambda e: (e["t"], e["process"], e["id"]))
+        self._schedule = sorted(schedule + self.extra + self.task_events,
+                                key=lambda e: (e["t"], e["process"], e["id"]))
         self._window = 0
         for e in self._schedule:
             self._append("schedule.jsonl", e)
@@ -389,6 +403,9 @@ class Engine:
         self._elapsed = elapsed
         out: list[dict[str, Any]] = []
         schedule = self._schedule
+        while self._injected:  # task events due after the doer's last call fire first, at this moment
+            proc, event_id = self._injected.pop(0)
+            out.append(self.fire(proc, self.start + dt.timedelta(seconds=elapsed), event_id, elapsed))
         while self._i < len(schedule) and schedule[self._i]["t"] <= elapsed:
             e = schedule[self._i]
             self._i += 1
@@ -416,6 +433,11 @@ class Engine:
             self._horizon += LIVE_WINDOW_S
         return out
 
+    def inject(self, proc: dict[str, Any], event_id: str) -> None:
+        """Fire a task event at the next moment the world moves (a driven run calls advance() right after;
+        a live run's own loop picks it up within a tick). Thread-safe enough: list append/pop."""
+        self._injected.append((proc, event_id))
+
     def advance(self, seconds: float) -> list[dict[str, Any]]:
         """Driven engines only: move virtual time on by `seconds` and fire what came due (in schedule order)."""
         if not self.driven:
@@ -438,6 +460,9 @@ class Engine:
         mine = [c for c in changes if c.author.startswith("world:")]
         digest = change_digest(mine)
         summary = {"events": dict(self._fired), "paused": sorted(self.paused), "world_changes": len(mine),
+                   "event_changes": sum(1 for c in mine if c.author.startswith(EVENT_PREFIX)),
+                   "task_events": [{k: r.get(k) for k in ("id", "t", "at", "status", "note", "target")}
+                                   for r in self.event_records],
                    "other_changes": len(changes) - len(mine), "checksums": digest,
                    "end_marker": self.c.marker(), "virtual_end": self.clock.now().isoformat(),
                    "virtual_elapsed_s": round(self.clock.elapsed, 3)}

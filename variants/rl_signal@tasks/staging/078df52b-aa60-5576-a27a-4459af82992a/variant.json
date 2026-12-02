@@ -1,0 +1,46 @@
+{
+  "id": "078df52b-aa60-5576-a27a-4459af82992a",
+  "kind": "reactive",
+  "base": "2a65bfa2-c7d1-4e1c-91c4-55b0bdda59f8",
+  "base_source": "branch:atomic-feature-tasks__signal-29th-june-20260629-45218d",
+  "title": "Send a text message (reactive: wait-and-use, design-guild-message-arrives)",
+  "events": [
+    {
+      "name": "design-guild-message-arrives",
+      "process": "arrival:messages",
+      "kind": "arrival",
+      "table": "messages",
+      "where": "\"conversation_id\" = 'g-design'",
+      "when": {
+        "after_calls": 1
+      },
+      "describe": "Donald Edwards sends a new message to the Design Guild group chat right after the assistant loads the Naomi Li conversation.",
+      "values": {
+        "conversation_id": "g-design",
+        "author_id": "u-p16",
+        "body": "Awesome! Keep the requests coming. I'll share the playlist link here once it's ready so everyone can add their favorites..."
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "wait-and-use",
+  "why_static_fails": "A static solution might send the message to the wrong chat if it does not notice the new Design Guild message and confirm it is sending to Naomi Li.",
+  "created_at": "2026-12-02T17:06:12.711288+00:00",
+  "author": {
+    "by": "llm:gpt-4.1",
+    "at": "2026-12-02T17:06:12.711303+00:00",
+    "prompt_sha256": "d31605695e55b6a0",
+    "menu_size": 2
+  },
+  "hashes": {
+    "task.json": "e85e346c5a854e13582cad971a04d7093edece5a9d242faf40ab38d1b2f5d513",
+    "grader.py": "d121dc21f4aa204fd364d3208f504e2bdc18b6fe249c1cf4b0cc4d8df937b660",
+    "auxiliary_data.json": "a3bd48a3c0035bf540bb5cad6d395c7913265333619540af57d538e5d178c963"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T17:06:35.191364+00:00"
+  }
+}

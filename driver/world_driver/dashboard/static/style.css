@@ -459,3 +459,11 @@ a.dot-r:hover { transform: scale(1.25); }
   .kv dt { margin-top: 6px; }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* phase 4: review stages and clickable status tiles */
+.stage-n { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%; font-size: .8em;
+  margin-right: .35em; border: 2px solid currentColor; opacity: .75; vertical-align: .1em; }
+.stage-n.ok { color: var(--ok); opacity: 1; }
+.stage-n.bad { color: var(--warn, #c98a00); opacity: 1; }
+a.tile-link { color: inherit; text-decoration: none; display: block; }
+a.tile-link:hover .tile, a.tile-link:focus-visible .tile { outline: 2px solid var(--accent); outline-offset: 1px; }

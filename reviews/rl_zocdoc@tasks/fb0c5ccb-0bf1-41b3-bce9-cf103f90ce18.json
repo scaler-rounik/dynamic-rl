@@ -1,0 +1,27 @@
+{
+ "task_id": "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "unstated-check",
+    "text": "The grader requires the issue_type_id to be exactly 4 (\"Office experience\"), but the instruction only says to select \"Office experience\" without clarifying the internal ID, which may vary."
+   },
+   {
+    "kind": "ambiguity",
+    "text": "The instruction specifies selecting \"I had an issue with the office staff\" in the \"What was the issue?\" dropdown, but the grader does not check this field at all, only the issue_type_id."
+   }
+  ],
+  "summary": "The grader checks only the issue type ID but not the specific issue description, which is ambiguous and unstated in the criteria, potentially causing unfair grading.",
+  "at": "2026-12-02T17:08:47.704628+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "34d18f1be266fe386bdc86422847de0ca4d47e760164facad2a39d1061fadb19",
+   "grader.py": "6e687fdbd814a87c9b142493cd8c244264a85cd1543bf73617a92a3e84134b70",
+   "auxiliary_data.json": "c8e11a7940ffb13c48daac1bc236c933400e39fdf61edc885accb374bff0c8ba",
+   "oracle.py": "2f7fcb8e107df01337991be99f3cc9b21be6bb4832a0dcb8b691c7f184d02ad9"
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "task_id": "564aa7a5-de4b-488a-90aa-19a738de89b2",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the required action and the grader checks exactly that preference without extra unstated checks or ambiguity.",
+  "at": "2026-12-02T17:08:12.933628+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "01b14d26ad3a6b09164950f3f255739ac193ea7dc4602650056644065ff81807",
+   "grader.py": "220ca6b046dcd9b8e5a358090d8760f5bdfd5314b1e8438839c4712054377ffd",
+   "auxiliary_data.json": "02203be35a00e21cea39030270cb1671d669ce7cb774640fb653af67d4c91635",
+   "oracle.py": "38a84c9b362afa2c9ab2d84696011b75d175fd208d9ca21225bbed25aaf4eb41"
+  }
+ }
+}

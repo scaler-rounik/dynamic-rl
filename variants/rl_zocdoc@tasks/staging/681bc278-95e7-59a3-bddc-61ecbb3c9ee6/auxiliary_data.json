@@ -1,0 +1,8 @@
+{
+  "evaluation_criterias": [
+    {
+      "name": "Provider (Dr. Michael Perry, FACOG, MD) saved to the current user's saved providers list",
+      "eval_function_name": "eval_provider_saved"
+    }
+  ]
+}

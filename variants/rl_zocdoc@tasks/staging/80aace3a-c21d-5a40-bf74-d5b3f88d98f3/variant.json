@@ -1,0 +1,45 @@
+{
+  "id": "80aace3a-c21d-5a40-bf74-d5b3f88d98f3",
+  "kind": "reactive",
+  "base": "05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Start a booking (create a booking draft from a chosen slot) (reactive: stale-read, slot-10am-taken-by-other)",
+  "events": [
+    {
+      "name": "slot-10am-taken-by-other",
+      "process": "take:appointment_slots.is_booked",
+      "kind": "take",
+      "table": "appointment_slots",
+      "where": "\"id\" = 315023",
+      "when": {
+        "after_calls": 2
+      },
+      "describe": "Another person books the 10:00 am slot for Dr. Arash Nassim Yazd, MD, making it unavailable right after the assistant reads available slots",
+      "key": 315023,
+      "set": {
+        "is_booked": 1
+      }
+    }
+  ],
+  "noise": {},
+  "pattern": "stale-read",
+  "why_static_fails": "The plain solution picks the 10:00 am slot immediately after reading slots, but the event makes that slot unavailable, so the draft creation fails or is rejected by the grader.",
+  "created_at": "2026-12-02T16:47:45.428558+00:00",
+  "author": {
+    "by": "llm:gpt-4.1-mini",
+    "at": "2026-12-02T16:47:45.428585+00:00",
+    "prompt_sha256": "ccfd0d8faa5f2dda",
+    "menu_size": 7
+  },
+  "hashes": {
+    "task.json": "a74665645ed60679abc8000e017e421b9c529beb4b4783c31af22cd7403eb864",
+    "grader.py": "88ce79b9bc2836abb29dbd9eaf507aa5beb6ed3d87897f28487f758618b7478e",
+    "auxiliary_data.json": "81a5a60d315333ff47cd7cbe782867e24fda2766136612f549340342baf58fb1"
+  },
+  "check": {
+    "status": "ok",
+    "why": null,
+    "before": 0.0,
+    "at": "2026-12-02T16:47:48.379613+00:00"
+  }
+}

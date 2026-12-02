@@ -36,6 +36,8 @@ from typing import Any, Callable
 
 BLOCKED = re.compile(r"^/api/(sql|dbchangelog|grade|state|v2/state|webhook|seed|reset|env|live|internal)(/|$)", re.I)
 MAX_CALLS = int(os.environ.get("ORACLE_MAX_CALLS") or 200)
+TRANSIENT = (429, 502, 503, 504)  # a careful client retries these (noise variants inject 503s on purpose)
+RETRIES = 4
 
 
 class OracleError(RuntimeError):
@@ -114,10 +116,17 @@ class Api:
         path = "/" + str(path).lstrip("/")
         if not path.startswith("/api") or BLOCKED.match(path.split("?", 1)[0]):
             raise OracleError(f"{method} {path}: this endpoint is not available to the agent (or an oracle)")
-        self.calls += 1
-        if self.calls > MAX_CALLS:
-            raise OracleError(f"more than {MAX_CALLS} API calls")
-        status, data = self._t(method, path, query, body)
+        for attempt in range(RETRIES + 1):
+            self.calls += 1
+            if self.calls > MAX_CALLS:
+                raise OracleError(f"more than {MAX_CALLS} API calls")
+            status, data = self._t(method, path, query, body)
+            if status not in TRANSIENT or attempt == RETRIES:
+                break
+            if not getattr(self._t, "done", None):  # HTTP: back off a little (RPC: the retry is the next step)
+                import time
+
+                time.sleep(0.5 * (attempt + 1))
         return Response(status, data)
 
     def get(self, path: str, query: dict[str, Any] | None = None) -> Response:

@@ -44,6 +44,7 @@ from typing import Any
 import aiohttp
 from aiohttp import web
 
+from . import events as events_mod
 from . import fairgrade
 from .agent import BLOCKED
 from .client import Change
@@ -62,8 +63,21 @@ def _now() -> str:
 
 class Sidecar:
     def __init__(self, clone: str, task_id: str, *, seed: int, aim: str, busy: float, policy: str,
-                 step_seconds: float, think_seconds: float, token: str, wait_s: float = 300.0):
+                 step_seconds: float, think_seconds: float, token: str, wait_s: float = 300.0,
+                 events: list[dict[str, Any]] | None = None, noise: dict[str, Any] | None = None,
+                 rows: dict[str, list[Any]] | None = None):
         self.entry = registry_entry(clone)
+        # a task variant (phase 4, events.py): its own events, and noise (tool failures, busier world)
+        self.task_events = list(events or [])
+        self.noise = dict(noise or {})
+        if self.noise.get("busy") is not None:
+            busy = max(float(busy), float(self.noise["busy"]))
+        if self.noise.get("aim") is not None:
+            aim = str(self.noise["aim"])
+        self.faults = (events_mod.Faults(float(self.noise["tool_failures"]), f"{seed}:{task_id}")
+                       if self.noise.get("tool_failures") else None)
+        self.call_events: events_mod.CallEvents | None = None
+        self.rows = rows
         self.client = client_for(clone)
         self.task_id, self.seed, self.aim, self.busy = task_id, seed, aim, busy
         self.policy = policy if policy in ("wall", "paused", "step") else "step"
@@ -107,15 +121,17 @@ class Sidecar:
             world = load_world(self.entry)
             prot_path = self.entry.dir / "protected.json"
             prot = json.loads(prot_path.read_text()) if prot_path.exists() else {}
-            rows = ((prot.get("tasks") or {}).get(self.task_id) or {}).get("rows") or {}
+            rows = self.rows if self.rows is not None else \
+                ((prot.get("tasks") or {}).get(self.task_id) or {}).get("rows") or {}
             extra = aimed_events(world, self.client, rows, self.aim) if self.aim != "none" else []
             self.aimed = len(extra)
             self.marker = self.client.marker()
             driven = self.policy != "wall"
+            self.call_events = events_mod.CallEvents(self.task_events, world)
             self.engine = eng = Engine(self.entry, world, self.client, mode="live", seed=self.seed, busy=self.busy,
                                        reply_in=(3.0, 8.0), protect=False, extra=extra, impact_tasks=[self.task_id],
                                        llm=None, label=f"harbor-{self.task_id[:8]}", log=lambda _m: None,
-                                       driven=driven)
+                                       driven=driven, task_events=events_mod.scheduled(self.task_events, world))
             if driven:
                 with self.lock:
                     eng.begin(self._on_event)
@@ -139,11 +155,26 @@ class Sidecar:
     def step(self, method: str, path: str, status: int, tool_s: float, body: bytes) -> None:
         """Record one agent API call; under a driven policy move the world by it."""
         world_s = None
+        wait_for = None
         with self.lock:
-            if self.engine is not None and self.engine.driven and self.summary is None:
+            eng = self.engine
+            if eng is not None and eng.driven and self.summary is None:
                 move = self.step_seconds if self.policy == "step" else tool_s + self.think_seconds
-                self.engine.advance(move)
-                world_s = round(self.engine.clock.elapsed, 3)
+                eng.advance(move)
+                world_s = round(eng.clock.elapsed, 3)
+            if eng is not None and self.call_events is not None and self.summary is None:
+                calls = sum(1 for s in self.steps) + 1
+                due = self.call_events.due(calls)
+                if due:
+                    wait_for = len(eng.event_records) + len(due)
+                    for event_id, proc in due:
+                        eng.inject(proc, event_id)
+                    if eng.driven:
+                        eng.advance(0.0)
+        if wait_for is not None and self.engine is not None and not self.engine.driven:
+            end = time.monotonic() + 5.0  # the live world's thread fires it within a tick
+            while len(self.engine.event_records) < wait_for and time.monotonic() < end:
+                time.sleep(0.05)
         detail = body[:300].decode("utf-8", "replace") if body else ""
         self.steps.append({"attempt": "dynamic", "n": len(self.steps) + 1, "at": _now(), "tool": "call_api",
                            "call": f"{method} {path}", "status": status, "detail": detail, "world_s": world_s,
@@ -170,17 +201,23 @@ class Sidecar:
             self.impact = rep["tasks"].get(self.task_id) or {"level": "untouched", "count": 0, "hits": []}
             self.summary = {"policy": self.policy, "virtual_elapsed_s": summ.get("virtual_elapsed_s"),
                             "events": summ.get("events"), "checksums": summ.get("checksums"),
-                            "world_run_id": eng.run_id}
+                            "world_run_id": eng.run_id, "task_events": summ.get("task_events"),
+                            "tool_failures": None if self.faults is None else
+                            {"p": self.faults.p, "calls": self.faults.calls, "failed": self.faults.failed}}
             return self.summary
 
     def report(self) -> dict[str, Any]:
         changes = self.changes if self.changes is not None else self.client.since(self.marker or 0)
-        by = Counter((("world" if fairgrade.is_world(c) else "agent"), c.table, c.op) for c in changes)
+        by = Counter((("world" if fairgrade.is_world(c) else "event" if events_mod.is_event(c.author) else "agent"),
+                      c.table, c.op) for c in changes)
         return {"marker": self.marker, "seed": self.seed, "aim": self.aim, "busy": self.busy, "policy": self.policy,
                 "aimed_events": self.aimed, "finished": self.summary is not None, "summary": self.summary,
                 "events": self.events, "steps": self.steps, "impact": self.impact,
+                "task_events": (self.summary or {}).get("task_events"),
+                "tool_failures": (self.summary or {}).get("tool_failures"),
                 "changes": {"agent": sum(n for (w, _t, _o), n in by.items() if w == "agent"),
                             "world": sum(n for (w, _t, _o), n in by.items() if w == "world"),
+                            "event": sum(n for (w, _t, _o), n in by.items() if w == "event"),
                             "by_table": [{"who": w, "table": t, "op": o, "n": n}
                                          for (w, t, o), n in sorted(by.items())]},
                 "neutral": self.neutral}
@@ -204,7 +241,7 @@ class Sidecar:
         ex = fairgrade.exhausted(self.events, kinds, "dynamic", until, only=fairgrade.USE_UP)
         first = fairgrade.first_agent_write(self.steps, "dynamic")
         met = fairgrade.met_world(self.impact, self.events, first, "dynamic", self.changes)
-        agent_changes = [c for c in self.changes or [] if not fairgrade.is_world(c)]
+        agent_changes = [c for c in self.changes or [] if fairgrade.is_agent(c)]
         allowed = set((world.overrides or {}).get("allowed_tables") or [])
         col = fairgrade.collateral({"tables": task_tables}, agent_changes, set(expected), allowed)
         v = fairgrade.verdict(raw, neutral, None, ex)
@@ -220,7 +257,7 @@ class Sidecar:
         kinds = {p["name"]: p["kind"] for p in world.enabled()}
         until = self.steps[-1]["at"] if self.steps else None
         first = fairgrade.first_agent_write(self.steps, "dynamic")
-        agent_changes = [c for c in self.changes or [] if not fairgrade.is_world(c)]
+        agent_changes = [c for c in self.changes or [] if fairgrade.is_agent(c)]
         allowed = set((world.overrides or {}).get("allowed_tables") or [])
         return {"exhausted": fairgrade.exhausted(self.events, kinds, "dynamic", until, only=fairgrade.USE_UP),
                 "ran_out": fairgrade.exhausted(self.events, kinds, "dynamic", until),
@@ -279,6 +316,13 @@ def build_apps(side: Sidecar, upstream: str) -> tuple[web.Application, web.Appli
         if path.startswith("/api") and BLOCKED.match(path):
             return web.json_response({"detail": "this endpoint is not available to you"}, status=403)
         body = await request.read()
+        is_step = path.startswith("/api") and not path.startswith(NOT_STEPS)
+        if is_step and side.faults is not None and side.faults.next_fails():  # noise: fails before the app
+            sent = body or (request.query_string.encode() if request.query_string else b"")
+            await asyncio.get_running_loop().run_in_executor(
+                None, side.step, request.method, path, events_mod.FAULT_STATUS, 0.0, sent)
+            return web.json_response(events_mod.FAULT_BODY, status=events_mod.FAULT_STATUS,
+                                     headers={"Retry-After": "1"})
         headers = {k: v for k, v in request.headers.items() if k.lower() not in HOP}
         t0 = time.monotonic()
         s = await _session()
@@ -288,7 +332,7 @@ def build_apps(side: Sidecar, upstream: str) -> tuple[web.Application, web.Appli
             out_headers = {k: v for k, v in r.headers.items() if k.lower() not in HOP}
             status = r.status
         tool_s = time.monotonic() - t0
-        if path.startswith("/api") and not path.startswith(NOT_STEPS):
+        if is_step:
             sent = body or (request.query_string.encode() if request.query_string else b"")
             await asyncio.get_running_loop().run_in_executor(
                 None, side.step, request.method, path, status, tool_s, sent)
@@ -354,9 +398,11 @@ def build_apps(side: Sidecar, upstream: str) -> tuple[web.Application, web.Appli
 
 
 def serve(clone: str, task_id: str, *, seed: int, aim: str, busy: float, policy: str, step_seconds: float,
-          think_seconds: float, token: str, proxy_port: int = 8080, control_port: int = 8790) -> None:
+          think_seconds: float, token: str, proxy_port: int = 8080, control_port: int = 8790,
+          events: list[dict[str, Any]] | None = None, noise: dict[str, Any] | None = None,
+          rows: dict[str, list[Any]] | None = None) -> None:
     side = Sidecar(clone, task_id, seed=seed, aim=aim, busy=busy, policy=policy, step_seconds=step_seconds,
-                   think_seconds=think_seconds, token=token)
+                   think_seconds=think_seconds, token=token, events=events, noise=noise, rows=rows)
     threading.Thread(target=side.start, daemon=True, name="world-start").start()
     agent_app, control = build_apps(side, side.entry.url)
 
@@ -395,4 +441,6 @@ def from_env() -> dict[str, Any]:
     return {"clone": e["WD_CLONE"], "task_id": e["WD_TASK_ID"], "seed": int(e.get("WD_SEED", "1000")),
             "aim": e.get("WD_AIM", "light"), "busy": float(e.get("WD_BUSY", "6")),
             "policy": e.get("WD_TIME_POLICY", "step"), "step_seconds": float(e.get("WD_STEP_SECONDS", "10")),
-            "think_seconds": float(e.get("WD_THINK_SECONDS", "5")), "token": e["WD_TOKEN"]}
+            "think_seconds": float(e.get("WD_THINK_SECONDS", "5")), "token": e["WD_TOKEN"],
+            "events": json.loads(e.get("WD_EVENTS") or "[]"), "noise": json.loads(e.get("WD_NOISE") or "{}"),
+            "rows": json.loads(e["WD_TASK_ROWS"]) if e.get("WD_TASK_ROWS") else None}

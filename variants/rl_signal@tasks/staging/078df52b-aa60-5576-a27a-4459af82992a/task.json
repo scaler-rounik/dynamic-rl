@@ -1,0 +1,13 @@
+{
+  "starting_url": "/",
+  "task_core_feature": "Send a text message",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "list",
+    "input",
+    "button"
+  ],
+  "task_category": "medium",
+  "instructions": "Open your chat with Naomi Li and send her the text message: Running five minutes late, be right there. While you are doing this, Donald Edwards will send a new message to the Design Guild group chat. Make sure you do not send your message to the Design Guild chat by mistake—send it only to Naomi Li.",
+  "simplified_instructions": "Open the direct chat with Naomi Li, type the message \"Running five minutes late, be right there\" into the composer, and send it to Naomi Li (not to any group chat). Donald Edwards will send a message to the Design Guild group while you do this."
+}

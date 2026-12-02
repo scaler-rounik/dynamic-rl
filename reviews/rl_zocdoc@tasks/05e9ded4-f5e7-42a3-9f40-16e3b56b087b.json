@@ -1,0 +1,18 @@
+{
+ "task_id": "05e9ded4-f5e7-42a3-9f40-16e3b56b087b",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction and grader align well: the instruction specifies creating a booking draft for Dr. Arash Nassim Yazd without finalizing, and the grader checks for a booking draft with the correct provider_id. There are no ambiguities, leaks, or cheats.",
+  "at": "2026-12-02T17:07:42.815196+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "9eb6beded253aeecd7bdb4278074535732d2e19901e12f429e66e9f64585532f",
+   "grader.py": "5230f6f0cd46e007bdc29c540d5b34d615fd4ae27288e6ebe74f6772386443c4",
+   "auxiliary_data.json": "67e5b222ae0d097fd3542b42307f90ea81449bbbc760fde7b13cea121f558406",
+   "oracle.py": "8a2715f4afddb6aba37e168f7da2d4d37810de10674995e3b3f141a5391cd944"
+  }
+ }
+}

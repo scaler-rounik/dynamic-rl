@@ -1,0 +1,24 @@
+{
+  "id": "e5f2953f-bdc2-5441-82f0-391163f371c0",
+  "kind": "noise",
+  "base": "849a277c-77c1-47a4-9ba9-c5edb3fa3d43",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Mark notifications as read (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T16:50:48.986266+00:00",
+  "author": {
+    "by": "cli",
+    "at": "2026-12-02T16:50:48.986409+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "9849b284fe19d885ac4c473e8e8085f8390c70dc292c66ff5760b8e190d14466",
+    "grader.py": "358e1feda572cc4b1655fe18fd5dade94f163a6715a21dcc5facd9d7679ea38e",
+    "auxiliary_data.json": "5609cd9d8088e9da687d6f56bf4d7f0a320128ed171ceac3406372da9c787c2c"
+  }
+}

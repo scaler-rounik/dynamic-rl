@@ -1,0 +1,24 @@
+{
+ "task_id": "8388f484-17d3-5649-a3ac-42d960162681",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "unstated-check",
+    "text": "The grader checks that the issue report has issue_type_id 4 ('Office experience'), but the instruction does not specify the internal ID or require verifying this exact ID, only the dropdown label."
+   }
+  ],
+  "summary": "The grader relies on internal IDs to verify the issue type, which is not mentioned in the instruction, potentially causing unfair failures if the mapping changes or is ambiguous.",
+  "at": "2026-12-02T17:08:59.894888+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "e5ced99c2349342b263b7d4bf695727c2db7fe95e9f63ebde90171ff22f3c24a",
+   "grader.py": "6e687fdbd814a87c9b142493cd8c244264a85cd1543bf73617a92a3e84134b70",
+   "auxiliary_data.json": "49027e0fb419ac0fa590f21cbfe03c65d33fb77daea97ae5fb0efe3a50c10eae",
+   "variant.json": "b4b9b0dc834cd3934e104d4551231d5e122a1e192f2904875a1bf10d0b069522",
+   "oracle.py": "2f7fcb8e107df01337991be99f3cc9b21be6bb4832a0dcb8b691c7f184d02ad9"
+  }
+ }
+}

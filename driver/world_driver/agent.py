@@ -14,6 +14,7 @@ import time
 from typing import Any, Callable
 
 from .client import CloneClient
+from .events import FAULT_BODY, FAULT_STATUS
 from .llm import LLMClient
 
 BLOCKED = re.compile(r"^/api/(sql|dbchangelog|grade|state|v2/state|webhook|seed|reset|env|live|internal)(/|$)", re.I)
@@ -83,8 +84,9 @@ def _compact(schema: Any, comps: dict[str, Any], depth: int = 0) -> Any:
 class ApiAgent:
     def __init__(self, client: CloneClient, llm: LLMClient, product: str, today: str, who: str = "",
                  max_steps: int = 30, on_step: Callable[[dict[str, Any]], None] | None = None,
-                 should_stop: Callable[[], bool] = lambda: False):
+                 should_stop: Callable[[], bool] = lambda: False, fault: Callable[[], bool] | None = None):
         self.c, self.llm = client, llm
+        self.fault = fault  # noise (events.Faults): True = this call fails with 503 before reaching the app
         self.product, self.today, self.who = product, today, who
         self.max_steps, self.on_step, self.should_stop = max_steps, on_step, should_stop
         spec = client.get("/api/openapi.json").json()
@@ -117,6 +119,8 @@ class ApiAgent:
         path = "/" + path.lstrip("/")
         if not path.startswith("/api") or BLOCKED.match(path.split("?")[0]):
             return {"status": 403, "body": "this endpoint is not available to you"}
+        if self.fault is not None and self.fault():
+            return {"status": FAULT_STATUS, "body": json.dumps(FAULT_BODY)}
         kwargs: dict[str, Any] = {"params": query or None}
         if method.upper() in ("POST", "PUT", "PATCH") or body:
             kwargs["json"] = body if body is not None else {}

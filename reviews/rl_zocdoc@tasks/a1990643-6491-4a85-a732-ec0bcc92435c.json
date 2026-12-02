@@ -1,0 +1,27 @@
+{
+ "task_id": "a1990643-6491-4a85-a732-ec0bcc92435c",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "concerns",
+  "issues": [
+   {
+    "kind": "unstated-check",
+    "text": "The grader checks that the provider with provider_id == 1 is saved for user_id == 1, but the instruction does not specify or clarify the provider's internal ID or user ID."
+   },
+   {
+    "kind": "ambiguity",
+    "text": "The instruction requires clicking the 'Save' heart button and expects the button to read 'Saved' and a confirmation toast to appear, but the grader only checks the saved_providers table and does not verify the UI changes or toast appearance."
+   }
+  ],
+  "summary": "The grader relies on internal IDs not mentioned in the instruction, and it only verifies database state without checking the UI feedback described, which may cause ambiguity and unstated checks.",
+  "at": "2026-12-02T17:08:35.351375+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "f78f25cb86ce3b6f44efe8e85011d823d9b59c0b73ce0ffd5c143e532412b3f2",
+   "grader.py": "30a8097bec4881c97a1a89f8dbf99d4c6315a63285f3412348bd9634760660ea",
+   "auxiliary_data.json": "5d29cd46e48e6a3ba29bf8a671a68a1149b8d31d12d354ea4930fcbd210c6fff",
+   "oracle.py": "74dc66c8713dbcfaf1f2840459ffc376fd181de53f7c043ec7884851b5da16b5"
+  }
+ }
+}

@@ -1,0 +1,1445 @@
+{
+  "templates": [
+    {
+      "endpoint": "DELETE /api/calls",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-1"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-2"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-4"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-5"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-1'",
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-2'",
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-3'",
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-4'",
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-5'"
+      ],
+      "learned_from": {
+        "path": "/api/calls",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "call_history"
+      ]
+    },
+    {
+      "endpoint": "POST /api/calls/links",
+      "inputs": {
+        "name": {
+          "table": "call_links",
+          "column": "name",
+          "example": "Team Sync"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "call_history",
+          "values": {
+            "id": "{new_id}",
+            "user_id": "{actor}",
+            "peer_user_id": null,
+            "peer_name": "{input.name}",
+            "call_link_id": "link-38813a23393b4cbeb8b3f9018df810c9",
+            "direction": "outgoing",
+            "kind": "link",
+            "timestamp": "{now}",
+            "created_at": "{now}"
+          },
+          "formats": {
+            "timestamp": "epoch_ms",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "call-14288a97c24c4a5292f547a614f605f2"
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "call_links",
+          "values": {
+            "id": "{new_id}",
+            "creator_id": "{input.name.creator_id}",
+            "name": "{input.name}",
+            "key": "{unique}",
+            "require_admin_approval": 0,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "link-38813a23393b4cbeb8b3f9018df810c9"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"call_history\" (\"id\", \"user_id\", \"peer_user_id\", \"peer_name\", \"call_link_id\", \"direction\", \"kind\", \"timestamp\", \"created_at\") VALUES ({new_id}, {actor}, NULL, {input.name}, 'link-38813a23393b4cbeb8b3f9018df810c9', 'outgoing', 'link', {now}, {now})",
+        "INSERT INTO \"call_links\" (\"id\", \"creator_id\", \"name\", \"key\", \"require_admin_approval\", \"created_at\") VALUES ({new_id}, {input.name.creator_id}, {input.name}, {unique}, 0, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/calls/links",
+        "body": {
+          "name": "Team Sync"
+        },
+        "status": 200
+      },
+      "tables": [
+        "call_history",
+        "call_links"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/calls/links/{link_id}",
+      "inputs": {
+        "link_id": {
+          "table": "call_links",
+          "column": "id",
+          "example": "link-signalcall"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "call_history",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "call-3"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "call_links",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.link_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"call_history\" WHERE \"id\" = 'call-3'",
+        "DELETE FROM \"call_links\" WHERE \"id\" = {input.link_id}"
+      ],
+      "learned_from": {
+        "path": "/api/calls/links/link-signalcall",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "call_history",
+        "call_links"
+      ]
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/leave",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "last_message_text": "You left the group.",
+            "last_message_timestamp": "{now}",
+            "last_message_status": "read"
+          },
+          "formats": {
+            "last_message_timestamp": "epoch_ms"
+          },
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "conversation_members",
+          "values": {
+            "has_left": 1
+          },
+          "formats": {},
+          "where": {
+            "id": 23
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "messages",
+          "values": {
+            "id": "{new_id}",
+            "conversation_id": "{input.conversation_id}",
+            "author_id": "{actor}",
+            "type": "outgoing",
+            "body": "{text}",
+            "timestamp": "{now}",
+            "sent_at": "{now}",
+            "received_at": "{now}",
+            "read_status": "read",
+            "send_state": "read",
+            "quote_message_id": null,
+            "created_at": "{now}",
+            "story_reply": null,
+            "image_url": null,
+            "is_pinned": 0,
+            "pinned_at": null,
+            "is_forwarded": 0,
+            "system_event": "left-group",
+            "poll": null,
+            "body_ranges": null,
+            "deleted_for_everyone": 0,
+            "attachment_name": null,
+            "attachment_type": null,
+            "attachment_size": null,
+            "edited_at": null,
+            "expires_at": null,
+            "link_preview": null,
+            "view_once": 0
+          },
+          "formats": {
+            "timestamp": "epoch_ms",
+            "sent_at": "epoch_ms",
+            "received_at": "epoch_ms",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "msg-ede51f9b9b8d4bd088eba955188d7c39"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"last_message_text\" = 'You left the group.', \"last_message_timestamp\" = {now}, \"last_message_status\" = 'read' WHERE \"id\" = {input.conversation_id}",
+        "UPDATE \"conversation_members\" SET \"has_left\" = 1 WHERE \"id\" = 23",
+        "INSERT INTO \"messages\" (\"id\", \"conversation_id\", \"author_id\", \"type\", \"body\", \"timestamp\", \"sent_at\", \"received_at\", \"read_status\", \"send_state\", \"quote_message_id\", \"created_at\", \"story_reply\", \"image_url\", \"is_pinned\", \"pinned_at\", \"is_forwarded\", \"system_event\", \"poll\", \"body_ranges\", \"deleted_for_everyone\", \"attachment_name\", \"attachment_type\", \"attachment_size\", \"edited_at\", \"expires_at\", \"link_preview\", \"view_once\") VALUES ({new_id}, {input.conversation_id}, {actor}, 'outgoing', {text}, {now}, {now}, {now}, 'read', 'read', NULL, {now}, NULL, NULL, 0, NULL, 0, 'left-group', NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, 0)"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/leave",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "conversation_members",
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/messages",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        },
+        "quote_message_id": {
+          "table": "messages",
+          "column": "quote_message_id",
+          "example": null
+        },
+        "body": {
+          "table": "messages",
+          "column": "body",
+          "example": "ty"
+        },
+        "image_url": {
+          "table": "messages",
+          "column": "image_url",
+          "example": null
+        },
+        "story_reply": {
+          "table": "messages",
+          "column": "story_reply",
+          "example": null
+        },
+        "poll": {
+          "table": "messages",
+          "column": "poll",
+          "example": null
+        },
+        "body_ranges": {
+          "table": "messages",
+          "column": "body_ranges",
+          "example": null
+        },
+        "attachment_name": {
+          "table": "messages",
+          "column": "attachment_name",
+          "example": null
+        },
+        "attachment_type": {
+          "table": "messages",
+          "column": "attachment_type",
+          "example": null
+        },
+        "attachment_size": {
+          "table": "messages",
+          "column": "attachment_size",
+          "example": null
+        },
+        "link_preview": {
+          "table": "messages",
+          "column": "link_preview",
+          "example": null
+        },
+        "view_once": {
+          "table": "messages",
+          "column": "view_once",
+          "example": 0
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "last_message_text": "{input.body}",
+            "last_message_timestamp": "{now}",
+            "last_message_status": "{input.quote_message_id.read_status}"
+          },
+          "formats": {
+            "last_message_timestamp": "epoch_ms"
+          },
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "messages",
+          "values": {
+            "id": "{new_id}",
+            "conversation_id": "{input.conversation_id}",
+            "author_id": "{actor}",
+            "type": "{input.quote_message_id.type}",
+            "body": "{input.body}",
+            "timestamp": "{now}",
+            "sent_at": "{now}",
+            "received_at": "{now}",
+            "read_status": "{input.quote_message_id.read_status}",
+            "send_state": "{input.quote_message_id.read_status}",
+            "quote_message_id": null,
+            "created_at": "{now}",
+            "story_reply": null,
+            "image_url": null,
+            "is_pinned": 0,
+            "pinned_at": null,
+            "is_forwarded": 0,
+            "system_event": null,
+            "poll": null,
+            "body_ranges": null,
+            "deleted_for_everyone": 0,
+            "attachment_name": null,
+            "attachment_type": null,
+            "attachment_size": null,
+            "edited_at": null,
+            "expires_at": null,
+            "link_preview": null,
+            "view_once": 0
+          },
+          "formats": {
+            "timestamp": "epoch_ms",
+            "sent_at": "epoch_ms",
+            "received_at": "epoch_ms",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "msg-26a37393607b45f090fcf4ee90ce961e"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"last_message_text\" = {input.body}, \"last_message_timestamp\" = {now}, \"last_message_status\" = {input.quote_message_id.read_status} WHERE \"id\" = {input.conversation_id}",
+        "INSERT INTO \"messages\" (\"id\", \"conversation_id\", \"author_id\", \"type\", \"body\", \"timestamp\", \"sent_at\", \"received_at\", \"read_status\", \"send_state\", \"quote_message_id\", \"created_at\", \"story_reply\", \"image_url\", \"is_pinned\", \"pinned_at\", \"is_forwarded\", \"system_event\", \"poll\", \"body_ranges\", \"deleted_for_everyone\", \"attachment_name\", \"attachment_type\", \"attachment_size\", \"edited_at\", \"expires_at\", \"link_preview\", \"view_once\") VALUES ({new_id}, {input.conversation_id}, {actor}, {input.quote_message_id.type}, {input.body}, {now}, {now}, {now}, {input.quote_message_id.read_status}, {input.quote_message_id.read_status}, NULL, {now}, NULL, NULL, 0, NULL, 0, NULL, NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, 0)"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/messages",
+        "body": {
+          "body": "ty",
+          "view_once": 0
+        },
+        "status": 200
+      },
+      "tables": [
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "PATCH /api/conversations/{conversation_id}/messages/{message_id}",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        },
+        "message_id": {
+          "table": "messages",
+          "column": "id",
+          "example": "wa-51574"
+        },
+        "body": {
+          "table": "messages",
+          "column": "body",
+          "example": "ty"
+        },
+        "body_ranges": {
+          "table": "messages",
+          "column": "body_ranges",
+          "example": null
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "last_message_text": "{input.body}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "messages",
+          "values": {
+            "edited_at": "{now}"
+          },
+          "formats": {
+            "edited_at": "epoch_ms"
+          },
+          "where": {
+            "id": "{input.message_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"last_message_text\" = {input.body} WHERE \"id\" = {input.conversation_id}",
+        "UPDATE \"messages\" SET \"edited_at\" = {now} WHERE \"id\" = {input.message_id}"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574",
+        "body": {
+          "body": "ty"
+        },
+        "status": 200
+      },
+      "tables": [
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/conversations/{conversation_id}/messages/{message_id}",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        },
+        "message_id": {
+          "table": "messages",
+          "column": "id",
+          "example": "wa-51574"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "last_message_text": "I'm so tired today",
+            "last_message_timestamp": 1597246200000,
+            "last_message_status": "{input.message_id.read_status}"
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "messages",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.message_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"last_message_text\" = 'I''m so tired today', \"last_message_timestamp\" = 1597246200000, \"last_message_status\" = {input.message_id.read_status} WHERE \"id\" = {input.conversation_id}",
+        "DELETE FROM \"messages\" WHERE \"id\" = {input.message_id}"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/messages/{message_id}/pin",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        },
+        "message_id": {
+          "table": "messages",
+          "column": "id",
+          "example": "wa-51574"
+        }
+      },
+      "literal_inputs": {
+        "pinned": true
+      },
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "last_message_text": "You pinned a message",
+            "last_message_timestamp": "{now}",
+            "last_message_status": "{input.message_id.read_status}"
+          },
+          "formats": {
+            "last_message_timestamp": "epoch_ms"
+          },
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        },
+        {
+          "op": "UPDATE",
+          "table": "messages",
+          "values": {
+            "is_pinned": 1,
+            "pinned_at": "{now}"
+          },
+          "formats": {
+            "pinned_at": "epoch_ms"
+          },
+          "where": {
+            "id": "{input.message_id}"
+          }
+        },
+        {
+          "op": "INSERT",
+          "table": "messages",
+          "values": {
+            "id": "{new_id}",
+            "conversation_id": "{input.conversation_id}",
+            "author_id": "{actor}",
+            "type": "{input.message_id.type}",
+            "body": null,
+            "timestamp": "{now}",
+            "sent_at": "{now}",
+            "received_at": "{now}",
+            "read_status": "{input.message_id.read_status}",
+            "send_state": "{input.message_id.read_status}",
+            "quote_message_id": "{input.message_id}",
+            "created_at": "{now}",
+            "story_reply": null,
+            "image_url": null,
+            "is_pinned": 0,
+            "pinned_at": null,
+            "is_forwarded": 0,
+            "system_event": "pin",
+            "poll": null,
+            "body_ranges": null,
+            "deleted_for_everyone": 0,
+            "attachment_name": null,
+            "attachment_type": null,
+            "attachment_size": null,
+            "edited_at": null,
+            "expires_at": null,
+            "link_preview": null,
+            "view_once": 0
+          },
+          "formats": {
+            "timestamp": "epoch_ms",
+            "sent_at": "epoch_ms",
+            "received_at": "epoch_ms",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "52d01513-eefe-4090-b0be-1b5bfab00eec"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"last_message_text\" = 'You pinned a message', \"last_message_timestamp\" = {now}, \"last_message_status\" = {input.message_id.read_status} WHERE \"id\" = {input.conversation_id}",
+        "UPDATE \"messages\" SET \"is_pinned\" = 1, \"pinned_at\" = {now} WHERE \"id\" = {input.message_id}",
+        "INSERT INTO \"messages\" (\"id\", \"conversation_id\", \"author_id\", \"type\", \"body\", \"timestamp\", \"sent_at\", \"received_at\", \"read_status\", \"send_state\", \"quote_message_id\", \"created_at\", \"story_reply\", \"image_url\", \"is_pinned\", \"pinned_at\", \"is_forwarded\", \"system_event\", \"poll\", \"body_ranges\", \"deleted_for_everyone\", \"attachment_name\", \"attachment_type\", \"attachment_size\", \"edited_at\", \"expires_at\", \"link_preview\", \"view_once\") VALUES ({new_id}, {input.conversation_id}, {actor}, {input.message_id.type}, NULL, {now}, {now}, {now}, {input.message_id.read_status}, {input.message_id.read_status}, {input.message_id}, {now}, NULL, NULL, 0, NULL, 0, 'pin', NULL, NULL, 0, NULL, NULL, NULL, NULL, NULL, NULL, 0)"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574/pin",
+        "body": {
+          "pinned": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "conversations",
+        "messages"
+      ]
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/messages/{message_id}/react",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        },
+        "message_id": {
+          "table": "messages",
+          "column": "id",
+          "example": "wa-51574"
+        },
+        "emoji": {
+          "table": "reactions",
+          "column": "emoji",
+          "example": "\u2764\ufe0f"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "reactions",
+          "values": {
+            "id": "{new_id}",
+            "message_id": "{input.message_id}",
+            "from_id": "{actor}",
+            "emoji": "{input.emoji}",
+            "timestamp": "{now}"
+          },
+          "formats": {
+            "timestamp": "epoch_ms"
+          },
+          "id_examples": {
+            "id": 49
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"reactions\" (\"id\", \"message_id\", \"from_id\", \"emoji\", \"timestamp\") VALUES ({new_id}, {input.message_id}, {actor}, {input.emoji}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574/react",
+        "body": {
+          "emoji": "\u2764\ufe0f"
+        },
+        "status": 200
+      },
+      "tables": [
+        "reactions"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/me/avatars",
+      "inputs": {
+        "avatars": {
+          "table": "users",
+          "column": "avatars",
+          "example": []
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET  WHERE \"id\" = 'me-0001'"
+      ],
+      "learned_from": {
+        "path": "/api/me/avatars",
+        "body": {
+          "avatars": []
+        },
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/me/username",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "users",
+          "values": {
+            "username": null
+          },
+          "formats": {},
+          "where": {
+            "id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"users\" SET \"username\" = NULL WHERE \"id\" = 'me-0001'"
+      ],
+      "learned_from": {
+        "path": "/api/me/username",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "users"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/notification-profiles/active",
+      "inputs": {
+        "profile_id": {
+          "table": "notification_profiles",
+          "column": "id",
+          "example": "np-work"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "settings",
+          "values": {
+            "user_id": "{new_id}",
+            "data": "{text}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"settings\" (\"user_id\", \"data\", \"updated_at\") VALUES ({new_id}, {text}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/notification-profiles/active",
+        "body": {
+          "profile_id": "np-work"
+        },
+        "status": 200
+      },
+      "tables": [
+        "settings"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/notification-profiles/sync",
+      "inputs": {},
+      "literal_inputs": {
+        "enabled": true
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "settings",
+          "values": {
+            "user_id": "{new_id}",
+            "data": "{\"notification_profile_sync\": true}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"settings\" (\"user_id\", \"data\", \"updated_at\") VALUES ({new_id}, {\"notification_profile_sync\": true}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/notification-profiles/sync",
+        "body": {
+          "enabled": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "settings"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/notification-profiles/{profile_id}",
+      "inputs": {
+        "profile_id": {
+          "table": "notification_profiles",
+          "column": "id",
+          "example": "np-work"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "notification_profiles",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.profile_id}"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"notification_profiles\" WHERE \"id\" = {input.profile_id}"
+      ],
+      "learned_from": {
+        "path": "/api/notification-profiles/np-work",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "notification_profiles"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/settings",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "settings",
+          "values": {
+            "user_id": "{new_id}",
+            "data": "{}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"settings\" (\"user_id\", \"data\", \"updated_at\") VALUES ({new_id}, {}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/settings",
+        "body": {},
+        "status": 200
+      },
+      "tables": [
+        "settings"
+      ]
+    },
+    {
+      "endpoint": "POST /api/stories",
+      "inputs": {
+        "kind": {
+          "table": "stories",
+          "column": "kind",
+          "example": "text"
+        },
+        "body": {
+          "table": "stories",
+          "column": "body",
+          "example": "Shipping the new design today \ud83d\ude80"
+        },
+        "background_color": {
+          "table": "stories",
+          "column": "background_color",
+          "example": "linear-gradient(180deg, #2c6bed 0%, #1851b4 100%)"
+        },
+        "image_url": {
+          "table": "stories",
+          "column": "image_url",
+          "example": null
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "stories",
+          "values": {
+            "id": "{new_id}",
+            "author_id": "{actor}",
+            "kind": "{input.kind}",
+            "body": "{input.body}",
+            "background_color": "{input.background_color}",
+            "image_url": null,
+            "timestamp": "{now}",
+            "viewed": 1,
+            "created_at": "{now}",
+            "views": 0,
+            "sent_to": null
+          },
+          "formats": {
+            "timestamp": "epoch_ms",
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "story-3e7a65c8519742b7abecba1c61fd46ee"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"stories\" (\"id\", \"author_id\", \"kind\", \"body\", \"background_color\", \"image_url\", \"timestamp\", \"viewed\", \"created_at\", \"views\", \"sent_to\") VALUES ({new_id}, {actor}, {input.kind}, {input.body}, {input.background_color}, NULL, {now}, 1, {now}, 0, NULL)"
+      ],
+      "learned_from": {
+        "path": "/api/stories",
+        "body": {
+          "kind": "text",
+          "body": "Shipping the new design today \ud83d\ude80",
+          "background_color": "linear-gradient(180deg, #2c6bed 0%, #1851b4 100%)"
+        },
+        "status": 200
+      },
+      "tables": [
+        "stories"
+      ]
+    },
+    {
+      "endpoint": "POST /api/stories/distribution-lists",
+      "inputs": {
+        "name": {
+          "table": "story_distribution_lists",
+          "column": "name",
+          "example": "My Story"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "story_distribution_lists",
+          "values": {
+            "id": "{new_id}",
+            "name": "{input.name}",
+            "is_my_story": 0,
+            "is_block_list": 0,
+            "allows_replies": 1,
+            "created_at": "{now}"
+          },
+          "formats": {
+            "created_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "id": "dl-8cfa674a5b8044fa9695153a4e150ebc"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"story_distribution_lists\" (\"id\", \"name\", \"is_my_story\", \"is_block_list\", \"allows_replies\", \"created_at\") VALUES ({new_id}, {input.name}, 0, 0, 1, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/stories/distribution-lists",
+        "body": {
+          "name": "My Story"
+        },
+        "status": 200
+      },
+      "tables": [
+        "story_distribution_lists"
+      ]
+    },
+    {
+      "endpoint": "POST /api/stories/group-stories",
+      "inputs": {
+        "conversation_id": {
+          "table": "conversations",
+          "column": "id",
+          "example": "g-whatsapp"
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "UPDATE",
+          "table": "conversations",
+          "values": {
+            "is_story_group": 1
+          },
+          "formats": {},
+          "where": {
+            "id": "{input.conversation_id}"
+          }
+        }
+      ],
+      "sql": [
+        "UPDATE \"conversations\" SET \"is_story_group\" = 1 WHERE \"id\" = {input.conversation_id}"
+      ],
+      "learned_from": {
+        "path": "/api/stories/group-stories",
+        "body": {
+          "conversation_id": "g-whatsapp"
+        },
+        "status": 200
+      },
+      "tables": [
+        "conversations"
+      ]
+    },
+    {
+      "endpoint": "DELETE /api/stories/mine",
+      "inputs": {},
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "stories",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "story-me-1"
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"stories\" WHERE \"id\" = 'story-me-1'"
+      ],
+      "learned_from": {
+        "path": "/api/stories/mine",
+        "body": null,
+        "status": 200
+      },
+      "tables": [
+        "stories"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/stories/privacy/my-story",
+      "inputs": {
+        "is_block_list": {
+          "table": "story_distribution_lists",
+          "column": "is_block_list",
+          "example": 0
+        },
+        "allows_replies": {
+          "table": "story_distribution_lists",
+          "column": "allows_replies",
+          "example": 1
+        }
+      },
+      "literal_inputs": {},
+      "steps": [
+        {
+          "op": "DELETE",
+          "table": "story_distribution_list_members",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": "{input.allows_replies}"
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "story_distribution_list_members",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 2
+          }
+        },
+        {
+          "op": "DELETE",
+          "table": "story_distribution_list_members",
+          "values": {},
+          "formats": {},
+          "where": {
+            "id": 3
+          }
+        }
+      ],
+      "sql": [
+        "DELETE FROM \"story_distribution_list_members\" WHERE \"id\" = {input.allows_replies}",
+        "DELETE FROM \"story_distribution_list_members\" WHERE \"id\" = 2",
+        "DELETE FROM \"story_distribution_list_members\" WHERE \"id\" = 3"
+      ],
+      "learned_from": {
+        "path": "/api/stories/privacy/my-story",
+        "body": {
+          "is_block_list": 0,
+          "allows_replies": 1
+        },
+        "status": 200
+      },
+      "tables": [
+        "story_distribution_list_members"
+      ]
+    },
+    {
+      "endpoint": "PUT /api/stories/privacy/view-receipts",
+      "inputs": {},
+      "literal_inputs": {
+        "enabled": true
+      },
+      "steps": [
+        {
+          "op": "INSERT",
+          "table": "settings",
+          "values": {
+            "user_id": "{new_id}",
+            "data": "{\"story_view_receipts\": true}",
+            "updated_at": "{now}"
+          },
+          "formats": {
+            "updated_at": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "id_examples": {
+            "user_id": "me-0001"
+          }
+        }
+      ],
+      "sql": [
+        "INSERT INTO \"settings\" (\"user_id\", \"data\", \"updated_at\") VALUES ({new_id}, {\"story_view_receipts\": true}, {now})"
+      ],
+      "learned_from": {
+        "path": "/api/stories/privacy/view-receipts",
+        "body": {
+          "enabled": true
+        },
+        "status": 200
+      },
+      "tables": [
+        "settings"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "endpoint": "PATCH /api/calls/links/{link_id}",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/conversations",
+      "reason": "answered 404: {\"detail\":\"Contact not found\"}",
+      "request": {
+        "path": "/api/conversations",
+        "body": {
+          "contact_id": "Thanks, see you then"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/groups",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"member_ids\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List",
+      "request": {
+        "path": "/api/conversations/groups",
+        "body": {
+          "title": "Group Chat",
+          "member_ids": [],
+          "description": "Imported chat history",
+          "avatar_color": "A130",
+          "expiration_seconds": 0
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/messages/forward",
+      "reason": "answered 422: {\"detail\":\"message_ids cannot be empty\"}",
+      "request": {
+        "path": "/api/conversations/messages/forward",
+        "body": {
+          "message_ids": [],
+          "conversation_ids": []
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/conversations/{conversation_id}",
+      "reason": "answered 403: {\"detail\":\"Only group admins can change who can send messages\"}",
+      "request": {
+        "path": "/api/conversations/g-whatsapp",
+        "body": {
+          "is_pinned": 0,
+          "is_muted": 0,
+          "mute_expires_at": 0,
+          "is_archived": 0,
+          "marked_unread": 0,
+          "is_blocked": 0,
+          "is_reported": 0,
+          "expiration_seconds": 0,
+          "dont_notify_for_mentions_if_muted": 0,
+          "title": "Group Chat",
+          "description": "Imported chat history",
+          "avatar_color": "A130",
+          "group_link_active": 0,
+          "group_link_requires_approval": 0,
+          "access_control_members": "MEMBER",
+          "access_control_attributes": "ADMINISTRATOR",
+          "access_control_member_label": "MEMBER",
+          "announcements_only": 0
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/conversations/{conversation_id}",
+      "reason": "answered 500: {\"detail\":\"OperationalError: (sqlite3.OperationalError) too many SQL variables\\n[SQL: DELETE FROM reactions WHERE reactions.message_id IN (?, ?, ?, ?, ?, ?, ?, ",
+      "request": {
+        "path": "/api/conversations/g-whatsapp",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/accept",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/members",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"too_short\",\"loc\":[\"body\",\"member_ids\"],\"msg\":\"List should have at least 1 item after validation, not 0\",\"input\":[],\"ctx\":{\"field_type\":\"List",
+      "request": {
+        "path": "/api/conversations/g-whatsapp/members",
+        "body": {
+          "member_ids": []
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/conversations/{conversation_id}/members/me/label",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/conversations/{conversation_id}/members/{user_id}",
+      "reason": "answered 403: {\"detail\":\"Only group admins can remove members\"}",
+      "request": {
+        "path": "/api/conversations/g-whatsapp/members/u-p31",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/conversations/{conversation_id}/members/{user_id}/role",
+      "reason": "answered 403: {\"detail\":\"Only group admins can change member roles\"}",
+      "request": {
+        "path": "/api/conversations/g-whatsapp/members/u-p31/role",
+        "body": {
+          "role": "member"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/messages/{message_id}/end-poll",
+      "reason": "answered 404: {\"detail\":\"Poll not found\"}",
+      "request": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574/end-poll",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/messages/{message_id}/vote",
+      "reason": "answered 404: {\"detail\":\"Poll not found\"}",
+      "request": {
+        "path": "/api/conversations/g-whatsapp/messages/wa-51574/vote",
+        "body": {
+          "option_indexes": []
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/conversations/{conversation_id}/read",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "PUT /api/me",
+      "reason": "answered 409: {\"detail\":\"Username is not available.\"}",
+      "request": {
+        "path": "/api/me",
+        "body": {
+          "name": "Team Sync",
+          "about": "Living the dream",
+          "about_emoji": "\u2728",
+          "username": "yellowkoala915"
+        }
+      }
+    },
+    {
+      "endpoint": "PUT /api/me/username",
+      "reason": "answered 422: {\"detail\":\"Invalid username.\"}",
+      "request": {
+        "path": "/api/me/username",
+        "body": {
+          "username": "yellowkoala915"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/me/username/reserve",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "POST /api/notification-profiles",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"schedule_days\"],\"msg\":\"Input should be a valid list\",\"input\":\"[1, 2, 3, 4, 5]\"}]}",
+      "request": {
+        "path": "/api/notification-profiles",
+        "body": {
+          "name": "Work",
+          "emoji": "\ud83d\udcaa",
+          "color": "#E3E3FE",
+          "allow_all_calls": 1,
+          "allow_all_mentions": 0,
+          "schedule_enabled": 0,
+          "schedule_start": 900,
+          "schedule_end": 1700,
+          "schedule_days": "[1, 2, 3, 4, 5]"
+        }
+      }
+    },
+    {
+      "endpoint": "PATCH /api/notification-profiles/{profile_id}",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"list_type\",\"loc\":[\"body\",\"schedule_days\"],\"msg\":\"Input should be a valid list\",\"input\":\"[1, 2, 3, 4, 5]\"}]}",
+      "request": {
+        "path": "/api/notification-profiles/np-work",
+        "body": {
+          "name": "Work",
+          "emoji": "\ud83d\udcaa",
+          "color": "#E3E3FE",
+          "allow_all_calls": 1,
+          "allow_all_mentions": 0,
+          "schedule_enabled": 0,
+          "schedule_start": 900,
+          "schedule_end": 1700,
+          "schedule_days": "[1, 2, 3, 4, 5]"
+        }
+      }
+    },
+    {
+      "endpoint": "POST /api/settings/chat-colors/reset",
+      "reason": "succeeded but changed nothing in the DB"
+    },
+    {
+      "endpoint": "DELETE /api/settings/custom-colors/{color_id}",
+      "reason": "answered 404: {\"detail\":\"Custom color not found\"}",
+      "request": {
+        "path": "/api/settings/custom-colors/Thanks, see you then",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "PATCH /api/stories/distribution-lists/{list_id}",
+      "reason": "answered 422: {\"detail\":\"Use /privacy/my-story for My Story.\"}",
+      "request": {
+        "path": "/api/stories/distribution-lists/00000000-0000-0000-0000-000000000000",
+        "body": {
+          "name": "My Story"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/stories/distribution-lists/{list_id}",
+      "reason": "answered 422: {\"detail\":\"Cannot delete My Story.\"}",
+      "request": {
+        "path": "/api/stories/distribution-lists/00000000-0000-0000-0000-000000000000",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/stories/hide",
+      "reason": "answered 422: {\"detail\":\"Cannot hide your own story.\"}",
+      "request": {
+        "path": "/api/stories/hide",
+        "body": {
+          "author_id": "me-0001"
+        }
+      }
+    },
+    {
+      "endpoint": "DELETE /api/stories/{story_id}",
+      "reason": "answered 404: {\"detail\":\"Story not found\"}",
+      "request": {
+        "path": "/api/stories/00000000-0000-0000-0000-000000000000",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/stories/{story_id}/view",
+      "reason": "answered 404: {\"detail\":\"Story not found\"}",
+      "request": {
+        "path": "/api/stories/00000000-0000-0000-0000-000000000000/view",
+        "body": null
+      }
+    },
+    {
+      "endpoint": "POST /api/uploads/attachments",
+      "reason": "answered 422: {\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"file\"],\"msg\":\"Field required\",\"input\":null}]}",
+      "request": {
+        "path": "/api/uploads/attachments",
+        "body": null
+      }
+    }
+  ]
+}

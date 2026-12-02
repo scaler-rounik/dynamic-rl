@@ -1,0 +1,13 @@
+{
+  "starting_url": "/doctor/alan-shah-md-facc-facp-583550",
+  "task_core_feature": "Remove a saved provider",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "button",
+    "icon",
+    "modal"
+  ],
+  "task_category": "medium",
+  "instructions": "You are on the profile page for Dr. Alan Shah, MD, FACC, FACP. This provider is currently in your saved providers list (the heart button shows the filled \"Saved\" state). Remove Dr. Alan Shah from your saved providers by clicking the filled \"Saved\" heart to un-save it, so the provider is no longer in your saved list. Things can change while you do this, so make sure the provider is still saved before you remove them.",
+  "simplified_instructions": "On the doctor profile page for Dr. Alan Shah, MD, FACC, FACP (/doctor/alan-shah-md-facc-facp-583550), remove this provider from your saved list. The provider is currently saved, so click the filled \"Saved\" heart button to un-save it. This deletes the saved_providers row for provider_id 122. Things can change while you book, make sure it is still saved before you remove it."
+}

@@ -42,19 +42,32 @@ class HttpTransport:
         if token:
             headers["Authorization"] = f"Basic {token}"
         self.base_url = base_url.rstrip("/")
-        self.http = httpx.Client(base_url=self.base_url, headers=headers, timeout=timeout, follow_redirects=False)
+        self._opts = {"base_url": self.base_url, "headers": headers, "timeout": timeout, "follow_redirects": False}
+        self.http = httpx.Client(**self._opts)
 
     def sql(self, statement: str) -> dict[str, Any]:
-        resp = self.http.post("/api/sql", json={"sql": sqlutil.escape_binds(statement)})
-        if resp.status_code != 200:
-            raise SqlError(f"/api/sql answered {resp.status_code}: {resp.text[:300]}")
-        body = resp.json()
-        if not body.get("success"):
-            raise SqlError(str(body.get("error"))[:2000])
-        return body
+        import time
+
+        for attempt in range(6):
+            resp = self.http.post("/api/sql", json={"sql": sqlutil.escape_binds(statement)})
+            if resp.status_code != 200:
+                raise SqlError(f"/api/sql answered {resp.status_code}: {resp.text[:300]}")
+            body = resp.json()
+            if body.get("success"):
+                return body
+            err = str(body.get("error"))
+            # SQLite's busy error is transient (a long read elsewhere holds the lock) and the statement did not run
+            if "database is locked" not in err or attempt == 5:
+                raise SqlError(err[:2000])
+            time.sleep(0.4 * (attempt + 1))
+        raise SqlError("unreachable")
 
     def request(self, method: str, path: str, **kwargs: Any) -> httpx.Response:
-        return self.http.request(method, path, **kwargs)
+        resp = self.http.request(method, path, **kwargs)
+        if resp.status_code >= 500:  # a crashed handler can leave the server closing this connection: start fresh
+            self.http.close()
+            self.http = httpx.Client(**self._opts)
+        return resp
 
     def close(self) -> None:
         self.http.close()

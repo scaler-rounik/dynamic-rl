@@ -1,0 +1,13 @@
+{
+  "starting_url": "/doctor/arash-nassim-yazd-md-684606",
+  "task_core_feature": "Start a booking (create a booking draft from a chosen slot)",
+  "task_additional_features": [],
+  "ui_element_types_navigated": [
+    "modal",
+    "dropdown",
+    "button"
+  ],
+  "task_category": "medium",
+  "instructions": "Book an appointment with Dr. Arash Nassim Yazd, MD, a Primary Care Doctor whose profile is at /doctor/arash-nassim-yazd-md-684606. Open the 'Book an appointment' modal on the doctor's page, optionally choose a reason and pick In-person or Video, then click one of the available time-slot chips to start the booking. Things can change while you book, so if the slot you try to pick is no longer available, pick another available slot for Dr. Arash Nassim Yazd, MD. This should create a booking draft for Dr. Arash Nassim Yazd, MD and route you to the review-and-book page (/booking/reviewandbook/...). Do NOT finalize or confirm the booking — stop once the draft has been created and you are on the review-and-book page.",
+  "simplified_instructions": "Start a booking (create a booking draft) for Dr. Arash Nassim Yazd, MD (provider_id 3523) at /doctor/arash-nassim-yazd-md-684606. Open the booking modal, pick a reason and In-person or Video if you want, then pick an available slot. If the slot you want is taken while booking, pick another available slot for Dr. Arash Nassim Yazd, MD. Stop once the draft is created and you are on the review-and-book page."
+}

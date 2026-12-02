@@ -1,0 +1,105 @@
+{
+ "status": "validated",
+ "task_id": "8388f484-17d3-5649-a3ac-42d960162681",
+ "clone": "rl_zocdoc@tasks",
+ "copied_from": "fb0c5ccb-0bf1-41b3-bce9-cf103f90ce18",
+ "why": "every check passed",
+ "sha256": "2f7fcb8e107df01337991be99f3cc9b21be6bb4832a0dcb8b691c7f184d02ad9",
+ "feature": "Report an issue with a past appointment",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/variants/rl_zocdoc@tasks/staging/8388f484-17d3-5649-a3ac-42d960162681",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": null,
+  "adaptation": null,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 0,
+  "runs": [
+   {
+    "run_id": "20261202-222730-rl_zocdoc@tasks-8388f484",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-222747-rl_zocdoc@tasks-8388f484",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-222756-rl_zocdoc@tasks-8388f484",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261202-222805-rl_zocdoc@tasks-8388f484",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-02T16:58:15.420426+00:00",
+  "evidence": null
+ },
+ "validated_at": "2026-12-02T16:58:15.420648+00:00",
+ "validated_sha256": "2f7fcb8e107df01337991be99f3cc9b21be6bb4832a0dcb8b691c7f184d02ad9"
+}

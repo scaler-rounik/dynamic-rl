@@ -489,13 +489,21 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
     # (no "@channel" announcements in a DM), and only from what real people wrote.
     kind = next((f"{ident(cont['column'])} IS NOT NULL" for cont in conts if sib.get(cont["column"]) is not None), None)
     text_where = " AND ".join(x for x in (kind, original) if x) or None
+    pinned = params.get("values") or {}  # a task event's fixed columns (who writes, what it says, where)
     for c in (proc.get("text") or {}).get("columns", []):
+        if c in pinned:
+            continue
         if children:  # keep the sibling's own text: its mentions and notifications refer to it
             out.text[c] = {"source": "seed_reuse", "value": row.get(c)}
             continue
         row[c], how = ctx.text.write(proc.get("text") or {}, table, c, vars_, ctx.rng(f"text:{proc['name']}"),
                                      avoid=sib.get(c), where=text_where)
         out.text[c] = {"source": how, "value": row[c]}
+    for c, v in pinned.items():
+        if c in row or any(col.name == c for col in ctx.c.columns(table)):
+            row[c] = v
+            if c in ((proc.get("text") or {}).get("columns") or []):
+                out.text[c] = {"source": "event", "value": v}
     w.insert(table, row)
     _bump_counters(table, row, ctx, w)
     text_cols = (proc.get("text") or {}).get("columns") or []

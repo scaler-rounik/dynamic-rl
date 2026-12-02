@@ -1,0 +1,18 @@
+{
+ "task_id": "1c39576d-a5c2-4de7-b6f6-de287f1eb57e",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies removing the saved practice, and the grader correctly checks that the practice is no longer in the saved list without requiring unstated conditions or allowing cheating.",
+  "at": "2026-12-02T17:07:53.001561+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "fa7a91d7a02de0f11707ce2ce7ee386e96526687c665ce5f361f3cd45598bf55",
+   "grader.py": "04d524316372c86f7d80c2b48bb77a713dc81e32546cfa609ff8c27c6ee64af8",
+   "auxiliary_data.json": "70e8625808467e201f822a4dedd23251892b64352549acc05eb638e4ac74f041",
+   "oracle.py": "f610fc2beebacb578fb3eb5d94cc731188339cecb682d9d55610f636aa9f33c2"
+  }
+ }
+}

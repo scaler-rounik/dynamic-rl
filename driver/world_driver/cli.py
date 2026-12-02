@@ -473,6 +473,213 @@ def oracle_validate(clone: str, task: str | None, all_tasks: bool, aims: str, se
         click.echo(f"== {t['id'][:8]}: {'PASSED' if res.get('passed') else 'FAILED'} ({res.get('why')})")
 
 
+@main.group()
+def variant() -> None:
+    """Task variants (phase 4): event-reactive and noise versions of validated tasks."""
+
+
+def _base_tasks(e: Any, task: str | None, all_tasks: bool, validated_only: bool = True) -> list[dict[str, Any]]:
+    from . import oracles, tasks
+
+    ts = [t for t in tasks.list_tasks(e) if t.get("has_grader") and not t.get("variant")]
+    if validated_only:
+        ts = [t for t in ts if (oracles.load(e, t["id"]) or {}).get("status") == "validated"]
+    if all_tasks:
+        return ts
+    if not task:
+        raise click.UsageError("give a base task id (or its first 8 characters), or --all")
+    pick = [t for t in ts if t["id"].startswith(task)]
+    if len(pick) != 1:
+        raise click.UsageError(f"{task!r} matches {len(pick)} base tasks with a validated oracle")
+    return pick
+
+
+@variant.command("list")
+@click.argument("clone")
+def variant_list(clone: str) -> None:
+    """The clone's variants: kind, base task, event, oracle status."""
+    from . import variants
+    from .registry import entry
+
+    for v in variants.summary(entry(clone)):
+        ev = "; ".join(e.get("describe") or e.get("name") for e in v.get("events") or []) or json_short(v.get("noise"))
+        click.echo(f"{v['id'][:8]}  {v['kind']:8}  base {str(v['base'])[:8]}  oracle {v['oracle']:9}  {ev[:90]}")
+
+
+def json_short(x: Any) -> str:
+    import json
+
+    return json.dumps(x)[:90] if x else ""
+
+
+@variant.command("make")
+@click.argument("clone")
+@click.argument("task", required=False)
+@click.option("--all", "all_tasks", is_flag=True, help="Every base task with a validated oracle.")
+@click.option("--kind", type=click.Choice(["reactive", "noise"]), required=True)
+@click.option("--tool-failures", default=0.1, show_default=True, help="noise: share of the doer's calls that fail.")
+@click.option("--busy", default=20.0, show_default=True, help="noise: the world's background rate multiplier.")
+def variant_make(clone: str, task: str | None, all_tasks: bool, kind: str, tool_failures: float, busy: float) -> None:
+    """Author variants (reactive: the LLM picks an event from the world's menu; noise: no LLM). Then write or
+    validate their oracles: `wd oracle write <clone> <variant id>` (noise variants start from the base's oracle:
+    `wd oracle validate`)."""
+    from . import variants
+    from .registry import client_for, entry
+
+    e = entry(clone)
+    client = client_for(e.name)
+    llm = None
+    if kind == "reactive":
+        llm = variants.drafting_llm()
+        if llm is None:
+            raise click.ClickException("reactive variants are drafted by the LLM: put a key in .env")
+        click.echo(f"drafting with {llm.cfg.model}")
+    existing = variants.specs(e)
+    for t in _base_tasks(e, task, all_tasks):
+        mine = [v for v in existing if v.get("base") == t["id"] and v.get("kind") == kind]
+        if kind == "noise":
+            spec = variants.make_noise(e, t, {"tool_failures": tool_failures, "busy": busy}, by="cli")
+            click.echo(f"noise    {spec['id'][:8]} <- {t['id'][:8]} {spec['title'][:80]}")
+        else:
+            avoid = [ev.get("describe") for v in mine for ev in v.get("events") or []]
+            r = variants.draft_reactive(e, client, t, llm, avoid=avoid or None, log=click.echo)
+            click.echo(f"reactive {r.get('id', '-')[:8]} <- {t['id'][:8]} {r['status']}: "
+                       f"{(r.get('why') or (r.get('event') or {}).get('describe') or '')[:100]}")
+
+
+@main.group()
+def review() -> None:
+    """The review workflow (phase 4): author, gate, independent solver, LLM audit, human auditor."""
+
+
+@review.command("board")
+@click.argument("clone")
+def review_board(clone: str) -> None:
+    """Every task's review stage and difficulty band."""
+    from . import review as review_mod
+    from .registry import entry
+
+    for r in review_mod.board(entry(clone)):
+        click.echo(f"{r['task_id'][:8]}  {r['kind']:8}  {r['status']:22}  band {str(r.get('band')):18}  "
+                   f"solver {r['solver']['passes']}/{r['solver']['runs']}  {(r.get('title') or '')[:60]}")
+
+
+@review.command("audit-llm")
+@click.argument("clone")
+@click.argument("task", required=False)
+@click.option("--all", "all_tasks", is_flag=True, help="Every task with a validated oracle.")
+def review_audit_llm(clone: str, task: str | None, all_tasks: bool) -> None:
+    """The automatic spec and cheat review (advice for the human auditor)."""
+    from . import oracles, review as review_mod, tasks
+    from .llm import LLMClient, load_config
+    from .registry import entry
+
+    cfg = load_config()
+    if cfg is None:
+        raise click.ClickException("the LLM audit needs a key in .env")
+    e = entry(clone)
+    ts = [t for t in tasks.list_tasks(e) if t.get("has_grader")]
+    ts = [t for t in ts if (all_tasks and (oracles.load(e, t["id"]) or {}).get("status") == "validated")
+          or (task and t["id"].startswith(task))]
+    llm = LLMClient(cfg)
+    for t in ts:
+        res = review_mod.llm_audit(e, t, llm)
+        click.echo(f"{t['id'][:8]}  {res.get('verdict')}: {res.get('summary', '')[:110]}")
+
+
+@review.command("decide")
+@click.argument("clone")
+@click.argument("task")
+@click.argument("decision", type=click.Choice(["approve", "changes", "reject"]))
+@click.option("--by", required=True, help="Who decides (a person; only people approve).")
+@click.option("--notes", default="")
+def review_decide(clone: str, task: str, decision: str, by: str, notes: str) -> None:
+    """Record a human auditor's decision on one task."""
+    from . import review as review_mod, tasks
+    from .registry import entry
+
+    e = entry(clone)
+    pick = [t for t in tasks.list_tasks(e) if t["id"].startswith(task)]
+    if len(pick) != 1:
+        raise click.UsageError(f"{task!r} matches {len(pick)} tasks")
+    review_mod.decide(e, pick[0], decision, by, notes)
+    click.echo(f"{pick[0]['id'][:8]}: {decision} by {by}")
+
+
+@main.group()
+def dataset() -> None:
+    """Versioned dynamic datasets (phase 4): reviewed items, a canary, dev and held-out seeds, Harbor export."""
+
+
+@dataset.command("create")
+@click.argument("name")
+@click.option("--title", default="")
+@click.option("--description", default="")
+@click.option("--min-status", type=click.Choice(["gated", "awaiting-audit", "approved"]), default="awaiting-audit",
+              show_default=True, help="How far through review an item must be to go into a version.")
+def dataset_create(name: str, title: str, description: str, min_status: str) -> None:
+    from . import datasets
+
+    ds = datasets.create(name, title, description, min_status=min_status)
+    click.echo(f"dataset {ds['name']}: canary {ds['canary']}; {ds['seeds']['heldout']} held-out seeds drawn (secret)")
+
+
+@dataset.command("add")
+@click.argument("name")
+@click.argument("clone")
+@click.argument("tasks_", nargs=-1)
+@click.option("--all-validated", is_flag=True, help="Every task of the clone with a validated oracle.")
+def dataset_add(name: str, clone: str, tasks_: tuple[str, ...], all_validated: bool) -> None:
+    from . import datasets, oracles, tasks
+    from .registry import entry
+
+    e = entry(clone)
+    ts = [t for t in tasks.list_tasks(e) if t.get("has_grader")]
+    if all_validated:
+        pick = [t for t in ts if (oracles.load(e, t["id"]) or {}).get("status") == "validated"]
+    else:
+        pick = [t for t in ts if any(t["id"].startswith(x) for x in tasks_)]
+    ds = datasets.update_items(name, add=[{"clone": e.name, "task_id": t["id"]} for t in pick])
+    click.echo(f"{name}: {len(ds['items'])} items")
+
+
+@dataset.command("build")
+@click.argument("name")
+@click.option("--version", default=None, help="MAJOR.MINOR.PATCH (default: chosen from the change).")
+@click.option("--notes", default="")
+def dataset_build(name: str, version: str | None, notes: str) -> None:
+    """Freeze a version: manifest with hashes, review status, bands, seeds commitment."""
+    from . import datasets
+
+    man = datasets.build(name, version, notes, log=click.echo)
+    click.echo(f"{name}@{man['version']}: {man['counts']}")
+
+
+@dataset.command("export")
+@click.argument("ref")
+@click.option("--split", type=click.Choice(["dev", "heldout"]), default="dev", show_default=True)
+@click.option("--lint", is_flag=True, help="harbor lint each task.")
+def dataset_export(ref: str, split: str, lint: bool) -> None:
+    """Harbor tasks for a version (NAME or NAME@VERSION)."""
+    from . import datasets
+
+    name, _, version = ref.partition("@")
+    rec = datasets.export(name, version or None, split, log=click.echo, lint=lint)
+    click.echo(f"{len(rec['tasks'])} tasks in {rec['dir']}; problems: {rec['problems'] or 'none'}")
+
+
+@dataset.command("check")
+@click.argument("ref")
+def dataset_check(ref: str) -> None:
+    """Is a version still what its manifest says (hashes, world, canary in every exported file)?"""
+    import json
+
+    from . import datasets
+
+    name, _, version = ref.partition("@")
+    click.echo(json.dumps(datasets.check(name, version or None), indent=1))
+
+
 @main.command("world-serve")
 def world_serve() -> None:
     """The world sidecar of an exported Harbor task (settings from WD_* environment variables)."""

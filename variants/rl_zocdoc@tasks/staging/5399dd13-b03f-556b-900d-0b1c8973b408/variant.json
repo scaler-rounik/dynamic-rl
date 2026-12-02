@@ -1,0 +1,24 @@
+{
+  "id": "5399dd13-b03f-556b-900d-0b1c8973b408",
+  "kind": "noise",
+  "base": "3303b963-cf50-41bf-9303-01d8bd73f92a",
+  "base_source": "branch:atomic-feature-tasks__zocdoc-run1-20260727-acdc50",
+  "title": "Update legal name (noise: 10% tool failures, world busy x20)",
+  "events": [],
+  "noise": {
+    "tool_failures": 0.1,
+    "busy": 20.0
+  },
+  "pattern": "noise",
+  "created_at": "2026-12-02T16:50:48.874327+00:00",
+  "author": {
+    "by": "cli",
+    "at": "2026-12-02T16:50:48.874453+00:00",
+    "how": "the base task unchanged; Gaia2-style noise split"
+  },
+  "hashes": {
+    "task.json": "ab47c3aa2272d0bd91aeb0fbc5d181c8c178759d33af6bd98de2acda69d01a69",
+    "grader.py": "52ffc32bcadaddc33808cd2b83411b62cf5279bbcc9dd496e2f59f7c9f2c93c7",
+    "auxiliary_data.json": "3ecf52d07ea8e17306b453d12bd2ff039729e5d66d7cebc54e54aed7a0936e50"
+  }
+}

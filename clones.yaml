@@ -93,3 +93,12 @@ rl_signal:
   turbopack: true
   auth: none
   agent_user_id: null
+
+rl_signal@tasks:
+  url: http://127.0.0.1:8121
+  repo_path: ../dynamic-rl/rl_signal
+  pack: chat
+  auth: none
+  agent_user_id: null
+  sandbox_ref: refs/remotes/origin/atomic-feature-tasks/signal-29th-june-20260629-45218d
+  # backend only (API_ONLY=1): the task branch's tasks run through the API (agent, oracle, Harbor)

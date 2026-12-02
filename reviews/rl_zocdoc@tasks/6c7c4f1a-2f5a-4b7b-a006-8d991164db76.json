@@ -1,0 +1,18 @@
+{
+ "task_id": "6c7c4f1a-2f5a-4b7b-a006-8d991164db76",
+ "clone": "rl_zocdoc@tasks",
+ "audits": [],
+ "llm_audit": {
+  "verdict": "ok",
+  "issues": [],
+  "summary": "The instruction clearly specifies the removal of a particular doctor and the grader checks exactly that removal by ID, with no ambiguity, unstated checks, or leaks.",
+  "at": "2026-12-02T17:08:14.767932+00:00",
+  "model": "gpt-4.1-mini",
+  "hashes": {
+   "task.json": "8170b2fd64de4064e32c6ceeea70522642cfc30687b59bde6e4c047db9a5d7b3",
+   "grader.py": "7351bd8f6ea28c0614facc681153e3cec86be54d0542f5cba01d53e3d4e8d995",
+   "auxiliary_data.json": "2231eb3acf3e6f72005e9de204e9cb8c13b53a89bef230168bfab779a465b7f2",
+   "oracle.py": "597a1f675b6e0a1e6d70d7942727e079791ae8ad4b90c2989a2851cdaec72904"
+  }
+ }
+}
