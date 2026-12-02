@@ -38,6 +38,24 @@
   - Slack talk live: agent DM → Jennifer replied via gpt-4.1-mini about 30 s later, seeing only that DM
 - [x] M8 generality pass + `REPORT.md` (all 8 other clones init+check without errors; table in REPORT.md)
 
+## Industry-standard tasks (research: `docs/research/INDUSTRY_STANDARD_TASKS.md`, roadmap §5.4)
+- Snapshot before phase 1: tag `snapshot/pre-phase1-2026-12-02` (commit 9c0500a) and a full copy in
+  `../scaler-worlds-snapshots/2026-12-02-pre-phase1/` (no `.env`, `.venv`, `.sandboxes`).
+- [x] Phase 1: controls + statistics (2026-12-02)
+  - negative controls in `TaskRun`: nop (the start grade) and world-only (the same world alone, `control_seconds`);
+    verdict `world-alone-passes`; every run writes `reward.json` (Harbor's flat format, `reward_breakdown`)
+  - evaluations (`evals.py`): tasks × aims × k runs, trial i uses seed base + i for every task, controls in trial 1;
+    statistics in `stats.py`: pass@1 ± SE (binomial per task, clustered across tasks), pass@k, pass^k (+ curve),
+    static vs dynamic world effect, difficulty bands, valid-only numbers, LLM cost per evaluation
+  - dashboard: Evaluations pages (new, list, one evaluation with charts), controls + reward breakdown on run pages,
+    a (?) on every heading, column, field and button (`static/help.js`), Guide and glossary page, revamped look
+  - tests: `tests/test_evals.py`; verified end to end on rl_zocdoc@tasks (2 tasks × k=2)
+  - not done yet: the full "Zocdoc's 24 tasks × k=5" evaluation (about 2 hours of runs; start it from Evaluations)
+- [ ] Phase 2: fair dynamic grading (actor-split diff, world-log-aware graders, time policies)
+- [ ] Phase 3: reactive oracles + `wd export harbor`
+- [ ] Phase 4: dynamic task authoring (event-reactive and noise variants) + review workflow
+- [ ] Phase 5: scale + RL
+
 ## Running sandboxes (local only)
 
 | clone | api | web | how |

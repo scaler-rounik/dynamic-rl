@@ -29,6 +29,7 @@ import httpx
 import yaml
 from aiohttp import web
 
+from .. import evals as evals_mod
 from .. import features as feats
 from .. import metrics as metrics_mod
 from .. import tasks as tasks_mod
@@ -513,6 +514,7 @@ class Dashboard:
                                          "after": (r.get("after") or {}).get("reward"),
                                          "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
                                          "impact": (r.get("impact") or {}).get("level"),
+                                         "reward": r.get("reward"), "eval_id": r.get("eval_id"),
                                          "finished_at": r.get("finished_at")}
         out = []
         for t in tasks_mod.list_tasks(e):
@@ -545,7 +547,8 @@ class Dashboard:
             run = TaskRun(e, t, doer=doer, world_on=bool(body.get("world", True)), aim=body.get("aim", "light"),
                           busy=float(body.get("busy") or 6), seed=body.get("seed"),
                           static_baseline=bool(body.get("static_baseline", True)),
-                          explain=bool(body.get("explain", True)))
+                          explain=bool(body.get("explain", True)), controls=bool(body.get("controls", False)),
+                          control_seconds=float(body.get("control_seconds") or 20))
             self.queue.submit(run)
             started.append(run.id)
         return {"queued": started}
@@ -553,9 +556,10 @@ class Dashboard:
     @blocking
     def get_runs(self, request: web.Request, body: dict[str, Any]) -> Any:
         out = []
-        for r in load_runs(300):
+        for r in load_runs(1500):
             out.append({k: r.get(k) for k in ("id", "clone", "doer", "world", "aim", "status", "phase", "verdict",
-                                              "queued_at", "started_at", "finished_at", "error")}
+                                              "queued_at", "started_at", "finished_at", "error", "eval_id", "trial",
+                                              "seed", "reward", "controls_on")}
                        | {"task": {k: r["task"].get(k) for k in ("id", "feature", "source")},
                           "before": (r.get("before") or {}).get("reward"), "after": (r.get("after") or {}).get("reward"),
                           "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
@@ -689,6 +693,73 @@ class Dashboard:
                                 headers={"Content-Disposition": 'attachment; filename="FEATURES.md"'})
         return {"source": cur[0], "applied": applied, "diff": feats.diff(cur[1], md), "text": md}
 
+    # ── evaluations (k runs per task, statistics) ──────────────────────────
+    def _live_states(self) -> dict[str, Any]:
+        return {rid: run.state for rid, run in list(self.queue.runs.items())
+                if run.state.get("status") in ("queued", "running", "waiting-for-person", "grading")}
+
+    @blocking
+    def post_evals(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(body["clone"])
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running; start its sandbox first")
+        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
+            raise ValueError(f"{e.name} has a live world running; stop it first (each run starts its own world)")
+        from ..llm import load_config
+
+        if not load_config():
+            raise ValueError("an evaluation uses the API agent, which needs an LLM key (OPENAI_API_KEY in .env)")
+        ids = body.get("task_ids") or []
+        tasks = [tasks_mod.get_task(e, tid) for tid in ids]
+        ev, runs = evals_mod.create(e, tasks, k=int(body.get("k") or 5), aims=body.get("aims") or ["light"],
+                                    busy=float(body.get("busy") or 6), base_seed=body.get("base_seed"),
+                                    static_baseline=bool(body.get("static_baseline", True)),
+                                    controls=bool(body.get("controls", True)),
+                                    control_seconds=float(body.get("control_seconds") or 20),
+                                    explain=bool(body.get("explain", False)), name=str(body.get("name") or ""))
+        for run in runs:
+            self.queue.submit(run)
+        return {"eval": ev["id"], "runs": len(runs)}
+
+    @blocking
+    def get_nav(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """Small counts for the sidebar badges (polled every few seconds)."""
+        active = [r for r in list(self.queue.runs.values())
+                  if r.state.get("status") in ("queued", "running", "waiting-for-person", "grading")]
+        return {"active_runs": len(active), "running_evals": len({r.state.get("eval_id") for r in active
+                                                                   if r.state.get("eval_id")})}
+
+    @blocking
+    def get_evals(self, request: web.Request, body: dict[str, Any]) -> Any:
+        live = self._live_states()
+        out = []
+        for eid in evals_mod.list_ids():
+            try:
+                out.append(evals_mod.summary(evals_mod.load(eid), live))
+            except (KeyError, json.JSONDecodeError):
+                continue
+        return {"evals": out}
+
+    @blocking
+    def get_eval(self, request: web.Request, body: dict[str, Any]) -> Any:
+        ev = evals_mod.load(request.match_info["id"])
+        rep = evals_mod.report(ev, self._live_states())
+        if request.query.get("download"):
+            return web.Response(text=json.dumps(rep, indent=1, default=str), content_type="application/json",
+                                headers={"Content-Disposition": f'attachment; filename="eval-{ev["id"]}.json"'})
+        return rep
+
+    @blocking
+    def eval_cancel(self, request: web.Request, body: dict[str, Any]) -> Any:
+        ev = evals_mod.load(request.match_info["id"])
+        n = 0
+        for it in ev["runs"]:
+            run = self.queue.runs.get(it["run_id"])
+            if run and run.state.get("status") in ("queued", "running", "waiting-for-person", "grading"):
+                self.queue.cancel(run.id)
+                n += 1
+        return {"cancelled": n}
+
     # ── metrics, jobs, world runs ──────────────────────────────────────────
     @blocking
     def get_metrics(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -781,6 +852,11 @@ class Dashboard:
         r.add_get("/api/runs/{id}", self.get_run)
         r.add_post("/api/runs/{id}/{action}", self.run_action)
         r.add_get("/api/runs/{id}/features.md", self.run_features_md)
+        r.add_get("/api/nav", self.get_nav)
+        r.add_post("/api/evals", self.post_evals)
+        r.add_get("/api/evals", self.get_evals)
+        r.add_get("/api/evals/{id}", self.get_eval)
+        r.add_post("/api/evals/{id}/cancel", self.eval_cancel)
         r.add_get("/api/metrics", self.get_metrics)
         r.add_get("/api/jobs", self.get_jobs)
         r.add_get("/api/jobs/{id}", self.get_job)

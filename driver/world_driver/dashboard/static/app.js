@@ -17,6 +17,40 @@
   }
   const join = (items, sep) => raw(items.map(val).join(val(sep)));
 
+  // ═══ help (?) buttons: every key is explained in help.js ═══════════════════
+  const HELP = window.WD_HELP || {};
+  function help(key) {
+    const h = HELP[key];
+    if (!h) { if (window.console) console.warn('no help text for', key); return ''; }
+    return html`<button type="button" class="help" data-help="${key}" aria-label="What is ${h[0]}?" aria-expanded="false">?</button>`;
+  }
+  const ICONS = {
+    clones: '<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>',
+    world: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17"/>',
+    play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2A3 3 0 0 0 12 8c-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2a3 3 0 0 1-2.8-1.2M12 6v2M12 16v2"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    token: '<path d="M4 7h16M4 12h10M4 17h7"/>',
+    alert: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17h.01"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>',
+  };
+  const icon = (name) => raw(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.layers}</svg>`);
+  // page header: title + (?) + actions, then an optional one-line description
+  const pageHead = (title, key, actions, lede) => html`<div class="page-head"><h1>${title}${key ? help(key) : ''}</h1><span class="grow"></span>${actions || ''}</div>${lede ? html`<p class="lede">${lede}</p>` : ''}`;
+  // card heading with its (?)
+  const h2 = (title, key, id) => html`<h2${id ? raw(` id="${esc(id)}"`) : ''}>${title}${key ? help(key) : ''}</h2>`;
+  const h3 = (title, key) => html`<h3>${title}${key ? help(key) : ''}</h3>`;
+  // a button followed by its (?)
+  const bh = (btnHtml, key) => html`<span class="bh">${btnHtml}${help(key)}</span>`;
+
   const enc = encodeURIComponent;
   const henc = (s) => encodeURIComponent(String(s)).replace(/%40/g, '@');
   const safeDecode = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
@@ -28,6 +62,7 @@
     features: (n) => '#/features/' + henc(n),
     job: (id) => '#/job/' + henc(id),
     worldRun: (id) => '#/world-run/' + henc(id),
+    evalPage: (id) => '#/eval/' + henc(id),
     wizard: (repo, variant) => '#/new' + (repo ? '?repo=' + enc(repo) + (variant ? '&variant=' + enc(variant) : '') : ''),
   };
   const API = { clone: (n) => '/api/clones/' + enc(n) };
@@ -102,7 +137,8 @@
     'fully dynamic': 'warn', 'grader-too-strict': 'warn',
     related: 'hot', 'world-caused': 'hot',
     fail: 'bad', failed: 'bad', error: 'bad', mismatch: 'bad', 'data-mismatch': 'bad', target: 'bad', 'grader-error': 'bad',
-    'agent-error': 'bad', 'task-impossible': 'bad',
+    'agent-error': 'bad', 'task-impossible': 'bad', 'world-alone-passes': 'bad', 'world-solves-task': 'bad',
+    'world-only': 'hot', easy: 'ok', medium: 'warn', hard: 'hot', unsolved: 'bad', valid: 'ok', broken: 'bad',
     unknown: 'muted', untouched: 'muted', stopped: 'muted', off: 'muted', none: 'muted', noop: 'muted', no: 'muted',
     down: 'muted', exited: 'muted', protected: 'info', 'running elsewhere': 'info', dynamic: 'info', static: 'muted',
   };
@@ -127,6 +163,7 @@
     'failed-world-touched-task': 'The grader failed and the world touched this task (no static baseline to compare).',
     'passes-before-acting': 'The grader already passes before anyone acts, so the task measures nothing here.',
     'data-mismatch': 'The task was written for other data: none of its target rows exist in this database.',
+    'world-alone-passes': 'The world alone, with nobody doing the task, made the grader pass: the task is broken in a dynamic world.',
   };
   const RUNNABLE_HELP = {
     ok: 'Every target id/slug the grader names exists in this database.',
@@ -170,12 +207,13 @@
   // ═══ small view helpers ═════════════════════════════════════════════════════
   const empty = (msg) => html`<div class="empty">${msg}</div>`;
   const emptyInline = (msg) => html`<div class="empty inline">${msg}</div>`;
-  const tile = (k, v, s) => html`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${s ? html`<div class="s">${s}</div>` : ''}</div>`;
-  // heads: strings, Raw html, or {t: label, c: cell class}
+  // tile(label, value, sub, {help, icon, tone})
+  const tile = (k, v, s, o = {}) => html`<div class="tile ${o.tone || ''}"><div class="top">${o.icon ? html`<span class="ic">${icon(o.icon)}</span>` : ''}<span class="k">${k}${o.help ? help(o.help) : ''}</span></div><div class="v">${v}</div>${s ? html`<div class="s">${s}</div>` : ''}</div>`;
+  // heads: strings, Raw html, or {t: label, c: cell class, h: help key}
   function tbl(heads, rows, cls) {
     const spec = (h) => !!h && typeof h === 'object' && !(h instanceof Raw);
     const hc = (i) => (spec(heads[i]) ? heads[i].c || '' : '');
-    return html`<div class="tw"><table class="t ${cls || ''}"><thead><tr>${heads.map((h, i) => html`<th scope="col" class="${hc(i)}">${spec(h) ? h.t : h}</th>`)}</tr></thead>
+    return html`<div class="tw"><table class="t ${cls || ''}"><thead><tr>${heads.map((h, i) => html`<th scope="col" class="${hc(i)}">${spec(h) ? html`${h.t}${h.h ? help(h.h) : ''}` : h}</th>`)}</tr></thead>
       <tbody>${rows.map((r) => html`<tr>${r.map((c, i) => html`<td class="${hc(i)}">${c}</td>`)}</tr>`)}</tbody></table></div>`;
   }
   function errBox(e, title) {
@@ -354,6 +392,9 @@
     [/^\/tasks\/([^/]+)$/, 'tasks', pageTasks],
     [/^\/task\/([^/]+)\/([^/]+)$/, 'tasks', pageTask],
     [/^\/runs$/, 'runs', pageRuns],
+    [/^\/evals$/, 'evals', pageEvals],
+    [/^\/eval\/([^/]+)$/, 'evals', pageEval],
+    [/^\/guide$/, 'guide', pageGuide],
     [/^\/run\/([^/]+)$/, 'runs', pageRun],
     [/^\/features$/, 'features', pageFeaturesIndex],
     [/^\/features\/([^/]+)$/, 'features', pageFeatures],
@@ -415,6 +456,91 @@
     const el = ev.target.closest('[data-input]');
     if (el && cur && cur.inputs[el.dataset.input]) cur.inputs[el.dataset.input](el, ev);
   });
+  // help popover: hover or focus shows it, click pins it, Esc or a click elsewhere closes it
+  const pop = () => $('#help-pop');
+  let helpPinned = null, helpShown = null, helpTimer = null;
+  function showHelp(btn) {
+    const h = HELP[btn.dataset.help];
+    const el = pop();
+    if (!h || !el) return;
+    $('.t', el).textContent = h[0];
+    const d = $('.d', el);
+    d.textContent = '';
+    String(h[1]).split(/\n\n+/).forEach((para) => { const p = document.createElement('p'); p.textContent = para; p.style.whiteSpace = 'pre-line'; d.appendChild(p); });
+    const more = $('.more', el);
+    more.textContent = '';
+    if (h[2]) {
+      more.append('In the guide: ');
+      const a = document.createElement('a');
+      a.href = '#/guide?q=' + encodeURIComponent(h[0]);
+      a.textContent = h[2];
+      more.appendChild(a);
+    }
+    el.hidden = false;
+    if (helpShown && helpShown !== btn) helpShown.setAttribute('aria-expanded', 'false');
+    helpShown = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-describedby', 'help-pop');
+    const r = btn.getBoundingClientRect();
+    const w = el.offsetWidth, hh = el.offsetHeight;
+    let left = Math.min(Math.max(8, r.left + r.width / 2 - 24), window.innerWidth - w - 8);
+    let top = r.bottom + 9;
+    const above = top + hh > window.innerHeight - 8 && r.top - hh - 9 > 8;
+    if (above) top = r.top - hh - 9;
+    el.classList.toggle('above', above);
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    el.style.setProperty('--ax', Math.max(10, Math.min(w - 20, r.left + r.width / 2 - left - 5)) + 'px');
+  }
+  function hideHelp() {
+    const el = pop();
+    if (el) el.hidden = true;
+    if (helpShown) { helpShown.setAttribute('aria-expanded', 'false'); helpShown.removeAttribute('aria-describedby'); }
+    helpShown = null;
+    helpPinned = null;
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.help');
+    if (b) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (helpPinned === b) { hideHelp(); return; }
+      showHelp(b);
+      helpPinned = b;
+      return;
+    }
+    if (helpPinned && !ev.target.closest('#help-pop')) hideHelp();
+  }, true);
+  document.addEventListener('mouseover', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.help');
+    if (!b || helpPinned) return;
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(() => showHelp(b), 110);
+  });
+  document.addEventListener('mouseout', (ev) => {
+    const b = ev.target.closest && ev.target.closest('.help');
+    if (!b || helpPinned) return;
+    clearTimeout(helpTimer);
+    if (!(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('#help-pop'))) hideHelp();
+  });
+  document.addEventListener('focusin', (ev) => { const b = ev.target.closest && ev.target.closest('.help'); if (b && !helpPinned) showHelp(b); });
+  document.addEventListener('focusout', (ev) => { const b = ev.target.closest && ev.target.closest('.help'); if (b && !helpPinned) hideHelp(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && helpShown) { const b = helpShown; hideHelp(); b.focus(); } });
+  window.addEventListener('scroll', () => { if (helpShown && !helpPinned) hideHelp(); else if (helpShown) showHelp(helpShown); }, true);
+  window.addEventListener('hashchange', hideHelp);
+
+  // sidebar badges: active task runs and running evaluations (every 5 s)
+  async function navBadges() {
+    try {
+      const n = await api('/api/nav');
+      const r = $('#nav-runs'), e = $('#nav-evals');
+      if (r) { r.textContent = n.active_runs ? String(n.active_runs) : ''; r.title = n.active_runs ? `${n.active_runs} runs queued or running` : ''; }
+      if (e) { e.textContent = n.running_evals ? String(n.running_evals) : ''; e.title = n.running_evals ? `${n.running_evals} evaluations running` : ''; }
+    } catch (err) { /* the badge is optional */ }
+  }
+  setInterval(navBadges, 5000);
+  navBadges();
+
   // countdowns and "running for" clocks tick locally (no network)
   setInterval(() => {
     $$('[data-due]').forEach((el) => { el.textContent = countdown(Number(el.dataset.due)); });
@@ -471,15 +597,15 @@
 
   function worldForm(p) {
     return html`<form data-submit="world-start" id="${p}" aria-labelledby="${p}-h">
-      <h3 id="${p}-h" style="margin-top:0">Start a live world</h3>
-      <label class="check"><input type="checkbox" name="unprotected" checked> Fully dynamic (ignore protected.json, track impact)</label>
+      <h3 id="${p}-h" style="margin-top:0">Start a live world${help('wf.start')}</h3>
+      <label class="check"><input type="checkbox" name="unprotected" checked> Fully dynamic (ignore protected.json, track impact)${help('wf.unprotected')}</label>
       <p class="hint">On: the world may change rows that grader tasks use, and how close it came to each task is recorded. Off: those rows are protected.</p>
-      <label class="check"><input type="checkbox" name="llm_text" checked> LLM writes people's text (messages, reviews)</label>
+      <label class="check"><input type="checkbox" name="llm_text" checked> LLM writes people's text (messages, reviews)${help('wf.llmtext')}</label>
       <p class="hint">On: new messages, reviews and comments are written by the LLM to fit where they land (the chat so far, the doctor and the rating). Off: text is reused from the app's own data. Needs an LLM key; system notices stay templated.</p>
       <div class="fields section-gap">
-        <div class="field"><label for="${p}-busy">Busy</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="1"></div>
-        <div class="field"><label for="${p}-reply">Replies in (s)</label><input id="${p}-reply" name="reply_in" type="text" size="7" placeholder="3-8" pattern="[0-9.]+-[0-9.]+"></div>
-        <div class="field"><label for="${p}-seed">Seed</label><input id="${p}-seed" name="seed" type="number" step="1" placeholder="random"></div>
+        <div class="field"><label for="${p}-busy">Busy ${help('idea.busy')}</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="1"></div>
+        <div class="field"><label for="${p}-reply">Replies in (s) ${help('wf.replyin')}</label><input id="${p}-reply" name="reply_in" type="text" size="7" placeholder="3-8" pattern="[0-9.]+-[0-9.]+"></div>
+        <div class="field"><label for="${p}-seed">Seed ${help('idea.seed')}</label><input id="${p}-seed" name="seed" type="number" step="1" placeholder="random"></div>
         <button class="btn primary" type="submit">Start world</button>
       </div>
       <p class="hint">Busy multiplies every process's rate (1 = the pack's realistic pace). Replies in: MIN-MAX seconds before people answer the agent's messages. The same seed gives the same world.</p>
@@ -499,27 +625,28 @@
 
   function runPanel(p, countText) {
     return html`<form class="card" data-submit="queue-runs" id="${p}" aria-labelledby="${p}-h">
-      <div class="card-head"><h2 id="${p}-h">Run in the dynamic world</h2><span class="grow"></span><span class="muted" id="${p}-count" aria-live="polite">${countText}</span></div>
+      <div class="card-head">${h2('Run once in the dynamic world', 'rp.panel', p + '-h')}<span class="grow"></span><span class="muted" id="${p}-count" aria-live="polite">${countText}</span></div>
       <div class="fields">
-        <fieldset><legend>Who does the task</legend>
+        <fieldset><legend>Who does the task ${help('rp.doer')}</legend>
           <label class="check"><input type="radio" name="doer" value="agent" checked data-change="rp-sync"> API agent</label>
           <label class="check"><input type="radio" name="doer" value="human" data-change="rp-sync"> By hand (you, in the browser)</label>
         </fieldset>
-        <fieldset><legend>World</legend>
+        <fieldset><legend>World ${help('rp.world')}</legend>
           <label class="check"><input type="checkbox" name="world" checked data-change="rp-sync"> On: other people and time change the data</label>
         </fieldset>
-        <div class="field"><label for="${p}-aim">Aim</label>
+        <div class="field"><label for="${p}-aim">Aim ${help('rp.aim')}</label>
           <select id="${p}-aim" name="aim" data-change="rp-sync">${['none', 'light', 'heavy', 'all'].map((a) => html`<option value="${a}" ${a === 'light' ? 'selected' : ''}>${a}</option>`)}</select></div>
-        <div class="field"><label for="${p}-busy">Busy</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="6"></div>
-        <div class="field"><label for="${p}-seed">Seed</label><input id="${p}-seed" name="seed" type="number" step="1" placeholder="random"></div>
+        <div class="field"><label for="${p}-busy">Busy ${help('idea.busy')}</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="6"></div>
+        <div class="field"><label for="${p}-seed">Seed ${help('idea.seed')}</label><input id="${p}-seed" name="seed" type="number" step="1" placeholder="random"></div>
       </div>
       <p class="hint" id="${p}-aimhint">${AIM_HELP.light}</p>
       <div class="row section-gap">
-        <label class="check"><input type="checkbox" name="static_baseline" checked> Static baseline (the same agent again with the world off)</label>
-        <label class="check"><input type="checkbox" name="explain" checked> Explain the result (LLM)</label>
+        <label class="check"><input type="checkbox" name="static_baseline" checked> Static baseline (the same agent again with the world off) ${help('rp.static')}</label>
+        <label class="check"><input type="checkbox" name="controls" data-change="rp-sync"> Negative controls (the world alone must not pass) ${help('rp.controls')}</label>
+        <label class="check"><input type="checkbox" name="explain" checked> Explain the result (LLM) ${help('rp.explain')}</label>
       </div>
       <p class="hint" id="${p}-hint">Busy multiplies the world's event rates (task runs default to 6). Each run grades before, runs the world and the doer, grades after, then undoes every change.</p>
-      <div class="row section-gap"><button class="btn primary" type="submit">Queue run</button><span class="hint">Runs go one at a time per clone.</span></div>
+      <div class="row section-gap"><button class="btn primary" type="submit">${icon('play')} Queue run</button><span class="hint">Runs go one at a time per clone. For statistics over many runs, use Evaluate.</span></div>
       <div id="${p}-out" aria-live="polite"></div>
     </form>`;
   }
@@ -531,6 +658,7 @@
     const sb = form.elements.static_baseline;
     sb.disabled = !(doer === 'agent' && world);
     form.elements.aim.disabled = !world;
+    form.elements.controls.disabled = !world;
     const aimHint = $('#' + p + '-aimhint');
     if (aimHint) aimHint.textContent = world ? AIM_HELP[form.elements.aim.value] : 'World off: nothing else changes the data while the task runs.';
     const hint = $('#' + p + '-hint');
@@ -556,6 +684,7 @@
           busy: Number(fd.get('busy')) || 6,
           static_baseline: form.elements.static_baseline.checked && !form.elements.static_baseline.disabled,
           explain: form.elements.explain.checked,
+          controls: form.elements.controls.checked && !form.elements.controls.disabled,
         };
         const seed = String(fd.get('seed') || '').trim();
         if (seed !== '') body.seed = Number(seed);
@@ -607,7 +736,8 @@
   }
   function clonesTable(clones) {
     if (!clones.length) return empty(html`No clones registered yet. <a href="#/new">Make an app dynamic</a>.`);
-    return tbl(['Clone', 'App', 'Started here', 'World', 'Live world', 'Task branch', 'Tasks'], clones.map((c) => [
+    return tbl([{ t: 'Clone', h: 'col.clone' }, { t: 'App', h: 'col.app' }, { t: 'Started here', h: 'col.started' }, { t: 'World', h: 'col.world' },
+      { t: 'Live world', h: 'col.liveworld' }, { t: 'Task branch', h: 'col.branch' }, { t: 'Tasks', h: 'col.tasks' }], clones.map((c) => [
       html`<a href="${H.clone(c.name)}"><strong>${c.name}</strong></a>${c.sandbox_ref ? html`<div class="sub" title="${c.sandbox_ref}">data: ${shortRef(c.sandbox_ref)}</div>` : ''}${c.pack ? html`<div class="sub">pack ${c.pack}</div>` : ''}`,
       html`${appState(c)}<div class="sub mono nowrap" title="${c.url}">${String(c.url || '').replace(/^https?:\/\//, '')}</div>`,
       procChips(c), worldCell(c.world), engineCell(c), branchCell(c.branches), tasksCell(c),
@@ -639,17 +769,17 @@
         <span class="grow"></span>${e.run_id ? html`<a class="small mono" href="${H.worldRun(e.run_id)}">${trunc(e.run_id, 48)}</a>` : ''}</div>
       <dl class="kv small">
         <dt>Running for</dt><dd>${secs(e.elapsed_s)} · virtual now <span class="mono">${vtime(e.virtual_now)}</span>${e.age_s != null ? html` · <span class="faint">status ${secs(e.age_s)} old</span>` : ''}</dd>
-        <dt>Fired</dt><dd>${firedChips(e.fired)}</dd>
-        <dt>Schedule</dt><dd><div class="row"><div class="progress grow" role="progressbar" aria-label="Scheduled world events fired" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
+        <dt>Fired ${help('eng.fired')}</dt><dd>${firedChips(e.fired)}</dd>
+        <dt>Schedule ${help('eng.schedule')}</dt><dd><div class="row"><div class="progress grow" role="progressbar" aria-label="Scheduled world events fired" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div>
           <span>${num(total - left)} of ${num(total)} fired · ${num(left)} left</span></div></dd>
-        <dt>Settings</dt><dd>busy ×${e.busy} · seed ${e.seed == null ? '–' : e.seed}${e.reply_in ? ` · replies in ${e.reply_in.join('–')} s` : ''}${e.speed && e.speed !== 1 ? ` · speed ×${e.speed}` : ''}</dd>
-        <dt>Impact on tasks</dt><dd>${impactCounts(e.impact)}</dd>
+        <dt>Settings ${help('idea.busy')}</dt><dd>busy ×${e.busy} · seed ${e.seed == null ? '–' : e.seed}${e.reply_in ? ` · replies in ${e.reply_in.join('–')} s` : ''}${e.speed && e.speed !== 1 ? ` · speed ×${e.speed}` : ''}</dd>
+        <dt>Impact on tasks ${help('eng.impact')}</dt><dd>${impactCounts(e.impact)}</dd>
         ${e.paused && e.paused.length ? html`<dt>Paused</dt><dd><span class="chips">${e.paused.map((p) => chip(p, 'muted'))}</span></dd>` : ''}
       </dl>
-      <h3>Coming up: world events (${num(left)} queued)</h3>
+      ${h3(`Coming up: world events (${num(left)} queued)`, 'eng.upcoming')}
       ${up.length ? tbl(['When', 'Process', 'Event'], up.map((u) => [dueSpan(e.updated_wall, u.in_s), html`<code>${u.process}</code>`, html`<span class="mono small">${u.id}</span>`]), 'compact')
         : html`<p class="faint small">Nothing queued.</p>`}
-      <h3>Replies people will send (${talkAll.length} queued${e.talk_waiting ? `, ${e.talk_waiting} waiting for a message to answer` : ''})</h3>
+      ${h3(`Replies people will send (${talkAll.length} queued${e.talk_waiting ? `, ${e.talk_waiting} waiting for a message to answer` : ''})`, 'eng.replies')}
       ${talk.length ? tbl(['When', 'Person', 'Message'], talk.map((x) => [dueSpan(e.updated_wall, x.in_s), html`<strong>${x.person}</strong><div class="sub mono">${x.process}</div>`, html`<span class="pre-wrap">${x.message}</span>`]), 'compact')
         : html`<p class="faint small">No replies queued.</p>`}
       ${compact ? '' : html`<details data-k="bp-${e.run_id}" class="section-gap"><summary>Events by process</summary>${byProcessTable(e.by_process)}</details>`}
@@ -657,13 +787,14 @@
   }
   function runsTable(runs, opts = {}) {
     if (!runs.length) return empty(opts.emptyMsg || 'No task runs yet. Queue one from a clone\'s Tasks page.');
-    const heads = ['When', ...(opts.compact ? [] : ['Clone']), 'Task', 'Doer', 'Status', 'Verdict', 'Before → after', 'Static', 'Impact', ...(opts.compact ? [] : ['Changes', 'Took'])];
+    const heads = ['When', ...(opts.compact ? [] : ['Clone']), 'Task', { t: 'Doer', h: 'rp.doer' }, 'Status', { t: 'Verdict', h: 'run.verdict' },
+      { t: 'Before → after', h: 'run.after' }, { t: 'Static', h: 'idea.static' }, { t: 'Impact', h: 'run.impact' }, ...(opts.compact ? [] : [{ t: 'Changes', h: 'run.changes' }, 'Took'])];
     return tbl(heads, runs.map((r) => {
       const active = ACTIVE.has(r.status);
       return [
         when(r.started_at || r.queued_at),
         ...(opts.compact ? [] : [html`<a href="${H.clone(r.clone)}">${r.clone}</a>`]),
-        html`<a href="${H.run(r.id)}">${(r.task && r.task.feature) || (r.task && r.task.id) || r.id}</a>${opts.compact ? html`<div class="sub">${r.clone}</div>` : ''}${active && r.phase ? html`<div class="sub phase">${r.phase}</div>` : ''}${r.error ? html`<div class="sub" style="color:var(--bad)">${trunc(r.error, 120)}</div>` : ''}`,
+        html`<a href="${H.run(r.id)}">${(r.task && r.task.feature) || (r.task && r.task.id) || r.id}</a>${opts.compact ? html`<div class="sub">${r.clone}</div>` : ''}${r.eval_id ? html`<div class="sub"><a href="${H.evalPage(r.eval_id)}">evaluation</a> · trial ${r.trial} · seed ${r.seed}</div>` : ''}${r.reward && r.reward.controls_ok === 0 ? html`<div class="sub">${chip('control passed', 'bad', 'A negative control passed: the task is broken')}</div>` : ''}${active && r.phase ? html`<div class="sub phase">${r.phase}</div>` : ''}${r.error ? html`<div class="sub" style="color:var(--bad)">${trunc(r.error, 120)}</div>` : ''}`,
         html`${r.doer}${r.world ? html`<div class="sub">world, aim ${r.aim}</div>` : html`<div class="sub">world off</div>`}`,
         chip(r.status),
         r.verdict ? verdictChip(r.verdict) : html`<span class="faint">–</span>`,
@@ -679,10 +810,14 @@
   // ═══ page: overview ═════════════════════════════════════════════════════════
   async function pageOverview(ctx) {
     document.title = 'Overview · World Driver';
-    ctx.render(html`<div class="page-head"><h1>Overview</h1><span class="grow"></span><a class="btn" href="#/new">Make an app dynamic</a></div><div id="ov"><p class="loading">Loading…</p></div>`);
+    ctx.render(html`<section class="hero" aria-labelledby="hero-h">
+        <h1 id="hero-h">World Driver ${help('page.overview')}</h1>
+        <p>Makes RL clone apps dynamic from the outside: simulated people and time change the data while an agent works, pages update live, and tasks are graded, repeated and explained in that moving world. Everything stays on this machine.</p>
+        <div class="row"><a class="btn primary" href="#/new">${icon('spark')} Make an app dynamic</a><a class="btn" href="#/tasks">${icon('list')} Run tasks</a><a class="btn" href="#/evals">${icon('chart')} Evaluate</a><a class="btn" href="#/guide">How it works</a></div>
+      </section><div id="ov"><p class="loading">Loading…</p></div>`);
     const poll = ctx.poll(load);
     async function load() {
-      const [cl, runs, m] = await Promise.all([api('/api/clones'), api('/api/runs'), api('/api/metrics')]);
+      const [cl, runs, m, ev] = await Promise.all([api('/api/clones'), api('/api/runs'), api('/api/metrics'), api('/api/evals')]);
       if (!ctx.alive) return;
       const live = m.live || [];
       const activeRuns = runs.runs.filter((r) => ACTIVE.has(r.status));
@@ -692,28 +827,32 @@
       const llm = (m.llm && m.llm.total) || {};
       const st = (m.world && m.world.status) || {};
       const purpose = Object.entries((m.llm && m.llm.by_purpose) || {}).sort((a, b) => b[1].calls - a[1].calls);
+      const evs = ev.evals || [];
+      const evRunning = evs.filter((x) => x.status === 'running');
       ctx.patch('#ov', html`
         <div class="tiles">
-          ${tile('Clones', num(cl.clones.length), `${cl.clones.filter((c) => c.reachable).length} answering${starting ? ' · one starting' : ''}`)}
-          ${tile('Live worlds', num(live.length), live.length ? live.map((e) => e.clone).join(', ') : 'none running')}
-          ${tile('Task runs active', num(activeRuns.length), `${queued} queued · ${num(runs.runs.length)} in total`)}
-          ${tile('World events', num(sumObj(st)), `${num(st.ok || 0)} ok · ${num(st.noop || 0)} no-op${st.failed ? ` · ${num(st.failed)} failed` : ''}`)}
-          ${tile('LLM calls', num(llm.calls), `${num(llm.input)} in · ${num(llm.output)} out tokens`)}
-          ${tile('LLM cost (estimate)', '≈ ' + money(llm.cost_usd_estimate), `${num(llm.errors || 0)} errors · p50 ${secs(llm.latency_p50)}`)}
+          ${tile('Clones', num(cl.clones.length), `${cl.clones.filter((c) => c.reachable).length} answering${starting ? ' · one starting' : ''}`, { help: 'ov.clones', icon: 'clones' })}
+          ${tile('Live worlds', num(live.length), live.length ? live.map((e) => e.clone).join(', ') : 'none running', { help: 'ov.live', icon: 'world', tone: live.length ? 'ok' : '' })}
+          ${tile('Task runs active', num(activeRuns.length), `${queued} queued · ${num(runs.runs.length)} in total`, { help: 'ov.active', icon: 'play', tone: activeRuns.length ? 'warn' : '' })}
+          ${tile('Evaluations', num(evRunning.length), `running · ${num(evs.length)} in total`, { help: 'ov.evals', icon: 'chart', tone: evRunning.length ? 'warn' : '' })}
+          ${tile('World events', num(sumObj(st)), `${num(st.ok || 0)} ok · ${num(st.noop || 0)} no-op${st.failed ? ` · ${num(st.failed)} failed` : ''}`, { help: 'ov.events', icon: 'bolt' })}
+          ${tile('LLM calls', num(llm.calls), `${num(llm.input)} in · ${num(llm.output)} out tokens`, { help: 'ov.llm', icon: 'chat' })}
+          ${tile('LLM cost (estimate)', '≈ ' + money(llm.cost_usd_estimate), `${num(llm.errors || 0)} errors · p50 ${secs(llm.latency_p50)}`, { help: 'ov.cost', icon: 'coin' })}
         </div>
         ${jobsRunning.length ? html`<div class="card callout info">Jobs running: ${join(jobsRunning.map((j) => html`<a href="${H.job(j.id)}">${j.title}</a>`), ', ')}</div>` : ''}
-        <section class="card" aria-labelledby="ov-cl"><div class="card-head"><h2 id="ov-cl">Clones</h2><span class="grow"></span><a href="#/clones" class="small">Clones and repos</a></div>${clonesTable(cl.clones)}</section>
+        <section class="card" aria-labelledby="ov-cl"><div class="card-head">${h2('Clones', 'ov.clonestable', 'ov-cl')}<span class="grow"></span><a href="#/clones" class="small">Clones and repos</a></div>${clonesTable(cl.clones)}</section>
+        ${evs.length ? html`<section class="card" aria-labelledby="ov-ev"><div class="card-head">${h2('Recent evaluations', 'ov.recentevals', 'ov-ev')}<span class="grow"></span><a class="small" href="#/evals">All evaluations</a></div>${evalsTable(evs.slice(0, 5))}</section>` : ''}
         <div class="grid2">
-          <section class="card" aria-labelledby="ov-live"><div class="card-head"><h2 id="ov-live">Live worlds and their queues</h2><span class="grow"></span><a class="small" href="#/metrics/queues">Queues</a></div>
+          <section class="card" aria-labelledby="ov-live"><div class="card-head">${h2('Live worlds and their queues', 'ov.queues', 'ov-live')}<span class="grow"></span><a class="small" href="#/metrics/queues">Queues</a></div>
             ${live.length ? html`<div class="stack">${live.map((e) => engineView(e, true))}</div>` : emptyInline('No live world is running. Start one from a clone\'s page (World actions).')}</section>
-          <section class="card" aria-labelledby="ov-runs"><div class="card-head"><h2 id="ov-runs">Recent task runs</h2><span class="grow"></span><a class="small" href="#/runs">All runs</a></div>
+          <section class="card" aria-labelledby="ov-runs"><div class="card-head">${h2('Recent task runs', 'ov.recentruns', 'ov-runs')}<span class="grow"></span><a class="small" href="#/runs">All runs</a></div>
             ${runsTable(runs.runs.slice(0, 10), { compact: true })}</section>
         </div>
-        <section class="card" aria-labelledby="ov-llm"><div class="card-head"><h2 id="ov-llm">LLM usage</h2><span class="grow"></span><a class="small" href="#/metrics/llm">Details</a></div>
+        <section class="card" aria-labelledby="ov-llm"><div class="card-head">${h2('LLM usage', 'ov.llmtable', 'ov-llm')}<span class="grow"></span><a class="small" href="#/metrics/llm">Details</a></div>
           ${purpose.length ? tbl(['Purpose', { t: 'Calls', c: 'num' }, { t: 'Errors', c: 'num' }, { t: 'Input tokens', c: 'num' }, { t: 'Output tokens', c: 'num' }, { t: 'Cost (estimate)', c: 'num' }],
             purpose.map(([k, v]) => [k, num(v.calls), num(v.errors), num(v.input), num(v.output), money(v.cost)]), 'compact') : emptyInline('No LLM calls yet.')}
-        </section>`, JSON.stringify([cl, runs, m.live, m.world.status, m.llm.total, m.llm.by_purpose, m.jobs]));
-      poll.set(live.length || activeRuns.length || queued || starting || jobsRunning.length);
+        </section>`, JSON.stringify([cl, runs, m.live, m.world.status, m.llm.total, m.llm.by_purpose, m.jobs, evs]));
+      poll.set(live.length || activeRuns.length || queued || starting || jobsRunning.length || evRunning.length);
     }
     await load();
   }
@@ -721,8 +860,8 @@
   // ═══ page: clones and repos ═════════════════════════════════════════════════
   async function pageClones(ctx) {
     document.title = 'Clones · World Driver';
-    ctx.render(html`<div class="page-head"><h1>Clones</h1><span class="grow"></span><a class="btn primary" href="#/new">Make an app dynamic</a></div>
-      <p class="lede">A clone is a registry entry for an RL clone repo; <code>repo@variant</code> names a second copy (for example a task sandbox that uses a task branch's data).</p>
+    ctx.render(html`${pageHead('Clones', 'page.clones', html`<a class="btn primary" href="#/new">${icon('spark')} Make an app dynamic</a>`,
+      'A clone is an RL app repo registered here; repo@variant names a second copy (for example a task sandbox on a task branch\'s data). Repos are never changed: each clone runs from a sandbox copy.')}
       <div id="cl"><p class="loading">Loading…</p></div>`);
     const poll = ctx.poll(load);
     async function load() {
@@ -732,8 +871,8 @@
       d.clones.forEach((c) => { (byRepo[c.repo] = byRepo[c.repo] || []).push(c.name); });
       const repos = [...d.repos].sort((a, b) => Number(a.registered) - Number(b.registered) || a.repo.localeCompare(b.repo));
       ctx.patch('#cl', html`
-        <section class="card" aria-labelledby="cl-h"><h2 id="cl-h">Registered clones (${d.clones.length})</h2>${clonesTable(d.clones)}</section>
-        <section class="card" aria-labelledby="rp-h"><h2 id="rp-h">Repos in ../dynamic-rl (${repos.length})</h2>
+        <section class="card" aria-labelledby="cl-h">${h2(`Registered clones (${d.clones.length})`, 'ov.clonestable', 'cl-h')}${clonesTable(d.clones)}</section>
+        <section class="card" aria-labelledby="rp-h">${h2(`Repos in ../dynamic-rl (${repos.length})`, 'col.repo', 'rp-h')}
           ${repos.length ? tbl(['Repo', 'Registered', 'Frontend', 'Clones', ''], repos.map((r) => [
             html`<strong>${r.repo}</strong>`,
             r.registered ? chip('registered', 'ok') : chip('not registered', 'warn'),
@@ -759,20 +898,20 @@
       <div id="c-head"><p class="loading">Loading…</p></div>
       <div class="grid2">
         <section class="card" aria-labelledby="h-procs">
-          <div class="card-head"><h2 id="h-procs">Processes</h2></div>
+          <div class="card-head">${h2('Processes', 'clone.procs', 'h-procs')}</div>
           <div id="c-procs"></div>
           <p class="hint">Only processes started from this dashboard can be stopped here or show their log. A clone that answers but was started elsewhere is left alone.</p>
           <div id="c-log"></div>
         </section>
         <section class="card" aria-labelledby="h-actions">
-          <h2 id="h-actions">World actions</h2>
+          ${h2('World actions', 'clone.actions', 'h-actions')}
           <div class="row">
-            <button class="btn primary" data-act="open-live">Open live app</button>
-            <button class="btn" data-act="job" data-what="init">Init</button>
-            <button class="btn" data-act="job" data-what="check">Check</button>
-            <button class="btn danger" data-act="job" data-what="reset">Reset world</button>
+            ${bh(html`<button class="btn primary" data-act="open-live">${icon('world')} Open live app</button>`, 'btn.openlive')}
+            ${bh(html`<button class="btn" data-act="job" data-what="init">Init</button>`, 'btn.init')}
+            ${bh(html`<button class="btn" data-act="job" data-what="check">Check</button>`, 'btn.check')}
+            ${bh(html`<button class="btn danger" data-act="job" data-what="reset">Reset world</button>`, 'btn.reset')}
           </div>
-          <label class="check small section-gap"><input type="checkbox" data-change="check-ui" ${ui.checkUi ? 'checked' : ''}> Check also drives the UI (slower)</label>
+          <label class="check small section-gap"><input type="checkbox" data-change="check-ui" ${ui.checkUi ? 'checked' : ''}> Check also drives the UI (slower) ${help('btn.checkui')}</label>
           <p class="hint">Init discovers the world (people, processes, clock). Check proves that each process changes the app. Reset undoes every world change. Open live app starts the live proxy: pages opened through it update in place.</p>
           <div id="c-live-url" aria-live="polite"></div>
           <div id="c-act-out" aria-live="polite"></div>
@@ -793,7 +932,7 @@
       if (!c) { ctx.render(html`<div class="page-head"><h1>${name}</h1></div>${errBox(new Error(name + ' is not registered'))}<p><a href="#/clones">All clones</a></p>`); return; }
       ctx.patch('#c-head', headView(), JSON.stringify([c.reachable, c.engine && c.engine.protect, c.tasks, c.url, c.sandbox_ref, c.pack, c.sandbox && c.sandbox.alive]));
       ctx.patch('#c-procs', procsView(), JSON.stringify([c.reachable, c.sandbox, c.world_proc, c.proxy, !!c.engine, ui]));
-      ctx.patch('#c-engine', c.engine ? html`<section class="card" aria-labelledby="h-eng"><h2 id="h-eng">Live world</h2>${engineView(c.engine, false)}</section>` : '', JSON.stringify(c.engine));
+      ctx.patch('#c-engine', c.engine ? html`<section class="card" aria-labelledby="h-eng">${h2('Live world', 'col.liveworld', 'h-eng')}${engineView(c.engine, false)}</section>` : '', JSON.stringify(c.engine));
       ctx.patch('#c-world', worldView(), JSON.stringify([c.world, ui.showOff]));
       ctx.patch('#c-branches', branchesView(), JSON.stringify(c.branches));
       ctx.patch('#c-tasks', tasksView(), JSON.stringify(c.tasks));
@@ -822,18 +961,19 @@
     }
     function headView() {
       const url = safeUrl(c.url);
-      return html`<div class="page-head"><h1>${c.name}</h1><span class="chips">${appState(c)}${c.engine ? html`${chip('live world', 'ok')}${protectChip(c.engine.protect)}` : ''}</span><span class="grow"></span>
-          <a class="btn" href="${H.tasks(c.name)}">Tasks (${num(c.tasks.total)})</a><a class="btn" href="${H.features(c.name)}">FEATURES.md</a></div>
+      return html`<div class="page-head"><h1>${c.name}${help('page.clone')}</h1><span class="chips">${appState(c)}${c.engine ? html`${chip('live world', 'ok')}${protectChip(c.engine.protect)}` : ''}</span><span class="grow"></span>
+          <a class="btn" href="${H.tasks(c.name)}">${icon('list')} Tasks (${num(c.tasks.total)})</a><a class="btn" href="${H.features(c.name)}">FEATURES.md</a></div>
         <dl class="kv card">
           <dt>Repo</dt><dd>${c.repo}</dd>
-          <dt>URL</dt><dd>${url ? html`<a href="${url}" target="_blank" rel="noopener">${url}</a>` : c.url} <span class="faint small">(direct, not live; use Open live app for pages that follow the world)</span></dd>
+          <dt>URL ${help('clone.url')}</dt><dd>${url ? html`<a href="${url}" target="_blank" rel="noopener">${url}</a>` : c.url} <span class="faint small">(direct, not live; use Open live app for pages that follow the world)</span></dd>
           <dt>Ports</dt><dd>web ${c.web_port} · api ${c.api_port}</dd>
-          <dt>Data</dt><dd>${c.sandbox_ref ? html`<span class="mono" title="${c.sandbox_ref}">${shortRef(c.sandbox_ref)}</span> <span class="faint small">(task sandbox: this branch's data)</span>` : 'the repo\'s own data'}</dd>
-          <dt>Pack</dt><dd>${c.pack || html`<span class="faint">guessed by init</span>`}</dd>
+          <dt>Data ${help('clone.data')}</dt><dd>${c.sandbox_ref ? html`<span class="mono" title="${c.sandbox_ref}">${shortRef(c.sandbox_ref)}</span> <span class="faint small">(task sandbox: this branch's data)</span>` : 'the repo\'s own data'}</dd>
+          <dt>Pack ${help('clone.pack')}</dt><dd>${c.pack || html`<span class="faint">guessed by init</span>`}</dd>
         </dl>`;
     }
     function procsView() {
       const rows = [['sandbox', 'Sandbox', c.sandbox], ['world', 'World', c.world_proc], ['proxy', 'Live proxy', c.proxy]];
+      const procHelp = { sandbox: 'idea.sandbox', world: 'idea.world', proxy: 'idea.proxy' };
       return tbl(['Process', 'State', 'Details', 'Actions'], rows.map(([kind, label, p]) => {
         const alive = !!(p && p.alive);
         let state;
@@ -843,8 +983,8 @@
           state = alive ? (c.reachable ? chip('running', 'ok') : chip('starting', 'warn', 'Waiting for the app to answer; the first start installs dependencies')) :
             c.reachable ? chip('running elsewhere', 'info', 'Answers on its port but was not started from this dashboard') : p ? chip('exited', 'muted') : chip('stopped', 'muted');
           if (!alive && !c.reachable) {
-            btns.push(html`<button class="btn small primary" data-act="sandbox-start">Start</button>`);
-            btns.push(html`<label class="check small"><input type="checkbox" data-change="api-only" ${ui.apiOnly ? 'checked' : ''}> API only</label>`);
+            btns.push(bh(html`<button class="btn small primary" data-act="sandbox-start">Start</button>`, 'btn.start'));
+            btns.push(html`<label class="check small"><input type="checkbox" data-change="api-only" ${ui.apiOnly ? 'checked' : ''}> API only ${help('btn.apionly')}</label>`);
           }
         } else if (kind === 'world') {
           state = alive ? (c.engine ? chip('live', 'ok') : chip('starting', 'warn')) : c.engine ? chip('running elsewhere', 'info', 'A live world (wd run) not started from this dashboard') : p ? chip('exited', 'muted') : chip('off', 'muted');
@@ -857,41 +997,41 @@
         }
         const details = p ? html`${extra}<div class="sub mono">pid ${p.pid} · started ${fmtTime(p.started)}${p.ports && Object.keys(p.ports).length ? ' · ' + Object.entries(p.ports).map(([k, v]) => `${k} ${v}`).join(', ') : ''}</div>
           <div class="sub mono" title="${(p.cmd || []).join(' ')}">${trunc((p.cmd || []).join(' '), 64)}</div>` : html`<span class="faint">${kind === 'sandbox' && c.reachable ? 'started elsewhere' : '–'}</span>`;
-        if (alive) btns.push(html`<button class="btn small danger" data-act="proc-stop" data-kind="${kind}">Stop</button>`);
-        if (p) btns.push(html`<button class="btn small" data-act="proc-log" data-kind="${kind}" aria-pressed="${ui.logKind === kind ? 'true' : 'false'}">Log</button>`);
-        return [html`<strong>${label}</strong>`, state, details, html`<div class="row">${btns}</div>`];
+        if (alive) btns.push(bh(html`<button class="btn small danger" data-act="proc-stop" data-kind="${kind}">Stop</button>`, 'btn.stop'));
+        if (p) btns.push(bh(html`<button class="btn small" data-act="proc-log" data-kind="${kind}" aria-pressed="${ui.logKind === kind ? 'true' : 'false'}">Log</button>`, 'btn.log'));
+        return [html`<span class="bh"><strong>${label}</strong>${help(procHelp[kind])}</span>`, state, details, html`<div class="row">${btns}</div>`];
       }), 'compact');
     }
     function worldView() {
       const w = c.world || {};
-      if (!w.initialised) return html`<h2>World</h2>${emptyInline(html`Not initialised: there is no world.yaml yet. Start the sandbox, then press <strong>Init</strong>.`)}`;
+      if (!w.initialised) return html`${h2('World', 'clone.world')}${emptyInline(html`Not initialised: there is no world.yaml yet. Start the sandbox, then press <strong>Init</strong>.`)}`;
       const procs = w.processes || [];
       const on = procs.filter((p) => p.enabled), off = procs.filter((p) => !p.enabled);
       const shown = ui.showOff ? procs : on;
       const ov = w.overrides && Object.values(w.overrides).some((v) => v && (typeof v !== 'object' || Object.keys(v).length));
       const ag = w.agent;
-      return html`<div class="card-head"><h2>World</h2>${chip('initialised', 'ok')}${readinessChip(w.readiness)}<span class="grow"></span><span class="faint small">generated ${when(w.generated_at)}</span></div>
+      return html`<div class="card-head">${h2('World', 'clone.world')}${chip('initialised', 'ok')}${readinessChip(w.readiness)}<span class="grow"></span><span class="faint small">generated ${when(w.generated_at)}</span></div>
         <dl class="kv">
-          <dt>Category</dt><dd>${w.category || '–'}</dd>
-          <dt>Clock</dt><dd>${w.clock || '–'}</dd>
-          <dt>Agent user</dt><dd>${ag ? html`<code>${ag.table}.${ag.key} = ${String(ag.id)}</code> <span class="faint small">${ag.source || ''}</span>
+          <dt>Category ${help('clone.pack')}</dt><dd>${w.category || '–'}</dd>
+          <dt>Clock ${help('clone.clock')}</dt><dd>${w.clock || '–'}</dd>
+          <dt>Agent user ${help('clone.agentuser')}</dt><dd>${ag ? html`<code>${ag.table}.${ag.key} = ${String(ag.id)}</code> <span class="faint small">${ag.source || ''}</span>
             ${(ag.aliases || []).length ? html`<div class="small muted">also: ${join(ag.aliases.map((a) => html`<code>${a.table}</code> ${(a.ids || []).length} rows via ${a.via}`), '; ')}</div>` : ''}` : html`<span class="faint">not found (the world cannot tell the agent from other people)</span>`}</dd>
-          <dt>Readiness</dt><dd>${w.readiness ? `${w.readiness.passed} of ${w.readiness.total} checks passed` : 'not checked yet (press Check)'}</dd>
+          <dt>Readiness ${help('clone.readiness')}</dt><dd>${w.readiness ? `${w.readiness.passed} of ${w.readiness.total} checks passed` : 'not checked yet (press Check)'}</dd>
           ${ov ? html`<dt>Overrides</dt><dd><code>${JSON.stringify(w.overrides)}</code></dd>` : ''}
         </dl>
-        <div class="card-head section-gap"><h3 style="margin:0">Processes: ${on.length} on, ${off.length} off</h3><span class="grow"></span>
+        <div class="card-head section-gap"><h3 style="margin:0">Processes: ${on.length} on, ${off.length} off ${help('clone.processes')}</h3><span class="grow"></span>
           ${off.length ? html`<label class="check small"><input type="checkbox" data-change="show-off" ${ui.showOff ? 'checked' : ''}> Show the ${off.length} processes that are off</label>` : ''}</div>
-        <div class="row small section-gap"><label for="c-fire-where">Aim (optional SQL on the process's table)</label>
+        <div class="row small section-gap"><label for="c-fire-where">Aim (optional SQL on the process's table)</label>${help('clone.fire_where')}
           <input id="c-fire-where" class="grow" placeholder="e.g. provider_id = 2710" autocomplete="off"></div>
         <p class="faint small">Fire now: one event of that process right away, fully dynamic. Without an aim it lands mostly
           on things tied to the person (their doctors, their chats), so it shows on their pages.</p>
-        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl(['Process', 'Kind', 'State', 'Why', ''], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, p.enabled ? chip('on', 'ok') : chip('off', 'muted'), html`<span class="muted">${p.reason || ''}</span>`,
-          p.enabled && !['talk', 'cascade'].includes(p.kind) ? html`<button class="btn small" data-act="fire" data-what="${p.name}">Fire now</button>` : '']), 'compact')}</div>` : emptyInline('No processes are on.')}`;
+        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl([{ t: 'Process', h: 'idea.process' }, 'Kind', 'State', 'Why', { t: 'Fire', h: 'btn.fire' }], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, p.enabled ? chip('on', 'ok') : chip('off', 'muted'), html`<span class="muted">${p.reason || ''}</span>`,
+          p.enabled && !['talk', 'cascade'].includes(p.kind) ? html`<button class="btn small" data-act="fire" data-what="${p.name}">${icon('bolt')} Fire now</button>` : '']), 'compact')}</div>` : emptyInline('No processes are on.')}`;
     }
     function branchesView() {
       const b = c.branches || {};
-      return html`<div class="card-head"><h2>Task branches</h2>${b.present ? chip('present', 'ok') : chip('none', 'muted')}<span class="grow"></span>
-          ${b.present ? html`<button class="btn small" data-act="sync">Sync tasks from branches</button>` : ''}</div>
+      return html`<div class="card-head">${h2('Task branches', 'clone.branches')}${b.present ? chip('present', 'ok') : chip('none', 'muted')}<span class="grow"></span>
+          ${b.present ? bh(html`<button class="btn small" data-act="sync">Sync tasks from branches</button>`, 'btn.sync') : ''}</div>
         ${b.error ? errBox(new Error(b.error)) : ''}
         ${b.present ? tbl(['Branch', 'Commit', 'Date', 'Synced'], b.branches.map((x) => [
           html`<span class="mono small" title="${x.ref}">${shortRef(x.ref)}</span><div class="sub">${x.subject}</div>`,
@@ -902,9 +1042,9 @@
     }
     function tasksView() {
       const t = c.tasks || { total: 0, by_status: {} };
-      return html`<div class="card-head"><h2>Tasks</h2><span class="grow"></span><a class="small" href="${H.tasks(c.name)}">Open tasks</a> <a class="small" href="${H.features(c.name)}">FEATURES.md</a></div>
+      return html`<div class="card-head">${h2('Tasks', 'clone.tasks')}<span class="grow"></span><a class="small" href="${H.tasks(c.name)}">Open tasks</a> <a class="small" href="#/evals">Evaluate</a> <a class="small" href="${H.features(c.name)}">FEATURES.md</a></div>
         ${t.total ? html`<p><span class="big-num">${num(t.total)}</span> tasks</p>
-          ${tbl(['Runnable', { t: 'Tasks', c: 'num' }, 'Meaning'], Object.entries(t.by_status || {}).map(([k, v]) => [runnableChip(k), num(v), html`<span class="muted small">${RUNNABLE_HELP[k] || ''}</span>`]), 'compact')}`
+          ${tbl([{ t: 'Runnable', h: 'task.col.runnable' }, { t: 'Tasks', c: 'num' }, 'Meaning'], Object.entries(t.by_status || {}).map(([k, v]) => [runnableChip(k), num(v), html`<span class="muted small">${RUNNABLE_HELP[k] || ''}</span>`]), 'compact')}`
           : emptyInline(html`No tasks yet. ${c.branches && c.branches.present ? 'Sync them from the task branch, or ' : ''}upload a FEATURES.md and generate some.`)}`;
     }
 
@@ -970,28 +1110,28 @@
     let waitUntil = 0;
     const unreg = data.repos.filter((r) => !r.registered), reg = data.repos.filter((r) => r.registered);
     const opt = (r) => html`<option value="${r.repo}" ${r.repo === wiz.repo ? 'selected' : ''}>${r.repo}${r.has_frontend ? '' : ' (no frontend)'}</option>`;
+    const STEP_HELP = { 1: 'wz.register', 2: 'wz.sandbox', 3: 'wz.init', 4: 'wz.check', 5: 'wz.world', 6: 'wz.live' };
     const step = (n, title, hint, body) => html`<section class="card wstep" id="ws${n}" aria-labelledby="ws${n}-h"><div class="n" id="ws${n}-n" aria-hidden="true">${n}</div><div>
-      <h2 id="ws${n}-h">${n}. ${title}</h2><p class="hint">${hint}</p><div id="ws${n}-state" class="section-gap"></div>${body}<div id="ws${n}-out" aria-live="polite"></div></div></section>`;
+      <h2 id="ws${n}-h">${n}. ${title}${help(STEP_HELP[n])}</h2><p class="hint">${hint}</p><div id="ws${n}-state" class="section-gap"></div>${body}<div id="ws${n}-out" aria-live="polite"></div></div></section>`;
     ctx.render(html`
-      <div class="page-head"><h1>Make an app dynamic</h1></div>
-      <p class="lede">Six steps take a clone repo to a live, dynamic app: register it, start a sandbox copy, let the World Driver discover its world, prove the world changes the app, start the world, and open the app through the live proxy. Each step shows its result; steps already done are marked.</p>
+      ${pageHead('Make an app dynamic', 'page.wizard', '', 'Six steps take a clone repo to a live, dynamic app: register it, start a sandbox copy, let the World Driver discover its world, prove the world changes the app, start the world, and open the app through the live proxy. Each step shows its result; steps already done are ticked.')}
       <div class="steps">
         ${step(1, 'Register', 'Adds the clone to clones.yaml with free ports.', html`<form data-submit="register" class="section-gap">
           <div class="fields">
             <div class="field"><label for="w-repo">Repo</label><select id="w-repo" name="repo" data-change="w-field">
               ${unreg.length ? html`<optgroup label="Not registered yet">${unreg.map(opt)}</optgroup>` : ''}
               ${reg.length ? html`<optgroup label="Registered (add a variant)">${reg.map(opt)}</optgroup>` : ''}</select></div>
-            <div class="field"><label for="w-variant">Variant (optional)</label><input id="w-variant" name="variant" type="text" size="12" value="${wiz.variant}" placeholder="e.g. tasks" data-input="w-field"></div>
-            <div class="field"><label for="w-ref">Data ref (optional)</label><input id="w-ref" name="ref" type="text" class="wide" list="w-refs" value="${wiz.ref}" placeholder="refs/remotes/origin/atomic-feature-tasks/…" data-input="w-field"><datalist id="w-refs"></datalist></div>
-            <div class="field"><label for="w-pack">Pack (optional)</label><input id="w-pack" name="pack" type="text" size="10" value="${wiz.pack}" placeholder="guessed" data-input="w-field"></div>
+            <div class="field"><label for="w-variant">Variant (optional) ${help('wz.variant')}</label><input id="w-variant" name="variant" type="text" size="12" value="${wiz.variant}" placeholder="e.g. tasks" data-input="w-field"></div>
+            <div class="field"><label for="w-ref">Data ref (optional) ${help('wz.ref')}</label><input id="w-ref" name="ref" type="text" class="wide" list="w-refs" value="${wiz.ref}" placeholder="refs/remotes/origin/atomic-feature-tasks/…" data-input="w-field"><datalist id="w-refs"></datalist></div>
+            <div class="field"><label for="w-pack">Pack (optional) ${help('wz.pack')}</label><input id="w-pack" name="pack" type="text" size="10" value="${wiz.pack}" placeholder="guessed" data-input="w-field"></div>
           </div>
           <p class="hint">The clone will be named <code id="w-name"></code>. A variant registers a second copy of the same repo (for example <code>rl_zocdoc@tasks</code>). The data ref is a git ref whose data the sandbox uses, usually one of the repo's atomic-feature-tasks branches, so branch tasks run on the data they were written for; leave it empty for the repo's own data. <span id="w-refhint"></span></p>
           <div class="row section-gap"><button class="btn primary" type="submit" id="w-reg">Register</button></div>
         </form>`)}
         ${step(2, 'Start sandbox', 'A disposable running copy of the clone. The first start installs dependencies and can take a few minutes; this page follows it until the app answers.', html`<div class="row">
-          <button class="btn primary" data-act="w-sandbox" id="w-sb">Start sandbox</button><label class="check small"><input type="checkbox" id="w-apionly"> API only (no frontend)</label></div><div id="ws2-log"></div>`)}
+          <button class="btn primary" data-act="w-sandbox" id="w-sb">Start sandbox</button><label class="check small"><input type="checkbox" id="w-apionly"> API only (no frontend) ${help('btn.apionly')}</label></div><div id="ws2-log"></div>`)}
         ${step(3, 'Init', 'Discovers the world: who the agent is, which tables other people change, the clock.', html`<button class="btn primary" data-act="w-job" data-what="init" id="w-init">Run init</button>`)}
-        ${step(4, 'Check', 'Proves each world process really changes the app (readiness).', html`<div class="row"><button class="btn primary" data-act="w-job" data-what="check" id="w-check">Run check</button><label class="check small"><input type="checkbox" id="w-checkui"> also drive the UI (slower)</label></div>`)}
+        ${step(4, 'Check', 'Proves each world process really changes the app (readiness).', html`<div class="row"><button class="btn primary" data-act="w-job" data-what="check" id="w-check">Run check</button><label class="check small"><input type="checkbox" id="w-checkui"> also drive the UI (slower) ${help('btn.checkui')}</label></div>`)}
         ${step(5, 'Start world', 'Simulated other people and time start changing the app\'s data.', worldForm('ww'))}
         ${step(6, 'Open live app', 'Starts the live proxy; pages opened through it update in place as the world changes.', html`<button class="btn primary" data-act="w-live" id="w-live">Open live app</button>`)}
       </div>`);
@@ -1094,9 +1234,8 @@
   async function pageTasksIndex(ctx) {
     document.title = 'Tasks · World Driver';
     const d = await api('/api/clones');
-    ctx.render(html`<div class="page-head"><h1>Tasks</h1></div>
-      <p class="lede">Grader tasks per clone: mirrored from the repo's atomic-feature-tasks branches, or generated from a FEATURES.md. Pick a clone.</p>
-      <section class="card">${d.clones.length ? tbl(['Clone', 'Tasks', 'Task branch', 'App', ''], d.clones.map((c) => [
+    ctx.render(html`${pageHead('Tasks', 'page.tasks', html`<a class="btn" href="#/evals">${icon('chart')} Evaluations</a>`, 'Grader tasks per clone: mirrored from the repo\'s atomic-feature-tasks branches, or generated from a FEATURES.md. Pick a clone to run tasks once or evaluate them many times.')}
+      <section class="card">${d.clones.length ? tbl([{ t: 'Clone', h: 'col.clone' }, { t: 'Tasks', h: 'col.tasks' }, { t: 'Task branch', h: 'col.branch' }, { t: 'App', h: 'col.app' }, ''], d.clones.map((c) => [
         html`<a href="${H.tasks(c.name)}"><strong>${c.name}</strong></a>`, tasksCell(c), branchCell(c.branches), appState(c),
         html`<a class="small" href="${H.features(c.name)}">FEATURES.md</a>`])) : empty('No clones registered yet.')}</section>`);
   }
@@ -1110,14 +1249,13 @@
     const uniq = (f) => [...new Set(data.tasks.map(f).filter((x) => x != null))].sort();
     ctx.render(html`
       <div class="crumbs"><a href="#/tasks">Tasks</a> / <a href="${H.clone(clone)}">${clone}</a></div>
-      <div class="page-head"><h1>Tasks: ${clone}</h1><span class="grow"></span>
-        <button class="btn" data-act="sync">Sync tasks from branches</button><a class="btn" href="${H.features(clone)}">FEATURES.md</a><a class="btn" href="${H.clone(clone)}">Clone</a></div>
+      ${pageHead(`Tasks: ${clone}`, 'page.tasks', html`${bh(html`<button class="btn" data-act="sync">Sync tasks from branches</button>`, 'btn.sync')}<a class="btn" href="${H.features(clone)}">FEATURES.md</a><a class="btn" href="${H.clone(clone)}">Clone</a>`, 'Select tasks in the table, then run them once (each run tells one story) or evaluate them k times (statistics: pass@1 ± SE, pass@k, pass^k).')}
       <div id="t-status"></div>
       <div id="t-branches"></div>
       <div id="t-jobs"></div>
       <div id="t-queue"></div>
       <section class="card" aria-labelledby="t-h">
-        <div class="card-head"><h2 id="t-h">Tasks</h2><span class="muted" id="t-count" aria-live="polite"></span></div>
+        <div class="card-head">${h2('Tasks', 'page.tasks', 't-h')}<span class="muted" id="t-count" aria-live="polite"></span>${help('task.filters')}</div>
         <form class="filters" role="search" aria-label="Filter tasks" data-submit="noop">
           <div class="field"><label for="t-q">Search feature or instructions</label><input id="t-q" type="search" value="${ui.q}" data-input="t-filter" name="q" placeholder="e.g. booking"></div>
           <div class="field"><label for="t-src">Source</label><select id="t-src" name="source" data-change="t-filter"><option value="">all</option>${opts(uniq((t) => t.source), ui.source, shortSource)}</select></div>
@@ -1127,7 +1265,7 @@
         </form>
         <div id="t-table"></div>
       </section>
-      ${runPanel('rp', '')}`);
+      <div class="grid2">${runPanel('rp', '')}${evalPanel('ep', clone)}</div>`);
 
     function filtered() {
       const q = ui.q.trim().toLowerCase();
@@ -1154,7 +1292,7 @@
       $('#t-count').textContent = `showing ${list.length} of ${data.tasks.length}`;
       patch('#t-table', list.length ? html`<div class="tw"><table class="t"><thead><tr>
           <th scope="col" class="check"><input type="checkbox" data-change="t-all" ${allSel ? 'checked' : ''} aria-label="Select all shown tasks"></th>
-          <th scope="col">Feature and instructions</th><th scope="col">Runnable</th><th scope="col">Source</th><th scope="col">Tables</th><th scope="col">Last run</th></tr></thead><tbody>
+          <th scope="col">Feature and instructions${help('task.col.feature')}</th><th scope="col">Runnable${help('task.col.runnable')}</th><th scope="col">Source${help('task.col.source')}</th><th scope="col">Tables${help('task.col.tables')}</th><th scope="col">Last run${help('task.col.last')}</th></tr></thead><tbody>
           ${list.map((t) => { const rn = t.runnable || {}; return html`<tr>
             <td class="check"><input type="checkbox" data-change="t-sel" value="${t.id}" ${ui.sel.has(t.id) ? 'checked' : ''} aria-label="Select: ${t.feature || t.id}"></td>
             <td class="wrap"><a href="${H.task(clone, t.id)}"><strong>${t.feature || '(no feature)'}</strong></a>
@@ -1172,7 +1310,8 @@
       const el = $('#rp-count');
       if (el) el.textContent = n ? `${plural(n, 'task')} selected` : 'Select tasks in the table';
       const btn = $('#rp [type=submit]');
-      if (btn) btn.textContent = n > 1 ? `Queue ${n} runs` : 'Queue run';
+      if (btn) patch(btn, html`${icon('play')} ${n > 1 ? `Queue ${n} runs` : 'Queue run'}`);
+      syncEvalPanel($('#ep'), n);
     }
     function renderBranches() {
       const b = data.branches || {};
@@ -1208,6 +1347,7 @@
       mountJob(ctx, $('#t-jobs'), job, async () => { data = await api(API.clone(clone) + '/tasks'); if (ctx.alive) { renderBranches(); renderTable(); } });
     });
     wireRunPanel(ctx, clone, () => data.tasks.filter((t) => ui.sel.has(t.id)).map((t) => t.id));
+    wireEvalPanel(ctx, clone, () => data.tasks.filter((t) => ui.sel.has(t.id)).map((t) => t.id));
     renderBranches();
     renderTable();
     syncRunPanel($('#rp'));
@@ -1231,27 +1371,29 @@
     const files = Object.keys(d.files || {}).sort((a, b) => fileOrder.indexOf(a) - fileOrder.indexOf(b));
     ctx.render(html`
       <div class="crumbs"><a href="#/tasks">Tasks</a> / <a href="${H.tasks(clone)}">${clone}</a> / <span class="mono">${id.slice(0, 8)}</span></div>
-      <div class="page-head"><h1>${t.feature || id}</h1><span class="chips">${runnableChip(rn.status)}${t.kind ? chip(t.kind, 'outline') : ''}${t.category ? chip(t.category, 'outline') : ''}</span></div>
+      <div class="page-head"><h1>${t.feature || id}${help('page.task')}</h1><span class="chips">${runnableChip(rn.status)}${t.kind ? chip(t.kind, 'outline') : ''}${t.category ? chip(t.category, 'outline') : ''}</span></div>
       ${rn.status && rn.status !== 'ok' ? html`<div class="card callout${rn.status === 'partial' ? '' : ' bad'}"><strong>${rn.status}:</strong> ${rn.why || RUNNABLE_HELP[rn.status] || ''}${(rn.missing || []).length ? html` Missing: ${join(rn.missing.map((m) => html`<code>${String(m)}</code>`), ' ')}` : ''}</div>` : ''}
       <div class="grid2">
-        <section class="card" aria-labelledby="ti-h"><h2 id="ti-h">Instructions</h2><p class="pre-wrap">${t.instructions || '(none)'}</p>
+        <section class="card" aria-labelledby="ti-h">${h2('Instructions', 'task.instructions', 'ti-h')}<p class="pre-wrap">${t.instructions || '(none)'}</p>
           <dl class="kv small section-gap"><dt>Starts at</dt><dd><code>${t.starting_url || '/'}</code></dd><dt>Source</dt><dd>${shortSource(t.source)}</dd><dt>Id</dt><dd class="mono">${t.id}</dd>
             ${(t.extra_features || []).length ? html`<dt>Also covers</dt><dd>${t.extra_features.join(', ')}</dd>` : ''}
             ${(t.also_in || []).length ? html`<dt>Also in</dt><dd>${t.also_in.map(String).join(', ')}</dd>` : ''}</dl>
           ${t.simplified ? html`<details class="section-gap"><summary>Simplified instructions</summary><p class="pre-wrap">${t.simplified}</p></details>` : ''}</section>
-        <section class="card" aria-labelledby="tc-h"><h2 id="tc-h">Grader criteria</h2>
+        <section class="card" aria-labelledby="tc-h">${h2('Grader criteria', 'task.criteria', 'tc-h')}
           ${(t.criteria || []).length ? html`<ol>${t.criteria.map((c) => html`<li>${c}</li>`)}</ol>` : html`<p class="muted">None listed.</p>`}
-          <h3>Rows it names</h3>${rows.length ? tbl(['Table', 'Ids'], rows.map(([tb, ids]) => [html`<code>${tb}</code>`, join((ids || []).map((x) => html`<span class="mono">${String(x)}</span>`), ', ')]), 'compact') : html`<p class="muted small">None found.</p>`}
-          <h3>Tables it checks</h3><p>${(t.tables || []).length ? join(t.tables.map((x) => html`<code>${x}</code>`), ' ') : html`<span class="muted small">none found</span>`}</p></section>
+          ${h3('Rows it names', 'task.rows')}${rows.length ? tbl(['Table', 'Ids'], rows.map(([tb, ids]) => [html`<code>${tb}</code>`, join((ids || []).map((x) => html`<span class="mono">${String(x)}</span>`), ', ')]), 'compact') : html`<p class="muted small">None found.</p>`}
+          ${h3('Tables it checks', 'task.tablesit')}<p>${(t.tables || []).length ? join(t.tables.map((x) => html`<code>${x}</code>`), ' ') : html`<span class="muted small">none found</span>`}</p></section>
       </div>
-      <section class="card" aria-labelledby="tr-h"><h2 id="tr-h">Runs of this task (${d.runs.length})</h2>
+      <section class="card" aria-labelledby="tr-h">${h2(`Runs of this task (${d.runs.length})`, 'task.runs', 'tr-h')}
         ${d.runs.length ? tbl(['Run', 'Status', 'Verdict', 'Finished'], d.runs.map((r) => [html`<a class="mono" href="${H.run(r.id)}">${r.id}</a>`, chip(r.status), r.verdict ? verdictChip(r.verdict) : '–', when(r.finished_at)]), 'compact') : emptyInline('Never run.')}</section>
-      ${runPanel('rp', '1 task')}
-      <section class="card" aria-labelledby="tf-h"><h2 id="tf-h">Files</h2>
+      <div class="grid2">${runPanel('rp', '1 task')}${evalPanel('ep', clone)}</div>
+      <section class="card" aria-labelledby="tf-h">${h2('Files', 'task.files', 'tf-h')}
         ${files.length ? files.map((f) => html`<details data-k="f-${f}" ${f === 'grader.py' ? 'open' : ''} class="section-gap"><summary class="mono">${f}</summary>${codeLines(d.files[f])}</details>`) : emptyInline('No files.')}
         ${t.dir ? html`<p class="hint section-gap mono">${t.dir}</p>` : ''}</section>`);
     wireRunPanel(ctx, clone, () => [t.id]);
+    wireEvalPanel(ctx, clone, () => [t.id]);
     syncRunPanel($('#rp'));
+    syncEvalPanel($('#ep'), 1);
   }
 
   // ═══ page: one task run ═════════════════════════════════════════════════════
@@ -1287,30 +1429,33 @@
     await load();
   }
 
-  function rewardBox(label, v) {
-    return html`<div class="reward"><div class="v ${v == null ? 'muted' : v >= 1 ? 'ok' : 'bad'}">${rew(v)}</div><div class="k">${label}</div></div>`;
+  // a grade box; controls (nop, world-only) are good when they stay below 1
+  function rewardBox(label, v, key, control) {
+    const tone = v == null ? 'muted' : control ? (v >= 1 ? 'bad' : 'ok') : v >= 1 ? 'ok' : 'bad';
+    return html`<div class="reward${control ? ' ctl' : ''}"><div class="v ${tone}">${rew(v)}</div><div class="k">${label}${key ? help(key) : ''}</div></div>`;
   }
   function runView(r, ui) {
     const active = ACTIVE.has(r.status);
     const t = r.task || {};
     const before = r.before && r.before.reward, after = r.after && r.after.reward;
     const stat = r.static && r.static.grade ? r.static.grade.reward : null;
+    const wo = r.controls && r.controls.world_only && r.controls.world_only.grade ? r.controls.world_only.grade.reward : null;
     const human = r.doer === 'human';
     return html`
       <div class="crumbs"><a href="#/runs">Task runs</a> / <a href="${H.clone(r.clone)}">${r.clone}</a> / <span class="mono">${r.id}</span></div>
       <section class="card" aria-label="Run summary">
         <div class="run-head">
           <div>
-            <h1>${t.feature || t.id || r.id}</h1>
-            <div class="row section-gap">${r.verdict ? verdictChip(r.verdict, true) : ''}${chip(r.status)}${r.verdict ? html`<span class="muted small">${VERDICT_HELP[r.verdict] || ''}</span>` : ''}</div>
+            <h1>${t.feature || t.id || r.id}${help('page.run')}</h1>
+            <div class="row section-gap">${r.verdict ? verdictChip(r.verdict, true) : ''}${r.verdict ? help('v.' + r.verdict) : ''}${chip(r.status)}${r.verdict ? html`<span class="muted small">${VERDICT_HELP[r.verdict] || ''}</span>` : ''}</div>
             ${r.phase && r.phase !== r.status ? html`<p class="phase">${r.phase}</p>` : ''}
             <p class="small muted">${human ? 'done by hand' : 'API agent'} · world ${r.world ? html`on, aim <strong>${r.aim}</strong>, busy ×${r.busy}` : 'off'} · seed ${r.seed == null ? '–' : r.seed} · static baseline ${r.static_baseline ? 'on' : 'off'}${r.aimed_events != null ? ` · ${num(r.aimed_events)} aimed events` : ''}
-              · <a href="${H.task(r.clone, t.id)}">task</a>${r.world_run_id ? html` · <a href="${H.worldRun(r.world_run_id)}">world run</a>` : ''}</p>
+              · <a href="${H.task(r.clone, t.id)}">task</a>${r.world_run_id ? html` · <a href="${H.worldRun(r.world_run_id)}">world run</a>` : ''}${r.eval_id ? html` · <a href="${H.evalPage(r.eval_id)}">evaluation</a> (trial ${r.trial})` : ''}${r.controls_on ? ' · controls on' : ''}</p>
             <p class="small faint">queued ${fmtTime(r.queued_at)}${r.started_at ? ` · started ${fmtTime(r.started_at)}` : ''}${r.finished_at ? ` · finished ${fmtTime(r.finished_at)} · took ${secs(dur(r.started_at, r.finished_at))}` : ''}${!r.finished_at && r.started_at ? html` · running for <span data-since="${parseT(r.started_at)}">${secs(dur(r.started_at))}</span>` : ''}</p>
           </div>
           <div class="stack">
-            <div class="rewards" role="group" aria-label="Grader rewards">${rewardBox('Before', before)}<span class="arrow" aria-hidden="true">→</span>${rewardBox(r.world ? 'After (world on)' : 'After', after)}${r.static_baseline || stat != null ? rewardBox('Static baseline', stat) : ''}</div>
-            ${active ? html`<div class="row end"><button class="btn danger" data-act="cancel">Cancel run</button></div>` : ''}
+            <div class="rewards" role="group" aria-label="Grader rewards">${rewardBox('Before', before, 'run.before')}<span class="arrow" aria-hidden="true">→</span>${rewardBox(r.world ? 'After (world on)' : 'After', after, 'run.after')}${r.static_baseline || stat != null ? rewardBox('Static baseline', stat, 'run.staticbox') : ''}${r.controls_on || wo != null ? rewardBox('World only', wo, 'run.worldonly', true) : ''}</div>
+            ${active ? html`<div class="row end">${bh(html`<button class="btn danger" data-act="cancel">Cancel run</button>`, 'btn.cancel')}</div>` : ''}
           </div>
         </div>
         ${r.error ? html`<div class="err" role="alert"><strong>Run failed:</strong> ${r.error}${r.traceback ? html`<details data-k="tb"><summary>Traceback</summary><pre>${r.traceback}</pre></details>` : ''}</div>` : ''}
@@ -1321,8 +1466,12 @@
           <p class="pre-wrap">${t.instructions || ''}</p>
           <p class="small muted">It starts at <code>${t.starting_url || '/'}</code>.${r.world ? ' The world is running: other people and time keep changing the data while you work.' : ''}</p>
           <div class="actions"><button class="btn" data-act="open-task">Open the task page (live)</button>${ui.liveUrl ? html`<a href="${ui.liveUrl}" target="_blank" rel="noopener" class="mono small">${ui.liveUrl}</a>` : ''}</div>
-          <div class="actions"><button class="btn primary big" data-act="grade">I'm done — grade it</button></div>
+          <div class="actions">${bh(html`<button class="btn primary big" data-act="grade">I'm done — grade it</button>`, 'btn.grade')}</div>
         </section>` : human && active ? html`<div class="card callout info">This run is done by hand. When it reaches <strong>waiting-for-person</strong>, this page shows the task and a button to grade it.</div>` : ''}
+      <div class="grid2">
+        <section class="card" aria-label="Reward breakdown">${rewardView(r)}</section>
+        <section class="card" aria-label="Negative controls">${controlsView(r)}</section>
+      </div>
       <div class="grid2">
         <section class="card" aria-label="Why">${explanationView(r)}</section>
         <section class="card" aria-label="Grader criteria">${criteriaView(r)}</section>
@@ -1335,12 +1484,46 @@
         <section class="card" aria-label="Final answer">${answerView(r)}</section>
       </div>`;
   }
+  // the labelled rewards (reward.json)
+  const RW_ORDER = [['Primary', ['reward', 'success', 'criteria']], ['Compared with the world off', ['goal_static', 'adapted']],
+    ['Controls (must stay below 1)', ['nop', 'world_only', 'controls_ok']], ['Gated', ['gated_reward']]];
+  const RW_BAD_WHEN_HIGH = new Set(['nop', 'world_only']);
+  function rewardView(r) {
+    const rw = r.reward;
+    if (!rw) return html`${h2('Reward breakdown', 'run.reward')}<p class="muted">${ACTIVE.has(r.status) ? 'Written when the run is graded.' : 'This run has no reward breakdown (it ran before phase 1, or it failed early).'}</p>`;
+    const rows = [];
+    RW_ORDER.forEach(([g, keys]) => {
+      rows.push(html`<div class="grp">${g}</div>`);
+      keys.forEach((k) => {
+        const v = rw[k];
+        const bad = v == null ? '' : RW_BAD_WHEN_HIGH.has(k) ? (v >= 1 ? 'bad' : 'ok') : (v >= 1 ? 'ok' : v > 0 ? 'warn' : 'bad');
+        rows.push(html`<span class="lab"><code>${k}</code>${help('rw.' + k)}</span>
+          <div class="bar ${bad}" role="img" aria-label="${k} ${v == null ? 'not measured' : rew(v)}"><span style="width:${v == null ? 0 : Math.round(Math.max(0, Math.min(1, v)) * 100)}%"></span></div>
+          <span class="val">${v == null ? html`<span class="faint">–</span>` : rew(v)}</span>`);
+      });
+    });
+    return html`<div class="card-head">${h2('Reward breakdown', 'run.reward')}<span class="grow"></span><span class="faint small mono">reward.json</span></div><div class="rb">${rows}</div>`;
+  }
+  function controlsView(r) {
+    const c = r.controls || {};
+    const nop = c.nop && c.nop.grade ? c.nop.grade.reward : (r.before ? r.before.reward : null);
+    const wo = c.world_only;
+    const verdict = (v) => (v == null ? chip('not run', 'muted') : v >= 1 ? chip('passes: broken', 'bad') : chip('stays below 1', 'ok'));
+    return html`${h2('Negative controls', 'run.controls')}
+      ${tbl([{ t: 'Control', h: 'run.controls' }, { t: 'Grade', c: 'num' }, 'Result', 'What it did'], [
+        [html`<strong>nop</strong>${help('rw.nop')}`, html`<span class="mono">${rew(nop)}</span>`, verdict(nop), html`<span class="small muted">Graded the untouched start: nobody acted, world off.</span>`],
+        [html`<strong>world-only</strong>${help('rw.world_only')}`, html`<span class="mono">${rew(wo && wo.grade ? wo.grade.reward : null)}</span>`, verdict(wo && wo.grade ? wo.grade.reward : null),
+          wo ? html`<span class="small muted">The world ran alone for ${secs(wo.seconds)} (same seed ${r.seed}, aim ${r.aim}): ${num((wo.changes || {}).world)} world changes, impact ${impactChip((wo.impact || {}).level)}${wo.world_run_id ? html` · <a href="${H.worldRun(wo.world_run_id)}">world run</a>` : ''}.</span>`
+            : html`<span class="small faint">${r.controls_on ? (ACTIVE.has(r.status) ? 'Runs after the agent\'s attempts.' : 'Did not run (the run stopped early).') : 'Off for this run. Tick "Negative controls" when queueing, or use an evaluation.'}</span>`],
+      ], 'compact')}
+      <p class="hint">A task whose control passes is broken: a pass would not show the agent did anything (Harbor's "nop" agent must score 0).</p>`;
+  }
   function explanationView(r) {
     const e = r.explanation;
     if (!e) {
-      return html`<h2>Why</h2><p class="muted">${ACTIVE.has(r.status) ? 'The explanation comes after grading.' : 'No explanation for this run (explain was off, the run stopped early, or there is no LLM key).'}</p>`;
+      return html`${h2('Why', 'run.why')}<p class="muted">${ACTIVE.has(r.status) ? 'The explanation comes after grading.' : 'No explanation for this run (explain was off, the run stopped early, or there is no LLM key).'}</p>`;
     }
-    return html`<div class="card-head"><h2>Why</h2>${e.verdict ? chip('LLM: ' + e.verdict, null, 'The explainer\'s reading. The computed verdict at the top compares the runs and is the reliable one.') : ''}</div>
+    return html`<div class="card-head">${h2('Why', 'run.why')}${e.verdict ? chip('LLM: ' + e.verdict, null, 'The explainer\'s reading. The computed verdict at the top compares the runs and is the reliable one.') : ''}</div>
       <p class="pre-wrap">${e.why || ''}</p>
       ${(e.evidence || []).length ? html`<h3>Evidence</h3><ul>${e.evidence.map((x) => html`<li>${typeof x === 'string' ? x : JSON.stringify(x)}</li>`)}</ul>` : ''}
       ${e.raw ? html`<details data-k="exraw"><summary>Raw LLM answer</summary><pre class="text">${e.raw}</pre></details>` : ''}`;
@@ -1348,6 +1531,7 @@
   function criteriaView(r) {
     const cols = [['Before', r.before], [r.world ? 'After (world on)' : 'After', r.after]];
     if (r.static_baseline || r.static) cols.push(['Static', r.static && r.static.grade]);
+    if (r.controls && r.controls.world_only) cols.push(['World only', r.controls.world_only.grade]);
     const names = [];
     (r.task && r.task.criteria ? r.task.criteria : []).forEach((n) => { if (!names.includes(n)) names.push(n); });
     cols.forEach(([, g]) => ((g && g.criteria) || []).forEach((c) => { if (!names.includes(c.name)) names.push(c.name); }));
@@ -1359,8 +1543,8 @@
       if (c.error) return html`${chip('error', 'bad')}<div class="sub">${trunc(c.error, 200)}</div>`;
       return html`${chip(c.passed ? 'pass' : 'fail')} <span class="mono small">${c.score}</span>`;
     };
-    if (!names.length) return html`<h2>Grader criteria</h2><p class="muted">Not graded yet.</p>`;
-    return html`<h2>Grader criteria</h2>
+    if (!names.length) return html`${h2('Grader criteria', 'run.criteria')}<p class="muted">Not graded yet.</p>`;
+    return html`${h2('Grader criteria', 'run.criteria')}
       ${tbl(['Criterion', ...cols.map(([l, g]) => html`${l}${g && g.reward != null ? html` <span class="faint">(${rew(g.reward)})</span>` : ''}`)], names.map((n) => [html`${n}${evalOf(n) ? html`<div class="sub mono">${evalOf(n)}</div>` : ''}`, ...cols.map(([, g]) => cell(g, n))]), 'compact')}
       ${cols.filter(([, g]) => g && g.error).map(([l, g]) => html`<div class="err"><strong>${l}: grader error:</strong> ${g.error}</div>`)}
       <p class="small faint">${cols.filter(([, g]) => g && g.seconds != null).map(([l, g]) => `${l} graded in ${secs(g.seconds)}`).join(' · ')}</p>`;
@@ -1374,13 +1558,13 @@
     return html`${entries.slice(0, 4).map(line)}${entries.length > 4 ? html`<details class="plain"><summary>${entries.length - 4} more</summary>${entries.slice(4).map(line)}</details>` : ''}`;
   }
   function impactView(r, ui) {
-    if (!r.world) return html`<h2>World impact</h2><p class="muted">World off: nothing else changed the data.</p>`;
+    if (!r.world) return html`${h2('World impact', 'run.impact')}<p class="muted">World off: nothing else changed the data.</p>`;
     const imp = r.impact;
-    if (!imp) return html`<h2>World impact</h2><p class="muted">${ACTIVE.has(r.status) ? 'Measured when the world attempt ends.' : 'No impact recorded.'}</p>`;
+    if (!imp) return html`${h2('World impact', 'run.impact')}<p class="muted">${ACTIVE.has(r.status) ? 'Measured when the world attempt ends.' : 'No impact recorded.'}</p>`;
     const hits = imp.hits || [];
     const counts = countBy(hits, 'level');
     const shown = ui.hitsAll ? hits : hits.slice(0, 100);
-    return html`<div class="card-head"><h2>World impact on this task</h2>${impactChip(imp.level)}
+    return html`<div class="card-head">${h2('World impact on this task', 'run.impact')}${impactChip(imp.level)}
         <span class="muted small">${plural(imp.count || 0, 'world change')} came near it</span>
         <span class="chips">${['target', 'related', 'context'].filter((k) => counts[k]).map((k) => chip(`${k} ${counts[k]}`, null, IMPACT_HELP[k]))}</span></div>
       <p class="hint">target = changed a row the task names · related = changed a row pointing at one · context = changed a table the task reads · untouched = never came near.</p>
@@ -1404,7 +1588,7 @@
       && (ui.noops || i.k !== 'event' || i.e.status !== 'noop'));
     const shown = all.slice(0, ui.limit);
     const rel = (t) => (isNaN(t) ? '–' : '+' + ((t - t0) / 1000).toFixed(1) + ' s');
-    const attemptChip = (a) => chip(a || '–', a === 'dynamic' ? 'info' : 'muted', a === 'dynamic' ? 'With the world on' : a === 'static' ? 'Static baseline, world off' : '');
+    const attemptChip = (a) => chip(a || '–', a === 'dynamic' ? 'info' : a === 'world-only' ? 'hot' : 'muted', a === 'dynamic' ? 'With the world on' : a === 'static' ? 'Static baseline, world off' : a === 'world-only' ? 'Control: the world alone, nobody acting' : '');
     const row = (i) => {
       if (i.k === 'step') {
         const s = i.s;
@@ -1414,16 +1598,16 @@
         return html`<tr class="step"><td class="mono small" title="${s.at}">${rel(i.t)}</td><td>${attemptChip(s.attempt)}</td><td><strong>agent</strong><div class="sub">step ${s.n}</div></td><td class="what">${what}</td></tr>`;
       }
       const e = i.e;
-      return html`<tr class="event ${e.status === 'noop' ? 'noop' : ''}"><td class="mono small" title="${e.wall}">${rel(i.t)}</td><td>${attemptChip(e.attempt)}</td>
+      return html`<tr class="event ${e.status === 'noop' ? 'noop' : ''} ${e.attempt === 'world-only' ? 'ctl' : ''}"><td class="mono small" title="${e.wall}">${rel(i.t)}</td><td>${attemptChip(e.attempt)}</td>
         <td class="nowrap"><strong>world</strong>${e.actor ? html`<div class="sub">${e.actor}</div>` : ''}</td>
         <td class="what"><code>${e.process}</code> ${chip(e.status, statusTone(e.status))}${e.target ? html` → <span class="mono">${e.target.table} ${keyStr(e.target.key)}</span>` : ''}
           ${e.note ? html`<div class="sub">${e.note}</div>` : ''}<div class="sub mono">virtual ${vtime(e.at)}</div></td></tr>`;
     };
     const sel = (id, act, label, options, v) => html`<div class="field"><label for="${id}">${label}</label><select id="${id}" data-change="${act}">${options.map(([k, l]) => html`<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`)}</select></div>`;
-    return html`<div class="card-head"><h2>Timeline</h2><span class="muted small">${plural(nSteps, 'agent step')} · ${plural(nEv, 'world event')}</span><span class="grow"></span>
-        <span class="legend" aria-hidden="true"><span><i style="background:var(--accent)"></i>agent step</span><span><i style="background:var(--warn)"></i>world event</span><span><i style="background:var(--border-strong)"></i>no-op</span></span></div>
+    return html`<div class="card-head">${h2('Timeline', 'run.timeline')}<span class="muted small">${plural(nSteps, 'agent step')} · ${plural(nEv, 'world event')}</span><span class="grow"></span>
+        <span class="legend" aria-hidden="true"><span><i style="background:var(--accent)"></i>agent step</span><span><i style="background:var(--warn)"></i>world event</span><span><i style="background:var(--hot)"></i>world-only control</span><span><i style="background:var(--border-strong)"></i>no-op</span></span></div>
       <div class="filters">
-        ${sel('tl-attempt', 'tl-attempt', 'Attempt', [['all', 'both'], ['dynamic', 'dynamic (world on)'], ['static', 'static (world off)']], ui.attempt)}
+        ${sel('tl-attempt', 'tl-attempt', 'Attempt', [['all', 'all attempts'], ['dynamic', 'dynamic (world on)'], ['static', 'static (world off)'], ['world-only', 'world-only (control)']], ui.attempt)}
         ${sel('tl-who', 'tl-who', 'Show', [['all', 'agent and world'], ['agent', 'agent steps'], ['world', 'world events']], ui.who)}
         <label class="check"><input type="checkbox" id="tl-noops" data-change="tl-noops" ${ui.noops ? 'checked' : ''}> Show no-op world events (${num(noops)})</label>
       </div>
@@ -1436,9 +1620,9 @@
     const e = r.explanation;
     const fm = e && e.features_md;
     if (!fm) {
-      return html`<h2>FEATURES.md suggestion</h2><p class="muted">${!e ? (ACTIVE.has(r.status) ? 'Comes with the explanation, after grading.' : 'None for this run.') : e.verdict === 'passed' ? 'The task passed: nothing to change.' : 'The explainer suggested no change.'}</p>`;
+      return html`${h2('FEATURES.md suggestion', 'run.suggestion')}<p class="muted">${!e ? (ACTIVE.has(r.status) ? 'Comes with the explanation, after grading.' : 'None for this run.') : e.verdict === 'passed' ? 'The task passed: nothing to change.' : 'The explainer suggested no change.'}</p>`;
     }
-    return html`<div class="card-head"><h2>FEATURES.md suggestion</h2>${fm.feature ? html`<span class="muted">for <strong>${fm.feature}</strong></span>` : ''}<span class="grow"></span>
+    return html`<div class="card-head">${h2('FEATURES.md suggestion', 'run.suggestion')}${fm.feature ? html`<span class="muted">for <strong>${fm.feature}</strong></span>` : ''}<span class="grow"></span>
         ${fm.diff ? html`<a class="btn small" href="/api/runs/${enc(r.id)}/features.md" download="FEATURES.suggested.md">Download suggested FEATURES.md</a>` : ''}</div>
       ${fm.source ? html`<p class="small faint">Current source: ${fm.source}</p>` : ''}
       <dl class="kv"><dt>Problem</dt><dd>${fm.problem || '–'}</dd><dt>Change</dt><dd>${fm.change || '–'}</dd></dl>
@@ -1448,60 +1632,64 @@
   }
   function changesView(r) {
     const ch = r.changes, sc = r.static && r.static.changes;
-    if (!ch && !sc) return html`<h2>Changes by table</h2><p class="muted">${ACTIVE.has(r.status) ? 'Collected after grading.' : 'None recorded.'}</p>`;
+    if (!ch && !sc) return html`${h2('Changes by table', 'run.changes')}<p class="muted">${ACTIVE.has(r.status) ? 'Collected after grading.' : 'None recorded.'}</p>`;
     const rows = [...((ch && ch.by_table) || []).map((x) => ['dynamic', x]), ...((sc && sc.by_table) || []).map((x) => ['static', x])];
     const undo = (u, label) => (u ? html`<div>${label}: undid ${plural(u.changes, 'change')}${(u.errors || []).length ? html` <span style="color:var(--bad)">with ${u.errors.length} errors: ${u.errors.map(String).join('; ')}</span>` : ''}</div>` : '');
-    return html`<h2>Changes by table</h2>
+    return html`${h2('Changes by table', 'run.changes')}
       <p class="small">${ch ? html`With the world on: agent <strong>${num(ch.agent)}</strong>, world <strong>${num(ch.world)}</strong>.` : ''} ${sc ? html`Static: agent <strong>${num(sc.agent)}</strong>, world <strong>${num(sc.world)}</strong>.` : ''}</p>
       ${rows.length ? tbl(['Attempt', 'Who', 'Table', 'Op', { t: 'Rows', c: 'num' }], rows.map(([a, x]) => [chip(a, a === 'dynamic' ? 'info' : 'muted'), chip(x.who, x.who === 'agent' ? 'info' : 'warn'), html`<code>${x.table}</code>`, x.op, num(x.n)]), 'compact') : html`<p class="muted small">No rows changed.</p>`}
       <div class="small faint section-gap">${undo(r.undo_between, 'Between attempts')}${undo(r.undo, 'At the end')}</div>`;
   }
   function answerView(r) {
-    if (r.doer === 'human') return html`<h2>Final answer</h2><p class="muted">Done by hand: there is no agent answer.</p>`;
+    if (r.doer === 'human') return html`${h2('Final answer', 'run.answer')}<p class="muted">Done by hand: there is no agent answer.</p>`;
     const a = r.agent, s = r.static && r.static.agent;
-    if (!a && !s) return html`<h2>Agent's final answer</h2><p class="muted">${ACTIVE.has(r.status) ? 'The agent is not done yet.' : 'No answer recorded.'}</p>`;
+    if (!a && !s) return html`${h2('Agent\'s final answer', 'run.answer')}<p class="muted">${ACTIVE.has(r.status) ? 'The agent is not done yet.' : 'No answer recorded.'}</p>`;
     const block = (label, x) => html`<h3>${label}</h3><div class="row small muted">${chip(x.status)} ${plural(x.steps, 'step')} · ${secs(x.seconds)}</div><p class="pre-wrap">${x.answer || '(no answer)'}</p>`;
-    return html`<h2>Agent's final answer</h2>${a ? block('With the world on', a) : ''}${s ? block('Static baseline (world off)', s) : ''}`;
+    return html`${h2('Agent\'s final answer', 'run.answer')}${a ? block('With the world on', a) : ''}${s ? block('Static baseline (world off)', s) : ''}`;
   }
 
   // ═══ page: all runs ═════════════════════════════════════════════════════════
-  const runsUi = { clone: '', status: '', verdict: '', doer: '', q: '' };
+  const runsUi = { clone: '', status: '', verdict: '', doer: '', q: '', from: '', limit: 200 };
   async function pageRuns(ctx) {
     document.title = 'Task runs · World Driver';
     let d = await api('/api/runs');
     const uniq = (f) => [...new Set(d.runs.map(f).filter(Boolean))].sort();
     const sel = (id, name, label, vals) => html`<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" data-change="rf">
       <option value="">all</option>${vals.map((v) => html`<option value="${v}" ${runsUi[name] === v ? 'selected' : ''}>${v}</option>`)}</select></div>`;
-    ctx.render(html`<div class="page-head"><h1>Task runs</h1></div>
+    ctx.render(html`${pageHead('Task runs', 'page.runs', html`<a class="btn" href="#/evals">${icon('chart')} Evaluations</a>`, 'Every single run of a task. Runs from an evaluation link back to it. Runs go one at a time per clone.')}
       <div id="rq"></div>
-      <section class="card" aria-labelledby="rl-h"><div class="card-head"><h2 id="rl-h">All runs</h2><span class="muted" id="rl-count"></span></div>
+      <section class="card" aria-labelledby="rl-h"><div class="card-head">${h2('All runs', 'page.runs', 'rl-h')}<span class="muted" id="rl-count"></span></div>
         <form class="filters" role="search" aria-label="Filter runs" data-submit="noop">
           <div class="field"><label for="rf-q">Search task</label><input id="rf-q" type="search" name="q" value="${runsUi.q}" data-input="rf"></div>
           ${sel('rf-clone', 'clone', 'Clone', uniq((r) => r.clone))}
           ${sel('rf-status', 'status', 'Status', uniq((r) => r.status))}
           ${sel('rf-verdict', 'verdict', 'Verdict', uniq((r) => r.verdict))}
           ${sel('rf-doer', 'doer', 'Doer', uniq((r) => r.doer))}
+          <div class="field"><label for="rf-ev">From</label><select id="rf-ev" name="from" data-change="rf"><option value="">all</option><option value="single" ${runsUi.from === 'single' ? 'selected' : ''}>single runs</option><option value="eval" ${runsUi.from === 'eval' ? 'selected' : ''}>evaluations</option></select></div>
         </form>
         <div id="rl"></div></section>`);
     function draw() {
       const q = runsUi.q.trim().toLowerCase();
       const list = d.runs.filter((r) => (!runsUi.clone || r.clone === runsUi.clone) && (!runsUi.status || r.status === runsUi.status)
         && (!runsUi.verdict || r.verdict === runsUi.verdict) && (!runsUi.doer || r.doer === runsUi.doer)
+        && (!runsUi.from || (runsUi.from === 'eval') === !!r.eval_id)
         && (!q || `${r.task && r.task.feature} ${r.id}`.toLowerCase().includes(q)));
-      $('#rl-count').textContent = `showing ${list.length} of ${d.runs.length}`;
-      patch('#rl', runsTable(list, { emptyMsg: d.runs.length ? 'No run matches these filters.' : undefined }));
+      const shown = list.slice(0, runsUi.limit || 200);
+      $('#rl-count').textContent = `showing ${shown.length} of ${list.length} matching (${d.runs.length} in all)`;
+      patch('#rl', html`${runsTable(shown, { emptyMsg: d.runs.length ? 'No run matches these filters.' : undefined })}${list.length > shown.length ? html`<p class="section-gap"><button class="btn small" data-act="rl-more">Show ${num(Math.min(200, list.length - shown.length))} more</button></p>` : ''}`);
       const qd = d.queue || { current: {}, queued: {} };
       const clones = [...new Set([...Object.keys(qd.current || {}), ...Object.keys(qd.queued || {})])];
       const feat = (rid) => { const x = d.runs.find((r) => r.id === rid); return (x && x.task && x.task.feature) || rid; };
-      ctx.patch('#rq', html`<section class="card" aria-labelledby="rq-h"><h2 id="rq-h">Queue</h2>
+      ctx.patch('#rq', html`<section class="card" aria-labelledby="rq-h">${h2('Queue', 'ov.active', 'rq-h')}
         ${clones.length ? tbl(['Clone', 'Running now', 'Waiting'], clones.map((c) => [html`<a href="${H.clone(c)}">${c}</a>`,
           qd.current[c] ? html`<a href="${H.run(qd.current[c])}">${feat(qd.current[c])}</a>` : html`<span class="faint">–</span>`,
-          (qd.queued[c] || []).length ? join(qd.queued[c].map((rid) => html`<a href="${H.run(rid)}">${feat(rid)}</a>`), ', ') : html`<span class="faint">–</span>`]), 'compact')
+          (qd.queued[c] || []).length ? html`<strong>${num(qd.queued[c].length)}</strong> waiting: ${join(qd.queued[c].slice(0, 8).map((rid) => html`<a href="${H.run(rid)}">${feat(rid)}</a>`), ', ')}${qd.queued[c].length > 8 ? ' …' : ''}` : html`<span class="faint">–</span>`]), 'compact')
           : html`<p class="muted">Nothing running or queued. Runs go one at a time per clone.</p>`}</section>`, JSON.stringify(qd));
     }
     const poll = ctx.poll(async () => { d = await api('/api/runs'); if (ctx.alive) { draw(); poll.set(isBusy()); } });
     const isBusy = () => d.runs.some((r) => ACTIVE.has(r.status)) || Object.keys(d.queue.current || {}).length || Object.values(d.queue.queued || {}).some((v) => v.length);
-    ctx.changes.rf = (el) => { runsUi[el.name] = el.value; draw(); };
+    ctx.changes.rf = (el) => { runsUi[el.name] = el.value; runsUi.limit = 200; draw(); };
+    ctx.actions['rl-more'] = () => { runsUi.limit += 200; draw(); };
     ctx.inputs.rf = (el) => { runsUi[el.name] = el.value; draw(); };
     ctx.submits.noop = () => {};
     draw();
@@ -1512,9 +1700,8 @@
   async function pageFeaturesIndex(ctx) {
     document.title = 'FEATURES.md · World Driver';
     const d = await api('/api/clones');
-    ctx.render(html`<div class="page-head"><h1>FEATURES.md</h1></div>
-      <p class="lede">A FEATURES.md lists an app's features (UI flow, APIs, tables); tasks and graders are generated from it. Failed task runs suggest changes to it. Pick a clone.</p>
-      <section class="card">${d.clones.length ? tbl(['Clone', 'Task branch', 'Tasks', ''], d.clones.map((c) => [
+    ctx.render(html`${pageHead('FEATURES.md', 'page.features', '', 'A FEATURES.md lists an app\'s features (UI flow, APIs, tables); tasks and graders are generated from it. Failed task runs suggest changes to it. Pick a clone.')}
+      <section class="card">${d.clones.length ? tbl([{ t: 'Clone', h: 'col.clone' }, { t: 'Task branch', h: 'col.branch' }, { t: 'Tasks', h: 'col.tasks' }, ''], d.clones.map((c) => [
         html`<a href="${H.features(c.name)}"><strong>${c.name}</strong></a>`, branchCell(c.branches), tasksCell(c), html`<a class="small" href="${H.features(c.name)}">Open</a>`])) : empty('No clones registered yet.')}</section>`);
   }
 
@@ -1525,9 +1712,9 @@
     let d = await api(API.clone(clone) + '/features');
     ctx.render(html`
       <div class="crumbs"><a href="#/features">FEATURES.md</a> / <a href="${H.clone(clone)}">${clone}</a></div>
-      <div class="page-head"><h1>FEATURES.md: ${clone}</h1><span class="grow"></span><a class="btn" href="${H.tasks(clone)}">Tasks</a></div>
+      ${pageHead(`FEATURES.md: ${clone}`, 'page.features', html`<a class="btn" href="${H.tasks(clone)}">${icon('list')} Tasks</a>`)}
       <div id="f-top"></div>
-      <section class="card" aria-labelledby="fu-h"><h2 id="fu-h">Upload a FEATURES.md</h2>
+      <section class="card" aria-labelledby="fu-h">${h2('Upload a FEATURES.md', 'ft.upload', 'fu-h')}
         <form data-submit="upload" class="row">
           <label for="f-file" class="muted">File</label><input id="f-file" type="file" accept=".md,.markdown,text/markdown,text/plain" required>
           <button class="btn primary" type="submit">Upload</button></form>
@@ -1539,12 +1726,12 @@
 
     function draw() {
       patch('#f-top', html`<section class="card"><dl class="kv">
-        <dt>Current source</dt><dd>${d.source ? html`<strong>${d.source}</strong>` : html`<span class="faint">none</span>`}</dd>
+        <dt>Current source ${help('ft.source')}</dt><dd>${d.source ? html`<strong>${d.source}</strong>` : html`<span class="faint">none</span>`}</dd>
         <dt>Uploads</dt><dd>${(d.uploads || []).length ? join(d.uploads.map((u) => html`<code>${u}</code>`), ' ') : html`<span class="faint">none</span>`}</dd>
-        <dt>Tasks not matched to a feature</dt><dd>${num(d.unmatched_tasks)}</dd></dl></section>`);
+        <dt>Tasks not matched to a feature ${help('ft.unmatched')}</dt><dd>${num(d.unmatched_tasks)}</dd></dl></section>`);
       const fs = d.features || [];
       if (!d.source) {
-        patch('#f-list', html`<h2>Features</h2>${emptyInline('No FEATURES.md for this clone yet: upload one above, or sync a task branch that has one.')}`);
+        patch('#f-list', html`${h2('Features', 'ft.list')}${emptyInline('No FEATURES.md for this clone yet: upload one above, or sync a task branch that has one.')}`);
         return;
       }
       const titles = new Set(fs.map((f) => f.title));
@@ -1554,10 +1741,10 @@
       fs.forEach((f) => { const g = f.group || 'Ungrouped'; if (!(g in gi)) { gi[g] = groups.length; groups.push([g, []]); } groups[gi[g]][1].push(f); });
       const noTasks = fs.filter((f) => !(f.tasks || []).length);
       const nSugg = fs.reduce((a, f) => a + (f.suggestions || []).length, 0);
-      patch('#f-list', html`<div class="card-head"><h2>Features (${fs.length})</h2>
+      patch('#f-list', html`<div class="card-head">${h2(`Features (${fs.length})`, 'ft.list')}
           <span class="muted small">${fs.length - noTasks.length} with tasks · ${noTasks.length} without · ${plural(nSugg, 'suggestion')}</span><span class="grow"></span>
           <button class="btn" data-act="gen-sel" ${ui.sel.size ? '' : 'disabled'}>Generate tasks for ${plural(ui.sel.size, 'selected feature')}</button>
-          <button class="btn" data-act="gen-missing" ${noTasks.length ? '' : 'disabled'}>Generate for all ${noTasks.length} without tasks</button></div>
+          <button class="btn" data-act="gen-missing" ${noTasks.length ? '' : 'disabled'}>Generate for all ${noTasks.length} without tasks</button>${help('ft.generate')}</div>
         <p class="hint">Generation uses the LLM to write one task per feature; each is checked (compiles, does not already pass, targets exist). The clone must be running.</p>
         <div class="tw"><table class="t compact feat"><thead><tr><th scope="col" class="check"><span class="sr-only">Select</span></th><th scope="col">Feature</th><th scope="col">Tasks</th><th scope="col">Suggestions</th></tr></thead>
         ${groups.map(([g, list]) => html`<tbody><tr class="group-row"><th scope="colgroup" colspan="4"><span class="group-title">${g}</span> <span class="faint">(${list.length})</span></th></tr>
@@ -1577,18 +1764,18 @@
           ].map((c, i) => html`<td class="${i === 0 ? 'check' : ''}">${c}</td>`)}</tr>`)}</tbody>`)}</table></div>`);
     }
     async function loadSuggested() {
-      if (!d.source) { patch('#f-sugg', html`<h2>Suggested FEATURES.md</h2><p class="muted">Needs a FEATURES.md first.</p>`); return; }
+      if (!d.source) { patch('#f-sugg', html`${h2('Suggested FEATURES.md', 'ft.suggested')}<p class="muted">Needs a FEATURES.md first.</p>`); return; }
       const anySugg = (d.features || []).some((f) => (f.suggestions || []).length);
-      if (!anySugg) { patch('#f-sugg', html`<h2>Suggested FEATURES.md</h2><p class="muted">No suggestions yet. They come from explained task runs that did not pass (see a run's page).</p>`); return; }
+      if (!anySugg) { patch('#f-sugg', html`${h2('Suggested FEATURES.md', 'ft.suggested')}<p class="muted">No suggestions yet. They come from explained task runs that did not pass (see a run's page).</p>`); return; }
       try {
         const s = await api(API.clone(clone) + '/features/suggested');
         if (!ctx.alive) return;
-        patch('#f-sugg', html`<div class="card-head"><h2>Suggested FEATURES.md</h2><span class="grow"></span>
+        patch('#f-sugg', html`<div class="card-head">${h2('Suggested FEATURES.md', 'ft.suggested')}<span class="grow"></span>
             <a class="btn small primary" href="${API.clone(clone)}/features/suggested?download=1" download="FEATURES.md">Download suggested FEATURES.md</a></div>
           <p class="small muted">The current FEATURES.md (${s.source || '–'}) with the newest suggestion applied to each feature that has one.</p>
           ${(s.applied || []).length ? html`<p class="small">Applied: ${join(s.applied.map((a) => html`<strong>${a.feature}</strong> (<a href="${H.run(a.run_id)}">from this run</a>)`), '; ')}</p>` : html`<p class="muted">No suggestion could be applied: the file is unchanged.</p>`}
           ${s.diff ? diffView(s.diff) : ''}`);
-      } catch (e) { patch('#f-sugg', html`<h2>Suggested FEATURES.md</h2>${errBox(e)}`); }
+      } catch (e) { patch('#f-sugg', html`${h2('Suggested FEATURES.md', 'ft.suggested')}${errBox(e)}`); }
     }
     async function reload() { d = await api(API.clone(clone) + '/features'); if (ctx.alive) { draw(); loadSuggested(); } }
     const generate = (btn, titles, label) => {
@@ -1624,8 +1811,8 @@
   async function pageMetrics(ctx, tab) {
     tab = METRIC_TABS.some(([k]) => k === tab) ? tab : 'world';
     document.title = 'Metrics · World Driver';
-    ctx.render(html`<div class="page-head"><h1>Metrics</h1></div>
-      <nav class="tabs" aria-label="Metrics sections">${METRIC_TABS.map(([k, l]) => html`<a href="#/metrics/${k}" ${k === tab ? raw('aria-current="page"') : ''}>${l}</a>`)}</nav>
+    ctx.render(html`${pageHead('Metrics', 'page.metrics', '', 'What the World Driver did, read from the local run records. Nothing leaves this machine.')}
+      <nav class="tabs" aria-label="Metrics sections">${METRIC_TABS.map(([k, l]) => html`<a href="#/metrics/${k}" ${k === tab ? raw('aria-current="page"') : ''}>${l}</a>`)}${help('mt.' + tab)}</nav>
       <div id="m"><p class="loading">Loading…</p></div>`);
     const poll = ctx.poll(load);
     async function load() {
@@ -1657,15 +1844,15 @@
       : chip('no summary', 'muted', 'Stopped without writing a summary (killed or crashed), or running somewhere this dashboard cannot see'));
     const noSummary = runs.filter((r) => !r.ended && !liveIds.has(r.run_id)).length;
     return html`
-      <div class="tiles">${tile('World events', num(sumObj(st)), 'in recorded world runs')}${Object.entries(st).map(([k, v]) => tile(k === 'noop' ? 'No-op' : k, num(v), k === 'noop' ? 'nothing to change at that moment' : ''))}
+      <div class="tiles">${tile('World events', num(sumObj(st)), 'in recorded world runs', { help: 'ov.events', icon: 'bolt' })}${Object.entries(st).map(([k, v]) => tile(k === 'noop' ? 'No-op' : k, num(v), k === 'noop' ? 'nothing to change at that moment' : ''))}
         ${tile('World runs', num(runs.length), `${runs.filter((r) => r.ended).length} ended · ${noSummary} without a summary`)}${tile('Live now', num((m.live || []).length), (m.live || []).map((e) => e.clone).join(', '))}</div>
       <div class="grid2">
-        <section class="card"><h2>Events by kind</h2>${hbars(kinds.map(([k, v]) => [k, v]), 'World events by process kind')}</section>
+        <section class="card">${h2('Events by kind', 'idea.process')}${hbars(kinds.map(([k, v]) => [k, v]), 'World events by process kind')}</section>
         <section class="card"><h2>Events by clone</h2>${bc.length ? tbl(['Clone', ...cc.map((c) => ({ t: c, c: 'num' })), { t: 'Total', c: 'num' }], bc.map(([k, v]) => [html`<a href="${H.clone(k)}">${k}</a>`, ...cc.map((c) => num(v[c] || 0)), html`<strong>${num(sumObj(v))}</strong>`]), 'compact') : emptyInline('No world events yet.')}</section>
       </div>
-      <section class="card"><h2>Events by process</h2>${bp.length ? html`<div class="scroll short" data-sk="mbp" tabindex="0">${tbl(['Process', 'Kind', ...pc.map((c) => ({ t: c, c: 'num' })), { t: 'Total', c: 'num' }],
+      <section class="card">${h2('Events by process', 'mt.byprocess')}${bp.length ? html`<div class="scroll short" data-sk="mbp" tabindex="0">${tbl(['Process', 'Kind', ...pc.map((c) => ({ t: c, c: 'num' })), { t: 'Total', c: 'num' }],
         bp.map(([k, v]) => [html`<code>${k}</code>`, k.split(':')[0], ...pc.map((c) => num(v[c] || 0)), html`<strong>${num(sumObj(v))}</strong>`]), 'compact')}</div>` : emptyInline('None yet.')}</section>
-      <section class="card"><h2>World runs (${runs.length})</h2>${runs.length ? html`<div class="scroll" data-sk="mwr" tabindex="0">${tbl(['Started', 'Run', 'Clone', 'Mode', 'Protection', 'Seed', 'Busy', 'Events', { t: 'World changes', c: 'num' }, 'Impact on tasks', 'State'],
+      <section class="card">${h2(`World runs (${runs.length})`, 'mt.worldruns')}${runs.length ? html`<div class="scroll" data-sk="mwr" tabindex="0">${tbl(['Started', 'Run', 'Clone', 'Mode', 'Protection', 'Seed', 'Busy', 'Events', { t: 'World changes', c: 'num' }, 'Impact on tasks', 'State'],
         runs.map((r) => [when(r.started), html`<a class="mono small" href="${H.worldRun(r.run_id)}">${trunc(r.run_id, 44)}</a>${r.task_run ? html`<div class="sub">task run</div>` : ''}`, html`<a href="${H.clone(r.clone)}">${r.clone}</a>`, r.mode || '–',
           protectChip(r.protect), r.seed == null ? '–' : String(r.seed), r.busy == null ? '–' : '×' + r.busy, firedChips(r.events), num(r.world_changes), impactCounts(r.impact), runState(r)]), 'compact')}</div>` : emptyInline('No world runs yet.')}</section>
       <section class="card"><h2>Recent world events</h2>${(w.recent || []).length ? html`<div class="scroll short" data-sk="mre" tabindex="0">${tbl(['When (virtual)', 'Clone', 'Process', 'Status', 'Actor', 'Target', 'Note'], (w.recent || []).map((e) => [
@@ -1684,20 +1871,20 @@
     const runLink = (c) => (!c.run ? '–' : c.run_kind === 'task' ? html`<a class="mono small" href="${H.run(c.run)}">${trunc(c.run, 36)}</a>` : html`<a class="mono small" href="${H.worldRun(c.run)}">${trunc(c.run, 36)}</a>`);
     return html`
       <div class="tiles">
-        ${tile('Calls', num(t.calls), `${num(t.errors || 0)} errors`)}
-        ${tile('Input tokens', num(t.input), '')}${tile('Output tokens', num(t.output), '')}
-        ${tile('Cost (estimate)', '≈ ' + money(t.cost_usd_estimate), 'tokens × the price list below')}
+        ${tile('Calls', num(t.calls), `${num(t.errors || 0)} errors`, { help: 'ov.llm', icon: 'chat' })}
+        ${tile('Input tokens', num(t.input), '', { icon: 'token' })}${tile('Output tokens', num(t.output), '', { icon: 'token' })}
+        ${tile('Cost (estimate)', '≈ ' + money(t.cost_usd_estimate), 'tokens × the price list below', { help: 'ov.cost', icon: 'coin' })}
         ${tile('Latency', `${secs(t.latency_p50)}`, `p50 · p95 ${secs(t.latency_p95)}`)}
         ${tile('Estimated token counts', num(t.estimated_tokens), 'calls whose tokens were not reported')}
       </div>
       <p class="hint">Costs are estimates computed here from token counts and the per-model prices below; they are not a bill.</p>
       <div class="grid2">
         <section class="card"><h2>Calls per day</h2>${barChart(days, 'LLM calls per day')}</section>
-        <section class="card"><h2>Estimated cost by purpose</h2>${hbars(Object.entries(l.by_purpose || {}).sort((a, b) => (b[1].cost || 0) - (a[1].cost || 0)).map(([k, v]) => [k, v.cost || 0]), 'Estimated LLM cost by purpose (USD)', money)}
+        <section class="card">${h2('Estimated cost by purpose', 'ov.llmtable')}${hbars(Object.entries(l.by_purpose || {}).sort((a, b) => (b[1].cost || 0) - (a[1].cost || 0)).map(([k, v]) => [k, v.cost || 0]), 'Estimated LLM cost by purpose (USD)', money)}
           <p class="hint">Purposes: talk = people's replies in the world, text = generated world text, agent = the API agent doing tasks, explain = run explanations, taskgen = task generation.</p></section>
       </div>
       <div class="gridauto">${usage(l.by_purpose, 'purpose')}${usage(l.by_model, 'model')}${usage(l.by_clone, 'clone')}</div>
-      <section class="card"><h2>Prices used for the estimate (USD per million tokens)</h2>${tbl(['Model', { t: 'Input', c: 'num' }, { t: 'Output', c: 'num' }], Object.entries(l.prices_per_mtok || {}).map(([k, v]) => [k, '$' + v[0], '$' + v[1]]), 'compact')}</section>
+      <section class="card">${h2('Prices used for the estimate (USD per million tokens)', 'mt.prices')}${tbl(['Model', { t: 'Input', c: 'num' }, { t: 'Output', c: 'num' }], Object.entries(l.prices_per_mtok || {}).map(([k, v]) => [k, '$' + v[0], '$' + v[1]]), 'compact')}</section>
       <section class="card"><h2>Recent calls</h2>${(l.recent || []).length ? html`<div class="scroll" data-sk="mrc" tabindex="0">${tbl(['When', 'Purpose', 'Model', 'Clone', 'Run', { t: 'Latency', c: 'num' }, { t: 'In', c: 'num' }, { t: 'Out', c: 'num' }, { t: 'Cost (est.)', c: 'num' }, 'Error'],
         l.recent.map((c) => [when(c.at), c.purpose, c.model, c.clone || '–', runLink(c), secs(c.latency_s), html`${num(c.input)}${c.estimated ? html`<span class="faint" title="estimated"> ~</span>` : ''}`, num(c.output), money(c.cost), c.error ? html`<span style="color:var(--bad)">${trunc(c.error, 80)}</span>` : '']), 'compact')}</div>` : emptyInline('No calls yet.')}</section>`;
   }
@@ -1711,12 +1898,12 @@
     const cols = ['never-run', 'run-before', ...[...keys].filter((k) => k.startsWith('not-runnable')).sort()].filter((k) => keys.has(k));
     const qClones = Object.entries(snap.queued || {}).filter(([, v]) => v.length);
     return html`
-      <section class="card"><h2>Live worlds: what is queued in each</h2>
+      <section class="card">${h2('Live worlds: what is queued in each', 'ov.queues')}
         ${live.length ? html`<div class="stack">${live.map((e) => engineView(e, false))}</div>` : emptyInline('No live world is running, so no world events or replies are queued.')}</section>
-      <section class="card"><h2>Task runs for agents</h2>
+      <section class="card">${h2('Task runs for agents', 'ov.active')}
         ${(q.active || []).length ? tbl(['Run', 'Clone', 'Status', 'Phase', 'Task', 'Doer'], q.active.map((r) => [html`<a class="mono small" href="${H.run(r.id)}">${r.id}</a>`, r.clone, chip(r.status), html`<span class="phase">${r.phase || ''}</span>`, r.task || '–', r.doer]), 'compact') : html`<p class="muted">No task run is active.</p>`}
         <h3>Waiting in the queue</h3>${qClones.length ? html`<ul>${qClones.map(([c, ids]) => html`<li><strong>${c}</strong>: ${join(ids.map((id) => html`<a class="mono small" href="${H.run(id)}">${id}</a>`), ', ')}</li>`)}</ul>` : html`<p class="muted">Nothing waiting. Runs go one at a time per clone.</p>`}</section>
-      <section class="card"><h2>Tasks not queued, and why</h2>
+      <section class="card">${h2('Tasks not queued, and why', 'mt.notqueued')}
         ${Object.keys(byClone).length ? tbl(['Clone', ...cols.map((k) => ({ t: k, c: 'num' }))], Object.entries(byClone).map(([c, o]) => [html`<a href="${H.tasks(c)}">${c}</a>`, ...cols.map((k) => (o[k] ? html`<strong>${num(o[k])}</strong>` : html`<span class="faint">0</span>`))]), 'compact') : emptyInline('No clone has tasks yet.')}
         <ul class="small muted section-gap">
           <li><strong>never-run</strong>: runnable (ok or partial) and never run; ready to queue from the Tasks page.</li>
@@ -1727,7 +1914,7 @@
   }
   function mProcs(m) {
     const ps = m.processes || [];
-    return html`<section class="card"><h2>Processes started from the dashboard (${ps.length})</h2>
+    return html`<section class="card">${h2(`Processes started from the dashboard (${ps.length})`, 'mt.processes')}
       ${ps.length ? tbl(['Process', 'Clone', 'State', 'Pid', 'Started', 'Ports', 'Command', 'Log'], ps.map((p) => [html`<strong>${p.kind}</strong>`, html`<a href="${H.clone(p.clone)}">${p.clone}</a>`,
         p.alive ? chip('alive', 'ok') : chip('exited', 'muted'), html`<span class="mono">${p.pid}</span>`, when(p.started),
         Object.entries(p.ports || {}).map(([k, v]) => `${k} ${v}`).join(', ') || '–', html`<span class="mono small">${(p.cmd || []).join(' ')}</span>`, html`<span class="mono small faint">${p.log || ''}</span>`]), 'compact')
@@ -1735,7 +1922,7 @@
       <p class="hint">Processes started elsewhere (a terminal) are not listed and are never stopped from here.</p></section>`;
   }
   function jobsTable(jobs) {
-    return html`<section class="card"><h2>Jobs (${jobs.length})</h2>${jobs.length ? tbl(['Started', 'Job', 'Clone', 'Status', 'Took', 'Last line'], jobs.map((j) => [when(j.started), html`<a href="${H.job(j.id)}">${j.title}</a>`,
+    return html`<section class="card">${h2(`Jobs (${jobs.length})`, 'mt.jobs')}${jobs.length ? tbl(['Started', 'Job', 'Clone', 'Status', 'Took', 'Last line'], jobs.map((j) => [when(j.started), html`<a href="${H.job(j.id)}">${j.title}</a>`,
       j.clone ? html`<a href="${H.clone(j.clone)}">${j.clone}</a>` : '–', chip(j.status), j.finished ? secs(dur(j.started, j.finished)) : html`<span data-since="${parseT(j.started)}">…</span>`, html`<span class="mono small">${trunc(j.last || '', 140)}</span>`]), 'compact')
       : emptyInline('No jobs since the dashboard started. Init, check, reset, task sync and task generation run as jobs.')}
       <p class="hint">Jobs live in the dashboard's memory: they are gone after a restart.</p></section>`;
@@ -1744,7 +1931,7 @@
   // ═══ pages: jobs ════════════════════════════════════════════════════════════
   async function pageJobs(ctx) {
     document.title = 'Jobs · World Driver';
-    ctx.render(html`<div class="page-head"><h1>Jobs</h1></div><div id="jl"><p class="loading">Loading…</p></div>`);
+    ctx.render(html`${pageHead('Jobs', 'page.jobs', '', 'Background commands started here (init, check, reset, task sync, task generation, fire), with live logs.')}<div id="jl"><p class="loading">Loading…</p></div>`);
     const poll = ctx.poll(load);
     async function load() {
       const d = await api('/api/jobs');
@@ -1762,7 +1949,7 @@
       const j = await api('/api/jobs/' + enc(id));
       if (!ctx.alive) return;
       document.title = j.title + ' · World Driver';
-      ctx.patch('#jj', html`<div class="page-head"><h1>${j.title}</h1>${chip(j.status)}<span class="grow"></span>${j.clone ? html`<a class="btn" href="${H.clone(j.clone)}">${j.clone}</a>` : ''}</div>
+      ctx.patch('#jj', html`<div class="page-head"><h1>${j.title}${help('page.job')}</h1>${chip(j.status)}<span class="grow"></span>${j.clone ? html`<a class="btn" href="${H.clone(j.clone)}">${j.clone}</a>` : ''}</div>
         <p class="small muted">started ${fmtTime(j.started)}${j.finished ? ` · finished ${fmtTime(j.finished)} · took ${secs(dur(j.started, j.finished))}` : html` · running for <span data-since="${parseT(j.started)}">${secs(dur(j.started))}</span>`}</p>
         <section class="card"><h2>Log (${num((j.log || []).length)} lines, the last 800 are kept)</h2><pre class="log tall" data-sk="jlog" data-follow="1" tabindex="0" aria-label="Job log">${(j.log || []).join('\n') || '(no output yet)'}</pre></section>
         ${j.result != null ? html`<section class="card"><h2>Result</h2>${codeLines(JSON.stringify(j.result, null, 1))}</section>` : ''}`, JSON.stringify(j));
@@ -1783,10 +1970,10 @@
       const sum = mt.summary || {};
       const evs = [...(d.events || [])].reverse();
       const live = st && !st.done && (Date.now() - parseT(st.updated_wall)) / 1000 < 15;
-      ctx.patch('#wr', html`<div class="page-head"><h1 class="mono" style="font-size:15px">${mt.run_id || id}</h1>${live ? chip('live', 'ok') : chip('ended', 'muted')}${protectChip(mt.protect)}<span class="grow"></span>${mt.clone ? html`<a class="btn" href="${H.clone(mt.clone)}">${mt.clone}</a>` : ''}</div>
+      ctx.patch('#wr', html`<div class="page-head"><h1 class="mono" style="font-size:15px">${mt.run_id || id}${help('page.worldrun')}</h1>${live ? chip('live', 'ok') : chip('ended', 'muted')}${protectChip(mt.protect)}<span class="grow"></span>${mt.clone ? html`<a class="btn" href="${H.clone(mt.clone)}">${mt.clone}</a>` : ''}</div>
         <div class="grid2">
           <section class="card"><h2>Settings</h2><dl class="kv small">
-            <dt>Mode</dt><dd>${mt.mode || '–'}${mt.instant ? ' (instant)' : ''}</dd><dt>Seed</dt><dd>${mt.seed == null ? '–' : String(mt.seed)}</dd>
+            <dt>Mode</dt><dd>${mt.mode || '–'}${mt.instant ? ' (instant)' : ''}</dd><dt>Seed ${help('idea.seed')}</dt><dd>${mt.seed == null ? '–' : String(mt.seed)}</dd>
             <dt>Busy / speed</dt><dd>×${mt.busy == null ? 1 : mt.busy} / ×${mt.speed == null ? 1 : mt.speed}</dd>
             <dt>Virtual start</dt><dd class="mono">${vtime(mt.start)}</dd><dt>Clock</dt><dd>${mt.clock ? `${mt.clock.mode}${mt.clock.anchor ? ' · anchor ' + mt.clock.anchor : ''}` : '–'}</dd>
             <dt>Started</dt><dd>${when(mt.started_wall)}</dd>${mt.reply_in ? html`<dt>Replies in</dt><dd>${mt.reply_in.join('–')} s</dd>` : ''}
@@ -1804,6 +1991,308 @@
       poll.set(live);
     }
     await load();
+  }
+
+  // ═══ evaluations: the evaluate panel, list, one evaluation ══════════════════
+  const pct = (p) => (p == null ? '–' : Math.round(p * 1000) / 10 + '%');
+  const pm = (se) => (se == null ? '' : html`<span class="pm">± ${Math.round(se * 1000) / 10}</span>`);
+  const AIMS = [['none', 'normal schedule only'], ['light', '~3 aimed events per process'], ['heavy', '~60 aimed per process'], ['all', 'drains every related row']];
+
+  function evalPanel(p, clone) {
+    return html`<form class="card" data-submit="queue-eval" id="${p}" aria-labelledby="${p}-h">
+      <div class="card-head">${h2('Evaluate: k runs per task', 'page.evals', p + '-h')}<span class="grow"></span><span class="muted" id="${p}-count" aria-live="polite"></span></div>
+      <div class="fields">
+        <div class="field"><label for="${p}-k">k runs per task ${help('ev.k')}</label><input id="${p}-k" name="k" type="number" min="1" max="20" step="1" value="5" data-input="ep-sync"></div>
+        <div class="field"><label for="${p}-busy">Busy ${help('idea.busy')}</label><input id="${p}-busy" name="busy" type="number" min="0.1" step="any" value="6"></div>
+        <div class="field"><label for="${p}-seed">Base seed ${help('ev.baseseed')}</label><input id="${p}-seed" name="base_seed" type="number" step="1" placeholder="random"></div>
+        <div class="field"><label for="${p}-name">Name ${help('ev.name')}</label><input id="${p}-name" name="name" type="text" placeholder="optional"></div>
+      </div>
+      <fieldset class="section-gap"><legend>Aim levels ${help('ev.aims')}</legend><div class="aimgrid">
+        ${AIMS.map(([a, d]) => html`<label class="opt"><input type="checkbox" name="aims" value="${a}" ${a === 'light' ? 'checked' : ''} data-change="ep-sync"><span><span class="t">${a}</span><br><span class="d">${d}</span></span></label>`)}
+      </div></fieldset>
+      <div class="row section-gap">
+        <label class="check"><input type="checkbox" name="static_baseline" checked data-change="ep-sync"> Static baseline ${help('ev.static')}</label>
+        <label class="check"><input type="checkbox" name="controls" checked> Negative controls ${help('ev.controls')}</label>
+        <label class="check"><input type="number" name="control_seconds" min="5" max="300" step="1" value="20" aria-label="Control seconds" style="width:70px"> s alone ${help('rp.control_seconds')}</label>
+        <label class="check"><input type="checkbox" name="explain"> Explain failures (LLM) ${help('ev.explain')}</label>
+      </div>
+      <p class="hint" id="${p}-est"></p>
+      <div class="row section-gap"><button class="btn primary" type="submit">${icon('chart')} Start evaluation</button>${help('ev.cost')}</div>
+      <div id="${p}-out" aria-live="polite"></div>
+    </form>`;
+  }
+  function syncEvalPanel(form, nTasks) {
+    if (!form) return;
+    if (nTasks != null) form.dataset.n = String(nTasks);
+    const n = Number(form.dataset.n || 0);
+    const k = Math.max(1, Math.min(20, Number(form.elements.k.value) || 5));
+    const aims = $$('input[name=aims]:checked', form).length;
+    const runs = n * aims * k;
+    const sb = form.elements.static_baseline.checked;
+    const c = $('#' + form.id + '-count');
+    if (c) c.textContent = n ? `${plural(n, 'task')} selected` : 'Select tasks in the table';
+    const est = $('#' + form.id + '-est');
+    if (est) est.textContent = n && aims ? `${n} tasks × ${aims} aim level${aims > 1 ? 's' : ''} × k ${k} = ${runs} runs${sb ? ` (each also runs the agent with the world off: ${runs * 2} agent attempts)` : ''}. At about 40 s per run that is roughly ${secs(runs * (sb ? 50 : 35))}.` : 'Pick at least one task and one aim level.';
+    const btn = form.querySelector('[type=submit]');
+    if (btn) btn.disabled = !n || !aims;
+  }
+  function wireEvalPanel(ctx, clone, getIds) {
+    ctx.changes['ep-sync'] = (el) => syncEvalPanel(el.form);
+    ctx.inputs['ep-sync'] = (el) => syncEvalPanel(el.form);
+    ctx.submits['queue-eval'] = (form) => {
+      const out = $('#' + form.id + '-out');
+      act(form.querySelector('[type=submit]'), out, async () => {
+        const ids = getIds();
+        if (!ids.length) throw new Error('select at least one task');
+        const fd = new FormData(form);
+        const body = {
+          clone, task_ids: ids, k: Number(fd.get('k')) || 5, aims: fd.getAll('aims'), busy: Number(fd.get('busy')) || 6,
+          static_baseline: form.elements.static_baseline.checked, controls: form.elements.controls.checked,
+          control_seconds: Number(fd.get('control_seconds')) || 20, explain: form.elements.explain.checked, name: String(fd.get('name') || ''),
+        };
+        const seed = String(fd.get('base_seed') || '').trim();
+        if (seed !== '') body.base_seed = Number(seed);
+        const r = await api('/api/evals', { body });
+        toast(`Evaluation queued: ${plural(r.runs, 'run')}`);
+        location.hash = H.evalPage(r.eval);
+      });
+    };
+  }
+
+  function progressBar(pr) {
+    const done = pr.done + pr.no_result;
+    const v = pr.total ? Math.round((100 * done) / pr.total) : 0;
+    return html`<div class="row"><div class="progress grow" role="progressbar" aria-label="Runs finished" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><span style="width:${v}%"></span></div><span class="small nowrap">${num(done)} / ${num(pr.total)}${pr.no_result ? html` <span class="faint">(${pr.no_result} without result)</span>` : ''}</span></div>`;
+  }
+  function evalsTable(evs) {
+    if (!evs.length) return emptyInline('No evaluation yet. Start one above or from a clone\'s Tasks page (select tasks, then Evaluate).');
+    return tbl(['Created', 'Evaluation', 'Clone', { t: 'Progress', h: 'ev.progress' }, { t: 'pass@1 ± SE', h: 'st.pass1' }, { t: 'pass^k', h: 'st.passhatk' }, { t: 'Static pass@1', h: 'st.static' }, { t: 'Valid tasks', h: 'ev.valid' }, { t: 'Cost', h: 'ov.cost' }], evs.map((e) => {
+      const aims = Object.entries(e.headline || {});
+      const per = (f) => html`${aims.map(([a, v]) => html`<div class="nowrap">${aims.length > 1 ? html`<span class="faint small">${a}: </span>` : ''}${f(v)}</div>`)}`;
+      return [when(e.created_at),
+        html`<a href="${H.evalPage(e.id)}"><strong>${e.name || `${e.tasks} tasks × k ${e.k}`}</strong></a><div class="sub">${chip(e.status)} aims ${(e.aims || []).join(', ')} · seed ${e.base_seed}${e.static_baseline ? ' · static' : ''}${e.controls ? ' · controls' : ''}</div>`,
+        html`<a href="${H.clone(e.clone)}">${e.clone}</a>`, progressBar(e.progress),
+        per((v) => html`<span class="pct">${pct(v.pass1)}</span> <span class="faint small">${v.se == null ? '' : '± ' + pct(v.se)}</span>`),
+        per((v) => html`<span class="pct">${pct(v.pass_hat_k)}</span>`),
+        per((v) => html`<span class="pct">${pct(v.static_pass1)}</span>`),
+        per((v) => (v.checked ? html`${num(v.valid)} / ${num(v.checked)}` : html`<span class="faint">–</span>`)),
+        html`<span class="mono">${money(e.cost)}</span>`];
+    }));
+  }
+
+  async function pageEvals(ctx) {
+    document.title = 'Evaluations · World Driver';
+    const cl = await api('/api/clones');
+    const withTasks = cl.clones.filter((c) => c.tasks && c.tasks.total);
+    const ui = pageEvals.ui || (pageEvals.ui = { clone: (withTasks.find((c) => c.reachable) || withTasks[0] || {}).name || '', sel: new Set(), q: '' });
+    ctx.render(html`${pageHead('Evaluations', 'page.evals', '', 'Run each task k times over seeds and aim levels, with negative controls and a static baseline, and read the statistics industry benchmarks report: pass@1 ± SE, pass@k, pass^k, the world effect and difficulty bands.')}
+      <section class="card" aria-labelledby="ne-h">
+        <div class="card-head">${h2('New evaluation', 'ev.new', 'ne-h')}<span class="grow"></span>
+          <div class="field"><label for="ne-clone">Clone ${help('col.clone')}</label><select id="ne-clone" data-change="ne-clone">${withTasks.map((c) => html`<option value="${c.name}" ${c.name === ui.clone ? 'selected' : ''}>${c.name} (${c.tasks.total} tasks${c.reachable ? '' : ', down'})</option>`)}</select></div></div>
+        <div id="ne-tasks"><p class="loading">Loading tasks…</p></div>
+      </section>
+      <div id="ne-panel"></div>
+      <section class="card" aria-labelledby="el-h"><div class="card-head">${h2('All evaluations', 'ev.list', 'el-h')}</div><div id="el"><p class="loading">Loading…</p></div></section>`);
+    let tasks = [];
+    async function loadTasks() {
+      if (!ui.clone) { patch('#ne-tasks', emptyInline('No clone has tasks yet: sync a task branch or generate tasks first.')); patch('#ne-panel', ''); return; }
+      const d = await api(API.clone(ui.clone) + '/tasks');
+      if (!ctx.alive) return;
+      tasks = d.tasks.filter((t) => ['ok', 'partial'].includes((t.runnable || {}).status));
+      const c = cl.clones.find((x) => x.name === ui.clone);
+      patch('#ne-panel', html`${c && !c.reachable ? html`<div class="card callout bad"><strong>${ui.clone} is not running.</strong> Start its sandbox on the <a href="${H.clone(ui.clone)}">clone page</a> first.</div>` : ''}${evalPanel('ep', ui.clone)}`);
+      wireEvalPanel(ctx, ui.clone, () => tasks.filter((t) => ui.sel.has(t.id)).map((t) => t.id));
+      drawTasks();
+    }
+    function drawTasks() {
+      const q = ui.q.trim().toLowerCase();
+      const list = tasks.filter((t) => !q || `${t.feature} ${t.instructions} ${t.id}`.toLowerCase().includes(q));
+      const all = list.length && list.every((t) => ui.sel.has(t.id));
+      patch('#ne-tasks', html`<div class="filters"><div class="field"><label for="ne-q">Search</label><input id="ne-q" type="search" value="${ui.q}" data-input="ne-q" placeholder="feature or instruction"></div>
+          <button class="btn small" type="button" data-act="ne-all">Select all ${list.length} shown</button><button class="btn small" type="button" data-act="ne-none">Clear selection</button>
+          <span class="muted small">${tasks.length} runnable tasks (ok or partial) · ${ui.sel.size} selected</span></div>
+        ${list.length ? html`<div class="scroll short" data-sk="ne-t" tabindex="0"><div class="tw"><table class="t compact"><thead><tr><th class="check"><input type="checkbox" data-change="ne-allbox" ${all ? 'checked' : ''} aria-label="Select all shown"></th><th>Feature${help('task.col.feature')}</th><th>Runnable${help('task.col.runnable')}</th><th>Last run${help('task.col.last')}</th></tr></thead><tbody>
+          ${list.map((t) => html`<tr><td class="check"><input type="checkbox" data-change="ne-sel" value="${t.id}" ${ui.sel.has(t.id) ? 'checked' : ''} aria-label="Select ${t.feature || t.id}"></td>
+            <td><a href="${H.task(ui.clone, t.id)}">${t.feature || t.id}</a><div class="sub clamp2">${t.instructions || ''}</div></td><td>${runnableChip((t.runnable || {}).status)}</td>
+            <td>${t.last_run ? verdictChip(t.last_run.verdict) : html`<span class="faint">never</span>`}</td></tr>`)}</tbody></table></div></div>` : emptyInline('No runnable task matches.')}`);
+      syncEvalPanel($('#ep'), ui.sel.size);
+    }
+    async function loadList() {
+      const d = await api('/api/evals');
+      if (!ctx.alive) return false;
+      ctx.patch('#el', evalsTable(d.evals || []), JSON.stringify(d));
+      return (d.evals || []).some((e) => e.status === 'running');
+    }
+    const poll = ctx.poll(async () => { poll.set(await loadList()); });
+    ctx.changes['ne-clone'] = (el) => { ui.clone = el.value; ui.sel = new Set(); loadTasks(); };
+    ctx.inputs['ne-q'] = (el) => { ui.q = el.value; drawTasks(); };
+    ctx.changes['ne-sel'] = (el) => { if (el.checked) ui.sel.add(el.value); else ui.sel.delete(el.value); drawTasks(); };
+    ctx.changes['ne-allbox'] = (el) => { const q = ui.q.trim().toLowerCase(); tasks.filter((t) => !q || `${t.feature} ${t.instructions} ${t.id}`.toLowerCase().includes(q)).forEach((t) => (el.checked ? ui.sel.add(t.id) : ui.sel.delete(t.id))); drawTasks(); };
+    ctx.actions['ne-all'] = () => { const q = ui.q.trim().toLowerCase(); tasks.filter((t) => !q || `${t.feature} ${t.instructions} ${t.id}`.toLowerCase().includes(q)).forEach((t) => ui.sel.add(t.id)); drawTasks(); };
+    ctx.actions['ne-none'] = () => { ui.sel = new Set(); drawTasks(); };
+    await loadTasks();
+    poll.set(await loadList());
+  }
+
+  // charts for an evaluation
+  function lineChart(series, label, kmax) {
+    const W = 520, HH = 210, L = 42, R = 14, T = 14, B = 30;
+    const iw = W - L - R, ih = HH - T - B;
+    const n = Math.max(1, kmax);
+    const x = (i) => f1(L + (n === 1 ? iw / 2 : (i * iw) / (n - 1)));
+    const y = (v) => f1(T + ih - v * ih);
+    return html`<svg class="chart" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${label}"><title>${label}</title>
+      ${[0, 0.25, 0.5, 0.75, 1].map((v) => html`<line class="axis" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" ${v ? raw('stroke-dasharray="2 3"') : ''}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`)}
+      ${Array.from({ length: n }, (_, i) => html`<text x="${x(i)}" y="${HH - 10}" text-anchor="middle">k=${i + 1}</text>`)}
+      ${series.filter((s) => s.values.length).map((s) => html`<polyline class="line ${s.alt ? 'alt' : ''}" points="${s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')}"/>
+        ${s.values.map((v, i) => html`<circle class="pt ${s.alt ? 'alt' : ''}" cx="${x(i)}" cy="${y(v)}" r="3.5"><title>${s.name} pass^${i + 1}: ${pct(v)}</title></circle>`)}`)}
+    </svg><div class="legend">${series.map((s) => html`<span><i style="background:var(--${s.alt ? 'accent-2' : 'accent'})"></i>${s.name}</span>`)}</div>`;
+  }
+  function aimBars(rows, label) {
+    // rows: [aim, dyn pass1, dyn se, static pass1, static se]
+    const W = 520, HH = 210, L = 42, R = 10, T = 14, B = 30;
+    const iw = W - L - R, ih = HH - T - B;
+    const y = (v) => f1(T + ih - Math.max(0, Math.min(1, v)) * ih);
+    const step = iw / Math.max(1, rows.length), bw = Math.min(46, step * 0.32);
+    return html`<svg class="chart" viewBox="0 0 ${W} ${HH}" role="img" aria-label="${label}"><title>${label}</title>
+      ${[0, 0.5, 1].map((v) => html`<line class="axis" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" ${v ? raw('stroke-dasharray="2 3"') : ''}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`)}
+      ${rows.map(([a, d, dse, s, sse], i) => {
+        const cx = L + i * step + step / 2;
+        const bar = (v, se, xx, cls, name) => (v == null ? '' : html`<rect class="bar ${cls}" x="${f1(xx)}" y="${y(v)}" width="${f1(bw)}" height="${f1(Math.max(1, T + ih - y(v)))}" rx="3"><title>${a} ${name}: ${pct(v)}${se != null ? ' ± ' + pct(se) : ''}</title></rect>
+          ${se != null ? html`<line class="eb" x1="${f1(xx + bw / 2)}" x2="${f1(xx + bw / 2)}" y1="${y(v + se)}" y2="${y(v - se)}"/>` : ''}<text class="v" x="${f1(xx + bw / 2)}" y="${y(v) - 6}" text-anchor="middle">${Math.round(v * 100)}%</text>`);
+        return html`${bar(d, dse, cx - bw - 2, '', 'world on')}${bar(s, sse, cx + 2, 'alt', 'world off')}<text x="${f1(cx)}" y="${HH - 10}" text-anchor="middle">aim ${a}</text>`;
+      })}</svg><div class="legend"><span><i style="background:var(--accent)"></i>world on (dynamic)</span><span><i style="background:var(--accent-2);opacity:.5"></i>world off (static)</span></div>`;
+  }
+  function trialDots(trials, clone) {
+    return html`<span class="dots">${trials.map((t) => {
+      const cls = t.status === 'done' ? (t.reward >= 1 ? 'ok' : t.reward > 0 ? 'part' : 'bad') : ACTIVE.has(t.status) ? (t.status === 'queued' ? '' : 'run') : 'err';
+      const tip = `trial ${t.trial} · seed ${t.seed} · ${t.status}${t.reward != null ? ` · reward ${rew(t.reward)}` : ''}${t.static != null ? ` · static ${rew(t.static)}` : ''}${t.verdict ? ` · ${t.verdict}` : ''}`;
+      return html`<a class="dot-r ${cls}" href="${H.run(t.run_id)}" title="${tip}" aria-label="${tip}"></a>`;
+    })}</span>`;
+  }
+
+  const evalUi = {};
+  async function pageEval(ctx, id) {
+    const ui = evalUi[id] || (evalUi[id] = { aim: null, sort: 'pass1' });
+    ctx.render(html`<div id="ev"><p class="loading">Loading…</p></div>`);
+    let rep = null;
+    const poll = ctx.poll(load);
+    async function load() {
+      rep = await api('/api/evals/' + enc(id));
+      if (!ctx.alive) return;
+      if (!ui.aim || !rep.per_aim[ui.aim]) ui.aim = rep.aims[0];
+      document.title = `${rep.name || 'Evaluation'} · World Driver`;
+      ctx.patch('#ev', view(), JSON.stringify([rep, ui]));
+      poll.set(rep.status === 'running');
+    }
+    function view() {
+      const a = rep.per_aim[ui.aim];
+      const d = a.dynamic, s = a.static, v = a.dynamic_valid_only, c = a.controls;
+      const k = rep.k;
+      const sorters = { pass1: (x) => -(x.dynamic.pass1 == null ? -1 : x.dynamic.pass1), effect: (x) => -(x.world_effect == null ? -9 : x.world_effect), feature: (x) => x.feature || '' };
+      const rows = [...a.tasks].sort((x, y) => { const f = sorters[ui.sort] || sorters.pass1; const fx = f(x), fy = f(y); return fx < fy ? -1 : fx > fy ? 1 : 0; });
+      const bandChip = (b) => (b ? chip(b, null, 'Difficulty band from the pass rate') : html`<span class="faint">–</span>`);
+      const ctlCell = (x) => (x.controls.valid == null ? html`<span class="faint">${x.controls.nop == null ? 'not yet' : 'nop ' + rew(x.controls.nop)}</span>`
+        : x.controls.valid ? chip('valid', 'ok', `nop ${rew(x.controls.nop)} · world-only ${rew(x.controls.world_only)}`) : chip('broken', 'bad', `nop ${rew(x.controls.nop)} · world-only ${rew(x.controls.world_only)}: a control passed`));
+      return html`
+        <div class="crumbs"><a href="#/evals">Evaluations</a> / <a href="${H.clone(rep.clone)}">${rep.clone}</a> / <span class="mono">${rep.id}</span></div>
+        ${pageHead(rep.name || `Evaluation of ${plural(rep.tasks.length, 'task')} × k ${k}`, 'page.eval', html`${chip(rep.status)}
+          ${bh(html`<a class="btn" href="/api/evals/${enc(rep.id)}?download=1" download="eval-${rep.id}.json">Download report</a>`, 'ev.download')}
+          ${rep.status === 'running' ? bh(html`<button class="btn danger" data-act="ev-cancel">Cancel</button>`, 'ev.cancel') : ''}`)}
+        <section class="card">
+          <dl class="kv small">
+            <dt>Settings</dt><dd>${rep.clone} · ${plural(rep.tasks.length, 'task')} × aims ${rep.aims.join(', ')} × k ${k} · busy ×${rep.busy} · seeds ${rep.base_seed}–${rep.base_seed + k - 1} ${help('ev.baseseed')} · static baseline ${rep.static_baseline ? 'on' : 'off'} · controls ${rep.controls ? `on (${rep.control_seconds} s)` : 'off'} · explain ${rep.explain ? 'on' : 'off'}</dd>
+            <dt>Progress ${help('ev.progress')}</dt><dd>${progressBar(rep.progress)}</dd>
+            <dt>Time</dt><dd>created ${fmtTime(rep.created_at)}${rep.started_at ? ` · started ${fmtTime(rep.started_at)}` : ''}${rep.finished_at ? ` · finished ${fmtTime(rep.finished_at)} · took ${secs(dur(rep.started_at, rep.finished_at))}` : ''}</dd>
+            <dt>LLM cost so far ${help('ov.cost')}</dt><dd><span class="mono">${money(rep.cost.cost)}</span> · ${num(rep.cost.calls)} calls · ${num(rep.cost.input)} in / ${num(rep.cost.output)} out tokens ${Object.entries(rep.cost.by_purpose || {}).map(([pp, x]) => html` <span class="chip outline">${pp} ${money(x.cost)}</span>`)}</dd>
+          </dl>
+        </section>
+        ${rep.aims.length > 1 ? html`<nav class="tabs" aria-label="Aim levels">${rep.aims.map((x) => html`<a href="#" data-act="ev-aim" data-what="${x}" ${x === ui.aim ? raw('aria-current="page"') : ''}>aim ${x}</a>`)}${help('ev.aims')}</nav>` : ''}
+        <div class="kpis">
+          <div class="kpi accent"><div class="k">pass@1 (world on)${help('st.pass1')}</div><div class="v">${pct(d.pass1)}${pm(d.se)}</div><div class="s">${num(d.runs)} runs over ${plural(d.tasks, 'task')} ${help('st.se')}</div></div>
+          ${s ? html`<div class="kpi"><div class="k">Static pass@1 (world off)${help('st.static')}</div><div class="v">${pct(s.pass1)}${pm(s.se)}</div><div class="s">the same agent with the world off</div></div>
+          <div class="kpi"><div class="k">World effect${help('st.effect')}</div><div class="v">${a.world_effect == null ? '–' : (a.world_effect > 0 ? '−' : a.world_effect < 0 ? '+' : '') + Math.abs(Math.round(a.world_effect * 1000) / 10) + ' pts'}</div><div class="s">dynamic vs static pass@1</div></div>` : ''}
+          <div class="kpi"><div class="k">pass@${k}${help('st.passk')}</div><div class="v">${pct(d.pass_at_k)}</div><div class="s">at least one of ${k} runs passes${d.tasks_with_k_runs != null && d.tasks_with_k_runs < d.tasks ? ` · ${d.tasks_with_k_runs} tasks with ${k} runs` : ''}</div></div>
+          <div class="kpi"><div class="k">pass^${k}${help('st.passhatk')}</div><div class="v">${pct(d.pass_hat_k)}</div><div class="s">all ${k} runs pass (reliability)</div></div>
+          <div class="kpi"><div class="k">Valid tasks${help('ev.valid')}</div><div class="v">${c.checked ? `${c.valid} / ${c.checked}` : '–'}</div><div class="s">${c.world_only_passes ? `${c.world_only_passes} pass with the world alone · ` : ''}${c.nop_passes ? `${c.nop_passes} pass untouched · ` : ''}valid-only pass@1 ${pct(v.pass1)} ${help('st.validonly')}</div></div>
+        </div>
+        <div class="grid2">
+          <section class="card">${h2('pass^k curve', 'ev.curve')}${lineChart([{ name: 'world on', values: d.pass_hat_curve }, ...(s ? [{ name: 'world off (static)', values: s.pass_hat_curve, alt: true }] : [])], 'pass^k by k', Math.max(d.pass_hat_curve.length, s ? s.pass_hat_curve.length : 0, 1))}</section>
+          <section class="card">${h2('By aim level', 'ev.byaim')}${aimBars(rep.aims.map((x) => { const pa = rep.per_aim[x]; return [x, pa.dynamic.pass1, pa.dynamic.se, pa.static ? pa.static.pass1 : null, pa.static ? pa.static.se : null]; }), 'pass@1 by aim level')}
+            <div class="row section-gap small">${h3('Difficulty bands', 'st.band')}<span class="chips">${['easy', 'medium', 'hard', 'unsolved'].filter((b) => d.bands && d.bands[b]).map((b) => chip(`${b} ${d.bands[b]}`, null))}</span></div></section>
+        </div>
+        <section class="card">
+          <div class="card-head">${h2(`Per task (aim ${ui.aim})`, 'ev.pertask')}<span class="grow"></span>
+            <div class="field"><label for="ev-sort">Sort</label><select id="ev-sort" data-change="ev-sort">${[['pass1', 'pass@1, best first'], ['effect', 'world effect, largest first'], ['feature', 'feature name']].map(([kk, l]) => html`<option value="${kk}" ${kk === ui.sort ? 'selected' : ''}>${l}</option>`)}</select></div></div>
+          ${tbl(['Task', { t: 'Trials', h: 'ev.pertask' }, { t: 'pass@1 ± SE', h: 'st.pass1', c: 'num' }, { t: `pass@${k}`, h: 'st.passk', c: 'num' }, { t: `pass^${k}`, h: 'st.passhatk', c: 'num' },
+            ...(rep.static_baseline ? [{ t: 'Static', h: 'st.static', c: 'num' }, { t: 'Effect', h: 'st.effect', c: 'num' }] : []), { t: 'Controls', h: 'run.controls' }, { t: 'Band', h: 'st.band' }, { t: 'Impact', h: 'run.impact' }],
+            rows.map((x) => [
+              html`<a href="${H.task(rep.clone, x.task_id)}"><strong>${x.feature || x.task_id}</strong></a><div class="sub mono">${x.task_id.slice(0, 8)}</div>`,
+              trialDots(x.trials, rep.clone),
+              html`<span class="pct">${pct(x.dynamic.pass1)}</span><div class="sub">${x.dynamic.se == null ? `n ${x.dynamic.n}` : `± ${pct(x.dynamic.se)} · n ${x.dynamic.n}`}</div>`,
+              html`<span class="pct">${pct(x.dynamic.pass_at_k)}</span>`, html`<span class="pct">${pct(x.dynamic.pass_hat_k)}</span>`,
+              ...(rep.static_baseline ? [html`<span class="pct">${pct(x.static && x.static.pass1)}</span>`, x.world_effect == null ? html`<span class="faint">–</span>` : html`<span class="pct" style="color:var(--${x.world_effect > 0 ? 'bad' : x.world_effect < 0 ? 'ok' : 'muted'})">${x.world_effect > 0 ? '−' : x.world_effect < 0 ? '+' : ''}${Math.abs(Math.round(x.world_effect * 100))}</span>`] : []),
+              ctlCell(x), bandChip(x.dynamic.band),
+              html`<span class="chips">${Object.entries(x.impact).map(([lv, n]) => chip(`${lv} ${n}`, null, IMPACT_HELP[lv]))}</span>`,
+            ]))}
+        </section>
+        <section class="card"><details data-k="ev-trials"><summary><strong>All trials (${(rep.trials || []).length})</strong> ${help('ev.trials')}</summary>
+          ${tbl(['Trial', 'Task', 'Aim', 'Seed', 'Status', { t: 'Verdict', h: 'run.verdict' }, { t: 'Reward', c: 'num', h: 'rw.reward' }, { t: 'Static', c: 'num', h: 'rw.goal_static' }, { t: 'nop', c: 'num', h: 'rw.nop' }, { t: 'World only', c: 'num', h: 'rw.world_only' }, 'Agent'],
+            (rep.trials || []).map((t) => [num(t.trial), html`<a href="${H.run(t.run_id)}">${(rep.tasks.find((x) => x.id === t.task_id) || {}).feature || t.task_id}</a>`, t.aim, num(t.seed),
+              html`${chip(t.status)}${t.phase && ACTIVE.has(t.status) ? html`<div class="sub phase">${t.phase}</div>` : ''}${t.error ? html`<div class="sub" style="color:var(--bad)">${trunc(t.error, 100)}</div>` : ''}`,
+              t.verdict ? verdictChip(t.verdict) : html`<span class="faint">–</span>`, html`<span class="mono">${rew(t.reward)}</span>`, html`<span class="mono">${rew(t.static)}</span>`,
+              html`<span class="mono">${rew(t.nop)}</span>`, html`<span class="mono">${rew(t.world_only)}</span>`,
+              t.agent_steps != null ? html`<span class="small">${plural(t.agent_steps, 'step')} · ${secs(t.agent_seconds)}</span>` : html`<span class="faint">–</span>`]), 'compact')}
+        </details></section>`;
+    }
+    ctx.actions['ev-aim'] = (el) => { ui.aim = el.dataset.what; ctx.patch('#ev', view(), JSON.stringify([rep, ui])); };
+    ctx.changes['ev-sort'] = (el) => { ui.sort = el.value; ctx.patch('#ev', view(), JSON.stringify([rep, ui])); };
+    ctx.actions['ev-cancel'] = (btn) => {
+      if (!confirm('Cancel this evaluation? Queued runs are removed and the running one stops (its changes are undone). Finished runs stay.')) return;
+      act(btn, null, async () => { const r = await api('/api/evals/' + enc(id) + '/cancel', { body: {} }); toast(`Cancelled ${plural(r.cancelled, 'run')}`); await load(); });
+    };
+    await load();
+  }
+
+  // ═══ page: guide and glossary ═══════════════════════════════════════════════
+  async function pageGuide(ctx) {
+    document.title = 'Guide · World Driver';
+    let q = ctx.params.get('q') || '';
+    const areas = [];
+    Object.values(HELP).forEach((h) => { if (!areas.includes(h[2])) areas.push(h[2]); });
+    ctx.render(html`${pageHead('Guide and glossary', 'page.guide', '', 'How the World Driver works, step by step, and every term in this dashboard. The (?) buttons across the dashboard show these same texts.')}
+      <section class="card">${h2('How it works', 'idea.world')}
+        <div class="flow">
+          <div><strong>Make an app dynamic</strong><span>Register a clone repo and start a sandbox copy. The repo is never changed.</span></div>
+          <div><strong>Discover and check the world</strong><span>Init finds the people, processes and clock in the app's data; Check proves each process changes the app.</span></div>
+          <div><strong>Watch it live</strong><span>Start a world: other people and time change the data. Pages opened through the live proxy update in place.</span></div>
+          <div><strong>Get tasks</strong><span>Sync grader tasks from the atomic-feature-tasks branch, or upload a FEATURES.md and generate them.</span></div>
+          <div><strong>Run a task</strong><span>Grade before, run the world and the agent (or you), grade after, compare with the world off, run the controls, explain, undo.</span></div>
+          <div><strong>Evaluate</strong><span>Run tasks k times over seeds and aim levels: pass@1 ± SE, pass@k, pass^k, world effect, broken tasks.</span></div>
+          <div><strong>Improve the tasks</strong><span>Failed runs suggest FEATURES.md changes so tasks generated from it stay fair in a moving world.</span></div>
+        </div>
+      </section>
+      <section class="card">${h2('Industry-standard checks (phase 1)', 'page.evals')}
+        <ul>
+          <li><strong>Negative controls</strong>: a task must not pass when nobody acts (nop) or when only the world acts (world-only). Harbor requires its "nop" agent to score 0.</li>
+          <li><strong>Repeated runs</strong>: one run can pass by luck. Evaluations run each task k times and report pass@1 with its standard error, pass@k (capability) and pass^k (reliability, τ-bench).</li>
+          <li><strong>Labelled rewards</strong>: each run writes reward.json in Harbor's format: the grader's reward plus sub-scores (static goal, adapted, controls) and a gated reward.</li>
+          <li><strong>Paired seeds</strong>: trial i of every task uses the same seed, so tasks meet the same worlds.</li>
+        </ul>
+        <p class="small muted">The full research and the roadmap (fair grading in a moving world, time policies, oracles and Harbor export) are in docs/research/INDUSTRY_STANDARD_TASKS.md.</p>
+      </section>
+      <section class="card"><div class="card-head">${h2(`Glossary (${Object.keys(HELP).length} entries)`, 'page.guide')}<span class="grow"></span>
+        <div class="field"><label for="g-q">Search</label><input id="g-q" type="search" value="${q}" data-input="g-q" placeholder="e.g. pass^k, aim, nop"></div></div>
+        <div id="g-list"></div></section>`);
+    function draw() {
+      const qq = q.trim().toLowerCase();
+      const items = Object.entries(HELP).filter(([k, h]) => !qq || `${h[0]} ${h[1]} ${h[2]}`.toLowerCase().includes(qq));
+      const seen = new Set();
+      const uniq = items.filter(([, h]) => { const key = h[0] + '|' + h[1]; if (seen.has(key)) return false; seen.add(key); return true; });
+      patch('#g-list', uniq.length ? html`${areas.map((ar) => { const list = uniq.filter(([, h]) => h[2] === ar); return list.length ? html`${h3(ar)}<div class="gloss">${list.map(([, h]) => html`<div class="g"><div class="area">${ar}</div><h3>${h[0]}</h3><p>${h[1]}</p></div>`)}</div>` : ''; })}` : emptyInline('Nothing matches.'));
+    }
+    ctx.inputs['g-q'] = (el) => { q = el.value; draw(); };
+    draw();
   }
 
   async function pageNotFound(ctx) {

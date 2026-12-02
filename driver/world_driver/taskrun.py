@@ -8,10 +8,15 @@ A task run:
  3. the task is done by the API agent, or by a person in the browser (the run waits for "grade now");
  4. grades the end state ("after") and records every change, the agent's and the world's, plus the impact;
  5. optionally repeats the agent on the same start state with the world off ("static"), for comparison;
- 6. explains a failure with the LLM: why the grader failed, whether the world caused it, and how the feature's
+ 6. optionally runs the negative controls (industry practice: a task must not pass without the agent):
+    - "nop": the grade of the untouched start state (step 1: nobody acted, the world was off);
+    - "world-only": the same world (seed, aim, busy) runs alone for a while, nobody does the task, then grade.
+    Either one passing means the task is broken: its pass would not show that the agent did anything;
+ 7. explains a failure with the LLM: why the grader failed, whether the world caused it, and how the feature's
     FEATURES.md section could change so the task holds up in a dynamic world;
- 7. undoes everything since the mark, so the next task starts from the same state.
-Everything is written to runs/tasks/<run id>/ (run.json, llm.jsonl, changes.jsonl).
+ 8. undoes everything since the mark, so the next task starts from the same state.
+Everything is written to runs/tasks/<run id>/ (run.json, reward.json, llm.jsonl, changes-*.jsonl).
+reward.json holds the labelled rewards in Harbor's format (flat numbers): see `reward_breakdown`.
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import features as feats
+from . import stats
 from . import tasks as tasks_mod
 from .agent import ApiAgent
 from .client import TRIGGER_AUTHOR, CloneClient
@@ -53,8 +59,12 @@ tasks generated from it stay fair in a dynamic world: for example grade the agen
 row, accept equivalent outcomes, pick targets the world cannot take away, or tell the agent what to do when the
 target is gone. The section is a template for many tasks, not this one: change only what is needed, keep its
 format, wording and example ids/placeholders (never put this task's ids into it); prefer adding a short note or rule.
+If `control_world_alone_no_agent` passed, the world by itself satisfies the grader: the task is broken in a dynamic
+world (a pass does not show the agent did anything); say which world change did it and how the grader should tell the
+agent's work from the world's.
 Answer with one JSON object only:
-{"verdict": "world-caused" | "agent-error" | "grader-too-strict" | "task-impossible" | "data-mismatch" | "passed",
+{"verdict": "world-caused" | "agent-error" | "grader-too-strict" | "task-impossible" | "data-mismatch" | "passed"
+            | "world-solves-task",
  "why": "<2-4 plain sentences>",
  "evidence": ["<short fact>", ...],
  "features_md": {"problem": "<one sentence>", "change": "<what to change, 1-3 sentences>",
@@ -96,18 +106,56 @@ def aimed_events(world: Any, client: CloneClient, rows: dict[str, list[Any]], ai
     return out
 
 
+def reward_breakdown(state: dict[str, Any]) -> dict[str, float | None]:
+    """The run's labelled rewards, flat numbers as in Harbor's reward.json (None = not measured):
+    reward       the grader's reward on the main attempt (world on, or the only attempt)
+    success      1 when reward is 1.0
+    criteria     the share of the grader's criteria that passed on the main attempt
+    goal_static  the grader's reward when the same agent ran with the world off (static baseline)
+    adapted      1 when the agent passed with the world on and off, 0 when only the static run passed
+                 (the world beat it); None when the static run failed or did not run
+    nop          control: the grader on the untouched start state; must be 0
+    world_only   control: the grader after the world ran alone, nobody doing the task; must be 0
+    controls_ok  1 when every control that ran stayed below 1
+    gated_reward reward counted only when controls_ok (a required-pass gate), else 0
+    """
+    after = (state.get("after") or {})
+    reward = after.get("reward")
+    crit = after.get("criteria") or []
+    static = ((state.get("static") or {}).get("grade") or {}).get("reward")
+    nop = (state.get("before") or {}).get("reward")
+    world_only = (((state.get("controls") or {}).get("world_only") or {}).get("grade") or {}).get("reward")
+    ran = [x for x in (nop, world_only) if x is not None]
+    controls_ok = None if not ran else float(all(not stats.success(x) for x in ran))
+    adapted = None
+    if static is not None and stats.success(static) and reward is not None:
+        adapted = float(stats.success(reward))
+    out = {"reward": reward, "success": None if reward is None else float(stats.success(reward)),
+           "criteria": (sum(1 for c in crit if c.get("passed")) / len(crit)) if crit else None,
+           "goal_static": static, "adapted": adapted, "nop": nop, "world_only": world_only,
+           "controls_ok": controls_ok,
+           "gated_reward": None if reward is None else (reward if controls_ok != 0.0 else 0.0)}
+    return out
+
+
 class TaskRun:
     def __init__(self, entry: CloneEntry, task: dict[str, Any], *, doer: str = "agent", world_on: bool = True,
                  aim: str = "light", busy: float = 6.0, seed: int | None = None, static_baseline: bool = True,
                  reply_in: tuple[float, float] | None = (3.0, 8.0), max_steps: int = 30, explain: bool = True,
-                 log: Callable[[str], None] = lambda _m: None):
+                 controls: bool = False, control_seconds: float = 20.0, eval_id: str | None = None,
+                 trial: int | None = None, log: Callable[[str], None] = lambda _m: None):
         self.entry, self.task = entry, task
         self.doer, self.world_on, self.aim, self.busy = doer, world_on, aim, busy
         self.seed = seed if seed is not None else int(time.time()) % 100000
         self.static_baseline = static_baseline and doer == "agent" and world_on
+        self.controls, self.control_seconds = controls, control_seconds
         self.reply_in, self.max_steps, self.explain_on, self.log = reply_in, max_steps, explain, log
         stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-        self.id = f"{stamp}-{entry.name}-{task['id'][:8]}"
+        base = f"{stamp}-{entry.name}-{task['id'][:8]}"
+        self.id, n = base, 1
+        while (TASKRUNS / self.id).exists():  # an evaluation queues many runs of one task in the same second
+            n += 1
+            self.id = f"{base}-{n}"
         self.dir = TASKRUNS / self.id
         self.dir.mkdir(parents=True, exist_ok=True)
         self.grade_now = threading.Event()
@@ -115,7 +163,9 @@ class TaskRun:
         self.engine: Engine | None = None
         self.state: dict[str, Any] = {
             "id": self.id, "clone": entry.name, "doer": doer, "world": world_on, "aim": aim, "busy": busy,
-            "seed": self.seed, "static_baseline": self.static_baseline, "status": "queued", "phase": "queued",
+            "seed": self.seed, "static_baseline": self.static_baseline, "controls_on": controls,
+            "control_seconds": control_seconds, "eval_id": eval_id, "trial": trial,
+            "status": "queued", "phase": "queued",
             "queued_at": _now(), "task": {k: task.get(k) for k in ("id", "source", "feature", "instructions",
                                                                    "starting_url", "category", "criteria", "dir")},
             "steps": [], "events": [], "task_runnable": (task.get("runnable") or {}).get("status"),
@@ -162,7 +212,19 @@ class TaskRun:
                 static = self._attempt(client, client.marker(), world_on=False, label="static")
                 self.state["static"] = {"grade": static["grade"], "agent": static.get("agent"),
                                         "changes": static["changes"]}
+            self.state["controls"] = {"nop": {"grade": self.state["before"],
+                                              "passes": stats.success(self.state["before"].get("reward"))}}
+            if self.controls and self.world_on and not self.stop.is_set():
+                self.phase("running", "control: undoing, then the world alone (nobody does the task)")
+                self.state["undo_before_control"] = self._undo(client, marker)
+                wo = self._attempt(client, client.marker(), world_on=True, label="world-only", doer="none")
+                self.state["controls"]["world_only"] = {
+                    "grade": wo["grade"], "changes": wo["changes"], "impact": wo.get("impact"),
+                    "seconds": self.control_seconds, "world_run_id": wo.get("world_run_id"),
+                    "passes": stats.success(wo["grade"].get("reward"))}
             self.state["verdict"] = self._verdict()
+            self.state["reward"] = reward_breakdown(self.state)
+            (self.dir / "reward.json").write_text(json.dumps(self.state["reward"], indent=1) + "\n")
             if self.explain_on and not self.stop.is_set():
                 self.phase("running", "explaining the result")
                 self.state["explanation"] = self.explain()
@@ -185,8 +247,11 @@ class TaskRun:
             self.save()
         return self.state
 
-    def _attempt(self, client: CloneClient, marker: int, *, world_on: bool, label: str) -> dict[str, Any]:
-        """One attempt: world (maybe) + doer, then grade and collect changes. Does not undo."""
+    def _attempt(self, client: CloneClient, marker: int, *, world_on: bool, label: str,
+                 doer: str | None = None) -> dict[str, Any]:
+        """One attempt: world (maybe) + doer, then grade and collect changes. Does not undo.
+        doer "none" (the world-only control): nobody acts; the world runs for control_seconds."""
+        doer = doer or self.doer
         out: dict[str, Any] = {}
         thread = None
         world_stop = threading.Event()
@@ -221,7 +286,12 @@ class TaskRun:
                     and self.engine.extra_done < len(extra):
                 time.sleep(0.5)
         try:
-            if self.doer == "agent":
+            if doer == "none":
+                self.phase("running", f"{label}: the world runs alone for {self.control_seconds:g} s, nobody acts")
+                end = time.monotonic() + self.control_seconds
+                while time.monotonic() < end and not self.stop.is_set():
+                    time.sleep(0.5)
+            elif doer == "agent":
                 out["agent"] = self._agent(client, label)
             else:
                 self.phase("waiting-for-person", f"{label}: waiting for you to do the task, then press Grade")
@@ -291,6 +361,8 @@ class TaskRun:
         level = (s.get("impact") or {}).get("level", "untouched")
         if s.get("passes_before"):
             return "passes-before-acting"
+        if ((s.get("controls") or {}).get("world_only") or {}).get("passes"):
+            return "world-alone-passes"
         if after >= 1.0:
             return "passed" if level == "untouched" else "passed-despite-world"
         if static is not None and static >= 1.0:
@@ -301,7 +373,8 @@ class TaskRun:
 
     def explain(self) -> dict[str, Any] | None:
         s = self.state
-        if (s.get("after") or {}).get("reward", 0.0) >= 1.0 and not s.get("passes_before"):
+        if (s.get("after") or {}).get("reward", 0.0) >= 1.0 and not s.get("passes_before") \
+                and s.get("verdict") != "world-alone-passes":
             return {"verdict": "passed", "why": "The grader passed." + (
                 " The world changed rows this task depends on, and the outcome still held." if
                 (s.get("impact") or {}).get("level", "untouched") != "untouched" else ""), "features_md": None}
@@ -322,6 +395,7 @@ class TaskRun:
             "agent_final_answer": (s.get("agent") or {}).get("answer"), "agent_steps": steps,
             "world_changes_touching_this_task": hits, "impact_level": (s.get("impact") or {}).get("level"),
             "changes": s.get("changes"), "grader_py": grader_src,
+            "control_world_alone_no_agent": ((s.get("controls") or {}).get("world_only") or {}).get("grade"),
             "features_md_section": feature["text"] if feature else None,
         }, default=str)[:24000]
         text = llm.complete(EXPLAIN_SYSTEM, user, purpose="explain", max_tokens=2000)
@@ -395,11 +469,22 @@ class TaskQueue:
                     "queued": {k: [r.id for r in v] for k, v in self.queued.items() if v}}
 
 
+_RUN_CACHE: dict[str, tuple[float, dict[str, Any]]] = {}
+
+
 def load_runs(limit: int = 200) -> list[dict[str, Any]]:
+    """The newest task runs' run.json (cached by mtime: evaluations make hundreds of runs)."""
     out = []
     for p in sorted(TASKRUNS.glob("*/run.json"), reverse=True)[:limit]:
         try:
-            out.append(json.loads(p.read_text()))
-        except json.JSONDecodeError:
+            mtime = p.stat().st_mtime
+            hit = _RUN_CACHE.get(str(p))
+            if hit and hit[0] == mtime:
+                out.append(hit[1])
+                continue
+            r = json.loads(p.read_text())
+        except (OSError, json.JSONDecodeError):
             continue
+        _RUN_CACHE[str(p)] = (mtime, r)
+        out.append(r)
     return out
