@@ -203,3 +203,24 @@ def test_person_name_comes_through_the_user_link_not_the_workspace(tmp_path: Pat
     ctx = SimpleNamespace(c=CloneClient("rl_fake", LocalTransport(str(db), {})))
     # Slack's shape: the workspace link comes first and has a "name"; the user's displayName is empty.
     assert Context.display_names_for(ctx, "members", "m1") == "Jennifer Boyle"
+
+
+def test_arrivals_copy_only_what_real_people_wrote(chat, monkeypatch: pytest.MonkeyPatch):
+    """New messages are modelled on, and take text from, rows real people wrote: never the world's own earlier rows
+    (which snowballs into the busiest conversation) and never the agent's words."""
+    entry, client, _ = chat
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    write_generated(entry, Discovery(entry, client).run())
+    world = load_world(entry)
+    proc = world.process("arrival:chat_messages")
+    eng = Engine(entry, world, client, mode="episode", seed=11, duration=600, start=START, record=False,
+                 log=lambda _m: None)
+    import copy
+    dm = copy.deepcopy(proc)
+    dm.setdefault("target", {})["where"] = "conv_id = 'DM12'"
+    for i in range(12):
+        assert eng.fire(dm, START, f"dm#{i}")["status"] == "ok"
+    originals = {r["text"] for r in client.query("SELECT text FROM chat_messages WHERE id IN ('CM1', 'CM2', 'CM4')")}
+    agent_words = {r["text"] for r in client.query("SELECT text FROM chat_messages WHERE id IN ('CM3', 'CM5')")}
+    new = [r["text"] for r in client.query("SELECT text FROM chat_messages WHERE id NOT IN ('CM1', 'CM2', 'CM3', 'CM4', 'CM5')")]
+    assert len(new) == 12 and set(new) <= originals and not set(new) & agent_words

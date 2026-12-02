@@ -13,7 +13,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from .client import CloneClient, SqlError
+from .client import CHANGELOG, CloneClient, SqlError
 from .sqlutil import ident, in_list, lit
 from .text import TextSource
 from .undo import Writer
@@ -130,6 +130,20 @@ class Context:
 
     def fmt(self, table: str, column: str, when: dt.datetime) -> Any:
         return format_time(when, self.time_fmt(table, column))
+
+    def original_rows(self, table: str, author: str | None = None, author_table: str | None = None) -> str | None:
+        """SQL condition for rows that were neither added by the world nor written by the agent: what real people
+        wrote. New rows are modelled on these, so the world never copies itself (which snowballs into the busiest
+        conversation) or the agent's own words."""
+        conds = []
+        if CHANGELOG in self.c.tables:
+            conds.append(f"rowid NOT IN (SELECT json_extract(details, '$.rowid') FROM {CHANGELOG} WHERE author LIKE "
+                         f"'world%' AND json_extract(details, '$.table') = {lit(table)} AND "
+                         f"json_extract(details, '$.operation') = 'INSERT')")
+        mine = self.agent_ids(author_table) if author and author_table else []
+        if mine:
+            conds.append(f"({ident(author)} IS NULL OR {ident(author)} NOT IN ({', '.join(lit(i) for i in mine)}))")
+        return " AND ".join(conds) or None
 
     def pool(self, table: str, key: str, where: str | None) -> list[Any]:
         if table not in self._pools:
@@ -375,6 +389,10 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
         if seen:
             where = f"({where}) AND ({' OR '.join(seen)})"
     plain = (proc.get("target") or {}).get("where") or "1"
+    actor = proc.get("actor") or {}
+    original = ctx.original_rows(table, actor.get("column"), actor.get("table"))
+    if original:
+        where, plain = f"({where}) AND {original}", f"({plain}) AND {original}"
     recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {where} ORDER BY {order} LIMIT 100")
     if not recent and where != plain:  # nothing visible to model on: anywhere will do
         recent = ctx.c.query(f"SELECT rowid AS __rowid, * FROM {ident(table)} WHERE {plain} ORDER BY {order} LIMIT 100")
@@ -403,7 +421,6 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
             pattern = label_pattern(v, sib_created)
             if pattern:
                 row[c.name] = render_label(pattern, now)
-    actor = proc.get("actor") or {}
     if actor.get("others") and actor.get("column"):
         actor_key = _member_author(proc, ctx, sib, actor, actor_key, out, w)
         row[actor["column"]] = actor_key
@@ -412,12 +429,16 @@ def arrival(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick:
                                                         avoid=sib.get(actor["name_column"]))
     vars_ = {**ctx.display_names(table, row), "when": _when_label(now.isoformat()), "actor": out.actor, "now": now}
     children = _side_effects(params.get("children") or [], sib, pk, created, ctx)
+    # Text comes from the same kind of place as where the row lands: a DM gets DM text, a channel channel text
+    # (no "@channel" announcements in a DM), and only from what real people wrote.
+    kind = next((f"{ident(cont['column'])} IS NOT NULL" for cont in conts if sib.get(cont["column"]) is not None), None)
+    text_where = " AND ".join(x for x in (kind, original) if x) or None
     for c in (proc.get("text") or {}).get("columns", []):
         if children:  # keep the sibling's own text: its mentions and notifications refer to it
             out.text[c] = {"source": "seed_reuse", "value": row.get(c)}
             continue
         row[c], how = ctx.text.write(proc.get("text") or {}, table, c, vars_, ctx.rng(f"text:{proc['name']}"),
-                                     avoid=sib.get(c))
+                                     avoid=sib.get(c), where=text_where)
         out.text[c] = {"source": how, "value": row[c]}
     w.insert(table, row)
     _bump_counters(table, row, ctx, w)
