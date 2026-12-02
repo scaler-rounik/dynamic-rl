@@ -27,6 +27,7 @@ class CloneEntry:
     auth: Any
     agent_user_id: Any
     sandbox_ref: str | None = None  # a task sandbox runs this git ref's code and data (e.g. an atomic branch)
+    turbopack: bool = False  # the sandbox runs `next dev --turbopack` (for a clone whose webpack dev build breaks)
 
     @property
     def repo(self) -> str:
@@ -53,6 +54,7 @@ def load_registry(path: Path | None = None) -> dict[str, CloneEntry]:
             auth=entry.get("auth", "none"),
             agent_user_id=entry.get("agent_user_id"),
             sandbox_ref=entry.get("sandbox_ref"),
+            turbopack=bool(entry.get("turbopack", False)),
         )
     return out
 

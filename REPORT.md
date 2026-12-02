@@ -176,6 +176,22 @@ alive); API-only registry entries (`url` on an 81xx port) start backend-only; ne
 the registry. FEATURES.md suggestions keep the section generic (the model had put this task's provider id into
 the feature's example grader) and the section swap keeps blank lines and the file ending.
 
+### Signal's page did not build (2026-12-02)
+
+The user started Signal from the dashboard and its page showed a Next.js build error: `Module not found: Can't
+resolve 'fs'` in `lib/dateOverride.ts`, imported from `instrumentation.ts`. Cause, in `rl_signal` itself: since
+"fix: run the app clock on the frontend server too (#43)" (2026-11-29), `instrumentation.ts` returns early when the
+runtime is not Node and then imports `lib/dateOverride.ts` (which uses `fs`); webpack also builds instrumentation
+for Edge and still follows that import. Signal's own `./run.sh --dev` runs the same `next dev`, so it fails the same
+way; the sandbox was at the repo's HEAD (2768695).
+- Tested in throwaway copies: Next.js's documented pattern (the import inside `if (process.env.NEXT_RUNTIME ===
+  'nodejs') { ... }`) builds on webpack (HTTP 200); the unchanged code also builds on Turbopack.
+- Fix for the repo: `patches/rl_signal-instrumentation-edge.patch` (`git apply --check` passes; not applied).
+- Until then: `turbopack: true` for `rl_signal` in `clones.yaml` (the sandbox runs `next dev --turbopack`; the code
+  is unchanged). Signal's page now renders through the live proxy (http://localhost:9100) with no console errors.
+- The dashboard now loads each running clone's web page too and shows "page build error" with the message; before,
+  it only checked the API, which answered while the page was broken.
+
 ## No-key runs
 
 With the key blanked (`OPENAI_API_KEY=`, which the driver treats exactly like no key), via `scripts/nokey_check.sh`:

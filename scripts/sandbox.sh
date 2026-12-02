@@ -4,6 +4,8 @@
 #   scripts/sandbox.sh <clone> <api_port> <web_port> [seed_db]
 #   API_ONLY=1 scripts/sandbox.sh ...   backend only (enough for wd init / wd check without --ui)
 #   SANDBOX_REF=<git ref> scripts/sandbox.sh rl_x@tasks ...   the repo's code with that ref's data.db
+#   SANDBOX_TURBOPACK=1 scripts/sandbox.sh ...   `next dev --turbopack` (clones.yaml `turbopack: true`), for a clone
+#                                               whose own webpack dev build is broken; the code is not changed
 #
 # <clone> may be "<repo>@<variant>": the copy goes to .sandboxes/<repo>@<variant>, the source is ../dynamic-rl/<repo>.
 # With SANDBOX_REF (e.g. an atomic-feature-tasks branch), the copy keeps the repo's current code and gets that ref's
@@ -76,7 +78,8 @@ pids+=($!)
 if [ -z "${API_ONLY:-}" ]; then
   cd "$BOX/frontend"
   [ -d node_modules ] || pnpm install --frozen-lockfile --reporter=silent
-  NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:$API/api" pnpm exec next dev -p "$WEB" >"$BOX/.frontend.log" 2>&1 &
+  NEXT_ARGS=(-p "$WEB"); [ -n "${SANDBOX_TURBOPACK:-}" ] && NEXT_ARGS+=(--turbopack)
+  NEXT_PUBLIC_API_BASE_URL="http://127.0.0.1:$API/api" pnpm exec next dev "${NEXT_ARGS[@]}" >"$BOX/.frontend.log" 2>&1 &
   pids+=($!)
 fi
 

@@ -5,6 +5,8 @@
 #   pack           category pack (optional; guessed by `wd init` when missing)
 #   auth           none, or env var names: {user: VAR, password: VAR} or {key: VAR} (base64 user:pass)
 #   agent_user_id  optional override; normally discovered from the clone's config
+#   sandbox_ref    optional: a git ref (e.g. an atomic-feature-tasks branch) whose data.db the sandbox uses
+#   turbopack      optional: true runs the sandbox's web server with `next dev --turbopack`
 #
 # Local sandboxes (scripts/sandbox.sh <clone> <api_port> <web_port>) use api 81xx / web 31xx.
 
@@ -85,5 +87,9 @@ rl_signal:
   url: http://localhost:3120
   repo_path: ../dynamic-rl/rl_signal
   pack: chat
+  # Its webpack dev build fails since #43 (2026-11-29): instrumentation.ts imports lib/dateOverride.ts (fs)
+  # where webpack also builds it for Edge. Turbopack builds the unchanged code. Fix for the repo:
+  # patches/rl_signal-instrumentation-edge.patch; then this line can go.
+  turbopack: true
   auth: none
   agent_user_id: null

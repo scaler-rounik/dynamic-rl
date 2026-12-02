@@ -128,6 +128,11 @@ sandbox's data (`partial`, `data-mismatch`).
 writes one task per feature in the clones' format; each is checked: the grader compiles, does not already pass,
 and the rows and pages it names exist.
 
+**A clone whose page does not build.** The dashboard also loads each running clone's web page (the API can answer
+while the page fails to build) and shows "page build error" with the message. `turbopack: true` in `clones.yaml`
+starts that sandbox with `next dev --turbopack` (same code, another bundler) for a clone whose own webpack dev build
+breaks; fix the clone itself with the patch in `patches/` when there is one.
+
 **`wd dashboard`** (http://127.0.0.1:8700, local only) does all of this without a terminal: register a repo,
 start its sandbox, init, check, start a (fully dynamic) world, open the live app; sync tasks from branches
 (and see whether a branch exists); queue task runs for the agent or do them by hand; read each run's timeline,

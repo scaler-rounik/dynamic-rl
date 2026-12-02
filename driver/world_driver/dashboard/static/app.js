@@ -567,7 +567,10 @@
 
   // ═══ clones: shared views ═══════════════════════════════════════════════════
   function appState(c) {
-    if (c.reachable) return chip('up', 'ok', 'Answers on ' + c.url);
+    if (c.reachable && c.web && c.web.status === 'build-error') return chip('page build error', 'bad', 'The API answers but the web page fails to build: ' + (c.web.message || ''));
+    if (c.reachable && c.web && c.web.status === 'error') return chip('page error ' + (c.web.http || ''), 'bad', c.web.message || '');
+    if (c.reachable && c.web && c.web.status === 'compiling') return chip('up, page compiling', 'warn', c.web.message || '');
+    if (c.reachable) return chip('up', 'ok', 'Answers on ' + c.url + (c.turbopack ? ' (next dev --turbopack)' : ''));
     if (c.sandbox && c.sandbox.alive) return chip('starting', 'warn', 'The sandbox process runs; the app does not answer yet');
     return chip('down', 'muted', 'Does not answer on ' + c.url);
   }

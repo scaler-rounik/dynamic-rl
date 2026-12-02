@@ -261,6 +261,27 @@ class Dashboard:
         self._reach[url] = (time.monotonic(), ok)
         return ok
 
+    def web_status(self, entry: CloneEntry, web_port: int | None) -> dict[str, Any] | None:
+        """Does the web page itself work? The API can answer while the page fails to build (a Next dev build
+        error is a 500 page carrying the message). Cached 10 s; a slow first compile reads as "compiling"."""
+        if web_port is None:
+            return None
+
+        def probe() -> dict[str, Any]:
+            try:
+                r = httpx.get(entry.url.rstrip("/") + "/", timeout=8, follow_redirects=True)
+            except httpx.TimeoutException:
+                return {"status": "compiling", "message": "the page did not answer within 8 s (first compile?)"}
+            except httpx.HTTPError:
+                return {"status": "down", "message": f"nothing answers on {entry.url}"}
+            if r.status_code < 400:
+                return {"status": "ok", "http": r.status_code}
+            m = re.search(r"(Module not found[^<\"]{0,200}|Failed to compile[^<\"]{0,200}|Build Error[^<\"]{0,200})",
+                          r.text)
+            msg = m.group(1).replace("\\n", " ").replace("\\u003e", ">") if m else r.text[:200]
+            return {"status": "build-error" if m else "error", "http": r.status_code, "message": msg[:240]}
+        return self.cached(f"web:{entry.name}", 10, probe)
+
     @staticmethod
     def ports(entry: CloneEntry) -> tuple[int, int | None]:
         """(api port, web port). An entry whose url is an 8xxx port is a backend-only sandbox (no web)."""
@@ -304,8 +325,10 @@ class Dashboard:
         world = self.procs.get("world", entry.name)
         proxy = self.procs.get("proxy", entry.name)
         engine = next((s for s in live if s.get("clone") == entry.name), None)
+        reachable = self.reachable(entry.url)
         return {"name": entry.name, "repo": entry.repo, "url": entry.url, "api_port": api, "web_port": web_port,
-                "sandbox_ref": entry.sandbox_ref, "pack": entry.pack, "reachable": self.reachable(entry.url),
+                "sandbox_ref": entry.sandbox_ref, "turbopack": entry.turbopack, "pack": entry.pack,
+                "reachable": reachable, "web": self.web_status(entry, web_port) if reachable else None,
                 "sandbox": sandbox, "world_proc": world, "proxy": proxy, "engine": engine,
                 "world": self.world_info(entry), "branches": branches,
                 "tasks": {"total": len(tlist), "by_status": counts}}
@@ -373,6 +396,8 @@ class Dashboard:
         if busy:
             raise ValueError(f"port(s) {busy} are in use by another process; stop it there first")
         env = {"SANDBOX_REF": e.sandbox_ref} if e.sandbox_ref else {}
+        if e.turbopack:
+            env["SANDBOX_TURBOPACK"] = "1"
         if body.get("api_only") or web_port is None:
             env["API_ONLY"] = "1"
         item = self.procs.start("sandbox", e.name, ["bash", "scripts/sandbox.sh", e.name, str(api),
