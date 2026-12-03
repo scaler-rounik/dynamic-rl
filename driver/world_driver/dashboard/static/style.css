@@ -467,3 +467,5 @@ a.dot-r:hover { transform: scale(1.25); }
 .stage-n.bad { color: var(--warn, #c98a00); opacity: 1; }
 a.tile-link { color: inherit; text-decoration: none; display: block; }
 a.tile-link:hover .tile, a.tile-link:focus-visible .tile { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.warn-text { color: var(--warn); }

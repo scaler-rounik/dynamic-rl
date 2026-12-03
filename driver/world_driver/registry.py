@@ -28,6 +28,7 @@ class CloneEntry:
     agent_user_id: Any
     sandbox_ref: str | None = None  # a task sandbox runs this git ref's code and data (e.g. an atomic branch)
     turbopack: bool = False  # the sandbox runs `next dev --turbopack` (for a clone whose webpack dev build breaks)
+    runs_on: str = "mac"  # "docker": the same clone's Docker copy (dockerview.docker_entry), with its own url
 
     @property
     def repo(self) -> str:
@@ -69,6 +70,12 @@ def entry(name: str) -> CloneEntry:
 def client_for(name: str) -> CloneClient:
     e = entry(name)
     return CloneClient.http(name, e.url, e.auth)
+
+
+def client_of(e: CloneEntry) -> CloneClient:
+    """A client for this entry's own url: the same as client_for(e.name) for a registry entry, and the Docker copy's
+    address for an entry from dockerview.docker_entry."""
+    return CloneClient.http(e.name, e.url, e.auth)
 
 
 def load_env(path: Path | None = None) -> None:

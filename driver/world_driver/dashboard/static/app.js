@@ -590,11 +590,18 @@
   }
 
   // Open the clone through its live proxy (start it if needed). The window opens synchronously (pop-up blockers).
-  async function openLive(clone, path, out) {
+  async function openLive(clone, path, out, runsOn) {
     let w = null;
     try { w = window.open('about:blank', '_blank'); } catch (e) { w = null; }
     try {
-      const r = await api(API.clone(clone) + '/proxy/start', { body: {} });
+      let r;
+      if (runsOn === 'docker') {  // the Docker copy's own live proxy (a container)
+        const d = await api(API.clone(clone) + '/docker');
+        if (!d.proxy_url) throw new Error('the Docker copy has no live proxy running; start it on the clone\'s page');
+        r = { url: d.proxy_url };
+      } else {
+        r = await api(API.clone(clone) + '/proxy/start', { body: {} });
+      }
       const base = safeUrl(r.url);
       if (!base) throw new Error('the proxy did not return a URL');
       const url = base.replace(/\/$/, '') + (path ? (path.startsWith('/') ? path : '/' + path) : '');
@@ -644,6 +651,10 @@
           <label class="check"><input type="radio" name="doer" value="agent" checked data-change="rp-sync"> API agent</label>
           <label class="check"><input type="radio" name="doer" value="oracle" data-change="rp-sync"> Reference solution (oracle)</label>
           <label class="check"><input type="radio" name="doer" value="human" data-change="rp-sync"> By hand (you, in the browser)</label>
+        </fieldset>
+        <fieldset><legend>Where it runs ${help('rp.where')}</legend>
+          <label class="check"><input type="radio" name="runs_on" value="mac" checked> Mac copy (the sandbox)</label>
+          <label class="check"><input type="radio" name="runs_on" value="docker"> Docker copy (start it on the clone's page)</label>
         </fieldset>
         <fieldset><legend>World ${help('rp.world')}</legend>
           <label class="check"><input type="checkbox" name="world" checked data-change="rp-sync"> On: other people and time change the data</label>
@@ -717,7 +728,7 @@
         const fd = new FormData(form);
         const world = form.elements.world.checked;
         const body = {
-          clone, task_ids: ids, doer: fd.get('doer') || 'agent', world, aim: world ? fd.get('aim') || 'light' : 'none',
+          clone, task_ids: ids, doer: fd.get('doer') || 'agent', runs_on: fd.get('runs_on') || 'mac', world, aim: world ? fd.get('aim') || 'light' : 'none',
           busy: Number(fd.get('busy')) || 6,
           static_baseline: form.elements.static_baseline.checked && !form.elements.static_baseline.disabled,
           explain: form.elements.explain.checked,
@@ -736,7 +747,11 @@
   }
 
   // ═══ clones: shared views ═══════════════════════════════════════════════════
-  function appState(c) {
+  function appState(c) {  // the Mac copy's state, plus a chip for its Docker copy when that runs too
+    const d = c.docker && c.docker.up ? (c.docker.ready ? chip('Docker copy up', 'info', 'Also runs as containers on ' + (c.docker.web_url || '')) : chip('Docker copy starting', 'warn')) : '';
+    return html`${macState(c)}${d}`;
+  }
+  function macState(c) {
     if (c.reachable && c.web && c.web.status === 'build-error') return chip('page build error', 'bad', 'The API answers but the web page fails to build: ' + (c.web.message || ''));
     if (c.reachable && c.web && c.web.status === 'error') return chip('page error ' + (c.web.http || ''), 'bad', c.web.message || '');
     if (c.reachable && c.web && c.web.status === 'compiling') return chip('up, page compiling', 'warn', c.web.message || '');
@@ -803,7 +818,7 @@
     const talkAll = e.talk_queue || [];
     const talk = talkAll.slice(0, compact ? 3 : 30);
     return html`<div class="card flat">
-      <div class="card-head"><h2><a href="${H.clone(e.clone)}">${e.clone}</a></h2><span class="chips">${e.done ? chip('done', 'muted') : chip('live', 'ok')}${protectChip(e.protect)}${e.mode && e.mode !== 'live' ? chip('mode ' + e.mode, 'outline') : ''}</span>
+      <div class="card-head"><h2><a href="${H.clone(e.clone)}">${e.clone}</a></h2><span class="chips">${e.done ? chip('done', 'muted') : chip('live', 'ok')}${e.container ? chip('in Docker', 'info', 'Runs in the container ' + e.container) : ''}${protectChip(e.protect)}${e.mode && e.mode !== 'live' ? chip('mode ' + e.mode, 'outline') : ''}</span>
         <span class="grow"></span>${e.run_id ? html`<a class="small mono" href="${H.worldRun(e.run_id)}">${trunc(e.run_id, 48)}</a>` : ''}</div>
       <dl class="kv small">
         <dt>Running for</dt><dd>${secs(e.elapsed_s)} · virtual now <span class="mono">${vtime(e.virtual_now)}</span>${e.age_s != null ? html` · <span class="faint">status ${secs(e.age_s)} old</span>` : ''}</dd>
@@ -833,7 +848,7 @@
         when(r.started_at || r.queued_at),
         ...(opts.compact ? [] : [html`<a href="${H.clone(r.clone)}">${r.clone}</a>`]),
         html`<a href="${H.run(r.id)}">${(r.task && r.task.feature) || (r.task && r.task.id) || r.id}</a>${opts.compact ? html`<div class="sub">${r.clone}</div>` : ''}${r.eval_id ? html`<div class="sub"><a href="${H.evalPage(r.eval_id)}">evaluation</a> · trial ${r.trial} · seed ${r.seed}</div>` : ''}${r.reward && r.reward.controls_ok === 0 ? html`<div class="sub">${chip('control passed', 'bad', 'A negative control passed: the task is broken')}</div>` : ''}${active && r.phase ? html`<div class="sub phase">${r.phase}</div>` : ''}${r.error ? html`<div class="sub" style="color:var(--bad)">${trunc(r.error, 120)}</div>` : ''}`,
-        html`${r.doer}${r.world ? html`<div class="sub">world, aim ${r.aim}</div>` : html`<div class="sub">world off</div>`}`,
+        html`${r.doer}${r.runs_on === 'docker' ? html` ${chip('Docker', 'info', 'Ran on the Docker copy')}` : ''}${r.world ? html`<div class="sub">world, aim ${r.aim}</div>` : html`<div class="sub">world off</div>`}`,
         chip(r.status),
         r.verdict ? verdictChip(r.verdict) : html`<span class="faint">–</span>`,
         html`<span class="mono nowrap">${rew(r.before)} → <strong style="color:var(--${r.after == null ? 'faint' : r.after >= 1 ? 'ok' : 'bad'})">${rew(r.after)}</strong></span>${r.reward && 'fair_reward' in r.reward ? html`<div class="sub nowrap">fair ${r.reward.void ? 'void' : rew(r.reward.fair_reward)}</div>` : ''}`,
@@ -957,6 +972,8 @@
           ${worldForm('cw')}
         </section>
       </div>
+      <section class="card section-gap" id="c-docker" aria-label="Docker"></section>
+      <div id="c-dk-log"></div>
       <div id="c-jobs" class="section-gap"></div>
       <div id="c-engine"></div>
       <section class="card" id="c-world" aria-label="World"></section>
@@ -970,6 +987,8 @@
       if (!c) { ctx.render(html`<div class="page-head"><h1>${name}</h1></div>${errBox(new Error(name + ' is not registered'))}<p><a href="#/clones">All clones</a></p>`); return; }
       ctx.patch('#c-head', headView(), JSON.stringify([c.reachable, c.engine && c.engine.protect, c.tasks, c.url, c.sandbox_ref, c.pack, c.sandbox && c.sandbox.alive]));
       ctx.patch('#c-procs', procsView(), JSON.stringify([c.reachable, c.sandbox, c.world_proc, c.proxy, !!c.engine, ui]));
+      ctx.patch('#c-docker', dockerView(), JSON.stringify([c.docker, c.reachable, c.world && c.world.initialised, ui.dkLog, ui.dkBusy]));
+      if (ui.dkLog) await loadDockerLog(); else patch('#c-dk-log', '');
       ctx.patch('#c-engine', c.engine ? html`<section class="card" aria-labelledby="h-eng">${h2('Live world', 'col.liveworld', 'h-eng')}${engineView(c.engine, false)}</section>` : '', JSON.stringify(c.engine));
       ctx.patch('#c-world', worldView(), JSON.stringify([c.world, ui.showOff]));
       ctx.patch('#c-branches', branchesView(), JSON.stringify(c.branches));
@@ -984,7 +1003,9 @@
       if (ui.logKind) await loadLog();
       const starting = c.sandbox && c.sandbox.alive && !c.reachable;
       const logLive = ui.logKind && procOf(ui.logKind) && procOf(ui.logKind).alive;
-      poll.set(starting || worldOn || logLive || Date.now() < boostUntil);
+      const dk = c.docker || {};
+      const dkBusy = (dk.up && !dk.ready) || dk.world_running || !!ui.dkLog;
+      poll.set(starting || worldOn || logLive || dkBusy || Date.now() < boostUntil);
     }
     const procOf = (kind) => (kind === 'sandbox' ? c.sandbox : kind === 'world' ? c.world_proc : c.proxy);
     async function loadLog() {
@@ -1039,6 +1060,54 @@
         if (p) btns.push(bh(html`<button class="btn small" data-act="proc-log" data-kind="${kind}" aria-pressed="${ui.logKind === kind ? 'true' : 'false'}">Log</button>`, 'btn.log'));
         return [html`<span class="bh"><strong>${label}</strong>${help(procHelp[kind])}</span>`, state, details, html`<div class="row">${btns}</div>`];
       }), 'compact');
+    }
+    function dockerView() {
+      const d = c.docker || {};
+      const s = d.services || {};
+      const up = !!d.up;
+      const stateChip = (x, role) => {
+        if (!x) return chip(role === 'world' ? 'off' : 'not created', 'muted');
+        if (!x.running) return chip(x.state || 'stopped', 'muted', x.status || '');
+        if (x.health === 'starting') return chip('starting', 'warn', 'Starting: the website and API do not answer yet');
+        if (x.health === 'unhealthy') return chip('unhealthy', 'bad', x.status || '');
+        return chip('running', 'ok', x.status || '');
+      };
+      const roles = [['app', 'App (website + API)', 'dk.app'], ['proxy', 'Live proxy', 'dk.proxy'], ['world', 'World', 'dk.world']];
+      const rows = roles.map(([role, label, h]) => {
+        const x = s[role];
+        let link = '';
+        if (role === 'app' && x && x.running) link = html`<a href="${d.web_url}" target="_blank" rel="noopener">${d.web_url}</a> <span class="faint small">(direct)</span>`;
+        if (role === 'proxy' && d.proxy_url) link = html`<a href="${d.proxy_url}" target="_blank" rel="noopener">${d.proxy_url}</a> <span class="faint small">(live: pages update in place)</span>`;
+        if (role === 'world' && x && x.running) link = html`<span class="small">acts on the app now; each event is a line in its log</span>`;
+        const details = x ? html`${link}<div class="sub mono">${x.name} · ${trunc(x.image || '', 56)}</div><div class="sub">${x.status || ''}</div>` : html`<span class="faint">${role === 'world' ? 'starts when you press Start world in Docker' : '–'}</span>`;
+        const btns = x ? [bh(html`<button class="btn small" data-act="dk-log" data-what="${role}" aria-pressed="${ui.dkLog === role ? 'true' : 'false'}">Log</button>`, 'btn.dklog')] : [];
+        return [html`<span class="bh"><strong>${label}</strong>${help(h)}</span>`, stateChip(x, role), details, html`<div class="row">${btns}</div>`];
+      });
+      const top = [];
+      if (!up) top.push(bh(html`<button class="btn primary" data-act="dk-up">${icon('play')} Start in Docker</button>`, 'btn.dkup'));
+      else top.push(bh(html`<button class="btn danger" data-act="dk-down">Stop Docker</button>`, 'btn.dkdown'));
+      if (d.proxy_url) top.push(html`<a class="btn" href="${d.proxy_url}" target="_blank" rel="noopener">${icon('world')} Open live app</a>`);
+      if (up && d.ready && !d.world_running) {
+        top.push(bh(html`<button class="btn" data-act="dk-world-up" ${c.world && c.world.initialised ? '' : 'disabled title="Run Init first"'}>${icon('bolt')} Start world in Docker</button>`, 'btn.dkworld'));
+        top.push(html`<label class="small">busy <input type="number" min="0.1" max="50" step="0.5" value="${ui.dkBusy || 3}" data-change="dk-busy" style="width:4.5em" aria-label="World busy factor"></label>${help('dk.busy')}`);
+      }
+      if (d.world_running) top.push(html`<button class="btn danger" data-act="dk-world-down">Stop world</button>`);
+      const head = up ? (d.ready ? chip('up in Docker', 'ok') : chip('starting in Docker', 'warn')) : chip('not in Docker', 'muted');
+      return html`<div class="card-head">${h2('Docker', 'clone.docker')}${head}<span class="grow"></span><span class="faint small mono">${d.project || ''}</span></div>
+        <p class="hint">A second copy of this clone, as containers you can see in Docker Desktop: the clone's own image (website and API, with the data its tasks were written for), the live proxy, and a live world. It has its own address${d.web_url ? html` (<a href="${d.web_url}" target="_blank" rel="noopener">${d.web_url}</a>)` : ''}, so the Mac copy on ${c.url} keeps running unchanged. To run a task or an evaluation on it, choose <strong>Where it runs: Docker copy</strong>. Stop removes the containers and their data: the next start is fresh.</p>
+        <div class="row">${top}</div>
+        <div id="c-dk-out" aria-live="polite"></div>
+        ${tbl(['Container', 'State', 'Details', 'Actions'], rows, 'compact')}
+        ${d.engine ? html`<div class="section-gap">${h2('Live world in Docker', 'dk.world')}${engineView(d.engine, false)}</div>` : ''}`;
+    }
+    async function loadDockerLog() {
+      const svc = ui.dkLog;
+      try {
+        const r = await api(API.clone(name) + '/docker/logs/' + svc);
+        if (!ctx.alive || ui.dkLog !== svc) return;
+        patch('#c-dk-log', html`<section class="card section-gap"><div class="card-head"><h3 style="margin:0">Docker log: ${svc}</h3><span class="faint small">last 300 lines, newest at the bottom</span><span class="grow"></span><button class="btn small" data-act="dk-log" data-what="${svc}">Close log</button></div>
+          <pre class="log tall" data-sk="dklog-${svc}" data-follow="1" tabindex="0" aria-label="Docker ${svc} log">${r.log && r.log.length ? r.log.join('\n') : '(empty log)'}</pre></section>`);
+      } catch (e) { patch('#c-dk-log', errBox(e, 'Docker log')); }
     }
     function worldView() {
       const w = c.world || {};
@@ -1121,6 +1190,36 @@
       mountJob(ctx, $('#c-jobs'), job, () => load());
     });
     ctx.changes['check-ui'] = (el) => { ui.checkUi = el.checked; };
+    ctx.changes['dk-busy'] = (el) => { const v = parseFloat(el.value); if (v > 0) ui.dkBusy = v; };
+    ctx.actions['dk-up'] = (btn) => act(btn, $('#c-dk-out'), async () => {
+      const job = await api(API.clone(name) + '/docker/up', { body: {} });
+      mountJob(ctx, $('#c-jobs'), job, () => load());
+      toast('Starting in Docker. The first start builds the images (several minutes): follow it in the job log below');
+      boostUntil = Date.now() + 30 * 60000;
+      poll.on();
+    });
+    ctx.actions['dk-down'] = (btn) => {
+      if (!confirm(`Stop ${name} in Docker? Its containers and their data are removed; the next start begins from fresh data.`)) return;
+      act(btn, $('#c-dk-out'), async () => {
+        const job = await api(API.clone(name) + '/docker/down', { body: {} });
+        mountJob(ctx, $('#c-jobs'), job, () => load());
+        boost();
+      });
+    };
+    ctx.actions['dk-world-up'] = (btn) => act(btn, $('#c-dk-out'), async () => {
+      await api(API.clone(name) + '/docker/world-up', { body: { busy: ui.dkBusy || 3 } });
+      toast('The world runs in Docker: open the live app to watch it change');
+      ui.dkLog = 'world';
+      boost();
+      await load();
+    });
+    ctx.actions['dk-world-down'] = (btn) => act(btn, $('#c-dk-out'), async () => {
+      await api(API.clone(name) + '/docker/world-down', { body: {} });
+      toast('Stopped the world in Docker');
+      boost();
+      await load();
+    });
+    ctx.actions['dk-log'] = (btn) => { ui.dkLog = ui.dkLog === btn.dataset.what ? null : btn.dataset.what; ctx.sigs['#c-docker'] = null; load(); };
     ctx.changes['api-only'] = (el) => { ui.apiOnly = el.checked; };
     ctx.changes['show-off'] = (el) => { ui.showOff = el.checked; ctx.patch('#c-world', worldView(), JSON.stringify([c.world, ui.showOff])); };
     ctx.submits['world-start'] = (form) => {
@@ -1456,7 +1555,7 @@
     };
     ctx.actions.grade = (btn) => act(btn, null, async () => { await api('/api/runs/' + enc(id) + '/grade', { body: {} }); toast('Grading now'); poll.on(); await load(); });
     ctx.actions['open-task'] = (btn) => act(btn, null, async () => {
-      const url = await openLive(run.clone, (run.task && run.task.starting_url) || '/', null);
+      const url = await openLive(run.clone, (run.task && run.task.starting_url) || '/', null, run.runs_on);
       if (url) { ui.liveUrl = url; draw(); }
     });
     ctx.changes['tl-attempt'] = (el) => { ui.attempt = el.value; draw(); };
@@ -1487,7 +1586,7 @@
             <h1>${t.feature || t.id || r.id}${help('page.run')}</h1>
             <div class="row section-gap">${r.verdict ? verdictChip(r.verdict, true) : ''}${r.verdict ? help('v.' + r.verdict) : ''}${chip(r.status)}${r.verdict ? html`<span class="muted small">${VERDICT_HELP[r.verdict] || ''}</span>` : ''}</div>
             ${r.phase && r.phase !== r.status ? html`<p class="phase">${r.phase}</p>` : ''}
-            <p class="small muted">${human ? 'done by hand' : 'API agent'} · world ${r.world ? html`on, aim <strong>${r.aim}</strong>, busy ×${r.busy}` : 'off'} · seed ${r.seed == null ? '–' : r.seed} · static baseline ${r.static_baseline ? 'on' : 'off'}${r.aimed_events != null ? ` · ${num(r.aimed_events)} aimed events` : ''}
+            <p class="small muted">${r.runs_on === 'docker' ? html`on the <strong>Docker copy</strong> (<span class="mono">${r.app_url}</span>) · ` : ''}${human ? 'done by hand' : 'API agent'} · world ${r.world ? html`on, aim <strong>${r.aim}</strong>, busy ×${r.busy}` : 'off'} · seed ${r.seed == null ? '–' : r.seed} · static baseline ${r.static_baseline ? 'on' : 'off'}${r.aimed_events != null ? ` · ${num(r.aimed_events)} aimed events` : ''}
               · <a href="${H.task(r.clone, t.id)}">task</a>${r.world_run_id ? html` · <a href="${H.worldRun(r.world_run_id)}">world run</a>` : ''}${r.eval_id ? html` · <a href="${H.evalPage(r.eval_id)}">evaluation</a> (trial ${r.trial})` : ''}${r.controls_on ? ' · controls on' : ''}${r.world && r.time_policy ? html` · time <strong>${r.time_policy}</strong>${r.time_policy === 'step' ? ` (${r.step_seconds} s per action)` : r.time_policy === 'paused' ? ` (+${r.think_seconds} s per action)` : ''}` : ''}</p>
             <p class="small faint">queued ${fmtTime(r.queued_at)}${r.started_at ? ` · started ${fmtTime(r.started_at)}` : ''}${r.finished_at ? ` · finished ${fmtTime(r.finished_at)} · took ${secs(dur(r.started_at, r.finished_at))}` : ''}${!r.finished_at && r.started_at ? html` · running for <span data-since="${parseT(r.started_at)}">${secs(dur(r.started_at))}</span>` : ''}</p>
           </div>
@@ -2071,6 +2170,10 @@
         <div class="field"><label for="${p}-seed">Base seed ${help('ev.baseseed')}</label><input id="${p}-seed" name="base_seed" type="number" step="1" placeholder="random"></div>
         <div class="field"><label for="${p}-name">Name ${help('ev.name')}</label><input id="${p}-name" name="name" type="text" placeholder="optional"></div>
       </div>
+      <fieldset class="section-gap"><legend>Where it runs ${help('rp.where')}</legend>
+        <label class="check"><input type="radio" name="runs_on" value="mac" checked> Mac copy (the sandbox)</label>
+        <label class="check"><input type="radio" name="runs_on" value="docker"> Docker copy (start it on the clone's page)</label>
+      </fieldset>
       <fieldset class="section-gap"><legend>Aim levels ${help('ev.aims')}</legend><div class="aimgrid">
         ${AIMS.map(([a, d]) => html`<label class="opt"><input type="checkbox" name="aims" value="${a}" ${a === 'light' ? 'checked' : ''} data-change="ep-sync"><span><span class="t">${a}</span><br><span class="d">${d}</span></span></label>`)}
       </div></fieldset>
@@ -2113,7 +2216,7 @@
         if (!ids.length) throw new Error('select at least one task');
         const fd = new FormData(form);
         const body = {
-          clone, task_ids: ids, k: Number(fd.get('k')) || 5, aims: fd.getAll('aims'), busy: Number(fd.get('busy')) || 6,
+          clone, task_ids: ids, runs_on: fd.get('runs_on') || 'mac', k: Number(fd.get('k')) || 5, aims: fd.getAll('aims'), busy: Number(fd.get('busy')) || 6,
           static_baseline: form.elements.static_baseline.checked, controls: form.elements.controls.checked,
           control_seconds: Number(fd.get('control_seconds')) || 20, explain: form.elements.explain.checked, name: String(fd.get('name') || ''),
           ...timeBody(form),

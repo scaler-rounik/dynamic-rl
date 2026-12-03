@@ -175,7 +175,7 @@ def _is_live(run_dir: Path, max_age_s: float = 15.0) -> bool:
         age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(s["updated_wall"])).total_seconds()
     except (json.JSONDecodeError, KeyError, ValueError):
         return False
-    return not s.get("done") and age <= max_age_s and _alive(s.get("pid"))
+    return not s.get("done") and age <= max_age_s and (bool(s.get("container")) or _alive(s.get("pid")))
 
 
 def _alive(pid: int | None) -> bool:
@@ -199,8 +199,8 @@ def live_engines(max_age_s: float = 15.0) -> list[dict[str, Any]]:
             continue
         if s.get("done") or age > max_age_s:
             continue
-        if not _alive(s.get("pid")):
-            continue
+        if not s.get("container") and not _alive(s.get("pid")):  # a container's pid is not this host's: freshness is
+            continue  # the test (its status.json is rewritten every tick; a stopped container goes stale in 15 s)
         s["age_s"] = round(age, 1)
         out.append(s)
     return sorted(out, key=lambda s: s.get("clone") or "")

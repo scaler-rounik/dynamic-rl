@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import threading
 import time
 from pathlib import Path
@@ -162,8 +163,14 @@ class LiveProxy:
         return app
 
 
+def bind_host() -> str:
+    """127.0.0.1, except inside a container (WD_BIND_HOST=0.0.0.0, set by the Docker view) where the published port
+    must reach it."""
+    return os.environ.get("WD_BIND_HOST") or "127.0.0.1"
+
+
 def serve(entry: Any, refresh: str, port: int) -> None:
-    web.run_app(LiveProxy(entry.url, refresh, entry.auth).app(), host="127.0.0.1", port=port, print=None)
+    web.run_app(LiveProxy(entry.url, refresh, entry.auth).app(), host=bind_host(), port=port, print=None)
 
 
 def serve_in_thread(entry: Any, world: Any, port: int, stop: threading.Event) -> threading.Thread:

@@ -6,7 +6,8 @@
 ## Ground rules in force
 - Nothing under `~/codingplayground/dynamic-rl/` is ever modified. Use read-only git with `--no-optional-locks`.
 - Clones run only from `.sandboxes/<clone>` via `scripts/sandbox.sh <clone> <api> <web>`.
-- Commits here are made by the agent at each milestone, as the user asked. No remote.
+- Commits here are made by the agent at each milestone, as the user asked. Remote (2026-12-03, the user's request,
+  replacing the brief's "no remote, never push"): `origin` = https://github.com/scaler-rounik/dynamic-rl.git.
 - LLM key: only in the gitignored `.env`.
 
 ## Milestones
@@ -193,6 +194,21 @@
 | rl_slack | 8102 | 3102 | `scripts/sandbox.sh rl_slack 8102 3102 ../dynamic-rl/rl_slack/backend/data/data.db`; proxy `wd proxy rl_slack --port 9081` |
 | rl_signal@tasks | 8121 | – | `SANDBOX_REF=refs/remotes/origin/atomic-feature-tasks/signal-29th-june-20260629-45218d API_ONLY=1 scripts/sandbox.sh 'rl_signal@tasks' 8121 3121` (Signal's code, the task branch's data; API only) |
 | others | 8103–8110 | – | `API_ONLY=1 scripts/sandbox.sh <clone> <api> <web>` (started and stopped by scripts/generality.py) |
+
+### Docker copies (dashboard: a clone's page → Docker; `dockerview.py`), added 2026-12-03
+
+A second copy of a clone as containers, beside the Mac copy (which keeps running untouched). Compose project
+`sw-<clone>`: `app` = the clone's own image from its own Dockerfile (website + API behind nginx; sandbox copy's
+committed code via `git archive`, the task branch's data.db via `git show`), `proxy` = `wd proxy`, `world` =
+`wd run --mode live --no-llm-text` (off until started). Own ports: app 4000 + the Mac port's last three digits
+(rl_zocdoc@tasks → 4111), proxy 9200+. Task runs and evaluations choose `runs_on: mac | docker` (default mac);
+a Docker run reaches only the Docker copy's address (`registry.client_of(entry)`). Stop = `down -v` (fresh data next
+time). Verified on rl_zocdoc@tasks: oracle run on Docker passed-despite-world (world 10 changes, agent 1); the Mac
+copy received 0 requests during a Docker run. Tests: `tests/test_dockerview.py`.
+
+| clone | Docker app | live proxy | image |
+|---|---|---|---|
+| rl_zocdoc@tasks | 4111 | 9200 | `scaler-worlds/site-rl-zocdoc-tasks:97e9bbb234a0-aedff4ee` (5 GB) + `world-rl-zocdoc-tasks:d83acfc6cb93` |
 
 ## Open questions to the user
 - None blocking. The Slack DB came from the user's own `pnpm reset` in rl_slack (rl_slack re-baselined after it).

@@ -52,6 +52,15 @@ and `/static/...`. No external assets.
 - `GET /api/clones/{name}/{sandbox|world|proxy}/log` → `{process, log: [lines]}`.
 - `POST /api/clones/{name}/do/{init|check|reset} {ui?}` → Job (`init` = discover the world; `check` = prove each
   process changes the app; `reset` = undo all world changes).
+- Docker copy (`dockerview.py`): a second copy of the clone as containers, beside the Mac copy, on its own address
+  (4000 + the Mac port's last three digits, e.g. 4111 for 3111). `GET /api/clones` rows carry `docker`
+  (`{up, ready, web_url, mac_url, proxy_url, world_running, services: {app|proxy|world: container}, engine}`).
+  - `GET /api/clones/{name}/docker` → `{available, why, ...the same status}`.
+  - `POST /api/clones/{name}/docker/up` → Job (build or reuse the clone's own image and the world image, start the
+    app and the live proxy); `POST /api/clones/{name}/docker/down` → Job (remove the containers and their data).
+  - `POST /api/clones/{name}/docker/world-up {busy=1, seed?, unprotected=true}` / `.../docker/world-down`
+    → `{log, status}` (the live world container; no LLM inside).
+  - `GET /api/clones/{name}/docker/logs/{app|proxy|world}` → `{service, log: [lines]}` (`docker logs`, last 300).
 
 ### Tasks and runs
 - `POST /api/clones/{name}/tasks/sync` → Job (mirror the atomic branches' grader folders; re-check targets).
@@ -61,7 +70,7 @@ and `/static/...`. No external assets.
   null}`.
 - `GET /api/clones/{name}/tasks/{task_id}` → `{task, files: {"task.json", "grader.py", "auxiliary_data.json",
   "check.json"?}, runs: [{id, status, verdict, finished_at}]}`.
-- `POST /api/runs {clone, task_ids: [], doer: "agent"|"human", world: true, aim: "light", busy: 6,
+- `POST /api/runs {clone, task_ids: [], doer: "agent"|"human", runs_on: "mac"|"docker", world: true, aim: "light", busy: 6,
   static_baseline: true, seed?: int, explain: true, controls: false, control_seconds: 20, fair: true,
   time_policy: "wall"|"paused"|"step", step_seconds: 10, think_seconds: 5}` → `{queued: [run ids]}`.
   Time policy: wall = the world runs on real time beside the doer; paused = the world waits while the model thinks
@@ -97,7 +106,8 @@ and `/static/...`. No external assets.
 - `GET /api/runs/{id}/features.md` → the suggested FEATURES.md (download).
 
 ### Evaluations (k runs per task, statistics)
-- `POST /api/evals {clone, task_ids: [], k: 5, aims: ["light"], busy: 6, base_seed?: int, static_baseline: true,
+- `POST /api/evals {clone, task_ids: [], runs_on: "mac"|"docker", k: 5, aims: ["light"], busy: 6, base_seed?: int,
+  static_baseline: true,
   controls: true, control_seconds: 20, explain: false, name?: str, time_policy: "wall", step_seconds: 10,
   think_seconds: 5}` → `{eval: id, runs: n}`. Queues tasks × aims × k
   task runs (trial-major order); trial i of every task uses seed base_seed + i; controls run in trial 1 of each task

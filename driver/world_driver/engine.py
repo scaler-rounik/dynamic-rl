@@ -291,6 +291,7 @@ class Engine:
                 for x in sorted(self.pending_talk, key=lambda x: x["t"])]
         self.status = {
             "run_id": getattr(self, "run_id", None), "clone": self.entry.name, "mode": self.mode, "pid": os.getpid(),
+            "container": os.environ.get("WD_CONTAINER") or None,  # set in the Docker view: the pid is not this host's
             "protect": self.protect, "busy": self.busy, "reply_in": self.reply_in, "seed": self.seed,
             "speed": self.speed, "updated_wall": dt.datetime.now(UTC).isoformat(), "elapsed_s": round(elapsed, 1),
             "virtual_now": (self.start + dt.timedelta(seconds=elapsed)).isoformat(), "done": done,

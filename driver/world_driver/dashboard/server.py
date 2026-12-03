@@ -22,6 +22,7 @@ import threading
 import time
 import traceback
 import uuid
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Callable
 
@@ -30,6 +31,7 @@ import yaml
 from aiohttp import web
 
 from .. import datasets as datasets_mod
+from .. import dockerview as docker_mod
 from .. import evals as evals_mod
 from .. import features as feats
 from .. import harbor as harbor_mod
@@ -253,6 +255,34 @@ class Dashboard:
     def registry(self) -> dict[str, CloneEntry]:
         return load_registry()
 
+    def docker_all(self) -> dict[str, dict[str, dict[str, Any]]]:
+        """Every Docker-view container, by clone and role (one docker call, cached 3 s)."""
+        return self.cached("docker:containers", 3, docker_mod.containers)
+
+    def live_world(self, e: CloneEntry) -> str | None:
+        """What live world (if any) acts on this copy of the clone now (a task run, evaluation or oracle run starts
+        its own). The Mac copy and the Docker copy are separate apps, so each has its own live world."""
+        if e.runs_on == "docker":
+            if ((self.docker_all().get(e.name) or {}).get("world") or {}).get("running"):
+                return "a live world in Docker"
+            return None
+        w = self.procs.get("world", e.name)
+        if w and w.get("alive"):
+            return "a live world"
+        return None
+
+    def on_copy(self, e: CloneEntry, runs_on: str | None) -> CloneEntry:
+        """The clone as reached on the chosen copy: the Mac copy (clones.yaml url, the default) or its Docker copy."""
+        if (runs_on or "mac") == "mac":
+            return e
+        if runs_on != "docker":
+            raise ValueError("runs_on must be mac or docker")
+        self._cache.pop("docker:containers", None)
+        try:
+            return docker_mod.docker_entry(e)
+        except RuntimeError as exc:
+            raise ValueError(str(exc)) from exc
+
     def entry(self, name: str) -> CloneEntry:
         reg = self.registry()
         if name not in reg:
@@ -333,12 +363,14 @@ class Dashboard:
         sandbox = self.procs.get("sandbox", entry.name)
         world = self.procs.get("world", entry.name)
         proxy = self.procs.get("proxy", entry.name)
-        engine = next((s for s in live if s.get("clone") == entry.name), None)
+        engine = next((s for s in live if s.get("clone") == entry.name and not s.get("container")), None)
+        docker_engine = next((s for s in live if s.get("clone") == entry.name and s.get("container")), None)
         reachable = self.reachable(entry.url)
         return {"name": entry.name, "repo": entry.repo, "url": entry.url, "api_port": api, "web_port": web_port,
                 "sandbox_ref": entry.sandbox_ref, "turbopack": entry.turbopack, "pack": entry.pack,
                 "reachable": reachable, "web": self.web_status(entry, web_port) if reachable else None,
                 "sandbox": sandbox, "world_proc": world, "proxy": proxy, "engine": engine,
+                "docker": docker_mod.status(entry, self.docker_all()) | {"engine": docker_engine},
                 "world": self.world_info(entry), "branches": branches,
                 "tasks": {"total": len(tlist), "by_status": counts}}
 
@@ -481,6 +513,54 @@ class Dashboard:
         item = self.procs.start("proxy", e.name, [WD, "proxy", e.name, "--port", str(port)], ports={"proxy": port})
         return {"started": item, "url": f"http://localhost:{port}"}
 
+    # ── Docker view (dockerview.py): the clone, its live proxy and a live world as containers ─────
+    @blocking
+    def docker_get(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        ok, why = docker_mod.docker_ok()
+        self._cache.pop("docker:containers", None)
+        return {"available": ok, "why": why, **docker_mod.status(e, self.docker_all())}
+
+    @blocking
+    def docker_action(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        action = request.match_info["action"]
+        self._cache.pop("docker:containers", None)
+        cur_run = self.queue.current.get(e.name)
+        busy_run = cur_run is not None and cur_run.entry.runs_on == "docker"  # a run on the Docker copy right now
+        if action == "up":
+            return self.jobs.start(f"Docker: start {e.name}", e.name, lambda log: docker_mod.up(e, log))
+        if action == "down":
+            if busy_run:
+                raise ValueError("a task run is using the Docker copy right now; wait for it to finish")
+            return self.jobs.start(f"Docker: stop {e.name}", e.name, lambda log: docker_mod.down(e, log))
+        lines: list[str] = []
+        try:
+            if action == "world-up":
+                if busy_run:
+                    raise ValueError("a task run is using the Docker copy right now (it brings its own world)")
+                if self.live_world(replace(e, runs_on="docker")):
+                    raise ValueError(f"{e.name} already has a live world in Docker")
+                if not (CLONES_DIR / e.name / "world.yaml").exists():
+                    raise ValueError(f"{e.name} has no world yet; run Init first")
+                seed = body.get("seed")
+                st = docker_mod.world_up(e, float(body.get("busy") or 1), int(seed) if seed not in (None, "") else None,
+                                         bool(body.get("unprotected", True)), log=lines.append)
+            elif action == "world-down":
+                st = docker_mod.world_down(e, log=lines.append)
+            else:
+                raise ValueError(f"unknown Docker action {action} (up, down, world-up, world-down)")
+        except RuntimeError as exc:
+            raise ValueError(f"{exc} ({' / '.join(lines[-3:])})" if lines else str(exc)) from exc
+        self._cache.pop("docker:containers", None)
+        return {"log": lines, "status": st}
+
+    @blocking
+    def docker_logs(self, request: web.Request, body: dict[str, Any]) -> Any:
+        e = self.entry(request.match_info["name"])
+        svc = request.match_info["service"]
+        return {"service": svc, "log": docker_mod.logs(e, svc, 300)}
+
     @blocking
     def proc_log(self, request: web.Request, body: dict[str, Any]) -> Any:
         item = self.procs.get(request.match_info["kind"], request.match_info["name"])
@@ -543,11 +623,11 @@ class Dashboard:
 
     @blocking
     def post_runs(self, request: web.Request, body: dict[str, Any]) -> Any:
-        e = self.entry(body["clone"])
+        e = self.on_copy(self.entry(body["clone"]), body.get("runs_on"))
         if not self.reachable(e.url):
-            raise ValueError(f"{e.name} is not running; start its sandbox first")
-        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
-            raise ValueError(f"{e.name} has a live world running; stop it first (a task run starts its own world)")
+            raise ValueError(f"{e.name} is not running at {e.url}; start its {'Docker copy' if e.runs_on == 'docker' else 'sandbox'} first")
+        if self.live_world(e):
+            raise ValueError(f"{e.name} has {self.live_world(e)} running; stop it first (a task run starts its own world)")
         doer = body.get("doer", "agent")
         started = []
         for task_id in body.get("task_ids") or []:
@@ -571,7 +651,7 @@ class Dashboard:
         for r in load_runs(1500):
             out.append({k: r.get(k) for k in ("id", "clone", "doer", "world", "aim", "status", "phase", "verdict",
                                               "queued_at", "started_at", "finished_at", "error", "eval_id", "trial",
-                                              "seed", "reward", "controls_on", "time_policy")}
+                                              "seed", "reward", "controls_on", "time_policy", "runs_on")}
                        | {"task": {k: r["task"].get(k) for k in ("id", "feature", "source")},
                           "before": (r.get("before") or {}).get("reward"), "after": (r.get("after") or {}).get("reward"),
                           "static": ((r.get("static") or {}).get("grade") or {}).get("reward"),
@@ -712,11 +792,11 @@ class Dashboard:
 
     @blocking
     def post_evals(self, request: web.Request, body: dict[str, Any]) -> Any:
-        e = self.entry(body["clone"])
+        e = self.on_copy(self.entry(body["clone"]), body.get("runs_on"))
         if not self.reachable(e.url):
-            raise ValueError(f"{e.name} is not running; start its sandbox first")
-        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
-            raise ValueError(f"{e.name} has a live world running; stop it first (each run starts its own world)")
+            raise ValueError(f"{e.name} is not running at {e.url}; start its {'Docker copy' if e.runs_on == 'docker' else 'sandbox'} first")
+        if self.live_world(e):
+            raise ValueError(f"{e.name} has {self.live_world(e)} running; stop it first (each run starts its own world)")
         from ..llm import load_config
 
         if not load_config():
@@ -772,7 +852,7 @@ class Dashboard:
     def eval_resume(self, request: web.Request, body: dict[str, Any]) -> Any:
         """Rerun an evaluation's trials that have no result (LLM failure, error, stopped), same seeds."""
         ev = evals_mod.load(request.match_info["id"])
-        e = self.entry(ev["clone"])
+        e = self.on_copy(self.entry(ev["clone"]), ev.get("runs_on"))
         if not self.reachable(e.url):
             raise ValueError(f"{e.name} is not running; start its sandbox first")
         from ..llm import LLMClient, load_config
@@ -946,8 +1026,8 @@ class Dashboard:
             raise ValueError(f"unknown action {action}")
         if not self.reachable(e.url):
             raise ValueError(f"{e.name} is not running; start its sandbox first")
-        if self.procs.get("world", e.name) and self.procs.get("world", e.name).get("alive"):
-            raise ValueError(f"{e.name} has a live world running; stop it first (oracle runs start their own world)")
+        if self.live_world(e):
+            raise ValueError(f"{e.name} has {self.live_world(e)} running; stop it first (oracle runs start their own world)")
         from ..llm import load_config
 
         if action != "validate" and not load_config():
@@ -1372,6 +1452,9 @@ class Dashboard:
         r.add_post("/api/clones/{name}/world/start", self.world_start)
         r.add_post("/api/clones/{name}/fire", self.fire_now)
         r.add_post("/api/clones/{name}/proxy/start", self.proxy_start)
+        r.add_get("/api/clones/{name}/docker", self.docker_get)
+        r.add_get("/api/clones/{name}/docker/logs/{service}", self.docker_logs)
+        r.add_post("/api/clones/{name}/docker/{action}", self.docker_action)
         r.add_post("/api/clones/{name}/{kind}/stop", self.proc_stop)
         r.add_get("/api/clones/{name}/{kind}/log", self.proc_log)
         r.add_post("/api/clones/{name}/do/{what}", self.job_cmd)

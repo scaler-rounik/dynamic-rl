@@ -63,7 +63,8 @@ def create(entry: CloneEntry, tasks: list[dict[str, Any]], *, k: int = 5, aims: 
                 runs.append(run)
                 items.append({"run_id": run.id, "task_id": t["id"], "aim": aim, "trial": trial + 1,
                               "seed": base_seed + trial})
-    ev = {"id": eid, "name": name or "", "clone": entry.name, "created_at": _now(), "k": k, "aims": aims,
+    ev = {"id": eid, "name": name or "", "clone": entry.name, "runs_on": getattr(entry, "runs_on", "mac"), "created_at": _now(), "k": k,
+          "aims": aims,
           "busy": busy, "base_seed": base_seed, "static_baseline": static_baseline, "controls": controls,
           "control_seconds": control_seconds, "explain": explain, "time_policy": time_policy,
           "step_seconds": step_seconds, "think_seconds": think_seconds,

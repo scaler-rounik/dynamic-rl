@@ -42,7 +42,7 @@ from .client import TRIGGER_AUTHOR, CloneClient
 from .clock import clone_now
 from .engine import Engine
 from .llm import LLMClient, LLMWriter, load_config
-from .registry import RUNS_DIR, CloneEntry, client_for
+from .registry import RUNS_DIR, CloneEntry, client_of
 from .sqlutil import ident, in_list
 from .undo import revert
 from .world import load_world
@@ -227,6 +227,7 @@ class TaskRun:
         self.engine: Engine | None = None
         self.state: dict[str, Any] = {
             "id": self.id, "clone": entry.name, "doer": doer, "world": world_on, "aim": aim, "busy": busy,
+            "runs_on": getattr(entry, "runs_on", "mac"), "app_url": getattr(entry, "url", None),  # docker: dockerview.py
             "seed": self.seed, "static_baseline": self.static_baseline, "controls_on": controls,
             "control_seconds": control_seconds, "eval_id": eval_id, "trial": trial,
             "time_policy": self.time_policy, "step_seconds": self.step_seconds, "think_seconds": self.think_seconds,
@@ -265,7 +266,7 @@ class TaskRun:
             return self._run()
 
     def _run(self) -> dict[str, Any]:
-        client = client_for(self.entry.name)
+        client = client_of(self.entry)
         marker = None
         try:
             self.state["started_at"] = _now()
@@ -378,7 +379,7 @@ class TaskRun:
             else:
                 self.phase("running", f"{label}: the world is off; only the task's own events will fire")
                 extra, writer = [], None
-            self.engine = Engine(self.entry, world, client_for(self.entry.name), mode="live", seed=self.seed,
+            self.engine = Engine(self.entry, world, client_of(self.entry), mode="live", seed=self.seed,
                                  busy=self.busy if world_on else 0.0, reply_in=self.reply_in, protect=False,
                                  extra=extra, impact_tasks=[self.task["id"]], llm=writer,
                                  label=f"task-{self.task['id'][:8]}", log=lambda _m: None, driven=driven,
@@ -594,7 +595,7 @@ class TaskRun:
         try:
             md = feats.current(self.entry, self.task.get("root"))
             sec = feats.find(md[1], self.task.get("feature")) if md else None
-            real = set(client_for(self.entry.name).tables())  # FEATURES.md lists may name columns too
+            real = set(client_of(self.entry).tables())  # FEATURES.md lists may name columns too
             expected |= set((sec or {}).get("tables") or []) & real
         except Exception:
             pass
