@@ -14,7 +14,9 @@ All paths are relative to this repo. "Local only" folders are gitignored: they s
 | `clones/<clone>/templates.json` | How the app itself writes rows (learned write templates), and endpoints that could not be learned, with why. |
 | `clones/<clone>/protected.json` | Rows the grader tasks depend on (used when protection is on, and for impact reports). |
 | `clones/<clone>/fingerprint.json` | Hashes of the clone's OpenAPI and table list at init (drift detection). |
-| `clones/<clone>/readiness.md` / `.json` | The readiness check. `demo.yaml`: optional on-screen demo steps. |
+| `clones/<clone>/readiness.md` / `.json` | The readiness check (the proof of each passing process). `demo.yaml`: optional on-screen demo steps. |
+| `clones/<clone>/web_reads.json` | Reads the website itself made through the live proxy that are not plain GETs (GraphQL queries, POST reads), at most 3 per operation; the check replays them. |
+| `clones/<clone>/web_writes.json` | Example writes the website made through the live proxy (method, path, JSON body; passwords, tokens and card numbers blanked), at most 2 per endpoint; oracle drafting copies their shape and values. Neither file goes into the world image. |
 | `oracles/<clone>/<task>/oracle.py` | The answer key: `solve(api) -> str`. |
 | `oracles/<clone>/<task>/oracle.json` | Its status (`validated` / `failed`), gate results (static, nop, world-only, world-on runs), model, rounds, hashes. |
 | `variants/<clone>/staging/<id>/` | A variant task: `task.json`, `grader.py`, `auxiliary_data.json` (the clones' format) and `variant.json` (kind, base task, events, noise). |
@@ -40,11 +42,11 @@ All paths are relative to this repo. "Local only" folders are gitignored: they s
 | `tasks/<repo>/branches/<branch>/grader/` | Mirror of each `atomic-feature-tasks` branch's tasks and graders (read with `git show`). |
 | `tasks/<repo>/generated/` | Tasks generated from an uploaded FEATURES.md. |
 | `uploads/<repo>/` | Uploaded FEATURES.md files. |
-| `runs/tasks/<run id>/` | One task run: `run.json` (everything: settings, steps, grades, verdict), **`reward.json`** (flat rewards, see [CONCEPTS.md](CONCEPTS.md#rewardjson-field-by-field)), `changes-dynamic.jsonl` / `changes-static.jsonl` (every change, labelled agent or world), `llm.jsonl` (the agent's LLM calls). |
+| `runs/tasks/<run id>/` | One task run: `run.json` (everything: settings, steps, grades, verdict), **`reward.json`** (flat rewards, see [CONCEPTS.md](CONCEPTS.md#rewardjson-field-by-field)), `changes-dynamic.jsonl` / `changes-static.jsonl` (every change, labelled agent or world), `llm.jsonl` (the agent's LLM calls). The run's page in the dashboard shows each change-log row (who, old → new, the world event behind it, undone or kept by the neutral grade), how the verdict was decided, and opens every file here. |
 | `runs/<clone>-task-<task>-s<seed>-<time>/` | The world's own record of that run: `schedule.jsonl` (planned), `events.jsonl` (done), `impact.json`, `checksums.json`, `meta.json`, `status.json`. |
 | `runs/<clone>-live-s<seed>-*`, `runs/<clone>-episode-s<seed>-*` | Live worlds and episodes (`wd run`); `status.json` is rewritten every second while one runs. |
 | `runs/evals/<id>/eval.json` | An evaluation: settings, its runs, statistics. |
-| `runs/harbor/<job>/<trial>/` | A Harbor trial: `result.json`, `trial.log`, `agent/`, `verifier/reward.json`. |
+| `runs/harbor/<job>/<trial>/` | A Harbor trial: `result.json`, `trial.log`, `agent/`, `verifier/reward.json`, `verifier/grading.json` (raw and neutral grades per criterion, the undo, the verdict), and `artifacts/evidence/` from the world sidecar: `final_state.json`, `neutral_state.json`, `report.json` (events, the agent's calls, changes by table), `fair.json`, `neutral.json` (with the undone and kept change ids) and `changes.jsonl` (every change-log row; trials on world images built from 2026-12-04). The dashboard shows all of it on the trial's page (Harbor export → a trial → Open). |
 | `runs/check-ui-*`, `runs/demo-*` | Before/after screenshots from `wd check --ui` and `scripts/ui_demo.py` (headless Chromium on this machine). |
 | `exports/harbor/<clone>/` | Exported Harbor task folders. `exports/harbor/_build/` holds image build contexts. |
 | `exports/datasets/<name>@<v>/<dev\|heldout>/` | A dataset version exported for Harbor. |

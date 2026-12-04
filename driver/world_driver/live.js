@@ -11,7 +11,7 @@
   if (window.__wdLive) return;
   window.__wdLive = true;
   var POLL_MS = 2000, IDLE_MS = 5000, GAP_MS = 15000, SCROLL_KEY = "__wd_scroll:" + location.pathname + location.search;
-  var last = null, pending = false, lastInput = Date.now(), clients = [];
+  var last = null, pending = false, lastInput = Date.now(), clients = [], missed = false;
 
   try {
     var saved = sessionStorage.getItem(SCROLL_KEY);
@@ -88,12 +88,20 @@
     location.reload();
   }
 
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && missed) {
+      missed = false;
+      setTimeout(refreshInPlace, 50);  // the world changed while this tab was in the background
+    }
+  });
   function poll() {
     fetch("/__wd/version", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (v) {
         if (!v) return;
         if (last !== null && v.version !== last) {
+          // SWR ignores focus re-fetches while the tab is hidden: catch up when it is shown again
+          if (document.visibilityState === "hidden") missed = true;
           var inPlace = refreshInPlace();
           if (!inPlace && v.mode === "reload" && !pending) { pending = true; tryReload(); }
         }

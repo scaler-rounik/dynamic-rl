@@ -151,3 +151,28 @@ def label_pattern(label: Any, when: dt.datetime | None) -> str | None:
 
 def render_label(pattern: str, when: dt.datetime) -> str:
     return _render(pattern, when.date())
+
+
+# ── money stored as text ("$20.94", "€1,234.50", "12.00 USD") ────────────────
+MONEY_TEXT = re.compile(r"^(?P<pre>[^\d\-+]{0,4})(?P<num>-?\d{1,3}(?:,\d{3})*(?:\.\d+)?|-?\d+(?:\.\d+)?)"
+                        r"(?P<post>\s?[A-Za-z$€£¥]{0,4})$")
+
+
+def parse_money_text(value: Any) -> tuple[float, dict[str, Any]] | None:
+    """("$20.94") -> (20.94, its format); None when the text is not a money amount."""
+    if not isinstance(value, str):
+        return None
+    m = MONEY_TEXT.match(value.strip())
+    if not m or not any(ch.isdigit() for ch in m.group("num")):
+        return None
+    num = m.group("num")
+    fmt = {"pre": m.group("pre"), "post": m.group("post"), "comma": "," in num,
+           "decimals": len(num.split(".")[1]) if "." in num else 0}
+    return float(num.replace(",", "")), fmt
+
+
+def format_money_text(amount: float, fmt: dict[str, Any]) -> str:
+    """The amount in the same format the value had ("$21.62", "1,234.50 USD")."""
+    d = int(fmt.get("decimals") or 0)
+    body = f"{amount:,.{d}f}" if fmt.get("comma") else f"{amount:.{d}f}"
+    return f"{fmt.get('pre') or ''}{body}{fmt.get('post') or ''}"

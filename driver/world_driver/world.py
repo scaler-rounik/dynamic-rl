@@ -43,6 +43,22 @@ def world_path(entry: CloneEntry) -> Path:
     return entry.dir / "world.yaml"
 
 
+def set_process_override(entry: CloneEntry, name: str, patch: dict[str, Any]) -> dict[str, Any]:
+    """Patch one process in the `overrides:` block (the person's part of world.yaml, kept by every `wd init`), e.g.
+    {"enabled": true} to turn on a process init left off. The generated part is kept byte for byte."""
+    path = world_path(entry)
+    text = path.read_text()
+    m = _OVERRIDES_LINE.search(text)
+    head, tail = (text[:m.start()], text[m.start():]) if m else (text.rstrip("\n") + "\n\n", OVERRIDES_TEMPLATE)
+    over = (yaml.safe_load(tail) or {}).get("overrides") or {}
+    procs = over.setdefault("processes", {}) or {}
+    over["processes"] = procs
+    procs[name] = {**(procs.get(name) or {}), **patch}
+    path.write_text(head + yaml.safe_dump({"overrides": over}, sort_keys=False, allow_unicode=True, width=120))
+    validate(path)
+    return procs[name]
+
+
 def write_generated(entry: CloneEntry, generated: dict[str, Any]) -> Path:
     path = world_path(entry)
     path.parent.mkdir(parents=True, exist_ok=True)

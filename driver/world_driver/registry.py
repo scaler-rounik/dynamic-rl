@@ -29,6 +29,7 @@ class CloneEntry:
     sandbox_ref: str | None = None  # a task sandbox runs this git ref's code and data (e.g. an atomic branch)
     turbopack: bool = False  # the sandbox runs `next dev --turbopack` (for a clone whose webpack dev build breaks)
     runs_on: str = "mac"  # "docker": the same clone's Docker copy (dockerview.docker_entry), with its own url
+    seed_db: str | None = None  # the repo's local data.db, for a repo whose data is not in git (read-only copy)
 
     @property
     def repo(self) -> str:
@@ -56,6 +57,7 @@ def load_registry(path: Path | None = None) -> dict[str, CloneEntry]:
             agent_user_id=entry.get("agent_user_id"),
             sandbox_ref=entry.get("sandbox_ref"),
             turbopack=bool(entry.get("turbopack", False)),
+            seed_db=str((path.parent / entry["seed_db"]).resolve()) if entry.get("seed_db") else None,
         )
     return out
 

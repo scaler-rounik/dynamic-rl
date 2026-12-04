@@ -165,6 +165,9 @@ def app_context(entry: CloneEntry, log: Callable[[str], None] = print) -> Path:
         db = subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "show",
                              f"{entry.sandbox_ref}:backend/data/data.db"], check=True, capture_output=True).stdout
         log(f"app data: {entry.sandbox_ref} backend/data/data.db ({len(db) / 1e6:.1f} MB)")
+    elif entry.seed_db:  # a repo whose data is not in git (e.g. rl_uber after `pnpm reset`): a read-only copy
+        db = seed_bytes(entry)
+        log(f"app data: {entry.seed_db} ({len(db) / 1e6:.1f} MB, the repo's local data.db)")
     else:
         db = subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "show",
                              "HEAD:backend/data/data.db"], capture_output=True).stdout
@@ -177,6 +180,18 @@ def app_context(entry: CloneEntry, log: Callable[[str], None] = print) -> Path:
     return d
 
 
+def seed_bytes(entry: CloneEntry) -> bytes:
+    """The repo's local data.db (clones.yaml `seed_db`), read only. A leftover -wal means the file is mid-write by a
+    running copy of the repo itself: refuse rather than copy a torn database."""
+    path = Path(str(entry.seed_db))
+    if not path.exists():
+        raise RuntimeError(f"{path} does not exist: run `pnpm reset` in the repo to create it")
+    wal = Path(str(path) + "-wal")
+    if wal.exists() and wal.stat().st_size > 0:
+        raise RuntimeError(f"{wal} is not empty: the repo's own app may be running on that file; stop it and retry")
+    return path.read_bytes()
+
+
 def world_context(entry: CloneEntry) -> Path:
     d = BUILD / slug(entry.name) / "world"
     shutil.rmtree(d, ignore_errors=True)
@@ -187,7 +202,8 @@ def world_context(entry: CloneEntry) -> Path:
     shutil.copytree(ROOT / "schema", d / "schema")
     (d / "clones").mkdir()
     shutil.copytree(entry.dir, d / "clones" / entry.name,
-                    ignore=shutil.ignore_patterns("readiness*", "*.md", "demo.yaml"))
+                    ignore=shutil.ignore_patterns("readiness*", "*.md", "demo.yaml", "web_reads.json",
+                                                  "web_writes.json"))
     (d / "clones.yaml").write_text(yaml.safe_dump({entry.name: {
         "url": "http://app:8000", "repo_path": "/nonexistent", "pack": entry.pack, "auth": "none",
         "agent_user_id": entry.agent_user_id}}, sort_keys=False))

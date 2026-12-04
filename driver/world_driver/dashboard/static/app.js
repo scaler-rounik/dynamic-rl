@@ -62,6 +62,8 @@
     features: (n) => '#/features/' + henc(n),
     job: (id) => '#/job/' + henc(id),
     worldRun: (id) => '#/world-run/' + henc(id),
+    changelog: (n) => '#/changelog' + (n ? '/' + henc(n) : ''),
+    trial: (job, trial) => '#/harbor-trial/' + henc(job) + '/' + henc(trial),
     evalPage: (id) => '#/eval/' + henc(id),
     wizard: (repo, variant) => '#/new' + (repo ? '?repo=' + enc(repo) + (variant ? '&variant=' + enc(variant) : '') : ''),
   };
@@ -411,6 +413,8 @@
     [/^\/jobs$/, 'jobs', pageJobs],
     [/^\/job\/([^/]+)$/, 'jobs', pageJob],
     [/^\/world-run\/([^/]+)$/, 'metrics', pageWorldRun],
+    [/^\/changelog(?:\/([^/]+))?$/, 'changelog', pageChangelog],
+    [/^\/harbor-trial\/([^/]+)\/([^/]+)$/, 'harbor', pageHarborTrial],
   ];
 
   async function route(first) {
@@ -960,9 +964,11 @@
           ${h2('World actions', 'clone.actions', 'h-actions')}
           <div class="row">
             ${bh(html`<button class="btn primary" data-act="open-live">${icon('world')} Open live app</button>`, 'btn.openlive')}
+            ${bh(html`<a class="btn" href="${H.changelog(name)}">${icon('list')} Change log</a>`, 'page.changelog')}
             ${bh(html`<button class="btn" data-act="job" data-what="init">Init</button>`, 'btn.init')}
             ${bh(html`<button class="btn" data-act="job" data-what="check">Check</button>`, 'btn.check')}
             ${bh(html`<button class="btn danger" data-act="job" data-what="reset">Reset world</button>`, 'btn.reset')}
+            ${bh(html`<button class="btn danger" data-act="job" data-what="reset-all">Reset everything</button>`, 'btn.resetall')}
           </div>
           <label class="check small section-gap"><input type="checkbox" data-change="check-ui" ${ui.checkUi ? 'checked' : ''}> Check also drives the UI (slower) ${help('btn.checkui')}</label>
           <p class="hint">Init discovers the world (people, processes, clock). Check proves that each process changes the app. Reset undoes every world change. Open live app starts the live proxy: pages opened through it update in place.</p>
@@ -1026,7 +1032,7 @@
           <dt>Repo</dt><dd>${c.repo}</dd>
           <dt>URL ${help('clone.url')}</dt><dd>${url ? html`<a href="${url}" target="_blank" rel="noopener">${url}</a>` : c.url} <span class="faint small">(direct, not live; use Open live app for pages that follow the world)</span></dd>
           <dt>Ports</dt><dd>web ${c.web_port} · api ${c.api_port}</dd>
-          <dt>Data ${help('clone.data')}</dt><dd>${c.sandbox_ref ? html`<span class="mono" title="${c.sandbox_ref}">${shortRef(c.sandbox_ref)}</span> <span class="faint small">(task sandbox: this branch's data)</span>` : 'the repo\'s own data'}</dd>
+          <dt>Data ${help('clone.data')}</dt><dd>${c.sandbox_ref ? html`<span class="mono" title="${c.sandbox_ref}">${shortRef(c.sandbox_ref)}</span> <span class="faint small">(task sandbox: this branch's data)</span>` : c.seed_db ? html`<span class="mono">${c.seed_db}</span> <span class="faint small">(the repo's local data.db, copied read-only)</span>` : 'the repo\'s own data'}</dd>
           <dt>Pack ${help('clone.pack')}</dt><dd>${c.pack || html`<span class="faint">guessed by init</span>`}</dd>
         </dl>`;
     }
@@ -1124,6 +1130,7 @@
           <dt>Agent user ${help('clone.agentuser')}</dt><dd>${ag ? html`<code>${ag.table}.${ag.key} = ${String(ag.id)}</code> <span class="faint small">${ag.source || ''}</span>
             ${(ag.aliases || []).length ? html`<div class="small muted">also: ${join(ag.aliases.map((a) => html`<code>${a.table}</code> ${(a.ids || []).length} rows via ${a.via}`), '; ')}</div>` : ''}` : html`<span class="faint">not found (the world cannot tell the agent from other people)</span>`}</dd>
           <dt>Readiness ${help('clone.readiness')}</dt><dd>${w.readiness ? `${w.readiness.passed} of ${w.readiness.total} checks passed` : 'not checked yet (press Check)'}</dd>
+          <dt>Learned from the website ${help('clone.learned')}</dt><dd>${(w.learned || {}).reads || 0} reads (Check replays them) · ${(w.learned || {}).writes || 0} example writes (oracle drafting copies them) <span class="faint small">: use the site through Open live app to add more</span></dd>
           ${ov ? html`<dt>Overrides</dt><dd><code>${JSON.stringify(w.overrides)}</code></dd>` : ''}
         </dl>
         <div class="card-head section-gap"><h3 style="margin:0">Processes: ${on.length} on, ${off.length} off ${help('clone.processes')}</h3><span class="grow"></span>
@@ -1132,7 +1139,8 @@
           <input id="c-fire-where" class="grow" placeholder="e.g. provider_id = 2710" autocomplete="off"></div>
         <p class="faint small">Fire now: one event of that process right away, fully dynamic. Without an aim it lands mostly
           on things tied to the person (their doctors, their chats), so it shows on their pages.</p>
-        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl([{ t: 'Process', h: 'idea.process' }, 'Kind', 'State', 'Why', { t: 'Fire', h: 'btn.fire' }], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, p.enabled ? chip('on', 'ok') : chip('off', 'muted'), html`<span class="muted">${p.reason || ''}</span>`,
+        ${shown.length ? html`<div class="scroll short" data-sk="wprocs" tabindex="0">${tbl([{ t: 'Process', h: 'idea.process' }, 'Kind', 'State', 'Why', { t: 'Switch', h: 'btn.procswitch' }, { t: 'Fire', h: 'btn.fire' }], shown.map((p) => [html`<code>${p.name}</code>`, p.kind, html`${p.enabled ? chip('on', 'ok') : chip('off', 'muted')}${p.switched ? html` <span class="faint small" title="Set by a person in world.yaml overrides">(yours)</span>` : ''}`, html`<span class="muted">${p.reason || ''}</span>`,
+          html`<button class="btn small" data-act="proc-switch" data-what="${p.name}" data-on="${p.enabled ? '0' : '1'}">${p.enabled ? 'Turn off' : 'Turn on'}</button>`,
           p.enabled && !['talk', 'cascade'].includes(p.kind) ? html`<button class="btn small" data-act="fire" data-what="${p.name}">${icon('bolt')} Fire now</button>` : '']), 'compact')}</div>` : emptyInline('No processes are on.')}`;
     }
     function branchesView() {
@@ -1175,11 +1183,19 @@
     ctx.actions.job = (btn) => {
       const what = btn.dataset.what;
       if (what === 'reset' && !confirm(`Reset the world of ${name}? This undoes every change the world made to the app's data.`)) return;
+      if (what === 'reset-all' && !confirm(`Reset everything in ${name}? This undoes every change in its change log: the world's AND people's own (bookings, carts made by hand).`)) return;
       act(btn, $('#c-act-out'), async () => {
         const job = await api(API.clone(name) + '/do/' + what, { body: what === 'check' ? { ui: ui.checkUi } : {} });
         mountJob(ctx, $('#c-jobs'), job, () => load());
       });
     };
+    ctx.actions['proc-switch'] = (btn) => act(btn, $('#c-act-out'), async () => {
+      const on = btn.dataset.on === '1';
+      await api(API.clone(name) + '/world/process', { body: { process: btn.dataset.what, enabled: on } });
+      toast(`${btn.dataset.what} turned ${on ? 'on' : 'off'}${on ? ': press Check to prove it shows in the app' : ''}`);
+      ctx.sigs['#c-world'] = null;
+      await load();
+    });
     ctx.actions.fire = (btn) => act(btn, $('#c-act-out'), async () => {
       const where = ($('#c-fire-where') || {}).value || '';
       const job = await api(API.clone(name) + '/fire', { body: { process: btn.dataset.what, where } });
@@ -1236,7 +1252,7 @@
   }
 
   // ═══ page: make an app dynamic (wizard) ═════════════════════════════════════
-  const wiz = { repo: '', variant: '', ref: '', pack: '' };
+  const wiz = { repo: '', variant: '', ref: '', pack: '', seedDb: false };
   async function pageWizard(ctx) {
     document.title = 'Make an app dynamic · World Driver';
     let data = await api('/api/clones');
@@ -1262,6 +1278,8 @@
             <div class="field"><label for="w-ref">Data ref (optional) ${help('wz.ref')}</label><input id="w-ref" name="ref" type="text" class="wide" list="w-refs" value="${wiz.ref}" placeholder="refs/remotes/origin/atomic-feature-tasks/…" data-input="w-field"><datalist id="w-refs"></datalist></div>
             <div class="field"><label for="w-pack">Pack (optional) ${help('wz.pack')}</label><input id="w-pack" name="pack" type="text" size="10" value="${wiz.pack}" placeholder="guessed" data-input="w-field"></div>
           </div>
+          <label class="check small section-gap"><input type="checkbox" id="w-seeddb" data-change="w-seed" ${wiz.seedDb ? 'checked' : ''}> Use the repo's local <code>backend/data/data.db</code> (for a repo whose data is not in git) ${help('wz.seeddb')}</label>
+          <p class="hint" id="w-datahint"></p>
           <p class="hint">The clone will be named <code id="w-name"></code>. A variant registers a second copy of the same repo (for example <code>rl_zocdoc@tasks</code>). The data ref is a git ref whose data the sandbox uses, usually one of the repo's atomic-feature-tasks branches, so branch tasks run on the data they were written for; leave it empty for the repo's own data. <span id="w-refhint"></span></p>
           <div class="row section-gap"><button class="btn primary" type="submit" id="w-reg">Register</button></div>
         </form>`)}
@@ -1295,6 +1313,10 @@
       $('#w-name').textContent = name || '(pick a repo)';
       const refs = [...new Set(data.clones.filter((x) => x.repo === wiz.repo).flatMap((x) => ((x.branches && x.branches.branches) || []).map((b) => b.ref)))];
       patch('#w-refs', html`${refs.map((r) => html`<option value="${r}"></option>`)}`);
+      const repoInfo = data.repos.find((r) => r.repo === wiz.repo) || {};
+      $('#w-datahint').textContent = !wiz.repo ? '' : repoInfo.data_in_git ? `${wiz.repo} keeps its data in git: no local file needed.`
+        : repoInfo.local_db_mb != null ? `${wiz.repo} does not keep its data in git; its local data.db is there (${repoInfo.local_db_mb} MB): tick the box above.`
+        : `${wiz.repo} does not keep its data in git and has no local data.db: run pnpm reset in ../dynamic-rl/${wiz.repo} first, or let the sandbox seed one.`;
       $('#w-refhint').textContent = refs.length ? `Known task branches of ${wiz.repo}: ${refs.map(shortRef).join(', ')} (pick one from the list).` : 'Branches are listed here once the repo is registered (its clone page shows them).';
       const regBtn = $('#w-reg');
       regBtn.disabled = !wiz.repo || !!c;
@@ -1307,7 +1329,7 @@
       const proxyOn = !!(c && c.proxy && c.proxy.alive);
       const procs = init ? c.world.processes || [] : [];
       const states = [
-        [!!c, c ? html`${chip('done', 'ok')} Registered as <a href="${H.clone(c.name)}">${c.name}</a> at <span class="mono">${c.url}</span>${c.sandbox_ref ? html`, data from <span class="mono">${shortRef(c.sandbox_ref)}</span>` : ''}.` : html`<span class="muted">Not registered yet.</span>`],
+        [!!c, c ? html`${chip('done', 'ok')} Registered as <a href="${H.clone(c.name)}">${c.name}</a> at <span class="mono">${c.url}</span>${c.sandbox_ref ? html`, data from <span class="mono">${shortRef(c.sandbox_ref)}</span>` : c.seed_db ? html`, data from the repo's local <span class="mono">data.db</span>` : ''}.` : html`<span class="muted">Not registered yet.</span>`],
         [up, up ? html`${chip('done', 'ok')} The app answers at <span class="mono">${c.url}</span>${c.sandbox ? '' : ' (started elsewhere)'}.` : starting ? html`${chip('starting', 'warn')} Waiting for the app to answer… (started ${ago(c.sandbox.started)})` : html`<span class="muted">${c ? 'Not running.' : 'Register first.'}</span>`],
         [init, init ? html`${chip('done', 'ok')} World discovered ${ago(c.world.generated_at)}: ${procs.filter((p) => p.enabled).length} of ${procs.length} processes on, category ${c.world.category || '–'}, clock ${c.world.clock || '–'}.` : html`<span class="muted">${up ? 'Not initialised yet.' : 'Needs the sandbox running.'}</span>`],
         [!!rd, rd ? html`${readinessChip(rd)} ${rd.passed} of ${rd.total} processes proven to change the app.` : html`<span class="muted">${init ? 'Not checked yet.' : 'Needs init first.'}</span>`],
@@ -1330,12 +1352,14 @@
     }
 
     ctx.changes['w-field'] = (el) => { wiz[el.name] = el.value; refresh(); };
+    ctx.changes['w-seed'] = (el) => { wiz.seedDb = el.checked; refresh(); };
     ctx.inputs['w-field'] = (el) => { wiz[el.name] = el.value; refresh(); };
     ctx.submits.register = (form) => act($('#w-reg'), $('#ws1-out'), async () => {
       const body = { repo: wiz.repo };
       if (wiz.variant.trim()) body.variant = wiz.variant.trim();
       if (wiz.ref.trim()) body.ref = wiz.ref.trim();
       if (wiz.pack.trim()) body.pack = wiz.pack.trim();
+      if (wiz.seedDb) body.seed_db = true;
       const r = await api('/api/clones/register', { body });
       patch('#ws1-out', html`<p class="okmsg">Registered <strong>${r.registered}</strong> at <span class="mono">${r.url}</span>.</p>`);
       await reload();
@@ -1536,7 +1560,8 @@
   // ═══ page: one task run ═════════════════════════════════════════════════════
   const runUi = {};
   async function pageRun(ctx, id) {
-    const ui = runUi[id] || (runUi[id] = { attempt: 'all', who: 'all', noops: false, limit: 300, hitsAll: false, liveUrl: null });
+    const ui = runUi[id] || (runUi[id] = { attempt: 'all', who: 'all', noops: false, limit: 300, hitsAll: false, liveUrl: null, clf: newClf({ attempt: 'dynamic' }) });
+    ui.cl = null; ui.clErr = null; ui.files = null;
     ctx.render(html`<div id="r"><p class="loading">Loading…</p></div>`);
     let run = null, sig = '';
     const poll = ctx.poll(load);
@@ -1547,8 +1572,26 @@
       const s = JSON.stringify(run);
       if (s !== sig) { sig = s; draw(); }
       poll.set(ACTIVE.has(run.status));
+      await loadExtras();
+    }
+    // the change log and the files: read again when the run's status changes (they are written while grading)
+    let extrasKey = '';
+    async function loadExtras(force) {
+      const key = `${run.status}|${run.phase}|${ui.clf.attempt}`;
+      if (key === extrasKey && !force) return;
+      extrasKey = key;
+      try { ui.cl = await api('/api/runs/' + enc(id) + '/changes?attempt=' + enc(ui.clf.attempt)); ui.clErr = null; } catch (e) { ui.cl = null; ui.clErr = e; }
+      try { ui.files = await api('/api/runs/' + enc(id) + '/files'); } catch (e) { ui.files = { files: [], error: e }; }
+      if (ctx.alive) draw();
     }
     const draw = () => patch('#r', runView(run, ui));
+    ctx.changes['cl-f'] = (el) => {
+      ui.clf[el.name] = el.value; ui.clf.limit = 200;
+      if (el.name === 'attempt') { ui.clf.neutral = ''; ui.cl = null; draw(); loadExtras(true); } else draw();
+    };
+    ctx.inputs['cl-q'] = (el) => { ui.clf.q = el.value; draw(); };
+    ctx.actions['cl-more'] = () => { ui.clf.limit += 500; draw(); };
+    ctx.actions['to-cl'] = () => { ui.clf.neutral = ''; ui.clf.who = 'world'; draw(); const el = $('#cl-card'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     ctx.actions.cancel = (btn) => {
       if (!confirm('Cancel this run? Its changes are undone.')) return;
       act(btn, null, async () => { await api('/api/runs/' + enc(id) + '/cancel', { body: {} }); toast('Cancel requested'); await load(); });
@@ -1616,11 +1659,13 @@
       </div>
       <section class="card" aria-label="World impact">${impactView(r, ui)}</section>
       <section class="card" aria-label="Timeline">${timelineView(r, ui)}</section>
+      <section class="card" aria-label="Change log">${changelogCard(r, ui)}</section>
       <section class="card" aria-label="FEATURES.md suggestion">${suggestionView(r)}</section>
       <div class="grid2">
         <section class="card" aria-label="Changes by table">${changesView(r)}</section>
         <section class="card" aria-label="Final answer">${answerView(r)}</section>
-      </div>`;
+      </div>
+      <section class="card" aria-label="Files behind this run">${filesCard(ui)}</section>`;
   }
   // the labelled rewards (reward.json)
   const RW_ORDER = [['Primary', ['reward', 'success', 'criteria']], ['Compared with the world off', ['goal_static', 'adapted']],
@@ -1658,13 +1703,14 @@
       <div class="rewards section-gap">${rewardBox('Raw', f.raw, 'fg.raw')}<span class="arrow" aria-hidden="true">→</span>${rewardBox('Neutral', f.neutral, 'fg.neutral')}${rewardBox('Static', f.static, 'run.staticbox')}
         <div class="reward"><div class="v ${fv === 'void' ? 'muted' : fv == null ? 'muted' : fv >= 1 ? 'ok' : 'bad'}">${fv === 'void' ? 'void' : rew(fv)}</div><div class="k">Fair reward${help('fg.void')}</div></div></div>
       <dl class="kv small section-gap">
-        <dt>World changes undone ${help('fg.undone')}</dt><dd>${n.grade ? html`${num(n.undone)} undone, ${num(n.kept)} kept (the agent built on them)${(n.errors || []).length ? html` · <span style="color:var(--bad)">${n.errors.length} could not be undone: ${trunc(n.errors.join('; '), 200)}</span>` : ''}` : html`<span class="faint">${n.error || n.note || 'nothing to undo'}</span>`}</dd>
+        <dt>World changes undone ${help('fg.undone')}</dt><dd>${n.grade ? html`${num(n.undone)} undone, ${num(n.kept)} kept (the agent built on them)${(n.errors || []).length ? html` · <span style="color:var(--bad)">${n.errors.length} could not be undone: ${trunc(n.errors.join('; '), 200)}</span>` : ''}` : html`<span class="faint">${n.error || n.note || 'nothing to undo'}</span>`} <button class="btn small" data-act="to-cl">See each row</button></dd>
         <dt>Met a changed world ${help('fg.met')}</dt><dd>${m.met ? chip('yes', 'warn') : chip('no', 'muted')} ${m.hits ? `${m.hits} world changes on the task's rows${m.before_first_write != null ? `, ${m.before_first_write} before the agent's first write` : ''}` : 'the world did not touch the task\'s rows'}${m.first_agent_write ? html` <span class="faint">(first write ${fmtTime(m.first_agent_write)})</span>` : ''}</dd>
         <dt>Options used up ${help('fg.void')}</dt><dd>${(f.exhausted || []).length ? html`<span class="chips">${f.exhausted.map((x) => chip(x, 'warn'))}</span> found nothing left to take` : html`<span class="faint">none: the task stayed possible</span>`}
           ${(f.ran_out || []).filter((x) => !(f.exhausted || []).includes(x)).length ? html`<div class="sub faint">also ran out (cannot make the task impossible): ${(f.ran_out || []).filter((x) => !(f.exhausted || []).includes(x)).join(', ')}</div>` : ''}</dd>
         <dt>Collateral ${help('fg.collateral')}</dt><dd>${col.ok ? chip('none', 'ok') : html`<span class="chips">${(col.unexpected || []).map((u) => chip(`${u.op} ${u.table} ×${u.n}`, 'bad'))}</span>`}
           <div class="sub faint">expected: ${(col.expected_tables || []).join(', ') || '–'}${(col.side_effect_tables || []).length ? ` · side effects: ${col.side_effect_tables.join(', ')}` : ''}</div></dd>
-      </dl>`;
+      </dl>
+      <div class="section-gap">${verdictRuleView({ raw: f.raw, neutral: f.neutral, static: f.static, exhausted: f.exhausted, verdict: f.verdict })}</div>`;
   }
   function controlsView(r) {
     const c = r.controls || {};
@@ -1809,6 +1855,269 @@
     if (!a && !s) return html`${h2('Agent\'s final answer', 'run.answer')}<p class="muted">${ACTIVE.has(r.status) ? 'The agent is not done yet.' : 'No answer recorded.'}</p>`;
     const block = (label, x) => html`<h3>${label}</h3><div class="row small muted">${chip(x.status)} ${plural(x.steps, 'step')} · ${secs(x.seconds)}</div><p class="pre-wrap">${x.answer || '(no answer)'}</p>`;
     return html`${h2('Agent\'s final answer', 'run.answer')}${a ? block('With the world on', a) : ''}${s ? block('Static baseline (world off)', s) : ''}`;
+  }
+
+  // ═══ transparency: the verdict rule, change logs, the files behind every grade ═══
+  // the rules of fairgrade.verdict, in the order the code checks them
+  const VERDICT_RULES = [
+    ['void-world-used-up-options', 'An aimed "take" process found nothing left while the agent worked, raw and neutral both fail, and the same agent passes with the world off (or there is no world-off run).', 'none: the run is void and left out of fair pass rates'],
+    ['pass', 'The neutral grade passes, and the raw grade passes too (or the world changed nothing that needed undoing).', 'neutral (raw when nothing was undone)'],
+    ['pass-world-broke-raw-check', 'The neutral grade passes but the raw grade fails: the agent did its part and a later world change broke the raw check.', 'neutral'],
+    ['fail-relied-on-world', 'The raw grade passes but the neutral grade fails: only the world\'s changes made the check pass.', 'neutral'],
+    ['fail', 'Both fail (or only raw exists and it fails): the agent\'s own changes do not satisfy the grader.', 'neutral (raw when nothing was undone)'],
+  ];
+  const vTone = (v) => (String(v).startsWith('pass') ? 'ok' : String(v).startsWith('void') ? 'warn' : 'bad');
+  // f: {raw, neutral, static, exhausted, verdict}
+  function verdictRuleView(f) {
+    if (!f) return '';
+    const pf = (v) => (v == null ? html`<span class="faint">not computed</span>` : html`${chip(v >= 1 ? 'pass' : 'fail', v >= 1 ? 'ok' : 'bad')} <span class="mono">${rew(v)}</span>`);
+    return html`${h3('How the verdict was decided', 'fg.rule')}
+      <dl class="kv small">
+        <dt>Raw grade</dt><dd>${pf(f.raw)} <span class="faint">the task's own grader on the end state, as it is</span></dd>
+        <dt>Neutral grade</dt><dd>${pf(f.neutral)} <span class="faint">${f.neutral == null ? 'nothing was undone, so the raw grade counts' : 'the same grader again, after the world\'s changes were undone'}</span></dd>
+        <dt>Options used up</dt><dd>${(f.exhausted || []).length ? html`<span class="chips">${f.exhausted.map((x) => chip(x, 'warn'))}</span>` : html`<span class="faint">none</span>`}</dd>
+        <dt>World off (static)</dt><dd>${f.static == null ? html`<span class="faint">not run</span>` : pf(f.static)}</dd>
+      </dl>
+      <div class="tw section-gap"><table class="t compact"><thead><tr><th scope="col">Rule, checked top to bottom</th><th scope="col">Verdict</th><th scope="col">Fair reward</th><th scope="col">This run</th></tr></thead>
+        <tbody>${VERDICT_RULES.map(([v, rule, rw]) => html`<tr class="${v === f.verdict ? 'hl' : ''}"><td>${rule}</td><td>${chip(v, vTone(v))}</td><td class="small">${rw}</td><td>${v === f.verdict ? chip('this run', 'info') : ''}</td></tr>`)}</tbody></table></div>
+      <p class="hint">A grade passes at 1.0. These are the rules in fairgrade.py, in the same order; the first that matches decides.</p>`;
+  }
+
+  const WHO_TONE = { world: 'warn', agent: 'info', event: 'hot' };
+  const ATTEMPT_LABEL = { dynamic: 'main attempt (world on, or the only one)', static: 'static baseline (world off)', 'world-only': 'world-only control' };
+  const fsize = (n) => (n == null ? '–' : n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB');
+  const parseJ = (s) => { try { return JSON.parse(s); } catch (e) { return s; } };
+  function fsel(id, act, name, label, options, v) {
+    return html`<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" data-change="${act}">${options.map(([k, l]) => html`<option value="${k}" ${k === v ? 'selected' : ''}>${l}</option>`)}</select></div>`;
+  }
+  function clChanged(op, ch) {
+    const entries = Object.entries(ch || {});
+    if (!entries.length) return html`<span class="faint">no column changed</span>`;
+    const line = ([k, v]) => html`<div class="small"><code>${k}</code> ${op === 'UPDATE' && Array.isArray(v) && v.length === 2
+      ? html`<span class="mono" title="${fmtv(v[0], 2000)}">${fmtv(v[0], 40)}</span> → <span class="mono" title="${fmtv(v[1], 2000)}">${fmtv(v[1], 40)}</span>`
+      : html`= <span class="mono" title="${fmtv(v, 2000)}">${fmtv(v, 60)}</span>`}</div>`;
+    return html`${entries.slice(0, 4).map(line)}${entries.length > 4 ? html`<details class="plain"><summary>${entries.length - 4} more columns</summary>${entries.slice(4).map(line)}</details>` : ''}`;
+  }
+  function neutralCell(x) {
+    if (x.who === 'event') return html`<span class="faint small">never undone (part of the task)</span>`;
+    if (x.who !== 'world') return html`<span class="faint">–</span>`;
+    if (!x.neutral) return html`<span class="faint small">no neutral grade</span>`;
+    if (x.neutral === 'kept') return html`${chip('kept', 'info')}<div class="sub">change #${x.kept_by} changed this row later, so undoing it would undo that work too</div>`;
+    return x.neutral === 'undone' ? chip('undone', 'warn', 'Put back to its old values before the neutral grade') : chip(x.neutral, 'muted');
+  }
+  // rows: [{id, who, author, table, op, rowid, changed, event?, neutral?, at?, details? | old/new}]
+  function changeRowsTable(rows, opts = {}) {
+    const sk = opts.sk || 'cl';
+    const json = (x) => JSON.stringify(x.details != null ? parseJ(x.details) : { operation: x.op, table: x.table, rowid: x.rowid, old_values: x.old, new_values: x.new }, null, 1);
+    return html`<div class="scroll" data-sk="${sk}" tabindex="0"><div class="tw"><table class="t compact cl"><thead><tr>
+        <th scope="col">#</th>${opts.time ? html`<th scope="col">When (app clock)</th>` : ''}<th scope="col">Who${help('cl.who')}</th><th scope="col">Table</th><th scope="col">Op</th><th scope="col">Row</th><th scope="col">What changed (old → new)</th>
+        ${opts.events ? html`<th scope="col">World event${help('cl.event')}</th>` : ''}${opts.neutral ? html`<th scope="col">Neutral grade${help('cl.neutral')}</th>` : ''}<th scope="col">details</th></tr></thead>
+      <tbody>${rows.map((x) => html`<tr class="w-${x.who}"><td class="mono small">${x.id}</td>${opts.time ? html`<td class="mono small nowrap">${vtime(x.at)}</td>` : ''}
+        <td class="nowrap">${chip(x.who, WHO_TONE[x.who])}<div class="sub mono">${x.author}</div></td><td><code>${x.table}</code></td><td>${x.op}</td><td class="mono small">${x.rowid == null ? '–' : x.rowid}</td>
+        <td>${clChanged(x.op, x.changed)}</td>
+        ${opts.events ? html`<td>${x.event ? html`<code>${x.event.process}</code><div class="sub mono">${x.event.event || ''}</div><div class="sub mono">virtual ${vtime(x.event.at)}</div>${x.event.match === 'row' ? html`<div class="sub faint">matched by actor and row</div>` : ''}` : html`<span class="faint">${x.who === 'world' ? 'not in the world log' : '–'}</span>`}</td>` : ''}
+        ${opts.neutral ? html`<td>${neutralCell(x)}</td>` : ''}
+        <td><details class="plain" data-k="cld-${sk}-${x.id}"><summary>JSON</summary><pre class="json">${json(x)}</pre></details></td></tr>`)}</tbody></table></div></div>`;
+  }
+  // the filter bar and filtering shared by the run, trial and live change logs; f: {who, table, neutral, q, limit}
+  function clFilters(f, prefix, tables, opts = {}) {
+    return html`<div class="filters">
+      ${opts.attempts ? fsel(prefix + '-attempt', prefix + '-f', 'attempt', 'Attempt', opts.attempts.map((a) => [a, ATTEMPT_LABEL[a] || a]), f.attempt) : ''}
+      ${fsel(prefix + '-who', prefix + '-f', 'who', 'Who', [['', 'everyone'], ['world', 'world'], ['agent', 'agent / person'], ['event', 'task events']], f.who)}
+      ${fsel(prefix + '-table', prefix + '-f', 'table', 'Table', [['', 'all tables'], ...tables.map((t) => [t, t])], f.table)}
+      ${opts.neutral ? fsel(prefix + '-neutral', prefix + '-f', 'neutral', 'Neutral grade', [['', 'any'], ['undone', 'undone'], ['kept', 'kept']], f.neutral) : ''}
+      <div class="field"><label for="${prefix}-q">Search</label><input id="${prefix}-q" type="search" data-input="${prefix}-q" value="${f.q || ''}" placeholder="value, author, column…"></div>
+    </div>`;
+  }
+  function clApply(rows, f) {
+    const q = (f.q || '').toLowerCase();
+    return rows.filter((x) => (!f.who || x.who === f.who) && (!f.table || x.table === f.table) && (!f.neutral || x.neutral === f.neutral)
+      && (!q || JSON.stringify(x).toLowerCase().includes(q)));
+  }
+  const newClf = (extra) => ({ who: '', table: '', neutral: '', q: '', limit: 200, ...(extra || {}) });
+
+  function changelogCard(r, ui) {
+    const d = ui.cl, f = ui.clf;
+    const head = html`<div class="card-head" id="cl-card">${h2('Change log', 'cl.card')}${d ? html`<span class="chips">${['agent', 'world', 'event'].filter((k) => k !== 'event' || d.counts.event).map((k) => chip(`${k} ${num(d.counts[k])}`, WHO_TONE[k]))}</span>` : ''}<span class="grow"></span><span class="faint small mono">changes-${f.attempt}.jsonl</span></div>`;
+    if (ui.clErr) return html`${head}${errBox(ui.clErr)}`;
+    if (!d) return html`${head}<p class="muted">${ACTIVE.has(r.status) ? 'Saved when the attempt is graded.' : 'Loading…'}</p>`;
+    if (!d.available.length) return html`${head}<p class="muted">${ACTIVE.has(r.status) ? 'Saved when the attempt is graded.' : 'This run saved no change-log rows (it stopped before grading).'}</p>`;
+    const neutral = f.attempt === 'dynamic' && !!d.neutral_source;
+    const rows = clApply(d.rows, neutral ? f : { ...f, neutral: '' });
+    const shown = rows.slice(0, f.limit);
+    return html`${head}
+      <p class="small muted">Every row the app's own <code>dbchangelog</code> table recorded during this attempt, oldest first. Rows by <strong>world:&lt;person&gt;</strong> were written by the world, acting as another user; rows by <strong>System Trigger</strong> are the doer's (the agent, the oracle or you).${neutral ? html` For the neutral grade, <strong>${num(d.undone)}</strong> world rows were undone and <strong>${num(d.kept)}</strong> kept${d.neutral_source === 'recomputed' ? ' (this run is older than saving the row ids, so these marks are recomputed with the same rule from the same rows)' : ''}.` : ''}</p>
+      ${clFilters(f, 'cl', d.tables, { attempts: d.available.length > 1 ? d.available : null, neutral })}
+      ${shown.length ? changeRowsTable(shown, { events: true, neutral, sk: 'cl' }) : emptyInline(d.rows.length ? 'Nothing matches these filters.' : 'No rows changed in this attempt.')}
+      ${rows.length > shown.length ? html`<p><button class="btn small" data-act="cl-more">Show more (${num(rows.length - shown.length)} hidden)</button></p>` : ''}`;
+  }
+
+  const FILE_HELP = {
+    'run.json': 'Everything about this run: settings, steps, events, every grade, the fair verdict, the undo.',
+    'reward.json': 'The labelled rewards, flat numbers in Harbor\'s format.',
+    'changes-*.jsonl': 'The change-log rows of one attempt (the app\'s dbchangelog): author, table, row, old and new values.',
+    'llm.jsonl': 'Every LLM call of this run (prompts, answers, tokens).',
+    'FEATURES.suggested.md': 'The explainer\'s suggested FEATURES.md change.',
+    'events.jsonl': 'Every world event: process, person, virtual time, the SQL it ran and the rows it changed (with change-log ids).',
+    'schedule.jsonl': 'The events planned from the seed, before they fired.',
+    'meta.json': 'The world run\'s settings: seed, busy, clock, process rates.',
+    'status.json': 'The world run\'s last status: events fired, queues, clock.',
+    'impact.json': 'How close the world came to each task.',
+    'checksums.json': 'Checksums of the tables the world wrote (same seed + same actions = same checksums).',
+  };
+  function filesCard(ui) {
+    const d = ui.files;
+    const head = html`<div class="card-head">${h2('Files behind this run', 'run.files')}<span class="grow"></span>${d && d.dir ? html`<span class="faint small mono">${d.dir}</span>` : ''}</div>`;
+    if (!d) return html`${head}<p class="muted">Loading…</p>`;
+    if (d.error) return html`${head}${errBox(d.error)}`;
+    if (!d.files.length) return html`${head}<p class="muted">No files yet.</p>`;
+    return html`${head}${tbl(['Where', 'File', 'What it holds', { t: 'Size', c: 'num' }, ''], d.files.map((x) => [
+      html`<span class="small">${x.group}</span>`, html`<code>${x.name}</code>`, html`<span class="small muted">${FILE_HELP[x.name.replace(/^changes-.*\.jsonl$/, 'changes-*.jsonl')] || ''}</span>`, fsize(x.size),
+      html`<span class="nowrap">${x.inline ? html`<a href="${x.url}" target="_blank" rel="noopener">Open</a> · ` : ''}<a href="${x.url}?download=1">Download</a></span>`]), 'compact')}
+      <p class="hint">These are the files on disk, served read-only. Open shows them as text in a new tab.</p>`;
+  }
+
+  // ═══ page: the live change log of a running app ══════════════════════════════
+  const liveClUi = {};
+  async function pageChangelog(ctx, clone) {
+    document.title = 'Change log · World Driver';
+    const all = await api('/api/clones');
+    const clones = all.clones || [];
+    if (!clone) {
+      const up = clones.find((c) => c.reachable) || clones[0];
+      if (!up) { ctx.render(html`${pageHead('Change log', 'page.changelog')}${empty('No clones registered yet.')}`); return; }
+      clone = up.name;
+    }
+    const ui = liveClUi[clone] || (liveClUi[clone] = { f: newClf(), runs_on: 'mac', auto: true, after: null, older: [], olderMore: false, d: null, err: null });
+    document.title = clone + ' change log · World Driver';
+    ctx.render(html`${pageHead('Change log', 'page.changelog', '', 'The running app\'s own dbchangelog table, read live through its SQL endpoint: every insert, update and delete, who made it (the world as another person, or the agent / you) and the old and new values. Newest first.')}
+      <div id="lc"><p class="loading">Loading…</p></div>`);
+    const query = (extra) => {
+      const p = new URLSearchParams();
+      const f = ui.f;
+      if (f.who) p.set('who', f.who);
+      if (f.table) p.set('table', f.table);
+      if (f.q) p.set('q', f.q);
+      if (ui.runs_on !== 'mac') p.set('runs_on', ui.runs_on);
+      if (ui.after != null) p.set('after', ui.after);
+      p.set('limit', '200');
+      Object.entries(extra || {}).forEach(([k, v]) => p.set(k, v));
+      return API.clone(clone) + '/changelog?' + p.toString();
+    };
+    const poll = ctx.poll(load, 3000);
+    async function load() {
+      try { ui.d = await api(query()); ui.err = null; } catch (e) { ui.d = null; ui.err = e; }
+      if (!ctx.alive) return;
+      draw();
+      poll.set(ui.auto && !ui.err);
+    }
+    function draw() {
+      const d = ui.d, f = ui.f;
+      const rows = d ? [...d.rows, ...ui.older] : [];
+      ctx.patch('#lc', html`<section class="card">
+          <div class="filters">
+            ${fsel('lc-clone', 'lc-clone', 'clone', 'Clone', clones.map((c) => [c.name, c.name + (c.reachable ? '' : ' (not running)')]), clone)}
+            ${fsel('lc-copy', 'lc-copy', 'runs_on', 'Copy', [['mac', 'Mac sandbox'], ['docker', 'Docker copy']], ui.runs_on)}
+            <label class="check"><input type="checkbox" data-change="lc-auto" ${ui.auto ? 'checked' : ''}> Refresh every 3 s</label>
+            ${bh(html`<button class="btn small" data-act="lc-mark" ${d ? '' : 'disabled'}>${ui.after != null ? 'Show all again' : 'Only show new rows from now'}</button>`, 'cl.mark')}
+            <span class="grow"></span><a class="btn small" href="${H.clone(clone)}">Clone page</a>
+          </div>
+          ${d ? html`<dl class="kv small"><dt>Reads from</dt><dd><span class="mono">${d.url}</span>/api/sql${d.db ? html` · file <span class="mono">${d.db}</span>` : ''} · table <code>dbchangelog</code></dd>
+            <dt>Rows in the log</dt><dd>${num(d.total)} · <span class="chips">${['agent', 'world', 'event'].filter((k) => k !== 'event' || d.counts.event).map((k) => chip(`${k} ${num(d.counts[k])}`, WHO_TONE[k]))}</span> <span class="faint">newest id ${num(d.max_id)}</span>${ui.after != null ? html` · <strong>showing only rows after #${ui.after}</strong>` : ''}</dd></dl>` : ''}
+        </section>
+        ${ui.err ? errBox(ui.err, 'Could not read the change log') : ''}
+        ${d ? html`<section class="card">${clFilters(f, 'lc', d.tables)}
+          ${rows.length ? changeRowsTable(rows, { time: true, sk: 'lc' }) : emptyInline(ui.after != null ? 'No new rows since you marked.' : 'No rows match.')}
+          ${d.more || ui.olderMore ? html`<p><button class="btn small" data-act="lc-older">Load older rows</button></p>` : ''}
+          <p class="hint">The log is cleared when the world is reset; undoing a run also removes its rows. Times are the app's clock (date_executed).</p></section>` : ''}`);
+    }
+    const refilter = () => { ui.older = []; ui.olderMore = false; load(); };
+    ctx.changes['lc-f'] = (el) => { ui.f[el.name] = el.value; refilter(); };
+    let qTimer = null;
+    ctx.inputs['lc-q'] = (el) => { ui.f.q = el.value; clearTimeout(qTimer); qTimer = setTimeout(refilter, 350); };
+    ctx.changes['lc-clone'] = (el) => { location.hash = '#/changelog/' + henc(el.value); };
+    ctx.changes['lc-copy'] = (el) => { ui.runs_on = el.value; refilter(); };
+    ctx.changes['lc-auto'] = (el) => { ui.auto = el.checked; poll.set(ui.auto); };
+    ctx.actions['lc-mark'] = () => { ui.after = ui.after != null ? null : (ui.d ? ui.d.max_id : null); refilter(); };
+    ctx.actions['lc-older'] = (btn) => act(btn, null, async () => {
+      const rows = [...(ui.d ? ui.d.rows : []), ...ui.older];
+      if (!rows.length) return;
+      const more = await api(query({ before: Math.min(...rows.map((x) => x.id)) }));
+      ui.older = [...ui.older, ...more.rows];
+      ui.olderMore = more.more;
+      draw();
+    });
+    await load();
+  }
+
+  // ═══ page: one Harbor trial, with its evidence ═══════════════════════════════
+  async function pageHarborTrial(ctx, job, trial) {
+    document.title = 'Harbor trial · World Driver';
+    ctx.render(html`<div class="crumbs"><a href="#/harbor">Harbor export</a> / <span class="mono">${job}</span> / <span class="mono">${trial}</span></div><div id="ht"><p class="loading">Loading…</p></div>`);
+    const d = await api('/api/harbor/jobs/' + enc(job) + '/trials/' + enc(trial));
+    const ui = { f: newClf() };
+    const draw = () => ctx.patch('#ht', trialView(d, ui));
+    ctx.changes['tc-f'] = (el) => { ui.f[el.name] = el.value; ui.f.limit = 200; draw(); };
+    ctx.inputs['tc-q'] = (el) => { ui.f.q = el.value; draw(); };
+    ctx.actions['tc-more'] = () => { ui.f.limit += 500; draw(); };
+    draw();
+  }
+  function trialView(d, ui) {
+    const g = d.grading || {}, v = g.verdict || {}, rw = d.reward || g.rewards || {}, res = d.result || {}, w = g.world || {};
+    const raw = (g.raw || {}).reward, neu = g.neutral ? g.neutral.reward : null, n = d.neutral || g.undo_world || {};
+    const hasNeutral = n.undone != null;
+    const m = v.met_world || {}, col = v.collateral || {};
+    const names = [];
+    [g.raw, g.neutral].forEach((x) => ((x && x.criteria) || []).forEach((c) => { if (!names.includes(c.name)) names.push(c.name); }));
+    const cell = (x, nm) => { const c = x && (x.criteria || []).find((y) => y.name === nm); return c ? html`${chip(c.passed ? 'pass' : 'fail')} <span class="mono small">${c.score}</span>` : html`<span class="faint">–</span>`; };
+    const items = [...(d.steps || []).map((s) => ({ t: parseT(s.at), s })), ...(d.events || []).map((e) => ({ t: parseT(e.wall), e }))].sort((a, b) => a.t - b.t);
+    const t0 = items.length ? items[0].t : 0;
+    const rel = (t) => (isNaN(t) ? '–' : '+' + ((t - t0) / 1000).toFixed(1) + ' s');
+    const rows = d.changes ? clApply(d.changes, ui.f) : [];
+    const shown = rows.slice(0, ui.f.limit);
+    const byTable = ((d.report || {}).changes || {}).by_table || [];
+    return html`
+      <section class="card"><div class="run-head"><div>
+          <h1>${trunc(String(res.task_name || '').replace(/^scaler-worlds\//, ''), 80) || d.trial}${help('page.trial')}</h1>
+          <div class="row section-gap">${v.verdict ? chip(v.verdict, vTone(v.verdict)) : chip('no verdict', 'muted')}<span class="muted small">${v.why || g.error || ''}</span></div>
+          <p class="small muted">agent <strong>${(res.agent_info || {}).name || '–'}</strong> · world seed ${w.seed == null ? '–' : w.seed}, aim <strong>${w.aim || '–'}</strong>, busy ×${w.busy == null ? '–' : w.busy}, time <strong>${w.time_policy || '–'}</strong> · ${when(res.started_at)} → ${when(res.finished_at)}</p>
+          ${res.exception_info ? html`<div class="err"><strong>${res.exception_info.exception_type || 'Error'}:</strong> ${res.exception_info.exception_message || ''}</div>` : ''}
+        </div>
+        <div class="rewards">${rewardBox('Raw', raw, 'fg.raw')}<span class="arrow" aria-hidden="true">→</span>${rewardBox('Neutral', neu, 'fg.neutral')}<div class="reward"><div class="v ${rw.void ? 'muted' : rw.reward >= 1 ? 'ok' : 'bad'}">${rw.void ? 'void' : rew(rw.reward)}</div><div class="k">Fair reward${help('fg.void')}</div></div></div>
+      </div></section>
+      <div class="grid2">
+        <section class="card">${h2('Fair grade', 'fg.card')}
+          <dl class="kv small">
+            <dt>World changes undone ${help('fg.undone')}</dt><dd>${hasNeutral ? html`${num(n.undone)} undone, ${num(n.kept)} kept${(n.errors || []).length ? html` · <span style="color:var(--bad)">${n.errors.length} errors</span>` : ''}` : html`<span class="faint">${n.note || 'the world changed nothing'}</span>`}</dd>
+            <dt>Met a changed world ${help('fg.met')}</dt><dd>${m.met ? chip('yes', 'warn') : chip('no', 'muted')} ${m.hits ? `${m.hits} world changes on the task's rows, ${m.before_first_write == null ? '–' : m.before_first_write} before the agent's first write` : ''}</dd>
+            <dt>Options used up ${help('fg.void')}</dt><dd>${(v.exhausted || []).length ? v.exhausted.join(', ') : html`<span class="faint">none</span>`}${(v.ran_out || []).filter((x) => !(v.exhausted || []).includes(x)).length ? html`<div class="sub faint">also ran out (cannot make the task impossible): ${v.ran_out.filter((x) => !(v.exhausted || []).includes(x)).join(', ')}</div>` : ''}</dd>
+            <dt>Collateral ${help('fg.collateral')}</dt><dd>${col.ok ? chip('none', 'ok') : html`<span class="chips">${(col.unexpected || []).map((u) => chip(`${u.op} ${u.table} ×${u.n}`, 'bad'))}</span>`}<div class="sub faint">expected: ${(col.expected_tables || []).join(', ') || '–'}</div></dd>
+          </dl>
+        </section>
+        <section class="card">${h2('Grader criteria', 'run.criteria')}
+          ${names.length ? tbl(['Criterion', html`Raw <span class="faint">(${rew(raw)})</span>`, html`Neutral <span class="faint">(${rew(neu)})</span>`], names.map((nm) => [nm, cell(g.raw, nm), cell(g.neutral, nm)]), 'compact') : emptyInline('No criteria recorded.')}
+          <h3>reward.json ${help('run.reward')}</h3>
+          <dl class="kv small">${Object.entries(rw).map(([k, x]) => html`<dt><code>${k}</code></dt><dd class="mono">${x == null ? '–' : String(x)}</dd>`)}</dl>
+          ${d.test_stdout ? html`<details data-k="tstdout"><summary>Verifier output (test-stdout.txt)</summary><pre class="json">${d.test_stdout}</pre></details>` : ''}
+        </section>
+      </div>
+      <section class="card">${verdictRuleView({ raw, neutral: g.neutral ? neu : null, static: null, exhausted: v.exhausted, verdict: v.verdict })}</section>
+      <section class="card">${h2('Timeline', 'run.timeline')}
+        ${items.length ? html`<div class="scroll short" data-sk="ttl" tabindex="0">${tbl(['Time', 'Who', 'What'], items.map((i) => (i.s
+          ? [html`<span class="mono small">${rel(i.t)}</span>`, html`<strong>agent</strong><div class="sub">step ${i.s.n}</div>`, html`<span class="mono">${i.s.call || i.s.tool}</span> ${httpChip(i.s.status)}${i.s.detail && i.s.detail !== '""' ? html`<div class="sub mono">${trunc(i.s.detail, 300)}</div>` : ''}`]
+          : [html`<span class="mono small">${rel(i.t)}</span>`, html`<strong>world</strong>${i.e.actor ? html`<div class="sub">${i.e.actor}</div>` : ''}`, html`<code>${i.e.process}</code> ${chip(i.e.status, statusTone(i.e.status))}${i.e.note ? html`<div class="sub">${i.e.note}</div>` : ''}<div class="sub mono">virtual ${vtime(i.e.at)}</div>`])), 'compact')}</div>` : emptyInline('No steps or events recorded.')}
+      </section>
+      <section class="card"><div class="card-head">${h2('Change log', 'cl.card')}${d.changes ? html`<span class="chips">${['agent', 'world', 'event'].map((k) => chip(`${k} ${num(d.changes.filter((x) => x.who === k).length)}`, WHO_TONE[k]))}</span>` : ''}<span class="grow"></span><span class="faint small mono">artifacts/evidence/changes.jsonl</span></div>
+        ${d.changes ? html`${clFilters(ui.f, 'tc', [...new Set(d.changes.map((x) => x.table))].sort(), { neutral: hasNeutral })}
+          ${shown.length ? changeRowsTable(shown, { events: true, neutral: hasNeutral, sk: 'tc' }) : emptyInline(d.changes.length ? 'Nothing matches these filters.' : 'No rows changed.')}
+          ${rows.length > shown.length ? html`<p><button class="btn small" data-act="tc-more">Show more (${num(rows.length - shown.length)} hidden)</button></p>` : ''}`
+        : html`<p class="muted">This trial ran on a world image built before the row-level change log was collected, so only the counts below exist. Rebuild the images (Harbor export, Build images), export and run again to get every row.</p>`}
+        ${byTable.length ? html`<h3>Changes by table</h3>${tbl(['Who', 'Table', 'Op', { t: 'Rows', c: 'num' }], byTable.map((x) => [chip(x.who, WHO_TONE[x.who]), html`<code>${x.table}</code>`, x.op, num(x.n)]), 'compact')}` : ''}
+      </section>
+      <section class="card">${h2('Files of this trial', 'run.files')}
+        ${tbl(['File', { t: 'Size', c: 'num' }, ''], d.files.map((x) => [html`<code>${x.path}</code>`, fsize(x.size), html`<span class="nowrap">${x.inline ? html`<a href="${x.url}" target="_blank" rel="noopener">Open</a> · ` : ''}<a href="${x.url}?download=1">Download</a></span>`]), 'compact')}
+        <p class="hint">verifier/ is what Harbor's verifier wrote (grading.json holds every grade). artifacts/evidence/ is what the world sidecar collected for it: the end state, the state with the world undone, the world log and the agent's calls.</p>
+      </section>`;
   }
 
   // ═══ page: all runs ═════════════════════════════════════════════════════════
@@ -2462,8 +2771,14 @@
         chip(j.mode, 'muted'), chip(j.status), html`<span class="small">${trunc(j.phase || '', 90)}</span>${j.error ? html`<div class="sub bad">${trunc(j.error, 160)}</div>` : ''}`, num(j.rounds),
         j.result && j.result.passed != null ? html`${chip(j.result.passed ? 'validated' : 'not validated', j.result.passed ? 'ok' : 'bad')} <span class="sub">${trunc(j.result.why || '', 70)}</span>` : html`<span class="faint">–</span>`]), 'compact');
   }
-  function gateFields(p, g) {
+  function modelSelect(id, models) {  // the LLM that drafts and repairs oracles (default: llm.yaml's oracle_model)
+    const m = models || {};
+    return html`<div class="field"><label for="${id}">Drafting model ${help('or.model')}</label><select id="${id}" name="model">
+      ${(m.choices || []).map((c) => html`<option value="${c === m.default ? '' : c}" ${c === m.default ? 'selected' : ''}>${c}${c === m.default ? ' (default)' : ''}</option>`)}</select></div>`;
+  }
+  function gateFields(p, g, models) {
     return html`<div class="fields">
+      ${modelSelect(p + '-model', models)}
       <fieldset><legend>Aims ${help('or.aims')}</legend>${['light', 'heavy', 'all'].map((a) => html`<label class="check"><input type="checkbox" name="aims" value="${a}" ${(g.aims || []).includes(a) ? 'checked' : ''}> ${a}</label>`)}</fieldset>
       <div class="field"><label for="${p}-seeds">Seeds per aim ${help('or.seeds')}</label><input id="${p}-seeds" name="seeds" type="number" min="1" max="10" value="${g.seeds || 2}"></div>
       <div class="field"><label for="${p}-pol">Time policy ${help('tp.policy')}</label><select id="${p}-pol" name="policy">${['step', 'paused', 'wall'].map((k) => html`<option value="${k}" ${k === (g.policy || 'step') ? 'selected' : ''}>${k}</option>`)}</select></div>
@@ -2471,7 +2786,7 @@
     </div>`;
   }
   const gateBody = (form) => ({ aims: $$('input[name=aims]:checked', form).map((x) => x.value), seeds: Number(form.elements.seeds.value) || 2,
-    policy: form.elements.policy.value, rounds: Number(form.elements.rounds.value) || 3 });
+    policy: form.elements.policy.value, rounds: Number(form.elements.rounds.value) || 3, model: form.elements.model ? form.elements.model.value : '' });
 
   async function pageOracles(ctx) {
     document.title = 'Oracles · World Driver';
@@ -2504,7 +2819,7 @@
         </div>
         <form class="card" id="og" data-submit="or-all" aria-labelledby="og-h">
           <div class="card-head">${h2('Write and validate', 'or.panel', 'og-h')}</div>
-          ${gateFields('og', d.gate || {})}
+          ${gateFields('og', d.gate || {}, d.models)}
           <p class="hint">The gate runs the oracle with the world off once, then with the world on for every aim × seed (the first run also runs the nop and world-only controls). A failing gate goes back to the LLM with the evidence (the grader's criteria, the oracle's calls, its error), up to the number of drafts.</p>
           <div class="row section-gap">
             ${bh(html`<button class="btn primary" type="submit" data-mode="write" ${d.llm && d.reachable ? '' : 'disabled'}>${icon('spark')} Write oracles for every task not validated</button>`, 'or.write')}
@@ -2559,6 +2874,7 @@
       const busy = (d.jobs || []).some((j) => ACTIVE.has(j.status));
       return html`<div class="crumbs"><a href="${H2.oracles(clone)}">Oracles</a> / <a href="${H.task(clone, id)}">${clone}</a> / <span class="mono">${id.slice(0, 8)}</span></div>
         ${pageHead(d.task.feature || id, 'page.oracle', html`${oracleChip(o ? o.status : 'none')}
+          <span class="inline-model">${modelSelect('oo-model', d.models)}</span>
           ${bh(html`<button class="btn" data-act="oo" data-what="write" ${busy ? 'disabled' : ''}>${icon('spark')} Write a new one</button>`, 'or.write')}
           ${o ? bh(html`<button class="btn" data-act="oo" data-what="repair" ${busy ? 'disabled' : ''}>Repair</button>`, 'or.repair') : ''}
           ${o ? bh(html`<button class="btn" data-act="oo" data-what="validate" ${busy ? 'disabled' : ''}>${icon('shield')} Validate</button>`, 'or.validate') : ''}
@@ -2588,8 +2904,9 @@
         ${(d.exports || []).length ? html`<section class="card"><div class="card-head">${h2('Harbor exports', 'hb.exports')}<span class="grow"></span><a class="small" href="${H2.harbor(clone)}">Harbor</a></div>${tbl(['Folder', 'Aim', 'Seed', 'Time'], d.exports.map((x) => [html`<span class="mono small">${x.folder}</span>`, x.aim, x.seed, x.time_policy]), 'compact')}</section>` : ''}`;
     }
     ctx.actions.oo = (btn) => act(btn, $('#oo-out'), async () => {
-      const r = await api('/api/oracles/' + enc(clone) + '/' + btn.dataset.what, { body: { task_ids: [id] } });
-      toast(r.queued.length ? `Queued: ${btn.dataset.what}` : 'Already queued');
+      const sel = $('#oo-model');
+      const r = await api('/api/oracles/' + enc(clone) + '/' + btn.dataset.what, { body: { task_ids: [id], model: sel ? sel.value : '' } });
+      toast(r.queued.length ? `Queued: ${btn.dataset.what}${sel && sel.value ? ' with ' + sel.value : ''}` : 'Already queued');
       await load();
     });
     ctx.actions['oo-run'] = (btn) => act(btn, $('#oo-out'), async () => {
@@ -3101,9 +3418,10 @@
   function harborTrials(j) {
     const ts = j.trials || [];
     if (!ts.length) return emptyInline(j.returncode ? 'No trial finished; see the operation log.' : 'No trials yet.');
-    return tbl([{ t: 'Task', h: 'col.task' }, { t: 'Agent', h: 'hb.agent' }, { t: 'Reward', h: 'hb.reward' }, { t: 'Raw', h: 'rw.reward' }, { t: 'Neutral', h: 'rw.neutral' }, { t: 'Void', h: 'rw.void' }, { t: 'Met world', h: 'rw.met_world' }, { t: 'Verdict', h: 'fg.verdict' }, 'Error'],
-      ts.map((t) => { const r = t.rewards || {}; return [html`<span class="mono small">${trunc(String(t.task || '').replace(/^scaler-worlds\//, ''), 48)}</span>`, t.agent || '', html`<strong>${rew(r.reward)}</strong>`, rew(r.raw), rew(r.neutral), r.void ? chip('void', 'muted') : html`<span class="faint">no</span>`, r.met_world ? chip('yes', 'info') : html`<span class="faint">no</span>`,
-        t.verdict ? chip(t.verdict, t.verdict.startsWith('pass') ? 'ok' : t.verdict.startsWith('void') ? 'muted' : 'bad', t.why) : html`<span class="faint">–</span>`, t.error ? html`<span class="small bad">${trunc(t.exception ? t.exception + ': ' + t.error : t.error, 140)}</span>` : '']; }), 'compact');
+    return tbl([{ t: 'Task', h: 'col.task' }, { t: 'Agent', h: 'hb.agent' }, { t: 'Reward', h: 'hb.reward' }, { t: 'Raw', h: 'rw.reward' }, { t: 'Neutral', h: 'rw.neutral' }, { t: 'Void', h: 'rw.void' }, { t: 'Met world', h: 'rw.met_world' }, { t: 'Verdict', h: 'fg.verdict' }, 'Error', { t: 'Evidence', h: 'hb.evidence' }],
+      ts.map((t) => { const r = t.rewards || {}; return [html`<a class="mono small" href="${H.trial(j.job, t.trial)}">${trunc(String(t.task || '').replace(/^scaler-worlds\//, ''), 48)}</a>`, t.agent || '', html`<strong>${rew(r.reward)}</strong>`, rew(r.raw), rew(r.neutral), r.void ? chip('void', 'muted') : html`<span class="faint">no</span>`, r.met_world ? chip('yes', 'info') : html`<span class="faint">no</span>`,
+        t.verdict ? chip(t.verdict, t.verdict.startsWith('pass') ? 'ok' : t.verdict.startsWith('void') ? 'muted' : 'bad', t.why) : html`<span class="faint">–</span>`, t.error ? html`<span class="small bad">${trunc(t.exception ? t.exception + ': ' + t.error : t.error, 140)}</span>` : '',
+        html`<a class="btn small" href="${H.trial(j.job, t.trial)}">Open</a>`]; }), 'compact');
   }
 
   async function pageGuide(ctx) {

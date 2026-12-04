@@ -103,16 +103,32 @@ def _db_ref(entry: CloneEntry) -> str:
     return entry.sandbox_ref or "HEAD"
 
 
+def _db_id(entry: CloneEntry) -> str:
+    """A short id of the app's starting data: the git blob, or a hash of the repo's local data.db (`seed_db`)."""
+    if entry.seed_db and not entry.sandbox_ref:
+        import hashlib
+
+        h = hashlib.sha256()
+        with open(str(entry.seed_db), "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        return h.hexdigest()
+    return subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "rev-parse",
+                           f"{_db_ref(entry)}:backend/data/data.db"], capture_output=True, text=True).stdout.strip()
+
+
 def site_tag(entry: CloneEntry) -> str:
     """Tagged by the sandbox's commit and the data blob, so an unchanged clone reuses its image."""
     box = _box(entry)
     if not (box / ".git").exists():
         raise RuntimeError(f"no sandbox copy for {entry.name}: start its sandbox once (Clones → Start) to create it")
     commit = _git(box, "rev-parse", "HEAD")
-    blob = subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "rev-parse",
-                           f"{_db_ref(entry)}:backend/data/data.db"], capture_output=True, text=True).stdout.strip()
+    if entry.seed_db and not entry.sandbox_ref and not Path(str(entry.seed_db)).exists():
+        raise RuntimeError(f"{entry.seed_db} does not exist: run `pnpm reset` in the repo to create it")
+    blob = _db_id(entry)
     if not blob:
-        raise RuntimeError(f"{entry.name}: {_db_ref(entry)} has no backend/data/data.db in git")
+        raise RuntimeError(f"{entry.name}: {_db_ref(entry)} has no backend/data/data.db in git (set seed_db in "
+                           "clones.yaml to use the repo's local data.db)")
     return f"scaler-worlds/site-{slug(entry.name)}:{commit[:12]}-{blob[:8]}"
 
 
@@ -133,11 +149,16 @@ def site_context(entry: CloneEntry, log: Log = print) -> Path:
         tf.extractall(d, filter="data")
     if proc.wait() != 0:
         raise RuntimeError("git archive failed")
-    db = subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "show",
-                         f"{_db_ref(entry)}:backend/data/data.db"], check=True, capture_output=True).stdout
+    if entry.seed_db and not entry.sandbox_ref:
+        db = harbor_mod.seed_bytes(entry)
+        where = f"{entry.seed_db} (the repo's local data.db)"
+    else:
+        db = subprocess.run(["git", "--no-optional-locks", "-C", str(entry.repo_path), "show",
+                             f"{_db_ref(entry)}:backend/data/data.db"], check=True, capture_output=True).stdout
+        where = f"{_db_ref(entry)} backend/data/data.db"
     (d / "backend" / "data").mkdir(parents=True, exist_ok=True)
     (d / "backend" / "data" / "data.db").write_bytes(db)
-    log(f"app data: {_db_ref(entry)} backend/data/data.db ({len(db) / 1e6:.1f} MB)")
+    log(f"app data: {where} ({len(db) / 1e6:.1f} MB)")
     return d
 
 

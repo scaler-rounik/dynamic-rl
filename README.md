@@ -21,6 +21,7 @@ only gets generated data (`clones/<clone>/world.yaml` and friends) plus a catego
 
 | Doc | Read it for |
 |---|---|
+| [docs/GUIDE-ANY-APP.md](docs/GUIDE-ANY-APP.md) | **Start here to onboard a new app**: every step and button from the dashboard, what it does, what you should see, how to fix what goes wrong (worked example: Uber). |
 | [docs/CONCEPTS.md](docs/CONCEPTS.md) | Every idea in plain words: world, seed, nop, oracle, gate, fair grade, Harbor, variants, canary, `reward.json` fields. |
 | [docs/WORKFLOW.md](docs/WORKFLOW.md) | The whole pipeline, start to end, with one example: dashboard page, command and output of each step. |
 | [docs/DOCKER.md](docs/DOCKER.md) | The Docker copy of a clone (containers you can watch) and how Harbor uses containers. |
@@ -148,13 +149,14 @@ has a **(?)** that explains it, and **Guide and glossary** explains the ideas.
 | Clones → a clone | Processes (sandbox, world, live proxy) with start/stop/logs; Init, Check, Reset world, Fire now; start a live world; **Docker** (start/stop the Docker copy, its world, logs, live link); the learned world; task branches; tasks. |
 | FEATURES.md | Upload or view a clone's FEATURES.md, see tasks per feature, generate tasks for features without any. |
 | Tasks | Every task (branch, generated, variant) with whether it can run; queue runs (doer, where it runs, world, aim, busy, seed, time policy, controls). |
-| Task runs | Every run; a run's page: grades before/after, static baseline, world-only, fair grade, reward breakdown, timeline of agent and world changes, explanation. |
+| Task runs | Every run; a run's page: grades before/after, static baseline, world-only, fair grade (raw → neutral → fair) with **how the verdict was decided**, reward breakdown, timeline of agent and world changes, the **change log** (every row: who, old → new, the world event behind it, undone or kept by the neutral grade), explanation, and **every file** behind the run. |
 | Evaluations | New evaluation, list, one evaluation with charts: pass@1 ± SE, pass@k, pass^k curve, world effect, bands, cost. |
 | Oracles | Status and gate of every oracle; write, repair, validate; one oracle's code, drafts and gate runs. |
-| Harbor export | Build images, export tasks, run any Harbor agent, live log, jobs with per-trial rewards. |
+| Harbor export | Build images, export tasks, run any Harbor agent, live log, jobs with per-trial rewards; each trial opens its evidence: raw and neutral grades per criterion, the verdict rule, timeline, change log and files. |
 | Variants | Make reactive or noise variants, see their event menu and status. |
 | Review | The board, and one page per task with its five stages and the decision form. |
 | Datasets | Create, choose items, build versions, export dev/held-out splits, run Harbor oracle/nop, check drift. |
+| Change log | A running app's own `dbchangelog`, live: every insert, update and delete, who made it (world or agent / you), old → new, filters, "only new rows from now". |
 | Metrics, Jobs | World events and LLM usage by purpose and model; background jobs with logs. |
 
 It only stops processes it started, and everything it saves stays in this folder. Its JSON API:

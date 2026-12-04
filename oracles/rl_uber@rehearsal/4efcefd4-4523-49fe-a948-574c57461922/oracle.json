@@ -1,0 +1,186 @@
+{
+ "task_id": "4efcefd4-4523-49fe-a948-574c57461922",
+ "clone": "rl_uber@rehearsal",
+ "feature": "Add an item to the cart",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_uber/branches/atomic-feature-tasks__uber-8oct-20261008-7f7e64/grader/staging/4efcefd4-4523-49fe-a948-574c57461922",
+ "model": "gpt-4.1",
+ "status": "validated",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-03T10:45:53.106478+00:00",
+   "prompt_sha256": "d580f96b90418ee2",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T10:46:36.412300+00:00",
+   "prompt_sha256": "8b0cd2212c1e861f",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-03T10:47:17.171730+00:00",
+   "prompt_sha256": "d6e7bdfcce97c41c",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-03T10:49:47.984412+00:00",
+   "prompt_sha256": "87e1e34bcf369af6",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T10:50:29.002178+00:00",
+   "prompt_sha256": "ad881142e13dcd69",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-03T10:51:10.274140+00:00",
+   "prompt_sha256": "ad881142e13dcd69",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-03T11:28:21.464801+00:00",
+   "prompt_sha256": "9b1d9275ce56769a",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T11:28:48.392126+00:00",
+   "prompt_sha256": "680707a245b20d9e",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-03T11:29:15.011052+00:00",
+   "prompt_sha256": "059c9b6122fec616",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "why": "every check passed",
+ "sha256": "926741dfb3ee0ec3bd4a6f99890fa7c2dc839549ac32dc09c93552399413a96e",
+ "validated_at": "2026-12-03T11:32:14.779920+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": null,
+  "adaptation": null,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 4,
+  "runs": [
+   {
+    "run_id": "20261203-165933-rl_uber@rehearsal-4efcefd4",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170028-rl_uber@rehearsal-4efcefd4",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170055-rl_uber@rehearsal-4efcefd4",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170135-rl_uber@rehearsal-4efcefd4",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-03T11:32:14.779916+00:00",
+  "evidence": null
+ },
+ "validated_sha256": "926741dfb3ee0ec3bd4a6f99890fa7c2dc839549ac32dc09c93552399413a96e"
+}

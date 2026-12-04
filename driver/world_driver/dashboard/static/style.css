@@ -469,3 +469,16 @@ a.tile-link { color: inherit; text-decoration: none; display: block; }
 a.tile-link:hover .tile, a.tile-link:focus-visible .tile { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .warn-text { color: var(--warn); }
+
+.inline-model .field { display: inline-flex; align-items: center; gap: 6px; margin: 0 6px; }
+.inline-model label { white-space: nowrap; }
+
+/* transparency views: the verdict rule and the change logs */
+table.t tr.hl td { background: var(--accent-weak); }
+table.t tr.hl td:first-child { box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
+table.cl tr.w-world td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+table.cl tr.w-agent td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+table.cl tr.w-event td:first-child { box-shadow: inset 3px 0 0 var(--hot); }
+pre.json { max-height: 280px; min-width: 340px; max-width: 560px; overflow: auto; margin: 6px 0 0; padding: 8px 10px; font-size: 11.5px;
+  white-space: pre-wrap; word-break: break-all; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; }
+

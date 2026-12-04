@@ -23,8 +23,9 @@ This process:
     POST /verdict  {raw, neutral, expected_tables} -> the fair verdict (fairgrade.verdict, collateral, met_world)
     POST /collect  {out}: all of the above as files for Harbor's separate verifier (`wd world-collect /evidence`,
                    run by Harbor in this container after the agent's container is stopped):
-                   final_state.json, report.json, fair.json (void inputs, met_world, collateral) and, when the
-                   world changed something, neutral.json + neutral_state.json (the world's changes undone).
+                   final_state.json, report.json, fair.json (void inputs, met_world, collateral), changes.jsonl
+                   (the attempt's change-log rows) and, when the world changed something, neutral.json (with the
+                   ids undone and kept) + neutral_state.json (the world's changes undone).
 Nothing here needs an LLM; the world's text comes from the clone's own data and templates.
 """
 
@@ -228,7 +229,8 @@ class Sidecar:
             if self.neutral is None:
                 res = fairgrade.neutral_grade(self.client, {"id": self.task_id}, self.changes or [],
                                               lambda *_a: None, lambda _c: b"", "")
-                self.neutral = {k: res.get(k) for k in ("undone", "skipped", "kept", "errors", "note")}
+                self.neutral = {k: res.get(k) for k in ("undone", "skipped", "kept", "errors", "note",
+                                                        "undone_ids", "kept_ids")}
             return self.neutral
 
     def verdict(self, raw: float | None, neutral: float | None, expected: list[str], task_tables: list[str]
@@ -279,7 +281,12 @@ class Sidecar:
         report = self.report()
         (d / "report.json").write_text(json.dumps(report, default=str))
         (d / "fair.json").write_text(json.dumps(self.fair_inputs(expected, task_tables), default=str))
-        written = ["final_state.json", "report.json", "fair.json"]
+        # the attempt's change-log rows (the app's own dbchangelog, world and agent), shown by the dashboard
+        with (d / "changes.jsonl").open("w") as fh:
+            for c in self.changes or []:
+                fh.write(json.dumps({"id": c.id, "table": c.table, "op": c.op, "rowid": c.rowid, "author": c.author,
+                                     "old": c.old, "new": c.new}, default=str) + "\n")
+        written = ["final_state.json", "report.json", "fair.json", "changes.jsonl"]
         if report["changes"]["world"]:
             neutral = self.undo_world()
             (d / "neutral.json").write_text(json.dumps(neutral, default=str))

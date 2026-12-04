@@ -50,8 +50,14 @@ and `/static/...`. No external assets.
 - `POST /api/clones/{name}/proxy/start` → `{started, url}` (the live page link to open).
 - `POST /api/clones/{name}/{sandbox|world|proxy}/stop` → `{stopped}` (only processes started here).
 - `GET /api/clones/{name}/{sandbox|world|proxy}/log` → `{process, log: [lines]}`.
-- `POST /api/clones/{name}/do/{init|check|reset} {ui?}` → Job (`init` = discover the world; `check` = prove each
-  process changes the app; `reset` = undo all world changes).
+- `POST /api/clones/{name}/do/{init|check|reset|reset-all} {ui?}` → Job (`init` = discover the world; `check` = prove
+  each process changes the app; `reset` = undo all world changes; `reset-all` = undo every change in the change log,
+  people's own too, like `wd reset <clone> --all`).
+- `POST /api/clones/{name}/world/process {process, enabled}` → `{process, override, world}`: turn one process on or off
+  (saved in world.yaml `overrides.processes.<name>.enabled`, kept by every init). `world.processes[].enabled` in
+  `GET /api/clones` is the effective state; `switched: true` marks a person's override.
+- Clone rows carry `seed_db` (a repo's local data.db, when its data is not in git). `POST /api/clones/register` takes
+  `seed_db: true` (needs `../dynamic-rl/<repo>/backend/data/data.db`; run `pnpm reset` there first).
 - Docker copy (`dockerview.py`): a second copy of the clone as containers, beside the Mac copy, on its own address
   (4000 + the Mac port's last three digits, e.g. 4111 for 3111). `GET /api/clones` rows carry `docker`
   (`{up, ready, web_url, mac_url, proxy_url, world_running, services: {app|proxy|world: container}, engine}`).
@@ -95,8 +101,9 @@ and `/static/...`. No external assets.
   `runs/tasks/<id>/reward.json` (Harbor's flat format): `{reward, success, criteria, goal_static, adapted, nop,
   world_only, controls_ok, gated_reward}` (numbers or null; see `taskrun.reward_breakdown`). Steps and events carry
   `attempt`: dynamic | static | world-only. Verdict `world-alone-passes`: the world-only control passed.
-  Phase 2 (fair grading, see `fairgrade.py`): `neutral: {grade, undone, kept, errors}` (the grader with the world's
-  changes undone, except rows the agent built on), `fair: {reward, void, verdict, why, raw, neutral, static,
+  Phase 2 (fair grading, see `fairgrade.py`): `neutral: {grade, undone, kept, errors, undone_ids, kept_ids: [{world,
+  by}]}` (the grader with the world's changes undone, except rows the agent built on; the ids are the change-log ids
+  undone, and each kept world change with the later change that built on it; runs before 2026-12-04 have no ids), `fair: {reward, void, verdict, why, raw, neutral, static,
   exhausted: [process], met_world: {met, hits, before_first_write, first_agent_write}, collateral: {expected_tables,
   side_effect_tables, unexpected: [{table, op, n}], ok}, policy}`; `reward` adds `neutral, fair_reward, void,
   no_collateral, met_world, adapted_to_change`; `time_policy, step_seconds, think_seconds, world_summary:
@@ -104,6 +111,16 @@ and `/static/...`. No external assets.
   action, driven worlds).
 - `POST /api/runs/{id}/grade` (a human run: "I am done, grade it now"), `POST /api/runs/{id}/cancel`.
 - `GET /api/runs/{id}/features.md` → the suggested FEATURES.md (download).
+- `GET /api/runs/{id}/changes?attempt=dynamic|static|world-only` → one attempt's change log (from
+  `changes-<attempt>.jsonl`): `{attempt, available: [attempts saved], world_run_id, counts: {agent, world, event},
+  tables, neutral_source: recorded|recomputed|null, undone, kept, rows: [{id, author, who: world|agent|event, table, op,
+  rowid, changed (UPDATE: {column: [old, new]}; INSERT/DELETE: the row), old, new, event: {process, event, actor, at,
+  kind} | null (the world event that wrote it, from the world run's events.jsonl), neutral: undone|kept|not undone|null,
+  kept_by (the later change id)}]}`. Marks are `recorded` (the run saved the ids) or `recomputed` with
+  `fairgrade.neutral_plan` from the same rows (older runs). Read-only.
+- `GET /api/runs/{id}/files` → `{dir, files: [{group: "task run" | "world run (<attempt>)", name, size, url, inline}]}`;
+  `GET /api/runs/{id}/files/{name}` and `GET /api/world-runs/{id}/files/{name}` → the file as text
+  (`?download=1`: as a download; files over 25 MB always download). Only plain file names inside that folder.
 
 ### Evaluations (k runs per task, statistics)
 - `POST /api/evals {clone, task_ids: [], runs_on: "mac"|"docker", k: 5, aims: ["light"], busy: 6, base_seed?: int,
@@ -133,8 +150,10 @@ and `/static/...`. No external assets.
   why, static, nop, world_only, dynamic_pass, dynamic_runs, voids, met_world, runs: [{run_id, aim, seed, raw,
   neutral, fair, verdict, void, met_world}], config, evidence}}, jobs, exports}`.
 - `POST /api/oracles/{clone}/write|repair|validate {task_ids?: [], all?: bool, skip_validated?: bool, rounds: 3,
-  aims: ["light","heavy"], seeds: 2, policy: "step", base_seed: 1000}` → `{queued: [job ids], skipped}`. Jobs run
-  through the clone's task queue (one at a time). write/repair need the LLM; validate does not.
+  aims: ["light","heavy"], seeds: 2, policy: "step", base_seed: 1000, model?: "gpt-4.1"}` → `{queued: [job ids],
+  skipped}`. Jobs run through the clone's task queue (one at a time). write/repair need the LLM; validate does not.
+  `model` picks the drafting model for these jobs (one of `GET /api/oracles` → `models.choices`; default
+  `models.default` = llm.yaml's oracle_model, else model).
 - `POST /api/oracles/{clone}/{task}/run {world, aim, busy, seed, controls, time_policy}` → `{queued: [run id]}`: one
   TaskRun with doer "oracle". `POST /api/runs` also accepts `doer: "oracle"`.
 - `GET /api/oracles/jobs/{id}` → the job record (rounds with each draft's result, the gate, the runs).
@@ -149,6 +168,12 @@ and `/static/...`. No external assets.
   concurrency: 3, include?: [task name globs]}`.
 - `GET /api/harbor/jobs/{job}` → `{job, dir, n, mean_reward, errors, trials: [{trial, task, agent, rewards
   (reward.json), verdict, why, error, exception}]}`.
+- `GET /api/harbor/jobs/{job}/trials/{trial}` → one trial's evidence: `{result (Harbor's result.json), grading
+  (verifier/grading.json: raw, neutral, undo_world, verdict, rewards), reward, fair, neutral, report (without events
+  and steps), events, steps, changes (rows as in /api/runs/{id}/changes, from artifacts/evidence/changes.jsonl; null
+  for trials run on a world image built before 2026-12-04; a world row's `event` is matched to the sidecar event with
+  the same actor, table and row, and carries `match: "row"`), test_stdout, files: [{path, size, url, inline}]}`;
+  `GET /api/harbor/jobs/{job}/trials/{trial}/files/{path}` → a file of the trial folder (`?download=1`).
 
 ### Variants, review, datasets (phase 4)
 Background operations (variant drafting, LLM audits, dataset builds/exports/Harbor runs) run one at a time per key and
@@ -204,3 +229,8 @@ are shown as `op: {op, status, started, finished, error, result, log}`.
 - `GET /api/jobs` → `{jobs: [{id, title, clone, status (running|done|failed), started, finished?, result, last}]}`;
   `GET /api/jobs/{id}` → the job with `log: [lines]`.
 - `GET /api/world-runs/{run_id}` → `{meta, status?, impact?, events: [last 300]}`.
+- `GET /api/clones/{name}/changelog?who=world|agent|event&table=&q=&before=&after=&limit=200&runs_on=mac|docker` →
+  the running app's own `dbchangelog`, newest first, read through its SQL endpoint: `{clone, url, runs_on, db (the
+  sandbox's data.db path, Mac copy), rows: [{id, change_id, author, who, at (date_executed), table, op, rowid,
+  changed, details (the raw JSON)}], more, counts: {agent, world, event}, total, tables, max_id}`. `before`/`after`
+  page by change-log id. 400 when the app is not running. Read-only.

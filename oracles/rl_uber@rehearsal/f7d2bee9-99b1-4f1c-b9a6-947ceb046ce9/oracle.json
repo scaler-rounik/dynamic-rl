@@ -1,0 +1,154 @@
+{
+ "task_id": "f7d2bee9-99b1-4f1c-b9a6-947ceb046ce9",
+ "clone": "rl_uber@rehearsal",
+ "feature": "Rate the store for an order",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_uber/branches/atomic-feature-tasks__uber-8oct-20261008-7f7e64/grader/staging/f7d2bee9-99b1-4f1c-b9a6-947ceb046ce9",
+ "model": "gpt-4.1",
+ "status": "validated",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-03T11:36:43.987450+00:00",
+   "prompt_sha256": "8bf562958d008412",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T11:37:20.298216+00:00",
+   "prompt_sha256": "d696084d4ac77995",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-03T11:37:51.683924+00:00",
+   "prompt_sha256": "38dc7a6ab6c7c1cd",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 1,
+   "at": "2026-12-03T11:39:43.185586+00:00",
+   "prompt_sha256": "d0ecb0b393447eaa",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T11:40:09.478460+00:00",
+   "prompt_sha256": "e137ddf74c012daf",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "why": "every check passed",
+ "sha256": "35403412b9c89146133f365b5d7990e4125f6b1b961d590f000ae9239bb50e10",
+ "validated_at": "2026-12-03T11:43:47.969243+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": null,
+  "adaptation": null,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 0,
+  "runs": [
+   {
+    "run_id": "20261203-171027-rl_uber@rehearsal-f7d2bee9",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-171132-rl_uber@rehearsal-f7d2bee9",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-171215-rl_uber@rehearsal-f7d2bee9",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-171303-rl_uber@rehearsal-f7d2bee9",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": false,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-03T11:43:47.969230+00:00",
+  "evidence": null
+ },
+ "validated_sha256": "35403412b9c89146133f365b5d7990e4125f6b1b961d590f000ae9239bb50e10"
+}

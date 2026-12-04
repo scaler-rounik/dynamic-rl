@@ -1,0 +1,26 @@
+[
+ {
+  "method": "POST",
+  "path": "/api/rider/trips/ongoing",
+  "shape": "/api/rider/trips/ongoing",
+  "status": 200,
+  "body": {
+   "productName": "UberX",
+   "productImage": "/uber-assets/vehicles/Sedan-160-0.png",
+   "fare": "$9.00",
+   "pickupLabel": "Dos Caminos",
+   "dropoffLabel": "The Empire State Building",
+   "stops": [],
+   "driver": "Milo H.",
+   "vehicle": "Silver Toyota Camry",
+   "licensePlate": "T7X 4K92",
+   "passengerContactId": null,
+   "phaseDurationsMs": {
+    "DISPATCHING": 10000,
+    "ACCEPTED": 20000,
+    "IN_PROGRESS": 10000
+   }
+  },
+  "seen": "2026-12-03T17:53:48"
+ }
+]

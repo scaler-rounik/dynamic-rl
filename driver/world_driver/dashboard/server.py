@@ -40,7 +40,8 @@ from .. import review as review_mod
 from .. import variants as variants_mod
 from .. import metrics as metrics_mod
 from .. import tasks as tasks_mod
-from ..registry import CLONES_DIR, ROOT, RUNS_DIR, CloneEntry, client_for, load_env, load_registry
+from .. import changelog_view as cv
+from ..registry import CLONES_DIR, ROOT, RUNS_DIR, CloneEntry, client_for, client_of, load_env, load_registry
 from ..taskrun import TaskQueue, TaskRun, load_runs, TASKRUNS
 
 STATIC = Path(__file__).parent / "static"
@@ -339,9 +340,25 @@ class Dashboard:
         ready = CLONES_DIR / entry.name / "readiness.json"
         rd = json.loads(ready.read_text()) if ready.exists() else None
         checks = rd.get("results") if isinstance(rd, dict) else None
+        over = ((raw.get("overrides") or {}).get("processes") or {})
+
+        def on(p: dict[str, Any]) -> Any:  # the effective state: a person's override wins over what init generated
+            o = over.get(p["name"]) or {}
+            return o["enabled"] if "enabled" in o else p.get("enabled")
+
+        def count(name: str) -> int:
+            p = CLONES_DIR / entry.name / name
+            try:
+                return len(json.loads(p.read_text())) if p.exists() else 0
+            except ValueError:
+                return 0
+
+        learned = {"reads": count("web_reads.json"), "writes": count("web_writes.json")}
         return {"initialised": True, "generated_at": gen.get("generated_at"), "category": gen.get("category"),
+                "learned": learned,
                 "clock": (gen.get("clock") or {}).get("mode"), "agent": gen.get("agent"),
-                "processes": [{"name": p["name"], "kind": p["kind"], "enabled": p.get("enabled"),
+                "processes": [{"name": p["name"], "kind": p["kind"], "enabled": on(p),
+                               "switched": "enabled" in (over.get(p["name"]) or {}),
                                "reason": p.get("reason")} for p in procs],
                 "overrides": raw.get("overrides"),
                 "readiness": {"passed": sum(1 for r in checks if r.get("status") == "pass"),
@@ -367,7 +384,8 @@ class Dashboard:
         docker_engine = next((s for s in live if s.get("clone") == entry.name and s.get("container")), None)
         reachable = self.reachable(entry.url)
         return {"name": entry.name, "repo": entry.repo, "url": entry.url, "api_port": api, "web_port": web_port,
-                "sandbox_ref": entry.sandbox_ref, "turbopack": entry.turbopack, "pack": entry.pack,
+                "sandbox_ref": entry.sandbox_ref, "seed_db": entry.seed_db, "turbopack": entry.turbopack,
+                "pack": entry.pack,
                 "reachable": reachable, "web": self.web_status(entry, web_port) if reachable else None,
                 "sandbox": sandbox, "world_proc": world, "proxy": proxy, "engine": engine,
                 "docker": docker_mod.status(entry, self.docker_all()) | {"engine": docker_engine},
@@ -384,8 +402,12 @@ class Dashboard:
         repos = []
         for d in sorted(REPOS.iterdir()):
             if (d / ".git").exists() and (d / "backend").is_dir():
+                local_db = d / "backend" / "data" / "data.db"
+                in_git = subprocess.run(["git", "--no-optional-locks", "-C", str(d), "cat-file", "-e",
+                                         "HEAD:backend/data/data.db"], capture_output=True).returncode == 0
                 repos.append({"repo": d.name, "registered": d.name in registered,
-                              "has_frontend": (d / "frontend").is_dir()})
+                              "has_frontend": (d / "frontend").is_dir(), "data_in_git": in_git,
+                              "local_db_mb": round(local_db.stat().st_size / 1e6, 1) if local_db.exists() else None})
         return {"clones": rows, "repos": repos}
 
     @blocking
@@ -421,8 +443,14 @@ class Dashboard:
         if body.get("pack"):
             lines.append(f"  pack: {body['pack']}")
         lines += ["  auth: none", "  agent_user_id: null"]
+        if body.get("ref") and body.get("seed_db"):
+            raise ValueError("choose one data source: a task branch (data ref) or the repo's local data.db")
         if body.get("ref"):
             lines.append(f"  sandbox_ref: {body['ref']}")
+        if body.get("seed_db"):  # a repo whose data is not in git (e.g. rl_uber): its local data.db, copied read-only
+            if not (REPOS / repo / "backend" / "data" / "data.db").exists():
+                raise ValueError(f"{repo} has no backend/data/data.db: run `pnpm reset` in ../dynamic-rl/{repo} first")
+            lines.append(f"  seed_db: ../dynamic-rl/{repo}/backend/data/data.db")
         with (ROOT / "clones.yaml").open("a") as fh:
             fh.write("\n".join(lines) + "\n")
         return {"registered": name, "url": f"http://localhost:{web_port}"}
@@ -441,8 +469,12 @@ class Dashboard:
             env["SANDBOX_TURBOPACK"] = "1"
         if body.get("api_only") or web_port is None:
             env["API_ONLY"] = "1"
-        item = self.procs.start("sandbox", e.name, ["bash", "scripts/sandbox.sh", e.name, str(api),
-                                                    str(web_port or api - 5000)], env, {"api": api, "web": web_port})
+        cmd = ["bash", "scripts/sandbox.sh", e.name, str(api), str(web_port or api - 5000)]
+        if e.seed_db and not e.sandbox_ref:
+            if not Path(e.seed_db).exists():
+                raise ValueError(f"{e.seed_db} does not exist: run `pnpm reset` in the repo to create it")
+            cmd.append(e.seed_db)  # copied into the sandbox on its first start only (scripts/sandbox.sh)
+        item = self.procs.start("sandbox", e.name, cmd, env, {"api": api, "web": web_port})
         return {"started": item}
 
     @blocking
@@ -461,7 +493,8 @@ class Dashboard:
         e = self.entry(request.match_info["name"])
         what = request.match_info["what"]
         cmds = {"init": [WD, "init", e.name], "check": [WD, "check", e.name] + (["--ui"] if body.get("ui") else []),
-                "reset": [WD, "reset", e.name]}
+                "reset": [WD, "reset", e.name],
+                "reset-all": [WD, "reset", e.name, "--all"]}  # also people's own changes (a booking made by hand)
         if what not in cmds:
             raise ValueError(f"unknown action {what}")
         if what in ("init", "check") and not self.reachable(e.url):
@@ -502,6 +535,17 @@ class Dashboard:
             cmd += ["--seed", str(int(body["seed"]))]
         item = self.procs.start("world", e.name, cmd)
         return {"started": item}
+
+    @blocking
+    def process_switch(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """Turn one world process on or off (overrides in world.yaml, kept by every init)."""
+        from ..world import load_world, set_process_override
+
+        e = self.entry(request.match_info["name"])
+        name = str(body.get("process") or "")
+        load_world(e).process(name)  # KeyError for an unknown process
+        patch = set_process_override(e, name, {"enabled": bool(body.get("enabled"))})
+        return {"process": name, "override": patch, "world": self.world_info(e)}
 
     @blocking
     def proxy_start(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -695,6 +739,90 @@ class Dashboard:
             raise web.HTTPNotFound(text="this run has no FEATURES.md suggestion")
         return web.Response(text=p.read_text(), content_type="text/markdown",
                             headers={"Content-Disposition": f'attachment; filename="FEATURES.suggested.md"'})
+
+    # ── transparency: change logs and the files behind every grade (read-only) ──
+    def _run_state(self, rid: str) -> tuple[Path, dict[str, Any]]:
+        if not cv.SAFE_NAME.match(rid):
+            raise KeyError(f"no run {rid}")
+        live = self.queue.runs.get(rid)
+        d = TASKRUNS / rid
+        if live:
+            return d, live.state
+        if not (d / "run.json").exists():
+            raise KeyError(f"no run {rid}")
+        return d, json.loads((d / "run.json").read_text())
+
+    @blocking
+    def run_changes(self, request: web.Request, body: dict[str, Any]) -> Any:
+        d, state = self._run_state(request.match_info["id"])
+        return cv.run_changes(d, RUNS_DIR, state, request.query.get("attempt") or "dynamic")
+
+    @blocking
+    def run_files(self, request: web.Request, body: dict[str, Any]) -> Any:
+        d, state = self._run_state(request.match_info["id"])
+        return {"dir": str(d), "files": cv.run_files(d, RUNS_DIR, state) if d.is_dir() else []}
+
+    @staticmethod
+    def _send_file(request: web.Request, p: Path) -> web.StreamResponse:
+        """A saved file, as text in the browser (?download=1: as a download). Too big to show: download only."""
+        download = request.query.get("download") == "1" or p.stat().st_size > cv.TEXT_MAX
+        headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                   "Content-Disposition": f'{"attachment" if download else "inline"}; filename="{p.name}"'}
+        resp = web.FileResponse(p, headers=headers)
+        resp.content_type = "application/octet-stream" if download else "text/plain"
+        resp.charset = None if download else "utf-8"
+        return resp
+
+    async def run_file(self, request: web.Request) -> web.StreamResponse:
+        rid = request.match_info["id"]
+        try:
+            if not cv.SAFE_NAME.match(rid):
+                raise KeyError(rid)
+            p = cv.safe_file(TASKRUNS / rid, request.match_info["name"])
+        except KeyError:
+            raise web.HTTPNotFound(text="no such file") from None
+        return self._send_file(request, p)
+
+    async def world_run_file(self, request: web.Request) -> web.StreamResponse:
+        wr = request.match_info["id"]
+        try:
+            if not cv.SAFE_NAME.match(wr):
+                raise KeyError(wr)
+            p = cv.safe_file(RUNS_DIR / wr, request.match_info["name"])
+        except KeyError:
+            raise web.HTTPNotFound(text="no such file") from None
+        return self._send_file(request, p)
+
+    @blocking
+    def clone_changelog(self, request: web.Request, body: dict[str, Any]) -> Any:
+        """The running app's own dbchangelog, newest first (read through its SQL endpoint)."""
+        e = self.on_copy(self.entry(request.match_info["name"]), request.query.get("runs_on"))
+        if not self.reachable(e.url):
+            raise ValueError(f"{e.name} is not running at {e.url}: start its sandbox to read its change log")
+        q = request.query
+        num = lambda k: int(q[k]) if q.get(k, "").strip().lstrip("-").isdigit() else None  # noqa: E731
+        client = client_of(e)
+        try:
+            out = cv.live_changelog(client, who_=q.get("who") or "", table=q.get("table") or "",
+                                    before=num("before"), after=num("after"), q=(q.get("q") or "").strip(),
+                                    limit=num("limit") or 200)
+        finally:
+            client.close()
+        return {"clone": e.name, "url": e.url, "runs_on": request.query.get("runs_on") or "mac",
+                "db": str(ROOT / ".sandboxes" / e.name / "backend" / "data" / "data.db")
+                if (request.query.get("runs_on") or "mac") == "mac" else None, **out}
+
+    @blocking
+    def harbor_trial(self, request: web.Request, body: dict[str, Any]) -> Any:
+        return cv.trial_view(harbor_mod.JOBS, request.match_info["job"], request.match_info["trial"])
+
+    async def harbor_trial_file(self, request: web.Request) -> web.StreamResponse:
+        try:
+            p = cv.trial_file(harbor_mod.JOBS, request.match_info["job"], request.match_info["trial"],
+                              request.match_info["path"])
+        except KeyError:
+            raise web.HTTPNotFound(text="no such file") from None
+        return self._send_file(request, p)
 
     # ── FEATURES.md ────────────────────────────────────────────────────────
     def _suggestions(self, e: CloneEntry) -> dict[str, list[dict[str, Any]]]:
@@ -993,7 +1121,8 @@ class Dashboard:
         from ..llm import load_config
 
         return {"clone": e.name, "clones": clones, "rows": rows, "jobs": jobs[:80], "counts": counts,
-                "llm": bool(load_config()), "reachable": self.reachable(e.url), "gate": oracles_mod.DEFAULT_GATE}
+                "llm": bool(load_config()), "reachable": self.reachable(e.url), "gate": oracles_mod.DEFAULT_GATE,
+                "models": oracles_mod.drafting_models()}
 
     @blocking
     def get_oracle(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -1004,7 +1133,8 @@ class Dashboard:
                                                                  "criteria", "tables", "runnable")},
                 "oracle": oracles_mod.load(e, tid, with_source=True),
                 "jobs": [j for j in self._oracle_jobs(e.name) if (j.get("task") or {}).get("id") == tid],
-                "exports": [x for x in harbor_mod.exports(e) if x.get("task_id") == tid]}
+                "exports": [x for x in harbor_mod.exports(e) if x.get("task_id") == tid],
+                "models": oracles_mod.drafting_models()}
 
     @blocking
     def get_oracle_job(self, request: web.Request, body: dict[str, Any]) -> Any:
@@ -1037,6 +1167,9 @@ class Dashboard:
             ids = [t["id"] for t in oracles_mod.solvable_tasks(e) if t["source"].startswith("branch:")]
         busy = {(j.get("task") or {}).get("id") for j in self._oracle_jobs(e.name) if j["status"] in ("queued", "running")}
         gate_cfg = {k: body[k] for k in ("aims", "seeds", "policy", "base_seed") if body.get(k) not in (None, "", [])}
+        model = (body.get("model") or "").strip() or None  # the drafting model for these jobs (dashboard choice)
+        if model and model not in oracles_mod.drafting_models()["choices"]:
+            raise ValueError(f"unknown drafting model {model!r}")
         found = {tid: tasks_mod.get_task(e, tid) for tid in ids}  # every id must exist before anything is queued
         queued, skipped = [], []
         for tid in ids:
@@ -1046,7 +1179,7 @@ class Dashboard:
                 skipped.append(tid)
                 continue
             job = oracles_mod.OracleJob(e, found[tid], mode=action,
-                                        rounds=int(body.get("rounds") or 3), gate_cfg=gate_cfg)
+                                        rounds=int(body.get("rounds") or 3), gate_cfg=gate_cfg, model=model)
             self.queue.submit(job)
             queued.append(job.id)
         return {"queued": queued, "skipped": skipped}
@@ -1452,6 +1585,8 @@ class Dashboard:
         r.add_post("/api/clones/{name}/world/start", self.world_start)
         r.add_post("/api/clones/{name}/fire", self.fire_now)
         r.add_post("/api/clones/{name}/proxy/start", self.proxy_start)
+        r.add_post("/api/clones/{name}/world/process", self.process_switch)
+        r.add_get("/api/clones/{name}/changelog", self.clone_changelog)
         r.add_get("/api/clones/{name}/docker", self.docker_get)
         r.add_get("/api/clones/{name}/docker/logs/{service}", self.docker_logs)
         r.add_post("/api/clones/{name}/docker/{action}", self.docker_action)
@@ -1470,6 +1605,9 @@ class Dashboard:
         r.add_get("/api/runs/{id}", self.get_run)
         r.add_post("/api/runs/{id}/{action}", self.run_action)
         r.add_get("/api/runs/{id}/features.md", self.run_features_md)
+        r.add_get("/api/runs/{id}/changes", self.run_changes)
+        r.add_get("/api/runs/{id}/files", self.run_files)
+        r.add_get("/api/runs/{id}/files/{name}", self.run_file)
         r.add_get("/api/nav", self.get_nav)
         r.add_post("/api/evals", self.post_evals)
         r.add_get("/api/evals", self.get_evals)
@@ -1483,6 +1621,8 @@ class Dashboard:
         r.add_post("/api/oracles/{clone}/{action}", self.post_oracles)
         r.add_get("/api/harbor", self.get_harbor)
         r.add_get("/api/harbor/jobs/{job}", self.get_harbor_job)
+        r.add_get("/api/harbor/jobs/{job}/trials/{trial}", self.harbor_trial)
+        r.add_get("/api/harbor/jobs/{job}/trials/{trial}/files/{path:.+}", self.harbor_trial_file)
         r.add_post("/api/harbor/{clone}/{action}", self.post_harbor)
         r.add_get("/api/variants", self.get_variants)
         r.add_get("/api/variants/{clone}/menu/{task}", self.get_variant_menu)
@@ -1499,6 +1639,7 @@ class Dashboard:
         r.add_get("/api/jobs", self.get_jobs)
         r.add_get("/api/jobs/{id}", self.get_job)
         r.add_get("/api/world-runs/{id}", self.world_run)
+        r.add_get("/api/world-runs/{id}/files/{name}", self.world_run_file)
 
         async def index(_request: web.Request) -> web.StreamResponse:
             # stamp each asset with its modification time, so a browser never runs a stale app.js after an update

@@ -107,6 +107,10 @@ How to write it (industry practice for reference solutions in a dynamic world):
 - `noise` (when present): some calls fail with 503 on purpose; `api` already retries those a few times.
 - `base_oracle_py` (when present): a validated solution of the task this one is a variant of (same app, same
   endpoints, same data). Start from it and change only what this task's instructions and grader need.
+- `website_writes` (when present): real requests the app's own website sent (method, path, body) when a person did
+  something similar. Copy their shape and the values of fields the docs do not explain (durations, schedules, flags,
+  nested objects), changing only what the task asks (places, items, ids looked up at run time). An empty object or
+  list where the website sends values is a common reason a grader fails.
 Reply with exactly one ```python code block and nothing else."""
 
 REPAIR = """\
@@ -284,7 +288,10 @@ def run_source(client: CloneClient, source: str, *, on_call: Callable[[dict[str,
                         except ValueError:
                             data = r.text
                         reply = {"status": r.status_code, "body": data}
-                        result = {"status": r.status_code, "body": _short(data, 600)}
+                        # the shape first: a long answer cut at 600 characters can hide the field the oracle needs
+                        # (Uber's menu item keeps its options in `customizationsList`, 9 000 characters in)
+                        result = {"status": r.status_code, "shape": _short(shape_of(data), 700),
+                                  "body": _short(data, 600)}
                     except Exception as exc:  # the clone did not answer: the oracle sees a status 0
                         reply = {"status": 0, "body": f"request failed: {type(exc).__name__}: {exc}"}
                         result = {"status": 0, "body": reply["body"]}
@@ -322,15 +329,32 @@ def run_source(client: CloneClient, source: str, *, on_call: Callable[[dict[str,
 
 # ── drafting with the LLM ──────────────────────────────────────────────────
 
-def _llm(purpose_log: Path | None) -> Any:
+def drafting_models() -> dict[str, Any]:
+    """The default drafting model and the choices the dashboard offers (models named in llm.yaml, plus gpt-4.1 for an
+    OpenAI-compatible provider): Zocdoc's two hardest tasks and Uber's cart task needed the stronger one."""
+    from .llm import load_config
+
+    cfg = load_config()
+    if cfg is None:
+        return {"default": None, "choices": []}
+    raw = yaml.safe_load((ROOT / "llm.yaml").read_text()) or {}
+    default = os.environ.get("WD_ORACLE_MODEL") or raw.get("oracle_model") or cfg.model
+    choices = [default, cfg.model, raw.get("oracle_model"), raw.get("variant_model")]
+    if (raw.get("provider") or "openai") == "openai":
+        choices += ["gpt-4.1-mini", "gpt-4.1"]
+    return {"default": default, "choices": list(dict.fromkeys(c for c in choices if c))}
+
+
+def _llm(purpose_log: Path | None, model: str | None = None) -> Any:
     from .llm import LLMClient, load_config
 
     cfg = load_config()
     if cfg is None:
         return None
     raw = yaml.safe_load((ROOT / "llm.yaml").read_text()) or {}
-    # oracle_model (llm.yaml) or WD_ORACLE_MODEL: a stronger model for drafting only (same provider and key)
-    model = os.environ.get("WD_ORACLE_MODEL") or raw.get("oracle_model") or cfg.model
+    # a model chosen for this job (dashboard), else oracle_model (llm.yaml) or WD_ORACLE_MODEL: a stronger model for
+    # drafting only (same provider and key)
+    model = model or os.environ.get("WD_ORACLE_MODEL") or raw.get("oracle_model") or cfg.model
     cfg = dataclasses.replace(cfg, model=model, max_tokens=4000,
                               timeout_s=max(cfg.timeout_s, 180.0))
     return LLMClient(cfg, purpose_log)
@@ -473,7 +497,38 @@ def draft_input(entry: CloneEntry, client: CloneClient, task: dict[str, Any]) ->
                             for e in (task.get("variant") or {}).get("events") or []]}
            if (task.get("variant") or {}).get("events") else {}),
         **({"noise": (task.get("variant") or {}).get("noise")} if (task.get("variant") or {}).get("noise") else {}),
+        **({"website_writes": ex} if (ex := website_writes(entry, picked, task)) else {}),
     }
+
+
+def website_writes(entry: CloneEntry, picked: list[tuple[str, str]], task: dict[str, Any],
+                   limit: int = 8) -> list[dict[str, Any]]:
+    """Example writes the website made through the live proxy (clones/<clone>/web_writes.json), those on endpoints this
+    task is likely to use first (the endpoints picked for it, or paths naming its tables), each body at most 2 000
+    characters."""
+    import re as _re
+
+    path = entry.dir / "web_writes.json"
+    if not path.exists():
+        return []
+    try:
+        items = json.loads(path.read_text())
+    except ValueError:
+        return []
+    templates = {(m.upper(), _re.sub(r"\{[^}]+\}", "{id}", p)) for m, p in picked}
+    words = {w.rstrip("s") for t in (task.get("tables") or []) for w in str(t).split("_") if len(w) > 3}
+
+    def score(x: dict[str, Any]) -> int:
+        s = 2 if (x.get("method", "").upper(), x.get("shape", "")) in templates else 0
+        return s + (1 if any(w in x.get("path", "") for w in words) else 0)
+
+    ranked = sorted(items, key=lambda x: (score(x), x.get("seen", "")), reverse=True)[:limit]
+    out = []
+    for x in ranked:
+        body = json.dumps(x.get("body"), ensure_ascii=False)
+        out.append({"method": x.get("method"), "path": x.get("path"), "status": x.get("status"),
+                    "body": json.loads(body) if len(body) <= 2000 else body[:2000] + "…"})
+    return out
 
 
 def draft(entry: CloneEntry, client: CloneClient, task: dict[str, Any], llm: Any,
@@ -500,6 +555,18 @@ def endpoint_docs(client: CloneClient, steps: list[dict[str, Any]]) -> str:
     return "\n".join(out[:12])
 
 
+def shape_of(data: Any, depth: int = 0) -> Any:
+    """A JSON value's outline: object keys (first 30) and the first item of each list, 6 levels deep, leaves as type
+    names. Lets a repair see the real field names of a long response."""
+    if isinstance(data, dict):
+        if depth >= 6:
+            return "{...}"
+        return {k: shape_of(v, depth + 1) for k, v in list(data.items())[:30]}
+    if isinstance(data, list):
+        return [shape_of(data[0], depth + 1)] if data else []
+    return type(data).__name__
+
+
 def evidence_of(state: dict[str, Any], label: str = "") -> str:
     """What went wrong in one TaskRun of an oracle, for the repair prompt."""
     lines = []
@@ -513,6 +580,8 @@ def evidence_of(state: dict[str, Any], label: str = "") -> str:
                      + (f"; grader error: {grade.get('error')}" if grade.get("error") else ""))
     for attempt in ("dynamic", "static"):
         info = state.get("agent") if attempt == "dynamic" else (state.get("static") or {}).get("agent")
+        if info and info.get("answer"):  # what solve() returned: often says exactly where it gave up
+            lines.append(f"[{attempt}] the oracle returned: {str(info.get('answer'))[:400]}")
         if info and (info.get("error") or info.get("status") != "done"):
             lines.append(f"[{attempt}] the oracle ended '{info.get('status')}': {info.get('error')}\n"
                          f"stderr: {(info.get('stderr') or '')[-1500:]}")
@@ -526,7 +595,7 @@ def evidence_of(state: dict[str, Any], label: str = "") -> str:
     calls = [f"{s.get('attempt')} {s.get('call')} {s.get('detail') or ''} -> {s.get('status')} {s.get('result')}"
              for s in state.get("steps") or []][:40]
     if calls:
-        lines.append("its calls:\n" + "\n".join(c[:500] for c in calls))
+        lines.append("its calls (each answer's shape first, then its start):\n" + "\n".join(c[:1300] for c in calls))
     f = state.get("fair") or {}
     if f:
         lines.append(f"fair grade: {f.get('verdict')} ({f.get('why')}); world changes on the task's rows before the "
@@ -662,10 +731,12 @@ class OracleJob:
     (a clone has one database: oracle runs must not overlap with agent runs)."""
 
     def __init__(self, entry: CloneEntry, task: dict[str, Any], *, mode: str = "write", rounds: int = 3,
-                 gate_cfg: dict[str, Any] | None = None, log: Callable[[str], None] = lambda _m: None):
+                 gate_cfg: dict[str, Any] | None = None, log: Callable[[str], None] = lambda _m: None,
+                 model: str | None = None):
         self.entry, self.task, self.mode, self.rounds = entry, task, mode, max(1, int(rounds))
         self.doer = f"oracle ({mode})"  # shown in the dashboard's queue like a TaskRun's doer
         self.gate_cfg = {**DEFAULT_GATE, **(gate_cfg or {})}
+        self.model = model  # the drafting model for this job (None: llm.yaml's oracle_model, else model)
         self.log = log
         stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         base = f"{stamp}-oracle-{entry.name}-{task['id'][:8]}"
@@ -680,7 +751,8 @@ class OracleJob:
         self.state: dict[str, Any] = {"id": self.id, "kind": "oracle", "mode": mode, "clone": entry.name,
                                       "task": {"id": task["id"], "feature": task.get("feature")},
                                       "status": "queued", "phase": "queued", "queued_at": _now(), "rounds": [],
-                                      "runs": [], "gate_cfg": self.gate_cfg}
+                                      "runs": [], "gate_cfg": self.gate_cfg,
+                                      "model": model or drafting_models().get("default")}
         self.save()
 
     def save(self) -> None:
@@ -725,7 +797,7 @@ class OracleJob:
                 raise RuntimeError("this task has no oracle yet: write one first")
             self.state["result"] = self._gate(entry, task, oracle_path(entry, task["id"]), meta)
             return
-        llm = _llm(self.dir / "llm.jsonl")
+        llm = _llm(self.dir / "llm.jsonl", self.model)
         if llm is None:
             raise RuntimeError("writing an oracle needs an LLM (OPENAI_API_KEY in .env); validating does not")
         variant = task.get("variant") or {}

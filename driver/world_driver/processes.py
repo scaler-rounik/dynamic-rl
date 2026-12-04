@@ -17,7 +17,8 @@ from .client import CHANGELOG, CloneClient, SqlError
 from .sqlutil import ident, in_list, lit
 from .text import TextSource
 from .undo import Writer
-from .values import format_time, label_pattern, new_id_like, parse_time, render_label, time_format
+from .values import (format_money_text, format_time, label_pattern, new_id_like, parse_money_text, parse_time,
+                     render_label, time_format)
 
 CREATED = re.compile(r"(created|posted|sent|submitted|published|added|updated|modified|review_date|^ts$|_ts$)", re.I)
 READ_FLAG = re.compile(r"^(is_)?(read|seen|viewed|opened)$", re.I)
@@ -370,14 +371,30 @@ def set_values(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pi
 
 
 def drift(proc, ctx: Context, w: Writer, now: dt.datetime, out: Outcome, pick: Callable) -> dict[str, Any]:
-    row = choose(candidates(proc, ctx, now), ctx, proc["name"])
+    # a multiplicative change of 0 stays 0 (a free add-on stays free): only rows with a value can drift
+    tgt = dict(proc.get("target") or {})
+    nonzero = f"{ident(proc['column'])} != 0"
+    tgt["where"] = f"({tgt['where']}) AND {nonzero}" if tgt.get("where") else nonzero
+    row = choose(candidates({**proc, "target": tgt}, ctx, now), ctx, proc["name"])
     pick(row)
     col = proc["column"]
     cur = row.get(col)
-    if not isinstance(cur, (int, float)) or isinstance(cur, bool):
-        raise NoOp(f"{col} is not a number on this row")
     pct = float((ctx.world.pack.get("noise") or {}).get("drift_pct", 0.05))
     rng = ctx.rng(f"value:{proc['name']}")
+    money = parse_money_text(cur) if isinstance(cur, str) else None
+    if money is not None:  # a price stored as text ("$20.94", as Uber's seed fares are): same format back
+        amount, fmt = money
+        step = 10 ** -int(fmt["decimals"] or 0)
+        new_amount = round(amount * (1 + rng.uniform(-pct, pct)), int(fmt["decimals"] or 0))
+        if new_amount == amount:
+            new_amount = round(amount + rng.choice([-1, 1]) * step, int(fmt["decimals"] or 0))
+        new_text = format_money_text(max(new_amount, 0.0), fmt)
+        if new_text == cur:
+            raise NoOp("drift produced no change")
+        w.update(proc["table"], [row["__rowid"]], {col: new_text})
+        return row
+    if not isinstance(cur, (int, float)) or isinstance(cur, bool):
+        raise NoOp(f"{col} is not a number on this row")
     lo, hi = ctx.value_range(proc["table"], col)
     new: Any = cur * (1 + rng.uniform(-pct, pct))
     if isinstance(cur, int) or (proc.get("params") or {}).get("integer"):

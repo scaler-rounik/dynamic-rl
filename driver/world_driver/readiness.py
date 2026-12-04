@@ -9,6 +9,7 @@ endpoint, through the live-update proxy, and checks the change appears on screen
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import re
@@ -25,6 +26,10 @@ from .sqlutil import ident, lit
 from .templates import PLATFORM
 from .undo import revert
 from .world import World
+
+RETRY_KINDS = ("take", "cancel", "advance", "drift", "expire")  # processes that change an existing row
+
+from .proxy import POST_READ  # noqa: E402  (a POST endpoint named like a read; shared with the live proxy)
 
 FIX = {
     "no_target": "No row qualifies right now (e.g. nothing upcoming). Not a failure of the process; re-check once "
@@ -77,6 +82,23 @@ class Checker:
         self.spec = client.get("/api/openapi.json").json()
         self.gets = [p for p, ops in sorted(self.spec.get("paths", {}).items())
                      if "get" in ops and not PLATFORM.match(p)]
+        # Reads served through POST (Uber, like the real Uber, reads with POST /api/getStoreV1, /getFeedV1, ...):
+        # named like a read. Each call is checked against the change log: one that writes is undone and never used.
+        self.post_reads = [p for p, ops in sorted(self.spec.get("paths", {}).items())
+                           if "post" in ops and not PLATFORM.match(p) and POST_READ.search(p)]
+        self.bodies: dict[str, tuple[str, Any]] = {}  # "POST <url> <body>" -> (url, body)
+        self.writers: set[str] = set()  # POST reads seen writing: not reads, never evidence
+        # Reads the website itself made through the live proxy (GraphQL queries, POST reads), replayed as they were
+        # sent: Uber lists ride options only through POST /api/go/graphql {"operationName": "Products", ...}
+        self.web_reads: list[tuple[str, str, Any]] = []
+        wr = entry.dir / "web_reads.json"
+        if wr.exists():
+            try:
+                for x in json.loads(wr.read_text()):
+                    key = f"POST {x['path']} {json.dumps(x['body'], sort_keys=True, default=str)}"
+                    self.web_reads.append((key, x["path"], x["body"]))
+            except (ValueError, KeyError, TypeError):
+                pass
         self.templates: dict[str, str] = {}
         self.last_setup_changes: list[Any] = []
 
@@ -104,30 +126,125 @@ class Checker:
         return out
 
     def endpoints(self, table: str, row: dict[str, Any] | None) -> list[str]:
-        """Filled GET URLs (self.templates maps each back to its OpenAPI path)."""
+        """Filled GET URLs, plus POST reads as "POST <url> <body>" keys (self.templates maps each back to its OpenAPI
+        path; self.bodies holds a POST read's url and body)."""
         bag = self.bag(table, row) if row else {}
         out = []
+
+        def val(name: str) -> Any:
+            if bag.get(name) is not None:
+                return bag.get(name)
+            n = name.lower().replace("_", "")
+            if bag.get(n) is not None:
+                return bag.get(n)
+            # `storeUuid` in an API body is the same id as the `store_id` column (Uber names ids "uuid"), and back
+            for a, b in (("uuid", "id"), ("id", "uuid")):
+                if n.endswith(a) and len(n) > len(a) and bag.get(n[: -len(a)] + b) is not None:
+                    return bag.get(n[: -len(a)] + b)
+            return None
+
         for path in self.gets:
             params = re.findall(r"\{(\w+)\}", path)
             required_query = [p for p in (self.spec["paths"][path]["get"].get("parameters") or [])
                               if p.get("in") == "query" and p.get("required")]
             if required_query:
                 continue
-            def val(name: str) -> Any:
-                return bag.get(name) if bag.get(name) is not None else bag.get(name.lower().replace("_", ""))
-
             if all(val(p) is not None for p in params):
                 url = re.sub(r"\{(\w+)\}", lambda m: str(val(m.group(1))), path)
                 self.templates[url] = path
                 out.append(url)
+        for path in self.post_reads:
+            params = re.findall(r"\{(\w+)\}", path)
+            if not all(val(p) is not None for p in params):
+                continue
+            body = self.post_body(path, val)
+            if body is None:
+                continue
+            url = re.sub(r"\{(\w+)\}", lambda m: str(val(m.group(1))), path)
+            key = f"POST {url} {json.dumps(body, sort_keys=True, default=str)}"
+            if key in self.writers:
+                continue
+            self.templates[key] = path
+            self.bodies[key] = (url, body)
+            out.append(key)
+        for key, path, body in getattr(self, "web_reads", []):
+            if key not in self.writers and key not in self.bodies:
+                self.templates[key] = path
+                self.bodies[key] = (path, body)
+                out.append(key)
+            elif key not in self.writers:
+                out.append(key)
         return out
+
+    def _schema(self, node: Any) -> Any:
+        """Resolve a local $ref (#/components/schemas/X); allOf with one member is unwrapped."""
+        for _ in range(8):
+            if isinstance(node, dict) and "$ref" in node:
+                ref = node["$ref"].lstrip("#/").split("/")
+                cur: Any = self.spec
+                for part in ref:
+                    cur = cur.get(part, {}) if isinstance(cur, dict) else {}
+                node = cur
+            elif isinstance(node, dict) and len(node.get("allOf") or []) == 1:
+                node = node["allOf"][0]
+            else:
+                return node
+        return node
+
+    def post_body(self, path: str, val: Any) -> dict[str, Any] | None:
+        """A JSON body for a POST read: the OpenAPI example (if any), with every property the target row (or its
+        parents) can fill set from it. None when a required property cannot be filled."""
+        content = ((self.spec["paths"][path]["post"].get("requestBody") or {}).get("content") or {})
+        media = content.get("application/json")
+        if media is None:
+            return {} if not content else None
+        schema = self._schema(media.get("schema") or {})
+        example = media.get("example")
+        if example is None and media.get("examples"):
+            first = next(iter(media["examples"].values()), {})
+            example = first.get("value") if isinstance(first, dict) else None
+        return self._fill(schema, example, val)
+
+    def _fill(self, schema: Any, example: Any, val: Any, depth: int = 0) -> dict[str, Any] | None:
+        """Fill an object schema from the bag, starting from its example; nested objects too (Uber's
+        getCatalogPresentationV2 takes {"storeFilters": {"storeUuid": ...}}). None if a required field stays empty."""
+        schema = self._schema(schema)
+        if isinstance(schema, dict) and example is None:
+            example = schema.get("example")
+        body = dict(example) if isinstance(example, dict) else {}
+        props = (schema.get("properties") or {}) if isinstance(schema, dict) else {}
+        required = (schema.get("required") or []) if isinstance(schema, dict) else []
+        for name, prop in props.items():
+            v = val(name)
+            if v is not None:
+                body[name] = v
+                continue
+            sub = self._schema(prop)
+            if depth < 3 and isinstance(sub, dict) and sub.get("properties"):
+                nested = self._fill(sub, body.get(name), val, depth + 1)
+                if nested is not None and (name in required or nested != (body.get(name) or {})):
+                    body[name] = nested
+        if any(r not in body for r in required):
+            return None
+        return body
 
     def read(self, urls: list[str]) -> dict[str, tuple[int, Any]]:
         out = {}
         around = [dt.datetime.now(dt.timezone.utc), clone_now(self.w.clock, self.e)]
         for u in urls:
             try:
-                r = self.c.get(u)
+                if u in self.bodies:
+                    url, body = self.bodies[u]
+                    mark = self.c.marker()
+                    r = self.c.t.request("POST", url, json=body)
+                    wrote = self.c.since(mark)
+                    if wrote:  # not a read after all: put the data back and never use it as evidence
+                        revert(self.c, wrote)
+                        self.writers.add(u)
+                        out[u] = (0, "writes")
+                        continue
+                else:
+                    r = self.c.get(u)
                 body = r.json() if "json" in r.headers.get("content-type", "") else r.text
                 out[u] = (r.status_code, _mask_now(body, around))
             except Exception as exc:  # an endpoint that cannot be read is just not evidence
@@ -152,7 +269,28 @@ class Checker:
 
     # ── one process ────────────────────────────────────────────────────────
     def check(self, proc: dict[str, Any]) -> dict[str, Any]:
-        eng = Engine(self.e, self.w, self.c, mode="check", seed=11, record=False, log=lambda _m: None)
+        """One event, read back. A change to an existing row that no read shows may just have hit a row no page
+        lists (Uber's store page shows 120 of a store's 257 menu items): try up to four other rows before failing."""
+        res = self._check_once(proc)
+        tried: list[int] = []
+        while (len(tried) < 4 and res["status"] == "fail" and "endpoints read differs" in res["evidence"]
+               and proc.get("kind") in RETRY_KINDS):
+            t = res.get("target") or {}
+            if t.get("table") != proc.get("table") or t.get("rowid") is None:
+                break
+            tried.append(int(t["rowid"]))
+            other = copy.deepcopy(proc)
+            tgt = other.setdefault("target", {})
+            tgt["where"] = f"({tgt.get('where') or '1'}) AND rowid NOT IN ({', '.join(map(str, tried))})"
+            res = self._check_once(other, seed=11 + 7919 * len(tried))  # another seed: another part of the table
+        if tried:
+            res["rows_tried"] = len(tried) + 1
+            res["evidence"] += f" (row {len(tried) + 1} of {len(tried) + 1} tried)" if res["pass"] else \
+                f" (on each of {len(tried) + 1} rows tried)"
+        return res
+
+    def _check_once(self, proc: dict[str, Any], seed: int = 11) -> dict[str, Any]:
+        eng = Engine(self.e, self.w, self.c, mode="check", seed=seed, record=False, log=lambda _m: None)
         marker = self.c.marker()
         fire_at = clone_now(self.w.clock, self.e)
         setup_changes: list[Any] = []
@@ -220,14 +358,18 @@ class Checker:
         if problems:
             result.update(status="fail", evidence="; ".join(problems)[:400], reason=FIX["invariant"])
         elif not reflected:
-            result.update(status="fail", evidence=f"{len(rec['changes'])} rows written; none of {len(urls)} GET "
+            kinds = "GET or POST-read" if any(u in self.bodies for u in urls) else "GET"
+            result.update(status="fail", evidence=f"{len(rec['changes'])} rows written; none of {len(urls)} {kinds} "
                                                    f"endpoints read differs", reason=FIX["not_read"])
         else:
             u, diff = reflected[0]
             more = f" (+{len(reflected) - 1} more)" if len(reflected) > 1 else ""
             pre = f"target set up by the agent via {setup}; " if setup else ""
+            op = (self.bodies[u][1] or {}).get("operationName") if u in self.bodies and \
+                isinstance(self.bodies[u][1], dict) else None
+            label = (f"POST {self.bodies[u][0]}" + (f" ({op})" if op else "")) if u in self.bodies else f"GET {u}"
             result.update(status="pass", **{"pass": True},
-                          evidence=f"{pre}{len(rec['changes'])} rows; GET {u} shows it: {diff}{more}")
+                          evidence=f"{pre}{len(rec['changes'])} rows; {label} shows it: {diff}{more}")
         return result
 
     def next_due(self, proc: dict[str, Any], column: str) -> dt.datetime | None:
@@ -289,7 +431,7 @@ def write_report(entry: CloneEntry, results: list[dict[str, Any]], drift: dict[s
     when = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
     lines = [f"# Readiness: {entry.name}", "",
              f"Checked {when} against {entry.url}. Each process fired one real event, was read back through the "
-             "clone's own GET endpoints, checked for invariants (foreign keys, known statuses, 2xx), and undone. "
+             "clone's own API reads (GET, and POST endpoints named like reads), checked for invariants (foreign keys, known statuses, 2xx), and undone. "
              "Failing processes are disabled (readiness.json); `overrides.processes.<name>.enabled: true` "
              "re-enables one.", "",
              "| process | result | evidence | reason and fix suggestion |", "|---|---|---|---|"]

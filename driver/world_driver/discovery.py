@@ -33,6 +33,7 @@ RESOURCE_COUNT = re.compile(r"(^|_)(remaining|capacity|seats_left|spots_left|sto
 QUANTITY_COL = re.compile(r"(^|_)(price|fare|amount|cost|fee|total|balance|rate|rating|score|surge|multiplier|"
                           r"percent|pct)(_|$)", re.I)
 COUNTER_COL = re.compile(r"(_count|Count)$")
+MONEY_NAME = re.compile(r"^(\w+_)?(price|fare|amount|cost|fee|total)$", re.I)  # a whole money column, not a label
 TIME_NAME = re.compile(r"(_at$|At$|_date$|Date$|_time$|Time$|_on$|until$|Until$|expires|xpiration|deadline|^date$|"
                        r"^ts$|_ts$|^postAt$)")
 END_COL = re.compile(r"(expire|xpiration|until|deadline|ends?_at|end_time|end_date|valid_to)", re.I)
@@ -285,6 +286,9 @@ class Discovery:
                 elif _is_numeric(c) and (QUANTITY_COL.search(c.name) or COUNTER_COL.search(c.name)):
                     b["quantity"].append({"table": f.name, "column": c.name,
                                           "counter": bool(COUNTER_COL.search(c.name))})
+                elif _is_text(c) and MONEY_NAME.search(c.name) and self._money_text(f.name, c.name):
+                    # a price kept as text ("$20.94"): Uber's ride fares, priced relative to these seed fares
+                    b["quantity"].append({"table": f.name, "column": c.name, "counter": False, "money_text": True})
                 if c.name in f.time_cols:
                     b["time_window"].append({"table": f.name, "column": c.name,
                                              "end": bool(END_COL.search(c.name))})
@@ -403,7 +407,7 @@ class Discovery:
                  "confidence": 0.55 if re.search(r"price|fare|surge|multiplier|rate", q["column"], re.I) else 0.4,
                  "reason": f"{q['column']} is a number that moves over time", "actor": {"synthetic": "market"},
                  "target": {"where": self._not_agents(f, agent), "order": f.pk},
-                 "params": {"integer": isinstance(vals[0][0], int)}})
+                 "params": {"money_text": True} if q.get("money_text") else {"integer": isinstance(vals[0][0], int)}})
 
         for tw in blocks["time_window"]:
             f = self.facts[tw["table"]]
@@ -577,6 +581,13 @@ class Discovery:
             if len(values) >= 2:
                 return {"table": r.name, "message": fk, "person": r.owner_cols[0], "value": value, "values": values}
         return None
+
+    def _money_text(self, table: str, column: str) -> bool:
+        """Every sampled value of a text column is a money amount ("$20.94")."""
+        from .values import parse_money_text
+
+        vals = [v for v, _ in self.c.distinct_values(table, column, limit=8) if v not in (None, "")]
+        return len(vals) >= 2 and all(parse_money_text(v) is not None for v in vals)
 
     def _growing(self, f: TableFacts) -> str | None:
         """The created-at column of a table that grows with other people's posts, else None."""

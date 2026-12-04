@@ -65,24 +65,38 @@ def is_agent(c: Change) -> bool:
     return not c.author.startswith("world:")
 
 
-def neutral_grade(client: CloneClient, task: dict[str, Any], changes: list[Change], grade_fn: Any,
-                  fetch_fn: Any, response: str) -> dict[str, Any]:
-    """Undo the world's changes the agent did not build on, then grade. Leaves the undo in place (logged)."""
-    last_agent: dict[tuple[str, Any], int] = {}
+def neutral_plan(changes: list[Change]) -> tuple[list[Change], list[tuple[Change, int]]]:
+    """Which world changes the neutral grade undoes, and which it keeps because a later change that is not the
+    world's (the agent's, or a task event's) touched the same row: (to_undo, [(kept world change, id of that later
+    change)]). The dashboard's change log marks rows with this same function."""
+    last_other: dict[tuple[str, Any], int] = {}
     for c in changes:
         if not is_world(c):
-            last_agent[(c.table, c.rowid)] = max(c.id, last_agent.get((c.table, c.rowid), -1))
-    to_undo, kept = [], []
+            last_other[(c.table, c.rowid)] = max(c.id, last_other.get((c.table, c.rowid), -1))
+    to_undo: list[Change] = []
+    kept: list[tuple[Change, int]] = []
     for c in changes:
         if not is_world(c):
             continue
-        (kept if last_agent.get((c.table, c.rowid), -1) > c.id else to_undo).append(c)
+        later = last_other.get((c.table, c.rowid), -1)
+        if later > c.id:
+            kept.append((c, later))
+        else:
+            to_undo.append(c)
+    return to_undo, kept
+
+
+def neutral_grade(client: CloneClient, task: dict[str, Any], changes: list[Change], grade_fn: Any,
+                  fetch_fn: Any, response: str) -> dict[str, Any]:
+    """Undo the world's changes the agent did not build on, then grade. Leaves the undo in place (logged)."""
+    to_undo, kept = neutral_plan(changes)
+    ids = {"undone_ids": [c.id for c in to_undo], "kept_ids": [{"world": c.id, "by": by} for c, by in kept]}
     if not to_undo:
-        return {"grade": None, "undone": 0, "kept": len(kept), "errors": [], "note": "no world change to undo"}
+        return {"grade": None, "undone": 0, "kept": len(kept), "errors": [], "note": "no world change to undo", **ids}
     res = revert(client, to_undo, purge=False)
     grade = grade_fn(task, fetch_fn(client), response)
     return {"grade": grade, "undone": res.reverted, "skipped": res.skipped, "kept": len(kept),
-            "errors": list(res.errors)[:5]}
+            "errors": list(res.errors)[:5], **ids}
 
 
 def exhausted(events: list[dict[str, Any]], kinds: dict[str, str], attempt: str = "dynamic",

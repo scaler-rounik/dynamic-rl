@@ -1,0 +1,138 @@
+{
+ "task_id": "79767835-eb8d-4668-924e-b4bb47ae0a6f",
+ "clone": "rl_uber@rehearsal",
+ "feature": "Favourite a store",
+ "task_dir": "/Users/rounik/codingplayground/scaler-worlds/tasks/rl_uber/branches/atomic-feature-tasks__uber-8oct-20261008-7f7e64/grader/staging/79767835-eb8d-4668-924e-b4bb47ae0a6f",
+ "model": "gpt-4.1-mini",
+ "status": "validated",
+ "validated_at": "2026-12-03T11:36:33.982968+00:00",
+ "gate": {
+  "passed": true,
+  "checks": {
+   "static": true,
+   "dynamic": true,
+   "nop": true,
+   "world_only": true
+  },
+  "why": "every check passed",
+  "static": 1.0,
+  "nop": 0.0,
+  "world_only": 0.0,
+  "static_oracle": null,
+  "adaptation": null,
+  "dynamic_pass": 4,
+  "dynamic_runs": 4,
+  "voids": 0,
+  "met_world": 4,
+  "runs": [
+   {
+    "run_id": "20261203-170338-rl_uber@rehearsal-79767835",
+    "aim": "light",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170431-rl_uber@rehearsal-79767835",
+    "aim": "light",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170504-rl_uber@rehearsal-79767835",
+    "aim": "heavy",
+    "seed": 1000,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   },
+   {
+    "run_id": "20261203-170551-rl_uber@rehearsal-79767835",
+    "aim": "heavy",
+    "seed": 1001,
+    "raw": 1.0,
+    "neutral": 1.0,
+    "fair": 1.0,
+    "verdict": "pass",
+    "void": false,
+    "met_world": true,
+    "collateral_ok": true,
+    "status": "done",
+    "oracle": "done",
+    "error": null
+   }
+  ],
+  "config": {
+   "aims": [
+    "light",
+    "heavy"
+   ],
+   "seeds": 2,
+   "base_seed": 1000,
+   "policy": "step",
+   "control_seconds": 20.0
+  },
+  "at": "2026-12-03T11:36:33.982961+00:00",
+  "evidence": null
+ },
+ "why": "every check passed",
+ "rounds": [
+  {
+   "round": 1,
+   "at": "2026-12-03T11:32:25.685934+00:00",
+   "prompt_sha256": "23014bb9cef741dd",
+   "kind": "draft",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 2,
+   "at": "2026-12-03T11:32:53.763617+00:00",
+   "prompt_sha256": "d778104c8e4d9a58",
+   "kind": "repair",
+   "world_off": 0.0,
+   "result": "failed with the world off"
+  },
+  {
+   "round": 3,
+   "at": "2026-12-03T11:33:21.412423+00:00",
+   "prompt_sha256": "5ba1380fe4d18e84",
+   "kind": "repair",
+   "world_off": 1.0,
+   "gate": {
+    "passed": true,
+    "why": "every check passed",
+    "dynamic_pass": 4,
+    "dynamic_runs": 4,
+    "voids": 0
+   },
+   "result": "validated"
+  }
+ ],
+ "validated_sha256": "f91c830e405e677d08727d551a00325b7341bb98cde3840838dff16b73bb3cac",
+ "sha256": "f91c830e405e677d08727d551a00325b7341bb98cde3840838dff16b73bb3cac"
+}
